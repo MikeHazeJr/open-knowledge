@@ -328,6 +328,7 @@ function graphCamera(viewport, diagram, state, output, u) {
     paint();
   }
   function reveal(item) {
+    if (item === viewport) return keepFocusVisible(item);
     if (!item || !diagram.contains(item)) return;
     const bounds = viewport.getBoundingClientRect();
     const box = item.getBoundingClientRect();
@@ -338,6 +339,19 @@ function graphCamera(viewport, diagram, state, output, u) {
     };
     pan(shift(box.left, box.right, bounds.left, bounds.right),
       shift(box.top, box.bottom, bounds.top, bounds.bottom));
+    keepFocusVisible(item);
+  }
+  function keepFocusVisible(item) {
+    // Tab can scroll the page to the node's old position before focusin.
+    // The region itself can also be only partly visible on first focus.
+    // Don't move a pointer target between touch-down and click, or scroll
+    // to the adjacent branch being revealed during expansion.
+    if (item === document.activeElement && item.matches(':focus-visible')) {
+      const placed = item.getBoundingClientRect();
+      if (placed.top < 8 || placed.bottom > innerHeight - 8) {
+        item.scrollIntoView({block: 'nearest', inline: 'nearest'});
+      }
+    }
   }
 
   function wires() {

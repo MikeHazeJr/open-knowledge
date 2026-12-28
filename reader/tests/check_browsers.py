@@ -5,11 +5,55 @@ import gzip
 import sys
 import unittest
 
+from accessibility.browser import enlarge, surface
 from reader.tests.browser import Browser, build_files, expect
 from reader.tests.measure import local_copy
 
 
 class Engines(Browser):
+    def test_portuguese_selectors_reflow_without_clipping_the_native_control(self):
+        payload = gzip.compress(build_files()['index.html'], mtime=0)
+        with local_copy(payload) as (url, requests):
+            for path in ('concept:plant-root/functions', '~map/concept:plant-root/functions'):
+                with self.subTest(path=path), self.browser.new_context(
+                    viewport={'width': 320, 'height': 805}, reduced_motion='reduce',
+                    is_mobile=self.engine != 'firefox', has_touch=True,
+                ) as context:
+                    p = self.new_page(context)
+                    p.goto(url + '?lang=pt-BR#' + path)
+                    context.set_offline(True)
+                    for large in (False, True):
+                        if large:
+                            enlarge(p)
+                        p.locator('#jump-top').press('Enter')
+                        self.tab_to(p, 'language')
+                        self.assertEqual(p.evaluate('[document.documentElement.clientWidth, '
+                                                    'document.documentElement.scrollWidth]'), [320, 320])
+                        expect(p.locator('.short-language bdi')).to_have_text('Português do Brasil')
+                        expect(p.locator('.short-language bdi')).to_be_in_viewport(ratio=0.99)
+                        surface(p, root='#top', targets='a, .tools .language')
+                        self.assertTrue(p.locator('#language').evaluate("""el => {
+                            const label = el.closest('label');
+                            const box = label.getBoundingClientRect();
+                            const hit = el.getBoundingClientRect();
+                            return label.scrollWidth <= label.clientWidth &&
+                                Math.abs(box.width - hit.width) <= 1 && Math.abs(box.height - hit.height) <= 1 &&
+                                parseFloat(getComputedStyle(label).outlineWidth) >= 2;
+                        }"""))
+                    if path.startswith('~map/'):
+                        self.tab_to(p, 'viewport')
+                        p.keyboard.press('Tab')
+                        self.focused(p, 'map-link-0')
+                        p.keyboard.press('Shift+Tab')
+                        self.focused(p, 'viewport')
+                        p.locator('#jump-top').press('Enter')
+                        self.tab_to(p, 'language')
+                    p.keyboard.press('Home')
+                    expect(p.locator('html')).to_have_attribute('lang', 'en')
+                    self.assertEqual(p.evaluate('location.hash'), '#' + path)
+                    self.layout(p)
+            self.assertEqual(requests, [True, True])
+
     def test_load_once_then_search_dive_return_and_explore_offline(self):
         payload = gzip.compress(build_files()['index.html'], mtime=0)
         with local_copy(payload) as (url, requests):

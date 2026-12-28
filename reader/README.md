@@ -41,6 +41,10 @@ restrictions of shared v1 table cells described in the
 directory intact. There is no preview parameter for an arbitrary input.
 A successful build cannot certify language quality, rights or release approval.
 
+For the [private string workshop inspection](WORKSHOP.md), use the
+separate fixed draft command. It connects the pilot story to the actual
+model in English and Brazilian Portuguese. It accepts no caller catalog.
+
 ## Try a route
 
 - Type `root`, `raiz` or `جذر`. The plant and mathematical meanings have

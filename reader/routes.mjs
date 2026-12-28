@@ -1,8 +1,14 @@
 // Ingestion, including the publication boundary, belongs to knowledge.bundle
 // and knowledge.reader. Only a fixed, validated snapshot reaches this module.
 export function atlasCatalog(data) {
-  if (data.format !== 'open-knowledge.catalog/1' ||
-      !['published', 'example'].includes(data.mode) || data.access !== 'free-unconditional') {
+  if (!['published', 'example'].includes(data.mode)) throw new Error('Invalid edition');
+  return indexAtlas(data);
+}
+
+// The fixed pilot inspection can share the same resolver without changing
+// its draft marker or admitting a draft to the guest entry point.
+function indexAtlas(data) {
+  if (data.format !== 'open-knowledge.catalog/1' || data.access !== 'free-unconditional') {
     throw new Error('Invalid edition');
   }
   const rows = new Map(data.records.map(row => [row.id, row]));

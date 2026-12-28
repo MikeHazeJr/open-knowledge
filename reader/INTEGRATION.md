@@ -17,8 +17,9 @@ and milestone decisions remain with their respective owners.
 single catalog through `knowledge.bundle.load`. The ordinary publication
 path requires `Reader(package)`, complete language maps and
 `bundle.export(package)`. Guest controls have no alternate ingestion route.
-The built-in `--example` path is the only inspection exception. Build into
-a fresh directory and retain the prior validated copy subject to withdrawals.
+The built-in `--example` path is the guest command's only inspection
+exception. Build into a fresh directory and retain the prior validated
+copy subject to withdrawals.
 An update mechanism, authorization to distribute and a public host are separate
 decisions.
 
@@ -176,10 +177,12 @@ later offer an explicit project action with the canonical target and source
 passage. It must work independently of guest routing and without granting
 the reader access to private journal data.
 
-Keep M4's separate inspection labs out of the guest reader. The string
-simulation has no approved v1 lesson binding. A future binding needs a
-reviewed objective, sources, model limits and the exact approved lesson
-revision. Preserve the selected passage when entering or leaving it.
+The [paired inspection](WORKSHOP.md) uses a separate entry point for the
+fixed M3 draft and M4 string model. Keep M4's inspection labs out of the
+guest reader. The string simulation has no approved v1 lesson binding.
+A future binding needs a reviewed objective, sources, model limits and
+the exact approved lesson revision. Preserve the selected passage when
+entering or leaving it.
 Require a text or table equivalent of the same changing result in each
 language, including after reset.
 

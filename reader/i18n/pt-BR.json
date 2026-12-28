@@ -168,5 +168,10 @@
   "reader.panRight": "Mover para a direita",
   "reader.panUp": "Mover para cima",
   "reader.panDown": "Mover para baixo",
-  "reader.previewLanguage": "Prévia de idioma · Algumas traduções podem estar faltando."
+  "reader.previewLanguage": "Prévia de idioma · Algumas traduções podem estar faltando.",
+  "reader.workshop": "Oficina da corda vibrante",
+  "reader.tryString": "Experimente o modelo da corda",
+  "reader.workshopText": "Oficina da corda vibrante em texto",
+  "reader.workshopUnavailable": "Não foi possível iniciar os controles. Compare os mesmos ajustes nas tabelas.",
+  "reader.pilotDraft": "Piloto não publicado · * indica tradução automática sem revisão"
 }

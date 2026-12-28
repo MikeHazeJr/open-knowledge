@@ -1,0 +1,39 @@
+/* Only the local pilot inspection includes this stylesheet. */
+#open-workshop { margin-block-start: 1.2rem }
+.workshop {
+  max-inline-size: 58rem;
+  padding-block: 1rem 3rem;
+}
+.workshop-bar, .workshop-tools, .source-choices nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: .6rem 1rem;
+  margin-block-end: 1rem;
+}
+.workshop-bar h1 { font-size: clamp(1.45rem, 3.2vw, 2.15rem) }
+.workshop .return-link {
+  margin: 0;
+  padding: .65rem .85rem;
+  max-inline-size: 100%;
+  min-block-size: 2.75rem;
+}
+.workshop .language { flex-wrap: wrap }
+.workshop .ok-lab > header { padding-block: 1.1rem }
+.workshop .ok-lab .ok-text { margin-block-start: .65rem }
+.workshop .ok-activity input[type=checkbox] { min-inline-size: 24px; min-block-size: 24px }
+.workshop-tools { margin-block: 1rem 1.5rem }
+.workshop-tools .language select { background-color: var(--paper) }
+.workshop .ok-lab:has([data-text]:checked) .ok-model figure,
+.string-text :is(.ok-graphic, .ok-model figure, .ok-text) { display: none }
+.string-text .ok-player [data-frame] { grid-template-columns: 1fr }
+.string-text .source-choices { margin-block: 1rem }
+.string-text .source-choices nav:focus { outline: 3px solid var(--ring); outline-offset: .3rem }
+.string-text .source-choices a { display: inline-block; min-block-size: 2.75rem; padding-block: .5rem }
+.source-choices:has(:target) > :not(:target),
+.source-choices:not(:has(:target)) > :not(.start) { display: none }
+.string-text .all-settings { margin-block: 1.5rem }
+.string-text .all-settings details details { background: var(--paper) }
+.string-text .all-settings details { padding-inline: .5rem }
+.string-text .all-settings table { margin-block-start: 1rem }

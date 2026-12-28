@@ -168,5 +168,10 @@
   "reader.panRight": "تحريك إلى اليمين",
   "reader.panUp": "تحريك إلى الأعلى",
   "reader.panDown": "تحريك إلى الأسفل",
-  "reader.previewLanguage": "معاينة اللغة · قد لا تتوفر بعض الترجمات."
+  "reader.previewLanguage": "معاينة اللغة · قد لا تتوفر بعض الترجمات.",
+  "reader.workshop": "ورشة الأوتار المهتزة",
+  "reader.tryString": "جرّب نموذج الوتر",
+  "reader.workshopText": "ورشة الأوتار المهتزة بالنص",
+  "reader.workshopUnavailable": "تعذّر بدء تشغيل عناصر التحكّم. يمكنك مقارنة الإعدادات نفسها في الجداول.",
+  "reader.pilotDraft": "نسخة تجريبية غير منشورة · تشير * إلى ترجمة آلية لم تُراجع بعد"
 }

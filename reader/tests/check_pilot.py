@@ -6,7 +6,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from accessibility.browser import surface, visible_parts
+from accessibility.browser import enlarge, surface, visible_parts
 from accessibility.contracts import check_connections, routes
 from accessibility.publication import catalog_checks, check_matrix, check_rendered, required_parts
 from knowledge import bundle
@@ -296,6 +296,39 @@ class Pilot(DepthChecks, LocalMirror):
             self.layout(p)
         self.assertEqual(len(self.requests), 1)
         self.assertEqual(p.evaluate('storageAccess'), [])
+
+    def test_keyboard_map_focus_after_text_enlargement(self):
+        for lang in SUPPORTED:
+            with self.subTest(lang=lang):
+                p = self.open('~map/question:more-mass/compare', locale=lang, width=320,
+                              mobile=True, storage='refused', reduced=True)
+                enlarge(p)
+                self.tab_to(p, 'viewport')
+                # Native Tab scrolls to the old coordinates before the map
+                # pans. Test each stop in both directions, including the
+                # relationship buttons reached from below by Shift+Tab.
+                stops = ['map-link-0']
+                for i in range(3):
+                    stops.extend(f'map-{kind}-0-{i}' for kind in ('link', 'expand', 'why'))
+                for key, order in [('Tab', [*stops, 'pan-left']),
+                                   ('Shift+Tab', [*reversed(stops), 'viewport'])]:
+                    for target in order:
+                        p.keyboard.press(key)
+                        self.focused(p, target)
+                        if target.startswith('map-'):
+                            self.assertTrue(p.locator(':focus').evaluate("""el => {
+                                const a = el.getBoundingClientRect();
+                                const b = el.closest('.viewport').getBoundingClientRect();
+                                return a.left >= b.left && a.right <= b.right &&
+                                    a.top >= Math.max(0, b.top) && a.bottom <= Math.min(innerHeight, b.bottom);
+                            }"""), target)
+                # The list must expose the same destinations after panning.
+                for i in range(3):
+                    href = p.locator(f'#map-link-0-{i}').get_attribute('href')
+                    expect(p.locator(f'#list-link-0-{i}')).to_have_attribute('href', href)
+                self.layout(p)
+                self.assertEqual(p.evaluate('storageAccess'), [])
+                self.assertEqual(len(self.requests), 1)
 
     def test_all_pilot_connections_in_both_views(self):
         for lang in SUPPORTED:

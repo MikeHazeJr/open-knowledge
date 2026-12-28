@@ -168,5 +168,10 @@
   "reader.panRight": "Move right",
   "reader.panUp": "Move up",
   "reader.panDown": "Move down",
-  "reader.previewLanguage": "Language preview · Some translations may be missing."
+  "reader.previewLanguage": "Language preview · Some translations may be missing.",
+  "reader.workshop": "String workshop",
+  "reader.tryString": "Try the string model",
+  "reader.workshopText": "String workshop in text",
+  "reader.workshopUnavailable": "The controls could not start. You can compare the same settings in the tables.",
+  "reader.pilotDraft": "Unpublished pilot · * marks an unreviewed machine translation"
 }
