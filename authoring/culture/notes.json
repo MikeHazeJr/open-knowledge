@@ -1,0 +1,63 @@
+{
+  "format": "open-knowledge.cultural-inspection/1",
+  "revision": 1,
+  "review": "pending",
+  "exhibits": "metadata-only",
+  "works": {
+    "work:shakespeare-first-folio": {
+      "edition": "edition:folger-68",
+      "issueBR": "Londres, 1623. Exemplar 68 da Folger Shakespeare Library. Fac-símile digital de uma coletânea impressa.",
+      "locatorBR": "World Digital Library, resumo sobre o exemplar 68, seções de direitos e créditos.",
+      "limitsBR": "A Biblioteca do Congresso dos EUA não aponta restrições conhecidas para a cópia da World Digital Library. O crédito dessa reprodução deve incluir a World Digital Library. Verificar separadamente as imagens da Folger, as páginas recortadas, a gravura e as edições modernas.",
+      "exhibit": {
+        "id": "exhibit:stage",
+        "en": "From stage direction to storyboard",
+        "pt-BR": "Da indicação de cena ao roteiro visual"
+      }
+    },
+    "work:beethoven-op10-3": {
+      "edition": "edition:loc-2023826698",
+      "issueBR": "Oliver Ditson, Boston, 1876. Partitura impressa para piano.",
+      "locatorBR": "Dados de publicação, coleção, direitos e créditos. Music for the Nation, partituras dos EUA de cerca de 1870 a 1885.",
+      "limitsBR": "O registro inclui esta partitura de 1876 em uma coleção de domínio público. Conferir os dados de impressão, as contribuições, a integridade das páginas e a digitalização antes de qualquer outro uso. Não inclui gravações nem edições modernas.",
+      "exhibit": {
+        "id": "exhibit:pitch",
+        "en": "How a staff shows pitch",
+        "pt-BR": "Como a pauta representa a altura do som"
+      }
+    },
+    "work:hokusai-kanagawa": {
+      "edition": "edition:met-jp1847",
+      "issueBR": "Xilogravura sobre papel, Japão, cerca de 1830–1832. Série Trinta e seis vistas do monte Fuji. Objeto 45434 do Met.",
+      "locatorBR": "Indicação de domínio público junto à imagem. Detalhes da obra, crédito e número de acervo JP1847.",
+      "limitsBR": "O Met disponibiliza sob CC0 imagens de acesso aberto de obras em domínio público. Conferir a imagem exata, o crédito e o aviso. Excluir outras fotografias, ensaios, áudios e exemplares da gravura.",
+      "exhibit": {
+        "id": "exhibit:viewpoint",
+        "en": "The view from a boat",
+        "pt-BR": "A vista de um barco"
+      }
+    },
+    "work:beethoven-op31-2": {
+      "edition": "edition:loc-2023826834",
+      "issueBR": "Oliver Ditson, Boston, 1876. Partitura impressa para piano.",
+      "locatorBR": "Dados de publicação, coleção, direitos e créditos. Music for the Nation, partituras dos EUA de cerca de 1870 a 1885.",
+      "limitsBR": "A indicação de domínio público abrange a coleção identificada neste registro. Conferir a impressão de 1876 e as digitalizações. Arranjos posteriores, interpretações e gravações exigem comprovação própria.",
+      "exhibit": {
+        "id": "exhibit:timbre",
+        "en": "One pitch, two instruments",
+        "pt-BR": "Uma altura, dois instrumentos"
+      }
+    },
+    "work:assis-historias-sem-data": {
+      "edition": "edition:gutenberg-33056",
+      "issueBR": "Coletânea brasileira de 1884. Livro digital em português nº 33056, lançado em 3 de julho de 2010 e atualizado em 6 de janeiro de 2021. Falta confirmar a edição impressa de origem.",
+      "locatorBR": "Informações sobre o livro digital, sumário, créditos, datas de lançamento e atualização e aviso de direitos autorais.",
+      "limitsBR": "A informação vale para este título nos EUA. Verificar a edição impressa, a transcrição, os avisos, as marcas e os direitos em cada território. Usar a página de apresentação. Traduções, capa e áudio exigem verificação separada.",
+      "exhibit": {
+        "id": "exhibit:story-time",
+        "en": "Story time and reading time",
+        "pt-BR": "Tempo da narrativa e tempo da leitura"
+      }
+    }
+  }
+}

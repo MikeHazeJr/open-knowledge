@@ -1,11 +1,64 @@
 # A cultural library alongside the Atlas
 
-**Planning only · Apenas planejamento.** Browse stories, plays, art and historical
-scores on their own or follow a relevant lesson and return. Keep every approved
-item freely reachable by guests, including people who decline history.
-The [five leads](slate.json) are outside the curriculum, guest search, builds and
-preview. They add zero reviewed items, lessons, files, translations or milestone
-points. The existing preview proceeds independently.
+**Private inspection · Consulta privada.** Browse [five proposed links](slate.json)
+to plays, stories, art and historical scores. Inspect a specific edition,
+follow a draft concept and return. No work, recording or translated edition
+is included. The shelf adds no reviewed content or milestone credit. The
+curriculum, guest search, public and offline builds and reader remain unchanged.
+
+## Open the inspection
+
+From the repository root generate a new private HTML file outside the checkout.
+Use a private directory outside any web root. Each run needs a new filename.
+
+```sh
+desk=$(mktemp -d)
+python3 -m authoring.culture.inspection "$desk/culture.html"
+```
+
+Open the file locally in a JavaScript-enabled browser that permits local
+files. Select **PT-BR**, search for `referencial`, open **A grande onda de
+Kanagawa**, then **Referencial**. The selected term is marked in its draft
+paragraph. Return to the work and then to the same filtered list. Open
+**Dados de referência** to inspect the source and policy. The archive links
+open external sites in new tabs only on request. No accounts or history needed.
+
+Em **PT-BR**, filtre por categoria e por idioma ou notação. Experimente
+`historias sem data` sem acentos. O ano da coletânea e o da edição digital
+aparecem separadamente. A troca de idioma muda a interface e as explicações.
+As obras permanecem nas línguas indicadas. As capas são ilustrações originais
+da biblioteca. A análise de direitos continua pendente nos EUA e no Brasil.
+Não há autorização para distribuir os materiais.
+
+The [builder](inspection.py) accepts only the pinned slate, [display notes](notes.json)
+and pilot digest. It writes a new owner-only file containing the five records,
+the five bilingual concept excerpts and original [decorative motifs](motifs.svg).
+It embeds no remote assets. Search and filters stay in memory. The local
+fragment contains language and fixed IDs only. A browser can retain visited
+addresses. The page never writes learner state or sends search terms.
+
+## Entry proposal for the reader owner
+
+This inspection builds against `9900644f6fd7adfad72f2a49a9f88c499857f68c`.
+After independent review, a **private** Atlas inspection could offer a
+separate “Cultural library · Draft” / “Biblioteca cultural · Rascunho” link
+beside References. Use an explicitly supplied sibling `culture.html`, open
+in a new tab with `rel="noopener noreferrer"`, announce the new tab, and
+keep the exact reader passage, focus, query and language in the original tab.
+Hide the entry when the sibling is absent. Do not include it in guest builds.
+
+- Shelf entry uses `culture.html#en` or `culture.html#pt-BR`.
+- Work and edition use `#pt-BR/work:hokusai-kanagawa/edition:met-jp1847`.
+- To open the local concept excerpt append `/concept:reference-frame/idea/place`.
+  Only the five exact work, edition and target combinations resolve. There is
+  no caller-supplied return URL or external redirect.
+- Each `exhibit` in the display notes has a proposed stable ID and two titles.
+  The enclosing work, edition and pinned concept supply the prospective
+  connections. No exhibit has a renderer, media, active link or permission.
+
+M2 and the integration owner would check the handoff in both locales,
+including the keyboard return and a blocked-storage session. Guest inclusion
+requires separate rights, editorial, accessibility and owner decisions.
 
 ## First shelf for review
 
@@ -48,7 +101,7 @@ entire work or file rights. An observation date is never a signed link check.
   Brazilian Portuguese labels, prompts and proposed alternatives are unreviewed
   machine drafts. They do not establish translated editions or accessible files.
 
-## How discovery would work
+## Further discovery work
 
 Show an optional library view with a keyboard-operable list. Search title
 variants, creator, collection identifier and opus. Offer filters for form,
@@ -122,10 +175,25 @@ python3 -m unittest authoring.tests.test_library -v
 python3 -m knowledge check content/pilot
 ```
 
-Six offline checks cover the pinned slate, guest and offline rejection, M7
+Nine offline checks cover the pinned slate, guest and offline rejection, M7
 citation holds, ten language-specific lesson resolutions, search examples
-and thirteen rejected changes. The temporary M7 projection describes English
+and thirteen rejected plan changes. The three inspection tests check projection,
+eight additional mutations and private output. The temporary M7 projection describes English
 record pages with unknown file rights. It writes no source or review record.
-Search and return checks use existing normalization and draft resolvers.
-Browser navigation, live access, source quality, independent review, rights,
-actual alternatives and release remain open.
+
+With the development requirements, Chromium and Playwright WebKit installed,
+run the [browser exercise](check_ui.py) against the generated bytes.
+
+```sh
+python3 -m authoring.culture.check_ui --screenshots "$desk/screens"
+```
+
+Omit `--screenshots` for checks alone. Use `--engine chromium` or
+`--engine webkit` to isolate one engine. The test supplies the one HTML
+response in memory, rejects other requests and verifies the addresses
+without contacting the archives. It exercises desktop and mobile Chromium
+and touch-enabled WebKit, including 320 CSS pixels, search, language,
+filters, focus, concept anchors and territorial holds. It cannot establish
+real-device behavior, assistive technology quality or direct file support.
+Live source checks, rights, native language review, actual alternatives and
+release remain open.
