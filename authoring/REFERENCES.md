@@ -52,6 +52,10 @@ response. The importer allowlists basic facts and the record link. It
 ignores reviews, descriptions, download formats and the catalog's item
 license assertion. Keep the raw response out of the project. Batch responses
 are refused. The output always starts at unverified, link-only.
+For record 167 the title is `Biology` and the edition statement is `2e`.
+The importer preserves both separately. The raw language code `eng` is a
+cataloging clue. Verify the selected work and choose the appropriate v1
+language tag on the item form.
 
 Run `python3 -m authoring library --examples` or add `--examples` when
 generating a private desk. [These six intake exercises](examples/intake.json)

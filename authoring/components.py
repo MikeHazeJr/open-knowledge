@@ -9,11 +9,11 @@ from .editing import owners, revision
 # A minimum inventory. The reviewer must compare the full rendered state space.
 REQUIRED = {
     "activity": {"instructions", "controls", "feedback", "alternative"},
-    "simulation": {"instructions", "controls", "limits", "units", "result", "reset", "alternative"},
-    "image": {"alternative"},
+    "simulation": {"instructions", "controls", "limits", "units", "result", "reset", "alternative", "data"},
+    "image": {"caption", "alternative"},
     "model": {"alternative"},
-    "audio": {"alternative", "transcript"},
-    "video": {"alternative", "transcript", "captions"},
+    "audio": {"controls", "alternative", "transcript"},
+    "video": {"controls", "alternative", "transcript", "captions"},
 }
 
 

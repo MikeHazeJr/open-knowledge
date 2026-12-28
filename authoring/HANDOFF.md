@@ -7,6 +7,11 @@ The [complete lesson checks](https://github.com/MikeHazeJr/open-knowledge/blob/6
 also apply here.
 Integration owns changes to the [closed v1 contract](../docs/contract.md).
 No new reader dependency, source registry or wire format is required here.
+The desk uses M1's internal `knowledge.languages._fields` and
+`knowledge.revisions._versions` to keep language and revision projections
+consistent. Please coordinate changes to those helpers with the checks in
+`authoring/tests/`. Stable public equivalents would allow the desk to stop
+depending on private helpers.
 
 ## Exchange today
 
@@ -85,6 +90,31 @@ for these items. It requires explicit version and credit checks. The
 integrator must reconcile the complete activity inventory, model outputs,
 locale, dependencies and guest delivery against the actual combined build.
 No producer or consumer has adopted a new shared contract through this lane.
+
+### Check the common example across lanes
+
+These are M7 findings on the unreviewed base example for the five
+[M4 preview targets](https://github.com/MikeHazeJr/open-knowledge/blob/cfae7272f576f136512e89d5b045904b2e412aeb/activities/preview.py).
+Every original is at revision 1. Counts are missing direct fields across
+each entire owner. A zero still needs independent approval.
+
+| Target | English gaps | Brazilian Portuguese gaps |
+| --- | ---: | ---: |
+| `learning-object:two-notes/reason` | 0 | 4 |
+| `learning-object:two-checks/predict` | 0 | 0 |
+| `learning-object:seedling-stages/compare` | 5 | 0 |
+| `skill:bound-an-event` | 0 | 5 |
+| `project:leaf-story` | 0 | 6 |
+
+The table's Portuguese translation at revision 1 matches its source revision,
+but the related skill still needs its own edition. See the [M6 rendered
+checks](https://github.com/MikeHazeJr/open-knowledge/blob/85c27dc4d4c234f7242056d9f81d872518c5750c/accessibility/native-editions.md).
+M7 includes vocabulary maps whenever supplied. M6 tracks optional synonyms
+separately. Compare the underlying fields before comparing totals. Resolve
+every embedded language change with fluent reviewers. M6 checks observed
+rendering, navigation and offline parity independently. M7's private
+`alternative` and `data` entries must be matched to the actual descriptions,
+controls and accessible tables. Never infer rendered coverage from the form.
 
 ## Narrow proposal for future integration review
 

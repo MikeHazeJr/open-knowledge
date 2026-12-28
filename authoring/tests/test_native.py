@@ -99,6 +99,30 @@ class NativeTests(unittest.TestCase):
             self.assertTrue(any(path in row["missing"] for row in report(draft)["items"]))
             values["pt-BR"] = old
 
+    def test_explicit_foreign_body_cannot_masquerade_as_a_portuguese_passage(self):
+        draft = bilingual()
+        body = owners(draft)["concept:marker"]["levels"][0]["body"]
+        body["pt-BR"] = [{"text": "One mark.", "lang": "en", "dir": "ltr"}]
+        bundle.export(draft)
+        result = report(draft)
+        self.assertFalse(result["fieldsComplete"])
+        self.assertIn("no native text", str(result["items"]))
+        body["pt-BR"] = ["Uma ficha de teste chamada ", {"text": "Marker", "lang": "en", "dir": "ltr"},
+                         " com a expressão ", {"text": "2 × 1", "lang": "zxx", "dir": "ltr"}]
+        journal = start(self.store, draft, refs=[card_binding()])
+        self.assertTrue(journal.current.fields_complete)
+        submit(journal)
+        form = complete(journal.current.worksheet("language", today()))
+        task = next(x for x in form["checks"] if x["target"] == "concept:marker@pt-BR")
+        self.assertEqual(task["embeddedText"], [
+            {"level": "spot", "index": 1, "lang": "en", "nativeTextAlongside": True}])
+        task["confirm"]["embeddedNamesAndExpressions"] = False
+        with self.assertRaises(Refusal):
+            journal.append("assess", "language", form)
+        draft["locales"]["pt-BR"]["dir"] = "rtl"
+        self.assertFalse(report(draft)["fieldsComplete"])
+        self.assertIn("/locales/pt-BR/dir", str(report(draft)))
+
     def test_tables_activities_and_vocabulary_need_real_counterparts(self):
         draft = bundle.load()
         table = owners(draft)["learning-object:two-checks"]["representation"]

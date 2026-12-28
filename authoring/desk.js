@@ -633,6 +633,10 @@ function queue() {
           i.stale ? warning(tr('Compare with r', 'Comparar com r') + i.originalRevision) : null,
           ...i.missing.map(path => code(path))))));
     }
+    const mixed = items.filter(i => i.embeddedText.length);
+    if (mixed.length) coverage.append(fold(tr('Check embedded languages', 'Conferir idiomas inseridos') + ' · ' + locale,
+      ...mixed.map(i => group(rowOf(button(i.target, () => openRecord(i.target, locale))),
+        ...i.embeddedText.map(run => code(run.level + ' · ' + (run.index + 1) + ' · ' + run.lang))))));
   }
   result.append(coverage);
   const duplicates = node('section', 'paper', heading(tr('Possible duplicates', 'Possíveis duplicatas')),
@@ -773,6 +777,8 @@ const criteria = {
   selectionAndLinks: ['Complete selection and links', 'Seleção completa e relações'],
   duplicateFindings: ['Duplicate candidates resolved', 'Possíveis duplicatas resolvidas'],
   reviewRecord: ['Independent review record checked', 'Registro de revisão independente conferido'],
+  embeddedNamesAndExpressions: ['Checked each embedded name or expression and the surrounding native explanation',
+    'Conferi cada nome ou expressão em outro idioma e a explicação no idioma escolhido'],
   controlsFeedbackAndAlternatives: ['Every control, response, retry and alternative checked in context',
     'Conferi cada controle, resposta, nova tentativa e alternativa no contexto'],
   modelAndActivityOutcomes: ['Verified each linked version, outcome, source, boundary and reset',
@@ -862,6 +868,8 @@ function checks() {
     if (record(id)) panel.append(rowOf(button(tr('Inspect record', 'Ver registro'), () => openRecord(id, check.locale))));
     const linked = draft.components.filter(p => Object.hasOwn(check.components || {}, p.id));
     if (linked.length) panel.append(raw(tr('Linked versions to verify', 'Versões vinculadas a verificar'), linked));
+    if (check.embeddedText) panel.append(raw(tr('Embedded language changes', 'Mudanças de idioma no texto'),
+      check.embeddedText));
     const confirmations = group();
     for (const [key, value] of Object.entries(check.confirm)) {
       const input = node('input');

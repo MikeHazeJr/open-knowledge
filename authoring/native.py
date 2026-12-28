@@ -8,7 +8,8 @@ from knowledge.languages import _fields
 from .components import gaps
 from .editing import owners, revision
 
-SUPPORTED = ("en", "pt-BR")
+OFFICIAL_DIRECTIONS = {"en": "ltr", "pt-BR": "ltr"}
+SUPPORTED = tuple(OFFICIAL_DIRECTIONS)
 MEDIA = {"image", "audio", "video", "model"}
 
 
@@ -18,6 +19,20 @@ def media_fields(kind):
     if kind == "audio":
         return ("alternative", "transcript")
     return ("alternative",) if kind in MEDIA else ()
+
+
+def embedded_text(owner, locale):
+    """Flag explicit language changes for review, without guessing a language from text."""
+    findings = []
+    for level in owner.get("levels", []):
+        runs = level["body"].get(locale, [])
+        native_words = any(any(x.isalpha() for x in (r if isinstance(r, str) else r["text"]))
+                           for r in runs if isinstance(r, str) or r.get("lang", locale) == locale)
+        for i, run in enumerate(runs):
+            if isinstance(run, dict) and run.get("lang", locale) not in {locale, "zxx"}:
+                findings.append({"level": level["id"], "index": i, "lang": run["lang"],
+                                 "nativeTextAlongside": native_words})
+    return findings
 
 
 def _paths(value, path=""):
@@ -63,6 +78,14 @@ def report(catalog, bindings=(), components=(), *, decisions=None, team=None, wh
             missing = [paths[id(values)] + "/" + lang for _, values in fields if lang not in values]
             if lang not in catalog["locales"]:
                 missing.append("/locales/" + lang)
+            elif catalog["locales"][lang]["dir"] != OFFICIAL_DIRECTIONS[lang]:
+                missing.append(f"/locales/{lang}/dir (expected {OFFICIAL_DIRECTIONS[lang]})")
+            embedded = embedded_text(row, lang)
+            for flag in embedded:
+                if not flag["nativeTextAlongside"]:
+                    level = next(level for level in row["levels"] if level["id"] == flag["level"])
+                    missing.append(paths[id(level)] + "/body/" + lang + "/" + str(flag["index"])
+                                   + " (no native text with embedded language)")
             missing.extend(extra)
             for b in bindings:
                 if b["source"] != target or b["use"] == "link-only":
@@ -108,6 +131,7 @@ def report(catalog, bindings=(), components=(), *, decisions=None, team=None, wh
                 "method": "original" if original else item["method"] if item else None,
                 "missing": missing, "stale": stale, "languageReview": language,
                 "subjectReview": subject, "status": status, "components": attached,
+                "embeddedText": embedded,
             })
     totals = {lang: dict(Counter(r["status"] for r in result if r["locale"] == lang))
               for lang in SUPPORTED}

@@ -76,10 +76,16 @@ are placeholders. It confers no permission or review.
 | Kind | Minimum field groups |
 | --- | --- |
 | `activity` | `instructions`, `controls`, `feedback`, `alternative` |
-| `simulation` | `instructions`, `controls`, `limits`, `units`, `result`, `reset`, `alternative` |
-| `image` or `model` | `alternative` |
-| `audio` | `alternative`, `transcript` |
-| `video` | `alternative`, `transcript`, `captions` |
+| `simulation` | `instructions`, `controls`, `limits`, `units`, `result`, `reset`, `alternative`, `data` |
+| `image` | `caption`, `alternative` |
+| `model` | `alternative` |
+| `audio` | `controls`, `alternative`, `transcript` |
+| `video` | `controls`, `alternative`, `transcript`, `captions` |
+
+Use `alternative` for the equivalent accessible description or interaction.
+Use `data` for the corresponding accessible data or table. Add individual
+keys for each value, heading and unit that a learner needs to compare.
+For an instructional figure, check its caption separately from its description.
 
 Use `edit` and then `coverage --store STORE`. The report checks the union of
 listed fields across editions and all mandatory groups. It flags stale

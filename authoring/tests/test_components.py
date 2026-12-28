@@ -24,8 +24,10 @@ def sample(kind="activity"):
               "feedback/retry": "Tente novamente.", "feedback/complete": "Uma marca.",
               "alternative": "Descreva uma marca."}
     else:
-        en = {"captions/first": "One mark.", "transcript": "A mark.", "alternative": "A short line."}
-        pt = {"captions/first": "Uma marca.", "transcript": "Uma marca.", "alternative": "Um traço curto."}
+        en = {"captions/first": "One mark.", "transcript": "A mark.", "alternative": "A short line.",
+              "controls/play": "Play"}
+        pt = {"captions/first": "Uma marca.", "transcript": "Uma marca.", "alternative": "Um traço curto.",
+              "controls/play": "Reproduzir"}
     return {"id": "practice", "kind": kind, "target": "concept:marker", "level": "spot",
             "editions": {"en": {"revision": 1, "rights": "local", "sha256": "1" * 64, "fields": en},
                          "pt-BR": {"revision": 1, "rights": "local", "sha256": "2" * 64,
@@ -88,6 +90,23 @@ class ComponentTests(unittest.TestCase):
             with self.subTest(case=case), self.assertRaises(Refusal):
                 journal.append("edit", "author", form)
         self.assertEqual(len(journal.versions), 1)
+
+    def test_simulation_requires_data_limits_and_controls_even_when_both_lists_omit_them(self):
+        part = sample()
+        part["kind"] = "simulation"
+        for tag, edition in part["editions"].items():
+            del edition["fields"]["controls/draw"]
+            edition["fields"].update({"result": "1", "units": "cm",
+                                      "reset": "Reset" if tag == "en" else "Reiniciar"})
+        journal = self.new("model")
+        attach(journal, part)
+        result = journal.current.coverage()
+        for tag in ("en", "pt-BR"):
+            paths = {p for row in result["items"] if row["locale"] == tag for p in row["missing"]}
+            self.assertEqual(paths, {f"/components/practice/editions/{tag}/fields/{field}"
+                                     for field in ("data", "limits", "controls")})
+        self.assertFalse(result["fieldsComplete"])
+        self.assertTrue(journal.current.holds)
 
     def test_exact_component_versions_are_checked_independently_and_never_enter_v1(self):
         journal = self.new("complete")

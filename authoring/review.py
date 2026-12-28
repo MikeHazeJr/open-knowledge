@@ -11,7 +11,7 @@ from . import components as supplements
 from .common import day, fingerprint, identity, require, shape, today, visible
 from .editing import check_links, duplicates, owners, revision, translation_queue
 from .library import check_bindings
-from .native import report
+from .native import embedded_text, report
 
 SUBJECT = {"standard": "editor", "safety": "specialist", "medical": "clinician"}
 ROLES = {*SUBJECT.values(), "language", "rights", "author", "moderator", "owner"}
@@ -54,7 +54,8 @@ def review_tasks(catalog, bindings, components=()):
         tasks[axis, target] = (role, {"check": axis, "target": target, **pin,
                                       "confirm": dict.fromkeys(criteria, False), "basis": ""})
 
-    for key, item in owners(catalog).items():
+    entries = owners(catalog)
+    for key, item in entries.items():
         edit = item["editorial"]
         translated = "@" in key
         pin = {"revision": revision(item), "risk": edit["risk"],
@@ -69,6 +70,10 @@ def review_tasks(catalog, bindings, components=()):
         if pin["method"] in {"machine", "machine-assisted"}:
             language.append("comparedMachineTextWithOriginal")
         facts = ["scopeAndAccuracy", "evidenceAndConflicts", "riskAndAlternatives"]
+        mixed = embedded_text(entries[key.split("@")[0]], pin["locale"])
+        if mixed:
+            pin["embeddedText"] = mixed
+            language.append("embeddedNamesAndExpressions")
         linked = {p["id"]: fingerprint(p) for p in components if p["target"] == key.split("@")[0]}
         if linked:
             pin["components"] = linked

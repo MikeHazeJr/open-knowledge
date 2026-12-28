@@ -104,6 +104,14 @@ language-neutral and words and units in localized headings. Check the
 actual formatting, isolated expressions, structured term runs and meaning
 with fluent reviewers. A matching pair of keys cannot prove writing quality.
 
+The desk checks direction for both official languages. A passage containing
+only explicitly foreign-language prose lacks native coverage. Deliberate
+embedded names or expressions with native surrounding text appear separately
+in the report and trigger an explicit language review. Use `zxx` only for
+non-linguistic material. Untagged prose, names, quotations and formulas
+still need inspection. Resolve all flagged text with the rendered-language
+reviewer before a combined release.
+
 Local media descriptors require both launch languages for text alternatives,
 transcripts and captions as applicable. v1 cannot admit binary distribution.
 Use the [private component checklist](COMPONENTS.md) to bind activity
@@ -159,7 +167,10 @@ content, licenses, commit, channel and authorization after M9 qualification.
    `python3 -m authoring request STORE FORM --by REVIEWER`. Categories are
    `evidence`, `rights`, `safety`, `language`, `links`, `privacy` and `other`.
    Use `catalog` for assembly and rights issues and `target@locale` for
-   translated text.
+   translated text. A reviewer may propose a precise correction in the
+   request. The author applies it in a fresh checkout. Anyone who becomes
+   an author of the revised material must be credited and recused from
+   approval. Assign the decision to an independent qualified reviewer.
 2. For urgent risk or an already authorized version, stop distribution.
    A moderator or owner uses `python3 -m authoring withdraw STORE FORM --by MODERATOR`
    with numeric `version`, `target`, numeric `revision`, `category`, a
