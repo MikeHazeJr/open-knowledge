@@ -246,6 +246,39 @@ status exclude it from the fixed M1 example. Neither route grants review
 or distribution permission. Physical-device, assistive-technology, language,
 subject and rights reviews are still outstanding.
 
+## Back and Forward through both models
+
+This correction covers the standalone workshop on
+`95c427c8b1843441885dae4faa4749970a82621c`. The M6 diagnostic at
+`dce5e802635b570e7752b700238b9845272e872b` reproduced four missing
+CSS targets in WebKit on that base. Both returns to the string model
+also put the focused heading outside the viewport. A normal fragment
+link could restore automatic scrolling on the new history entry.
+Changing languages replaced the heading that the fragment had targeted.
+
+The [controller](preview-controls.mjs) now requests manual scroll
+restoration for each passage. On a language change or history traversal,
+it reapplies the fragment only if the heading is missing its target
+state. The browser still owns Back and Forward. History state contains
+only the edition. Model adjustments stay in the open document.
+
+Run `python3 -m activities.tests.check_switch webkit` and repeat with
+`chromium` and `firefox`. The [regression test](tests/check_switch.py)
+sets an absent leaf on day 5.5, switches languages, goes Back, follows
+the string model link and repeats with a length of 1 m. At 320 CSS
+pixels with ordinary and doubled text, it checks the URL, edition,
+focused target, full heading visibility and both result rows through
+Back and Forward. It also checks history length and the next Tab stop.
+The offline walkthrough passed in WebKit 26.5, Chromium 156 and Firefox 153.
+
+M6's unchanged offline diagnostic passed all four workshop returns in
+WebKit and Chromium from English and Brazilian Portuguese. The combined
+WebKit run still reported 9 CSS pixels of overflow in the Brazilian
+Portuguese reader on `learning-object:two-checks/predict` and
+`learning-object:seedling-stages/compare/folha`. That separate M2 finding
+remains open on the tested base. Physical devices, assistive technology
+and human review remain unverified.
+
 ## Future catalog proposal for the integration owner
 
 No wire change is required for this branch. In a future catalog revision,
