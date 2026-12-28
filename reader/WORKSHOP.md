@@ -72,6 +72,9 @@ transcript and feedback remain readable.
 - The [ordinary builder](__main__.py) and guest launcher still reject the
   draft. Their compiled script lacks the workshop adapter and lesson.
   The paired script has a separate content security policy digest.
+  The fixed inspection passes its adapter separately from the guest
+  activity options. This keeps the optional Studio preview's existing
+  entry point intact.
   `reader.workshop`, `reader.tryString`, `reader.workshopText`,
   `reader.workshopUnavailable` and `reader.pilotDraft` are local UI drafts.
   English and Brazilian Portuguese are the two lesson editions. Other
@@ -111,12 +114,19 @@ text sizes.
 
 ### Measurements
 
-Two builds at `8f5691a541f6117902d22886839bc661fbc85bd4` produced
-identical files. The entry document measured 681,602 bytes, or 168,904
+Two builds at `5c4b7c28cc90bfaf43c8f3e7a5397be0960cce9d` produced
+identical files. The entry document measured 681,697 bytes, or 168,940
 bytes with gzip. The pilot export is 393,212 bytes with SHA-256
 `b1f2351a2be0e8ad55236528f392180aea099648291967dde10f7d40855aa7b0`.
 The in-document detour needs no extra request. The text links open
-separate local files.
+separate local files. These checks use local mirrors. The managed browser
+blocked direct `file:` navigation before loading any lesson.
+
+The optional `python3 -m studio.atlas --hooks` check from `dbccf49`
+initially rejected the changed guest entry point. After separating the
+inspection argument, the check produced the proposed diff and the
+resulting example script passed a syntax check. No observer was installed
+in the reader.
 
 | Local observation | Result |
 | --- | --- |
