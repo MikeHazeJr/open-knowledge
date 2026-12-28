@@ -7,6 +7,12 @@ if (companion) editions.set(workshop.lang, workshop.cloneNode(true))
 const lessons = new Map([...workshop.querySelectorAll('[data-lab]')].map(root =>
   [root.dataset.lab, connectLesson(root, connectPlayer)]))
 
+document.addEventListener('change', ({ target }) => {
+  if (target.matches('[data-text]:checked')) {
+    target.closest('[data-lab]').querySelector('[data-description]').open = true
+  }
+})
+
 async function prepareEdition(template) {
   if (!globalThis.DecompressionStream) return false
   const bytes = Uint8Array.from(atob(template.content.textContent), c => c.charCodeAt(0))

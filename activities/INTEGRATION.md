@@ -279,6 +279,22 @@ Portuguese reader on `learning-object:two-checks/predict` and
 remains open on the tested base. Physical devices, assistive technology
 and human review remain unverified.
 
+## Standalone text and data mode
+
+On `4c8608e78eeceb622973f4d3dff2f2cdf5b2b297`, both models hid the
+drawing but left its legend visible in English and Brazilian Portuguese.
+The standalone preview now hides the model figure and legend together.
+Selecting text mode opens the detailed description when scripts run.
+Without scripts, open it with the keyboard. Chapter captions, transcripts,
+results and tables remain available. Clearing the checkbox brings back
+the labeled diagram. The reader adapter and shared activity styles are unchanged.
+
+The [workshop checks](tests/test_workshop.py) exercised both languages
+in Chromium with ordinary and reduced motion and with scripts disabled.
+WebKit touch emulation at 320 CSS pixels also covered both models,
+language switching, Back, doubled text and a separate script-free run.
+These checks provide no physical device or assistive technology review.
+
 ## Future catalog proposal for the integration owner
 
 No wire change is required for this branch. In a future catalog revision,
