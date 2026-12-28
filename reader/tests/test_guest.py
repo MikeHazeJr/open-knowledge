@@ -16,6 +16,11 @@ MIDDLE = 'concept:true-leaf/distinguish'
 PAIR = MIDDLE + '/pair'
 END = 'concept:cotyledon/inside'
 ROOTS = 'question:which-root/context'
+BLOCK_HISTORY = """
+    for (const method of ['replaceState', 'pushState', 'go']) {
+      history[method] = () => { throw new DOMException('history disabled', 'SecurityError'); };
+    }
+"""
 
 
 def element(page, id):
@@ -173,11 +178,7 @@ class Journeys(Guest):
         self.layout(p)
 
     def test_navigation_survives_history_api_denial_and_no_storage(self):
-        p = self.open(START, storage='refused', mobile=True, setup="""
-            for (const method of ['replaceState','pushState','go']) {
-              history[method] = () => { throw new DOMException('history disabled', 'SecurityError'); };
-            }
-        """)
+        p = self.open(START, storage='refused', mobile=True, setup=BLOCK_HISTORY)
         element(p, START).tap()
         element(p, 'dive-' + START).tap()
         self.focused(p, MIDDLE)
@@ -191,6 +192,38 @@ class Journeys(Guest):
         expect(p.locator('#return-term')).to_have_attribute('href', '?lang=pt-BR#' + START)
         self.assertEqual(p.evaluate('storageAccess'), [])
         self.assertEqual(len(self.requests), 1)
+
+    def test_crossing_subject_and_depth_links_keeps_keyboard_passage_returns(self):
+        for blocked in (False, True):
+            with self.subTest(history_blocked=blocked):
+                p = self.open(START, storage='refused', setup=BLOCK_HISTORY if blocked else '', reduced=True)
+                press = p.keyboard.press
+                self.focused(p, START)
+                press('Space')
+                press('Tab')
+                self.focused(p, 'dive-' + START)
+                press('Enter')
+                self.focused(p, MIDDLE)
+                self.tab_to(p, 'language', reverse=True)
+                press('End')
+                expect(p.locator('html')).to_have_attribute('lang', 'pt-BR')
+                self.focused(p, MIDDLE)
+                for action, passage in [('back', START), ('forward', MIDDLE), ('back', START)]:
+                    self.tab_to(p, action, reverse=True)
+                    press('Enter')
+                    self.focused(p, passage)
+                    expect(p.locator('html')).to_have_attribute('lang', 'pt-BR')
+                    if not blocked:
+                        self.assertTrue(p.url.endswith('?lang=pt-BR#' + passage))
+                # Following a subject deliberately should still restore its link.
+                self.tab_to(p, 'domain-plants', reverse=True)
+                press('Enter')
+                expect(p.locator('.results')).to_be_visible()
+                self.tab_to(p, 'back', reverse=True)
+                press('Enter')
+                self.focused(p, 'domain-plants')
+                self.assertEqual(p.evaluate('storageAccess'), [])
+                self.assertEqual(len(self.requests), 1)
 
     def test_supported_languages_and_reflow_with_enlarged_text_and_forced_colors(self):
         p = self.open(width=320, storage='refused', reduced=True)

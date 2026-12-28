@@ -108,12 +108,20 @@ export function startAtlas({mountActivity} = {}) {
     status.dir = locale.uiDir;
     status.replaceChildren(...items.flat(Infinity).filter(Boolean));
   }
+  function readingPosition(frame) {
+    // Shift+Tab crosses the entry's topic and depth links on the way to
+    // the header. Crossing a link doesn't select a different passage.
+    // Following it still records the actual origin in remember().
+    const previous = document.getElementById(frame.lastContent);
+    if (frame.page && previous?.closest('.article > .meta, .article > .depths')) return frame.path;
+    return frame.lastContent;
+  }
   function remember(origin, returnTo) {
     const frame = frames[position];
     if (!frame) return;
     frame.y = scrollY;
     const inTrail = origin?.closest?.('.trail, .return-link');
-    frame.focus = returnTo || (!inTrail && origin?.id) || frame.lastContent || frame.focus;
+    frame.focus = returnTo || (!inTrail && origin?.id) || readingPosition(frame) || frame.focus;
     if (returnTo) {
       frame.openTerm = null;
       // A project term may be displayed inside a learning object. Keep
@@ -178,7 +186,7 @@ export function startAtlas({mountActivity} = {}) {
 
   function setLanguage(tag, anchor) {
     const frame = frames[position];
-    const focusId = anchor || frame.lastContent || frame.page && frame.path || 'heading';
+    const focusId = anchor || readingPosition(frame) || frame.page && frame.path || 'heading';
     if (frame.page && focusId.startsWith(frame.page + '/')) frame.path = focusId;
     frame.y = scrollY;
     explicit = true;
