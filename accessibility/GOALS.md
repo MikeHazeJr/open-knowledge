@@ -1,6 +1,6 @@
 # M6 inclusion, localization and offline delivery
 
-**Status** Active. First implementation checkpoint, pending independent and combined review.
+**Status** Active. Portable reader and workshop checks are ready for combined review.
 No milestone credit, publication, release or human qualification is claimed.
 
 Starting point [1422ee0](https://github.com/MikeHazeJr/open-knowledge/commit/1422ee06655041d7c6c023522f31c4341f6bd27b).
@@ -10,14 +10,75 @@ Only the integration owner updates shared contracts, milestones and goals.
 
 | [Roadmap goal](../MILESTONES.md) | Evidence at this checkpoint | Remaining acceptance |
 | --- | --- | --- |
-| M6.1 | [Browser checks](test_browser.py) exercise roles, names, keyboard, touch emulation, two detours and returns, visible focus, reflow, motion preference, print and table alternatives. The visible guide list matches all 112 incident edge rows over four languages. | M2 network and list together. M4 playback, simulation and alternatives on the combined build. Real screen readers and input devices. |
+| M6.1 | [Browser checks](test_browser.py) exercise roles, names, keyboard, touch emulation, two detours and returns, focus, reflow, reduced motion, print and table alternatives. The guide list matches 112 incident edge rows over four languages. [M4 preview checks](check_workshop.py) cover silent playback, simulations and transcripts. | Compare the M2 network with its list. Check the combined reader and activities with real screen readers and input devices. |
 | M6.2 | [Locale checks](test_locales.py) exercise English default, native pt-BR originals and terms, regional lookup, normalization and homonyms. The browser checks numbers, dates, units, mixed RTL and same-term switching. | Competent speakers review English and pt-BR core content, UI, glossary, search and activities. Test representative Arabic passages and fallback pronunciation. |
 | M6.3 | [Offline checks](test_offline.py) cover pre-save gaps, pending rights, refusal of guest access to unpublished data, complete catalog equality, local link tests, revision checks, tamper detection and separate directories. | Approved catalog and asset rights, integrated pre-download UI, distribution and correction policies. Direct local-file and print tests on target devices. |
 | M6.4 | [Scenarios](reader-checks.md) and [walkthrough](../offline/edition-checks.md) specify replay paths and limitations. Local Chromium measures delayed loads without a server. | Consenting people using assistive technology, slow connections, phones and desktops. Fix and retest blockers. |
 
+## Reader and workshop checkpoint on 2026-12-28
+
+[Checking the portable reader and workshop](https://github.com/MikeHazeJr/open-knowledge/commit/8caa6fe3391dc51c6e0bfc1e5be06337380a69ab)
+and [comparing each visible passage with its source](https://github.com/MikeHazeJr/open-knowledge/commit/e3f89bcb478bc5226505175deddee85ec4cb32a8)
+exercise the [expanded requirements](https://github.com/MikeHazeJr/open-knowledge/blob/6ef9feaeddb4323cff4e74c9b56d622414dad300/docs/integration.md).
+Use the [reader scenarios](reader-checks.md), [native edition commands](native-editions.md)
+and [offline walkthrough](../offline/edition-checks.md) to reproduce these checks.
+
+- At `e3f89bc`, **the M6 suite passed 43 checks** and
+  `make verify` passed 83 shared tests. The lowest text contrast ratio among 16
+  reflow views was 6.91 to 1. The Portuguese reader opened in 2,219 ms on this
+  host during concurrent checks. Five additional runs of
+  `test_delayed_local_responses_and_steady_passage_navigation` after the suite
+  gave a median of 1,153 ms and a range of 1,037 to 1,563 ms. Each loaded
+  124,672 bytes with two 100 ms delays. Opening the definition needed no new
+  request. This measures a local fixture, with real device and network work still
+  outstanding. The enlarged text check verifies 32 CSS pixels at the root and
+  computed spacing.
+- With `--support ar --support es` added for testing,
+  `python3 -m accessibility.check_reader --preview --require-native` checked
+  all 19 depths per language with the verified ZIP supplied via `--archive`.
+  **All four editions matched the resolved catalog** in 79 text and data
+  comparisons per edition. Negative checks detected a changed heading
+  with the correct language tag and a changed cell. Matching the source still
+  preserves its language gaps. The strict reader, catalog and activity checks
+  each exited 1 as expected.
+- The [catalog report](publication.py) finds 13 missing
+  English and 99 missing pt-BR fields among 174. The broader reading inventory
+  now includes every supporting paragraph, return, claim and skill link, plus
+  14 opened term definitions across both launch languages. It flags **4 of 19
+  English views and 19 of 19 pt-BR views**. Two English bodies and ten Portuguese
+  bodies need attention. Claim links show fallback on every pt-BR depth.
+  The table at `learning-object:two-checks/predict` shows the Portuguese caption
+  and headers. Its `skill:bound-an-event` and claim labels use English. Returning
+  from `concept:true-leaf` to the Brazilian original flags both English depths.
+  Supply and review the missing fields before publication. No human language
+  approval or valid prior public edition was available for testing.
+- At [M4 642b58a](https://github.com/MikeHazeJr/open-knowledge/commit/642b58ac927d113fadaed6f13833e1a1c2625986),
+  both activity dictionaries expose 77 labels and **map all ten shared controls**.
+  The component's lowest sampled text contrast was 7.24 to 1. No tested inline
+  disclosure fell below 24 CSS pixels in this revision. M4's inclusion check
+  passed 984 component observations over both languages and models.
+  The [independent M6 check](check_workshop.py) verified 658 script-free data
+  rows, 16 caption and transcript pairs, 34 feedback choices, 12 hints and
+  four worked solutions. Keyboard changes, touch reset, text-only access,
+  silent reduced-motion playback, selected language, exact model anchor
+  and focus after Back passed with storage refused. The separate inspection
+  files reset 1 m to 0.5 m and day 5.5 to day 5 on a switch. M2 and M4 should
+  retain the learner's active comparison in the combined view. No narration or
+  actual assistive technology was tested.
+- The 12 files and 2,328 links were unchanged. The **91,972-byte
+  archive rebuilt identically**. Each printed reader preserved all eight source
+  addresses. An isolated compatibility run with `6ef9fea` passed project links,
+  v1 validation and byte verification. These local inspection copies stay
+  outside Git. Rights remain pending. No distribution is authorized.
+
+The workshop and print checks ran at `8caa6fe`. The later code revision changes
+only the portable reader check, its tests and documentation. Direct `file://`
+navigation remains blocked by managed Chromium policy. Tests use restored bytes
+in offline Chromium under a nested address. No network service is required.
+
 ## Native edition checkpoint on 2026-12-28
 
-The [current implementation](https://github.com/MikeHazeJr/open-knowledge/commit/85c27dc4d4c234f7242056d9f81d872518c5750c)
+The [earlier implementation](https://github.com/MikeHazeJr/open-knowledge/commit/85c27dc4d4c234f7242056d9f81d872518c5750c)
 adds [complete edition checks](native-editions.md) and a bilingual simulation fixture.
 Run the same verification commands listed below on this revision.
 
@@ -51,8 +112,8 @@ Run the same verification commands listed below on this revision.
 The integration owner should require direct-language coverage and the rendered
 component inventory for every supported language before promotion. Continue to
 keep guest reading independent of review workflow and personal state. Real review,
-assistive technology, device testing, M2 network parity and the full M4 lab remain
-open. The earlier measurements below identify the separate first checkpoint.
+assistive technology, device testing, M2 network parity and the full M4 lab were
+open at this checkpoint. The earlier measurements below identify the first checkpoint.
 
 ## First checkpoint on 2026-12-28
 
@@ -99,12 +160,15 @@ are test editions here. No partial preview counts toward complete publication.
 
 - **M2** should compare visible network and linear results with [contracts.py](contracts.py).
   The fixture includes a failing example for an invisible neighbor and swapped switch links.
-  No M2 build was available at the time of this check. Live graph parity, query and camera restoration and key adoption remain open.
+  No M2 build was available at the time of this check. Live graph parity, query
+  and camera restoration and key adoption remain open.
 - **M3 and M7** should verify pilot originals, independent language reviews, licensing,
   corrections and per-asset provenance. Recompute gaps on the exact proposed module.
-- **M4** keeps activity-specific wording and placeholder messages. Test controls, images,
-  captions, transcripts, descriptions, input and output equivalence on the actual lab.
-- **Integration** should run all three commands after combining the lanes. No shared schema
+- **M4** keeps activity-specific wording and placeholder messages. Preserve the shared
+  five simulation slots. Check each additional prediction, range and explanation where
+  shown. Retest model settings, voice availability and alternatives in the combined reader.
+- **Integration** should run the [native edition commands](native-editions.md) and
+  [browser checks](reader-checks.md) after combining the lanes. No shared schema
   change is required. The local adapter verifies the v1 edition template before adding navigation.
   If markup changes, retest generated headings, source warnings and the guide round trip.
   Keep archives, generated reports, participant data and private review records out of Git.
