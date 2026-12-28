@@ -1,0 +1,1164 @@
+[
+  {
+    "target": "catalog",
+    "locale": "pt-BR",
+    "sourceLocale": "en",
+    "sourceRevision": 1,
+    "method": "machine",
+    "editorial": {
+      "revision": 1,
+      "author": "Open Knowledge machine translation draft",
+      "rights": "lph-authored",
+      "risk": "medical",
+      "state": "draft"
+    }
+  },
+  {
+    "target": "pathway:lph-living",
+    "locale": "en",
+    "sourceLocale": "pt-BR",
+    "sourceRevision": 1,
+    "method": "machine",
+    "editorial": {
+      "revision": 1,
+      "author": "Open Knowledge machine translation draft",
+      "rights": "lph-authored",
+      "risk": "standard",
+      "state": "draft"
+    }
+  },
+  {
+    "target": "pathway:lph-garden",
+    "locale": "en",
+    "sourceLocale": "pt-BR",
+    "sourceRevision": 1,
+    "method": "machine",
+    "editorial": {
+      "revision": 1,
+      "author": "Open Knowledge machine translation draft",
+      "rights": "lph-authored",
+      "risk": "standard",
+      "state": "draft"
+    }
+  },
+  {
+    "target": "pathway:lph-exchange",
+    "locale": "pt-BR",
+    "sourceLocale": "en",
+    "sourceRevision": 1,
+    "method": "machine",
+    "editorial": {
+      "revision": 1,
+      "author": "Open Knowledge machine translation draft",
+      "rights": "lph-authored",
+      "risk": "medical",
+      "state": "draft"
+    }
+  },
+  {
+    "target": "pathway:lph-news",
+    "locale": "en",
+    "sourceLocale": "pt-BR",
+    "sourceRevision": 1,
+    "method": "machine",
+    "editorial": {
+      "revision": 1,
+      "author": "Open Knowledge machine translation draft",
+      "rights": "lph-authored",
+      "risk": "medical",
+      "state": "draft"
+    }
+  },
+  {
+    "target": "question:lph-look-alikes",
+    "locale": "en",
+    "sourceLocale": "pt-BR",
+    "sourceRevision": 1,
+    "method": "machine",
+    "editorial": {
+      "revision": 1,
+      "author": "Open Knowledge machine translation draft",
+      "rights": "lph-authored",
+      "risk": "standard",
+      "state": "draft"
+    }
+  },
+  {
+    "target": "question:lph-sun",
+    "locale": "en",
+    "sourceLocale": "pt-BR",
+    "sourceRevision": 1,
+    "method": "machine",
+    "editorial": {
+      "revision": 1,
+      "author": "Open Knowledge machine translation draft",
+      "rights": "lph-authored",
+      "risk": "standard",
+      "state": "draft"
+    }
+  },
+  {
+    "target": "question:lph-garden",
+    "locale": "pt-BR",
+    "sourceLocale": "en",
+    "sourceRevision": 1,
+    "method": "machine",
+    "editorial": {
+      "revision": 1,
+      "author": "Open Knowledge machine translation draft",
+      "rights": "lph-authored",
+      "risk": "standard",
+      "state": "draft"
+    }
+  },
+  {
+    "target": "question:lph-breathe",
+    "locale": "en",
+    "sourceLocale": "pt-BR",
+    "sourceRevision": 1,
+    "method": "machine",
+    "editorial": {
+      "revision": 1,
+      "author": "Open Knowledge machine translation draft",
+      "rights": "lph-authored",
+      "risk": "medical",
+      "state": "draft"
+    }
+  },
+  {
+    "target": "question:lph-twice",
+    "locale": "pt-BR",
+    "sourceLocale": "en",
+    "sourceRevision": 1,
+    "method": "machine",
+    "editorial": {
+      "revision": 1,
+      "author": "Open Knowledge machine translation draft",
+      "rights": "lph-authored",
+      "risk": "medical",
+      "state": "draft"
+    }
+  },
+  {
+    "target": "project:lph-shade",
+    "locale": "en",
+    "sourceLocale": "pt-BR",
+    "sourceRevision": 1,
+    "method": "machine",
+    "editorial": {
+      "revision": 1,
+      "author": "Open Knowledge machine translation draft",
+      "rights": "lph-authored",
+      "risk": "standard",
+      "state": "draft"
+    }
+  },
+  {
+    "target": "project:lph-headline",
+    "locale": "pt-BR",
+    "sourceLocale": "en",
+    "sourceRevision": 1,
+    "method": "machine",
+    "editorial": {
+      "revision": 1,
+      "author": "Open Knowledge machine translation draft",
+      "rights": "lph-authored",
+      "risk": "medical",
+      "state": "draft"
+    }
+  },
+  {
+    "target": "skill:lph-decode",
+    "locale": "en",
+    "sourceLocale": "pt-BR",
+    "sourceRevision": 1,
+    "method": "machine",
+    "editorial": {
+      "revision": 1,
+      "author": "Open Knowledge machine translation draft",
+      "rights": "lph-authored",
+      "risk": "standard",
+      "state": "draft"
+    }
+  },
+  {
+    "target": "skill:lph-compare",
+    "locale": "pt-BR",
+    "sourceLocale": "en",
+    "sourceRevision": 1,
+    "method": "machine",
+    "editorial": {
+      "revision": 1,
+      "author": "Open Knowledge machine translation draft",
+      "rights": "lph-authored",
+      "risk": "standard",
+      "state": "draft"
+    }
+  },
+  {
+    "target": "skill:lph-check",
+    "locale": "en",
+    "sourceLocale": "pt-BR",
+    "sourceRevision": 1,
+    "method": "machine",
+    "editorial": {
+      "revision": 1,
+      "author": "Open Knowledge machine translation draft",
+      "rights": "lph-authored",
+      "risk": "medical",
+      "state": "draft"
+    }
+  },
+  {
+    "target": "learning-object:lph-stripe-cards",
+    "locale": "en",
+    "sourceLocale": "pt-BR",
+    "sourceRevision": 1,
+    "method": "machine",
+    "editorial": {
+      "revision": 1,
+      "author": "Open Knowledge machine translation draft",
+      "rights": "lph-authored",
+      "risk": "standard",
+      "state": "draft"
+    }
+  },
+  {
+    "target": "learning-object:lph-stripe-table",
+    "locale": "pt-BR",
+    "sourceLocale": "en",
+    "sourceRevision": 1,
+    "method": "machine",
+    "editorial": {
+      "revision": 1,
+      "author": "Open Knowledge machine translation draft",
+      "rights": "lph-authored",
+      "risk": "standard",
+      "state": "draft"
+    }
+  },
+  {
+    "target": "learning-object:lph-patch-cards",
+    "locale": "pt-BR",
+    "sourceLocale": "en",
+    "sourceRevision": 1,
+    "method": "machine",
+    "editorial": {
+      "revision": 1,
+      "author": "Open Knowledge machine translation draft",
+      "rights": "lph-authored",
+      "risk": "standard",
+      "state": "draft"
+    }
+  },
+  {
+    "target": "learning-object:lph-patch-table",
+    "locale": "en",
+    "sourceLocale": "pt-BR",
+    "sourceRevision": 1,
+    "method": "machine",
+    "editorial": {
+      "revision": 1,
+      "author": "Open Knowledge machine translation draft",
+      "rights": "lph-authored",
+      "risk": "standard",
+      "state": "draft"
+    }
+  },
+  {
+    "target": "learning-object:lph-poll-cards",
+    "locale": "en",
+    "sourceLocale": "pt-BR",
+    "sourceRevision": 1,
+    "method": "machine",
+    "editorial": {
+      "revision": 1,
+      "author": "Open Knowledge machine translation draft",
+      "rights": "lph-authored",
+      "risk": "medical",
+      "state": "draft"
+    }
+  },
+  {
+    "target": "learning-object:lph-poll-table",
+    "locale": "pt-BR",
+    "sourceLocale": "en",
+    "sourceRevision": 1,
+    "method": "machine",
+    "editorial": {
+      "revision": 1,
+      "author": "Open Knowledge machine translation draft",
+      "rights": "lph-authored",
+      "risk": "medical",
+      "state": "draft"
+    }
+  },
+  {
+    "target": "concept:lph-cell",
+    "locale": "en",
+    "sourceLocale": "pt-BR",
+    "sourceRevision": 1,
+    "method": "machine",
+    "editorial": {
+      "revision": 1,
+      "author": "Open Knowledge machine translation draft",
+      "rights": "lph-authored",
+      "risk": "standard",
+      "state": "draft"
+    }
+  },
+  {
+    "target": "concept:lph-membrane",
+    "locale": "pt-BR",
+    "sourceLocale": "en",
+    "sourceRevision": 1,
+    "method": "machine",
+    "editorial": {
+      "revision": 1,
+      "author": "Open Knowledge machine translation draft",
+      "rights": "lph-authored",
+      "risk": "standard",
+      "state": "draft"
+    }
+  },
+  {
+    "target": "concept:lph-diffusion",
+    "locale": "en",
+    "sourceLocale": "pt-BR",
+    "sourceRevision": 1,
+    "method": "machine",
+    "editorial": {
+      "revision": 1,
+      "author": "Open Knowledge machine translation draft",
+      "rights": "lph-authored",
+      "risk": "standard",
+      "state": "draft"
+    }
+  },
+  {
+    "target": "concept:lph-dna",
+    "locale": "pt-BR",
+    "sourceLocale": "en",
+    "sourceRevision": 1,
+    "method": "machine",
+    "editorial": {
+      "revision": 1,
+      "author": "Open Knowledge machine translation draft",
+      "rights": "lph-authored",
+      "risk": "standard",
+      "state": "draft"
+    }
+  },
+  {
+    "target": "concept:lph-gene",
+    "locale": "en",
+    "sourceLocale": "pt-BR",
+    "sourceRevision": 1,
+    "method": "machine",
+    "editorial": {
+      "revision": 1,
+      "author": "Open Knowledge machine translation draft",
+      "rights": "lph-authored",
+      "risk": "standard",
+      "state": "draft"
+    }
+  },
+  {
+    "target": "concept:lph-allele",
+    "locale": "en",
+    "sourceLocale": "pt-BR",
+    "sourceRevision": 1,
+    "method": "machine",
+    "editorial": {
+      "revision": 1,
+      "author": "Open Knowledge machine translation draft",
+      "rights": "lph-authored",
+      "risk": "standard",
+      "state": "draft"
+    }
+  },
+  {
+    "target": "concept:lph-phenotype",
+    "locale": "pt-BR",
+    "sourceLocale": "en",
+    "sourceRevision": 1,
+    "method": "machine",
+    "editorial": {
+      "revision": 1,
+      "author": "Open Knowledge machine translation draft",
+      "rights": "lph-authored",
+      "risk": "standard",
+      "state": "draft"
+    }
+  },
+  {
+    "target": "concept:lph-chloroplast",
+    "locale": "pt-BR",
+    "sourceLocale": "en",
+    "sourceRevision": 1,
+    "method": "machine",
+    "editorial": {
+      "revision": 1,
+      "author": "Open Knowledge machine translation draft",
+      "rights": "lph-authored",
+      "risk": "standard",
+      "state": "draft"
+    }
+  },
+  {
+    "target": "concept:lph-stoma",
+    "locale": "en",
+    "sourceLocale": "pt-BR",
+    "sourceRevision": 1,
+    "method": "machine",
+    "editorial": {
+      "revision": 1,
+      "author": "Open Knowledge machine translation draft",
+      "rights": "lph-authored",
+      "risk": "standard",
+      "state": "draft"
+    }
+  },
+  {
+    "target": "concept:lph-density",
+    "locale": "pt-BR",
+    "sourceLocale": "en",
+    "sourceRevision": 1,
+    "method": "machine",
+    "editorial": {
+      "revision": 1,
+      "author": "Open Knowledge machine translation draft",
+      "rights": "lph-authored",
+      "risk": "standard",
+      "state": "draft"
+    }
+  },
+  {
+    "target": "concept:lph-photosynthesis",
+    "locale": "en",
+    "sourceLocale": "pt-BR",
+    "sourceRevision": 1,
+    "method": "machine",
+    "editorial": {
+      "revision": 1,
+      "author": "Open Knowledge machine translation draft",
+      "rights": "lph-authored",
+      "risk": "standard",
+      "state": "draft"
+    }
+  },
+  {
+    "target": "concept:lph-habitat",
+    "locale": "en",
+    "sourceLocale": "pt-BR",
+    "sourceRevision": 1,
+    "method": "machine",
+    "editorial": {
+      "revision": 1,
+      "author": "Open Knowledge machine translation draft",
+      "rights": "lph-authored",
+      "risk": "standard",
+      "state": "draft"
+    }
+  },
+  {
+    "target": "concept:lph-web",
+    "locale": "pt-BR",
+    "sourceLocale": "en",
+    "sourceRevision": 1,
+    "method": "machine",
+    "editorial": {
+      "revision": 1,
+      "author": "Open Knowledge machine translation draft",
+      "rights": "lph-authored",
+      "risk": "standard",
+      "state": "draft"
+    }
+  },
+  {
+    "target": "concept:lph-alveolus",
+    "locale": "en",
+    "sourceLocale": "pt-BR",
+    "sourceRevision": 1,
+    "method": "machine",
+    "editorial": {
+      "revision": 1,
+      "author": "Open Knowledge machine translation draft",
+      "rights": "lph-authored",
+      "risk": "medical",
+      "state": "draft"
+    }
+  },
+  {
+    "target": "concept:lph-capillary",
+    "locale": "pt-BR",
+    "sourceLocale": "en",
+    "sourceRevision": 1,
+    "method": "machine",
+    "editorial": {
+      "revision": 1,
+      "author": "Open Knowledge machine translation draft",
+      "rights": "lph-authored",
+      "risk": "medical",
+      "state": "draft"
+    }
+  },
+  {
+    "target": "concept:lph-gill",
+    "locale": "en",
+    "sourceLocale": "pt-BR",
+    "sourceRevision": 1,
+    "method": "machine",
+    "editorial": {
+      "revision": 1,
+      "author": "Open Knowledge machine translation draft",
+      "rights": "lph-authored",
+      "risk": "medical",
+      "state": "draft"
+    }
+  },
+  {
+    "target": "concept:lph-denominator",
+    "locale": "pt-BR",
+    "sourceLocale": "en",
+    "sourceRevision": 1,
+    "method": "machine",
+    "editorial": {
+      "revision": 1,
+      "author": "Open Knowledge machine translation draft",
+      "rights": "lph-authored",
+      "risk": "medical",
+      "state": "draft"
+    }
+  },
+  {
+    "target": "concept:lph-points",
+    "locale": "en",
+    "sourceLocale": "pt-BR",
+    "sourceRevision": 1,
+    "method": "machine",
+    "editorial": {
+      "revision": 1,
+      "author": "Open Knowledge machine translation draft",
+      "rights": "lph-authored",
+      "risk": "medical",
+      "state": "draft"
+    }
+  },
+  {
+    "target": "claim:lph-cell",
+    "locale": "en",
+    "sourceLocale": "pt-BR",
+    "sourceRevision": 1,
+    "method": "machine",
+    "editorial": {
+      "revision": 1,
+      "author": "Open Knowledge machine translation draft",
+      "rights": "lph-authored",
+      "risk": "standard",
+      "state": "draft"
+    }
+  },
+  {
+    "target": "claim:lph-diffusion",
+    "locale": "pt-BR",
+    "sourceLocale": "en",
+    "sourceRevision": 1,
+    "method": "machine",
+    "editorial": {
+      "revision": 1,
+      "author": "Open Knowledge machine translation draft",
+      "rights": "lph-authored",
+      "risk": "standard",
+      "state": "draft"
+    }
+  },
+  {
+    "target": "claim:lph-dna",
+    "locale": "pt-BR",
+    "sourceLocale": "en",
+    "sourceRevision": 1,
+    "method": "machine",
+    "editorial": {
+      "revision": 1,
+      "author": "Open Knowledge machine translation draft",
+      "rights": "lph-authored",
+      "risk": "standard",
+      "state": "draft"
+    }
+  },
+  {
+    "target": "claim:lph-gene",
+    "locale": "en",
+    "sourceLocale": "pt-BR",
+    "sourceRevision": 1,
+    "method": "machine",
+    "editorial": {
+      "revision": 1,
+      "author": "Open Knowledge machine translation draft",
+      "rights": "lph-authored",
+      "risk": "standard",
+      "state": "draft"
+    }
+  },
+  {
+    "target": "claim:lph-pairs",
+    "locale": "pt-BR",
+    "sourceLocale": "en",
+    "sourceRevision": 1,
+    "method": "machine",
+    "editorial": {
+      "revision": 1,
+      "author": "Open Knowledge machine translation draft",
+      "rights": "lph-authored",
+      "risk": "standard",
+      "state": "draft"
+    }
+  },
+  {
+    "target": "claim:lph-traits",
+    "locale": "en",
+    "sourceLocale": "pt-BR",
+    "sourceRevision": 1,
+    "method": "machine",
+    "editorial": {
+      "revision": 1,
+      "author": "Open Knowledge machine translation draft",
+      "rights": "lph-authored",
+      "risk": "standard",
+      "state": "draft"
+    }
+  },
+  {
+    "target": "claim:lph-green",
+    "locale": "en",
+    "sourceLocale": "pt-BR",
+    "sourceRevision": 1,
+    "method": "machine",
+    "editorial": {
+      "revision": 1,
+      "author": "Open Knowledge machine translation draft",
+      "rights": "lph-authored",
+      "risk": "standard",
+      "state": "draft"
+    }
+  },
+  {
+    "target": "claim:lph-pore",
+    "locale": "pt-BR",
+    "sourceLocale": "en",
+    "sourceRevision": 1,
+    "method": "machine",
+    "editorial": {
+      "revision": 1,
+      "author": "Open Knowledge machine translation draft",
+      "rights": "lph-authored",
+      "risk": "standard",
+      "state": "draft"
+    }
+  },
+  {
+    "target": "claim:lph-per-area",
+    "locale": "en",
+    "sourceLocale": "pt-BR",
+    "sourceRevision": 1,
+    "method": "machine",
+    "editorial": {
+      "revision": 1,
+      "author": "Open Knowledge machine translation draft",
+      "rights": "lph-authored",
+      "risk": "standard",
+      "state": "draft"
+    }
+  },
+  {
+    "target": "claim:lph-sun-miconia",
+    "locale": "en",
+    "sourceLocale": "pt-BR",
+    "sourceRevision": 1,
+    "method": "machine",
+    "editorial": {
+      "revision": 1,
+      "author": "Open Knowledge machine translation draft",
+      "rights": "lph-authored",
+      "risk": "standard",
+      "state": "draft"
+    }
+  },
+  {
+    "target": "claim:lph-sun-privet",
+    "locale": "pt-BR",
+    "sourceLocale": "en",
+    "sourceRevision": 1,
+    "method": "machine",
+    "editorial": {
+      "revision": 1,
+      "author": "Open Knowledge machine translation draft",
+      "rights": "lph-authored",
+      "risk": "standard",
+      "state": "draft"
+    }
+  },
+  {
+    "target": "claim:lph-web",
+    "locale": "pt-BR",
+    "sourceLocale": "en",
+    "sourceRevision": 1,
+    "method": "machine",
+    "editorial": {
+      "revision": 1,
+      "author": "Open Knowledge machine translation draft",
+      "rights": "lph-authored",
+      "risk": "standard",
+      "state": "draft"
+    }
+  },
+  {
+    "target": "claim:lph-shade",
+    "locale": "en",
+    "sourceLocale": "pt-BR",
+    "sourceRevision": 1,
+    "method": "machine",
+    "editorial": {
+      "revision": 1,
+      "author": "Open Knowledge machine translation draft",
+      "rights": "lph-authored",
+      "risk": "standard",
+      "state": "draft"
+    }
+  },
+  {
+    "target": "claim:lph-lungs",
+    "locale": "en",
+    "sourceLocale": "pt-BR",
+    "sourceRevision": 1,
+    "method": "machine",
+    "editorial": {
+      "revision": 1,
+      "author": "Open Knowledge machine translation draft",
+      "rights": "lph-authored",
+      "risk": "medical",
+      "state": "draft"
+    }
+  },
+  {
+    "target": "claim:lph-gradient",
+    "locale": "pt-BR",
+    "sourceLocale": "en",
+    "sourceRevision": 1,
+    "method": "machine",
+    "editorial": {
+      "revision": 1,
+      "author": "Open Knowledge machine translation draft",
+      "rights": "lph-authored",
+      "risk": "medical",
+      "state": "draft"
+    }
+  },
+  {
+    "target": "claim:lph-gills",
+    "locale": "en",
+    "sourceLocale": "pt-BR",
+    "sourceRevision": 1,
+    "method": "machine",
+    "editorial": {
+      "revision": 1,
+      "author": "Open Knowledge machine translation draft",
+      "rights": "lph-authored",
+      "risk": "medical",
+      "state": "draft"
+    }
+  },
+  {
+    "target": "claim:lph-comparison",
+    "locale": "pt-BR",
+    "sourceLocale": "en",
+    "sourceRevision": 1,
+    "method": "machine",
+    "editorial": {
+      "revision": 1,
+      "author": "Open Knowledge machine translation draft",
+      "rights": "lph-authored",
+      "risk": "standard",
+      "state": "draft"
+    }
+  },
+  {
+    "target": "claim:lph-denominator",
+    "locale": "en",
+    "sourceLocale": "pt-BR",
+    "sourceRevision": 1,
+    "method": "machine",
+    "editorial": {
+      "revision": 1,
+      "author": "Open Knowledge machine translation draft",
+      "rights": "lph-authored",
+      "risk": "medical",
+      "state": "draft"
+    }
+  },
+  {
+    "target": "claim:lph-points",
+    "locale": "pt-BR",
+    "sourceLocale": "en",
+    "sourceRevision": 1,
+    "method": "machine",
+    "editorial": {
+      "revision": 1,
+      "author": "Open Knowledge machine translation draft",
+      "rights": "lph-authored",
+      "risk": "medical",
+      "state": "draft"
+    }
+  },
+  {
+    "target": "claim:lph-source-check",
+    "locale": "en",
+    "sourceLocale": "pt-BR",
+    "sourceRevision": 1,
+    "method": "machine",
+    "editorial": {
+      "revision": 1,
+      "author": "Open Knowledge machine translation draft",
+      "rights": "lph-authored",
+      "risk": "medical",
+      "state": "draft"
+    }
+  },
+  {
+    "target": "claim:lph-habitat",
+    "locale": "pt-BR",
+    "sourceLocale": "en",
+    "sourceRevision": 1,
+    "method": "machine",
+    "editorial": {
+      "revision": 1,
+      "author": "Open Knowledge machine translation draft",
+      "rights": "lph-authored",
+      "risk": "standard",
+      "state": "draft"
+    }
+  },
+  {
+    "target": "source:lph-cells",
+    "locale": "pt-BR",
+    "sourceLocale": "en",
+    "sourceRevision": 1,
+    "method": "machine",
+    "editorial": {
+      "revision": 1,
+      "author": "Open Knowledge machine translation draft",
+      "rights": "lph-authored",
+      "risk": "standard",
+      "state": "draft"
+    }
+  },
+  {
+    "target": "source:lph-dna",
+    "locale": "pt-BR",
+    "sourceLocale": "en",
+    "sourceRevision": 1,
+    "method": "machine",
+    "editorial": {
+      "revision": 1,
+      "author": "Open Knowledge machine translation draft",
+      "rights": "lph-authored",
+      "risk": "standard",
+      "state": "draft"
+    }
+  },
+  {
+    "target": "source:lph-genes",
+    "locale": "pt-BR",
+    "sourceLocale": "en",
+    "sourceRevision": 1,
+    "method": "machine",
+    "editorial": {
+      "revision": 1,
+      "author": "Open Knowledge machine translation draft",
+      "rights": "lph-authored",
+      "risk": "standard",
+      "state": "draft"
+    }
+  },
+  {
+    "target": "source:lph-phenotype",
+    "locale": "pt-BR",
+    "sourceLocale": "en",
+    "sourceRevision": 1,
+    "method": "machine",
+    "editorial": {
+      "revision": 1,
+      "author": "Open Knowledge machine translation draft",
+      "rights": "lph-authored",
+      "risk": "standard",
+      "state": "draft"
+    }
+  },
+  {
+    "target": "source:lph-cell-parts",
+    "locale": "pt-BR",
+    "sourceLocale": "en",
+    "sourceRevision": 1,
+    "method": "machine",
+    "editorial": {
+      "revision": 1,
+      "author": "Open Knowledge machine translation draft",
+      "rights": "lph-authored",
+      "risk": "standard",
+      "state": "draft"
+    }
+  },
+  {
+    "target": "source:lph-diffusion",
+    "locale": "pt-BR",
+    "sourceLocale": "en",
+    "sourceRevision": 1,
+    "method": "machine",
+    "editorial": {
+      "revision": 1,
+      "author": "Open Knowledge machine translation draft",
+      "rights": "lph-authored",
+      "risk": "standard",
+      "state": "draft"
+    }
+  },
+  {
+    "target": "source:lph-photosynthesis",
+    "locale": "pt-BR",
+    "sourceLocale": "en",
+    "sourceRevision": 1,
+    "method": "machine",
+    "editorial": {
+      "revision": 1,
+      "author": "Open Knowledge machine translation draft",
+      "rights": "lph-authored",
+      "risk": "standard",
+      "state": "draft"
+    }
+  },
+  {
+    "target": "source:lph-inheritance",
+    "locale": "pt-BR",
+    "sourceLocale": "en",
+    "sourceRevision": 1,
+    "method": "machine",
+    "editorial": {
+      "revision": 1,
+      "author": "Open Knowledge machine translation draft",
+      "rights": "lph-authored",
+      "risk": "standard",
+      "state": "draft"
+    }
+  },
+  {
+    "target": "source:lph-leaf",
+    "locale": "pt-BR",
+    "sourceLocale": "en",
+    "sourceRevision": 1,
+    "method": "machine",
+    "editorial": {
+      "revision": 1,
+      "author": "Open Knowledge machine translation draft",
+      "rights": "lph-authored",
+      "risk": "standard",
+      "state": "draft"
+    }
+  },
+  {
+    "target": "source:lph-fish",
+    "locale": "pt-BR",
+    "sourceLocale": "en",
+    "sourceRevision": 1,
+    "method": "machine",
+    "editorial": {
+      "revision": 1,
+      "author": "Open Knowledge machine translation draft",
+      "rights": "lph-authored",
+      "risk": "medical",
+      "state": "draft"
+    }
+  },
+  {
+    "target": "source:lph-gradients",
+    "locale": "pt-BR",
+    "sourceLocale": "en",
+    "sourceRevision": 1,
+    "method": "machine",
+    "editorial": {
+      "revision": 1,
+      "author": "Open Knowledge machine translation draft",
+      "rights": "lph-authored",
+      "risk": "medical",
+      "state": "draft"
+    }
+  },
+  {
+    "target": "source:lph-ecosystems",
+    "locale": "pt-BR",
+    "sourceLocale": "en",
+    "sourceRevision": 1,
+    "method": "machine",
+    "editorial": {
+      "revision": 1,
+      "author": "Open Knowledge machine translation draft",
+      "rights": "lph-authored",
+      "risk": "standard",
+      "state": "draft"
+    }
+  },
+  {
+    "target": "source:lph-miconia",
+    "locale": "en",
+    "sourceLocale": "pt-BR",
+    "sourceRevision": 1,
+    "method": "machine",
+    "editorial": {
+      "revision": 1,
+      "author": "Open Knowledge machine translation draft",
+      "rights": "lph-authored",
+      "risk": "standard",
+      "state": "draft"
+    }
+  },
+  {
+    "target": "source:lph-privet",
+    "locale": "pt-BR",
+    "sourceLocale": "en",
+    "sourceRevision": 1,
+    "method": "machine",
+    "editorial": {
+      "revision": 1,
+      "author": "Open Knowledge machine translation draft",
+      "rights": "lph-authored",
+      "risk": "standard",
+      "state": "draft"
+    }
+  },
+  {
+    "target": "source:lph-garden",
+    "locale": "pt-BR",
+    "sourceLocale": "en",
+    "sourceRevision": 1,
+    "method": "machine",
+    "editorial": {
+      "revision": 1,
+      "author": "Open Knowledge machine translation draft",
+      "rights": "lph-authored",
+      "risk": "standard",
+      "state": "draft"
+    }
+  },
+  {
+    "target": "source:lph-lungs",
+    "locale": "pt-BR",
+    "sourceLocale": "en",
+    "sourceRevision": 1,
+    "method": "machine",
+    "editorial": {
+      "revision": 1,
+      "author": "Open Knowledge machine translation draft",
+      "rights": "lph-authored",
+      "risk": "medical",
+      "state": "draft"
+    }
+  },
+  {
+    "target": "source:lph-read-news",
+    "locale": "en",
+    "sourceLocale": "pt-BR",
+    "sourceRevision": 1,
+    "method": "machine",
+    "editorial": {
+      "revision": 1,
+      "author": "Open Knowledge machine translation draft",
+      "rights": "lph-authored",
+      "risk": "medical",
+      "state": "draft"
+    }
+  },
+  {
+    "target": "source:lph-numbers",
+    "locale": "pt-BR",
+    "sourceLocale": "en",
+    "sourceRevision": 1,
+    "method": "machine",
+    "editorial": {
+      "revision": 1,
+      "author": "Open Knowledge machine translation draft",
+      "rights": "lph-authored",
+      "risk": "medical",
+      "state": "draft"
+    }
+  },
+  {
+    "target": "source:lph-points",
+    "locale": "pt-BR",
+    "sourceLocale": "en",
+    "sourceRevision": 1,
+    "method": "machine",
+    "editorial": {
+      "revision": 1,
+      "author": "Open Knowledge machine translation draft",
+      "rights": "lph-authored",
+      "risk": "medical",
+      "state": "draft"
+    }
+  },
+  {
+    "target": "source:lph-design",
+    "locale": "pt-BR",
+    "sourceLocale": "en",
+    "sourceRevision": 1,
+    "method": "machine",
+    "editorial": {
+      "revision": 1,
+      "author": "Open Knowledge machine translation draft",
+      "rights": "lph-authored",
+      "risk": "standard",
+      "state": "draft"
+    }
+  },
+  {
+    "target": "source:lph-guelras",
+    "locale": "en",
+    "sourceLocale": "pt-BR",
+    "sourceRevision": 1,
+    "method": "machine",
+    "editorial": {
+      "revision": 1,
+      "author": "Open Knowledge machine translation draft",
+      "rights": "lph-authored",
+      "risk": "medical",
+      "state": "draft"
+    }
+  },
+  {
+    "target": "source:lph-uncertainty",
+    "locale": "pt-BR",
+    "sourceLocale": "en",
+    "sourceRevision": 1,
+    "method": "machine",
+    "editorial": {
+      "revision": 1,
+      "author": "Open Knowledge machine translation draft",
+      "rights": "lph-authored",
+      "risk": "standard",
+      "state": "draft"
+    }
+  },
+  {
+    "target": "source:lph-habitat",
+    "locale": "pt-BR",
+    "sourceLocale": "en",
+    "sourceRevision": 1,
+    "method": "machine",
+    "editorial": {
+      "revision": 1,
+      "author": "Open Knowledge machine translation draft",
+      "rights": "lph-authored",
+      "risk": "standard",
+      "state": "draft"
+    }
+  }
+]

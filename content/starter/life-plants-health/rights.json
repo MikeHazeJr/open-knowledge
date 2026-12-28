@@ -1,0 +1,189 @@
+[
+  {
+    "id": "lph-authored",
+    "use": "original",
+    "license": "pending",
+    "credit": "Open Knowledge life, plants and health draft. AI-assisted writing and machine translation in both directions.",
+    "basis": "Original examples, fictional numbers, descriptions and exercises. The selected bilingual taxonomy entries are existing project material. Permission to distribute the catalog, writing, taxonomy and translations is pending."
+  },
+  {
+    "id": "lph-ref-cells",
+    "use": "reference",
+    "license": "citation-only",
+    "credit": "MedlinePlus Genetics, U.S. National Library of Medicine. Help Me Understand Genetics, Basics. Page updated 2021-02-22.",
+    "basis": "The NLM notice lists the handbook text under public domain information. Separate credits and exclusions may apply to images or linked resources. Citation only.",
+    "terms": "https://medlineplus.gov/about/using/usingcontent/"
+  },
+  {
+    "id": "lph-ref-dna",
+    "use": "reference",
+    "license": "citation-only",
+    "credit": "MedlinePlus Genetics, U.S. National Library of Medicine. Help Me Understand Genetics, Basics. Page updated 2021-01-19.",
+    "basis": "The NLM notice lists the handbook text under public domain information. Separate credits and exclusions may apply to images or linked resources. Citation only.",
+    "terms": "https://medlineplus.gov/about/using/usingcontent/"
+  },
+  {
+    "id": "lph-ref-genes",
+    "use": "reference",
+    "license": "citation-only",
+    "credit": "National Human Genome Research Institute, NIH. Talking Glossary of Genomic and Genetic Terms, Gene. Online entry.",
+    "basis": "NHGRI identifies its site material as public domain unless otherwise marked. Check individual credits before any reuse. The reference points to the text only.",
+    "terms": "https://www.genome.gov/about-nhgri/Policies-Guidance/Copyright"
+  },
+  {
+    "id": "lph-ref-phenotype",
+    "use": "reference",
+    "license": "citation-only",
+    "credit": "National Human Genome Research Institute, NIH. Talking Glossary of Genomic and Genetic Terms, Phenotype. Online entry.",
+    "basis": "NHGRI identifies its site material as public domain unless otherwise marked. Check individual credits before any reuse. The reference points to the text only.",
+    "terms": "https://www.genome.gov/about-nhgri/Policies-Guidance/Copyright"
+  },
+  {
+    "id": "lph-ref-cell-parts",
+    "use": "reference",
+    "license": "citation-only",
+    "credit": "Mary Ann Clark, Matthew Douglas and Jung Choi. Biology 2e, 4.3 Eukaryotic Cells. OpenStax, 2018. Web edition.",
+    "basis": "The web edition preface and attribution notice identify CC BY-NC-SA 4.0 with component exceptions. The link identifies a section. No figures, questions or textbook text are included.",
+    "terms": "https://creativecommons.org/licenses/by-nc-sa/4.0/"
+  },
+  {
+    "id": "lph-ref-diffusion",
+    "use": "reference",
+    "license": "citation-only",
+    "credit": "Mary Ann Clark, Matthew Douglas and Jung Choi. Biology 2e, 5.2 Passive Transport. OpenStax, 2018. Web edition.",
+    "basis": "The web edition preface and attribution notice identify CC BY-NC-SA 4.0 with component exceptions. The link identifies a section. No figures, questions or textbook text are included.",
+    "terms": "https://creativecommons.org/licenses/by-nc-sa/4.0/"
+  },
+  {
+    "id": "lph-ref-photosynthesis",
+    "use": "reference",
+    "license": "citation-only",
+    "credit": "Mary Ann Clark, Matthew Douglas and Jung Choi. Biology 2e, 8.1 Overview of Photosynthesis. OpenStax, 2018. Web edition.",
+    "basis": "The web edition preface and attribution notice identify CC BY-NC-SA 4.0 with component exceptions. The link identifies a section. No figures, questions or textbook text are included.",
+    "terms": "https://creativecommons.org/licenses/by-nc-sa/4.0/"
+  },
+  {
+    "id": "lph-ref-inheritance",
+    "use": "reference",
+    "license": "citation-only",
+    "credit": "Mary Ann Clark, Matthew Douglas and Jung Choi. Biology 2e, 12.2 Characteristics and Traits. OpenStax, 2018. Web edition.",
+    "basis": "The web edition preface and attribution notice identify CC BY-NC-SA 4.0 with component exceptions. The link identifies a section. No figures, questions or textbook text are included.",
+    "terms": "https://creativecommons.org/licenses/by-nc-sa/4.0/"
+  },
+  {
+    "id": "lph-ref-leaf",
+    "use": "reference",
+    "license": "citation-only",
+    "credit": "Mary Ann Clark, Matthew Douglas and Jung Choi. Biology 2e, 30.4 Leaves. OpenStax, 2018. Web edition.",
+    "basis": "The web edition preface and attribution notice identify CC BY-NC-SA 4.0 with component exceptions. The link identifies a section. No figures, questions or textbook text are included.",
+    "terms": "https://creativecommons.org/licenses/by-nc-sa/4.0/"
+  },
+  {
+    "id": "lph-ref-fish",
+    "use": "reference",
+    "license": "citation-only",
+    "credit": "Mary Ann Clark, Matthew Douglas and Jung Choi. Biology 2e, 39.1 Systems of Gas Exchange. OpenStax, 2018. Web edition.",
+    "basis": "The web edition preface and attribution notice identify CC BY-NC-SA 4.0 with component exceptions. The link identifies a section. No figures, questions or textbook text are included.",
+    "terms": "https://creativecommons.org/licenses/by-nc-sa/4.0/"
+  },
+  {
+    "id": "lph-ref-gradients",
+    "use": "reference",
+    "license": "citation-only",
+    "credit": "Mary Ann Clark, Matthew Douglas and Jung Choi. Biology 2e, 39.2 Gas Exchange across Respiratory Surfaces. OpenStax, 2018. Web edition.",
+    "basis": "The web edition preface and attribution notice identify CC BY-NC-SA 4.0 with component exceptions. The link identifies a section. No figures, questions or textbook text are included.",
+    "terms": "https://creativecommons.org/licenses/by-nc-sa/4.0/"
+  },
+  {
+    "id": "lph-ref-ecosystems",
+    "use": "reference",
+    "license": "citation-only",
+    "credit": "Mary Ann Clark, Matthew Douglas and Jung Choi. Biology 2e, 46.1 Ecology of Ecosystems. OpenStax, 2018. Web edition.",
+    "basis": "The web edition preface and attribution notice identify CC BY-NC-SA 4.0 with component exceptions. The link identifies a section. No figures, questions or textbook text are included.",
+    "terms": "https://creativecommons.org/licenses/by-nc-sa/4.0/"
+  },
+  {
+    "id": "lph-ref-miconia",
+    "use": "reference",
+    "license": "citation-only",
+    "credit": "Angélica Oliveira Müller et al. Rodriguésia 71, 2020. DOI 10.1590/2175-7860202071094. SciELO publication date 2020-10-05.",
+    "basis": "The article’s open-access notice links to CC BY 4.0. This is a bibliographic pointer. No figures, data tables or passages are reproduced. Confirm component credits before reuse.",
+    "terms": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  {
+    "id": "lph-ref-privet",
+    "use": "reference",
+    "license": "citation-only",
+    "credit": "Letícia Larcher, Guilherme Nogueira and Maria Regina Boeger. Brazilian Archives of Biology and Technology 58(6), December 2015. DOI 10.1590/S1516-89132015060439.",
+    "basis": "Citation only. The HTML notice says Creative Commons Attribution, but its linked deed resolves to CC BY-NC 4.0. Rights review must resolve this discrepancy before any reuse. No extracts, figures or data copied.",
+    "terms": "https://creativecommons.org/licenses/by-nc/4.0/"
+  },
+  {
+    "id": "lph-ref-garden",
+    "use": "reference",
+    "license": "citation-only",
+    "credit": "Lucy Bradley and Kathleen Moore. Extension Gardener Handbook, Appendix A. NC State Extension, 2022-02-01.",
+    "basis": "No item-specific reuse grant established for this page or its illustrations. Link only. The proposed garden and its readings are original and fictional."
+  },
+  {
+    "id": "lph-ref-lungs",
+    "use": "reference",
+    "license": "citation-only",
+    "credit": "National Heart, Lung, and Blood Institute, NIH. How the Lungs Work. Page updated 2025-06-27.",
+    "basis": "Link to explanatory text only. The page explicitly reserves rights in Nucleus Medical Media animations. No media, transcripts or page text are included. No blanket reuse grant assumed."
+  },
+  {
+    "id": "lph-ref-read-news",
+    "use": "reference",
+    "license": "citation-only",
+    "credit": "Conselho Nacional de Saúde. Saúde sem Boato, Como verificar uma informação. Online guidance.",
+    "basis": "The page footer identifies CC BY-ND 3.0 Unported. Link only. No adaptation of the guidance, messages, graphics or logos is included.",
+    "terms": "https://creativecommons.org/licenses/by-nd/3.0/"
+  },
+  {
+    "id": "lph-ref-numbers",
+    "use": "reference",
+    "license": "citation-only",
+    "credit": "National Institute for Health and Care Excellence. NICE guideline NG197, Shared decision making, published 2021-06-17. PDF, p. 15.",
+    "basis": "The PDF bears a 2026 NICE all-rights-reserved notice. Citation only. No reproduction or translation of the guideline and no use as local clinical advice.",
+    "terms": "https://www.nice.org.uk/terms-and-conditions#notice-of-rights"
+  },
+  {
+    "id": "lph-ref-points",
+    "use": "reference",
+    "license": "citation-only",
+    "credit": "The Open University. Succeed with Maths – Part 1, section 3, Percentage points. Online edition.",
+    "basis": "Citation only. No item-specific grant verified for this section or linked examples. The example here uses different, invented groups and values."
+  },
+  {
+    "id": "lph-ref-design",
+    "use": "reference",
+    "license": "citation-only",
+    "credit": "Barbara Illowsky and Susan Dean. Introductory Statistics 2e, §1.4. OpenStax, 2023-12-13. Web edition.",
+    "basis": "The section attribution notice specifies CC BY-NC-SA 4.0 with exceptions for individual components. Bibliographic link only. No examples or illustrations reused.",
+    "terms": "https://creativecommons.org/licenses/by-nc-sa/4.0/"
+  },
+  {
+    "id": "lph-ref-guelras",
+    "use": "reference",
+    "license": "citation-only",
+    "credit": "Márcio Luiz Vargas Barbosa Filho. Fish section in Quero saber…, Ciência Hoje das Crianças, 2021-10-25.",
+    "basis": "No item-specific reuse grant verified. Reference to the explanatory paragraph only. External illustrations, user comments and other sections are excluded."
+  },
+  {
+    "id": "lph-ref-uncertainty",
+    "use": "reference",
+    "license": "citation-only",
+    "credit": "Barbara Illowsky and Susan Dean. Introductory Statistics 2e, §9.4. OpenStax, 2023-12-13. Web edition.",
+    "basis": "Web section attribution notice identifies CC BY-NC-SA 4.0 with exceptions. Citation only. No text, media or textbook exercises reproduced.",
+    "terms": "https://creativecommons.org/licenses/by-nc-sa/4.0/"
+  },
+  {
+    "id": "lph-ref-habitat",
+    "use": "reference",
+    "license": "citation-only",
+    "credit": "Convention on Biological Diversity, Article 2. Use of Terms. Secretariat of the Convention on Biological Diversity.",
+    "basis": "Citation only. Site terms restrict use to personal, noncommercial purposes and exclude redistribution and derivative works. No treaty text, translation or other material is included.",
+    "terms": "https://www.cbd.int/terms"
+  }
+]

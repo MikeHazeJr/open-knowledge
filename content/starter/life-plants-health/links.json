@@ -1,0 +1,856 @@
+[
+  {
+    "from": "claim:lph-cell",
+    "type": "evidence",
+    "to": "source:lph-cells",
+    "stance": "supports",
+    "locator": "Opening definition and Plasma membrane",
+    "why": {
+      "en": "The definition introduces the cell. The later entry describes its boundary.",
+      "pt-BR": "O início do texto apresenta a célula. O verbete sobre a membrana explica o que delimita a célula."
+    }
+  },
+  {
+    "from": "claim:lph-cell",
+    "type": "evidence",
+    "to": "source:lph-cell-parts",
+    "stance": "supports",
+    "locator": "§4.3, The Plasma Membrane and The Cell Wall",
+    "why": {
+      "en": "These passages distinguish the membrane from the outer plant wall.",
+      "pt-BR": "Esses trechos distinguem a membrana da parede que fica por fora dela na célula vegetal."
+    }
+  },
+  {
+    "from": "claim:lph-diffusion",
+    "type": "evidence",
+    "to": "source:lph-diffusion",
+    "stance": "supports",
+    "locator": "§5.2, Diffusion and Factors That Affect Diffusion, figure 5.8 discussion",
+    "why": {
+      "en": "A balanced distribution permits motion in both directions.",
+      "pt-BR": "Mesmo com distribuição uniforme, as partículas podem se mover nos dois sentidos."
+    }
+  },
+  {
+    "from": "claim:lph-dna",
+    "type": "evidence",
+    "to": "source:lph-dna",
+    "stance": "supports",
+    "locator": "What is DNA?, opening paragraphs through base pairs",
+    "why": {
+      "en": "The text identifies the four bases and explains why their order matters.",
+      "pt-BR": "O texto identifica as quatro bases e explica por que a ordem delas importa."
+    }
+  },
+  {
+    "from": "claim:lph-gene",
+    "type": "evidence",
+    "to": "source:lph-genes",
+    "stance": "supports",
+    "locator": "Definition and Narration, final paragraph on RNA genes",
+    "why": {
+      "en": "The definition introduces inheritance. The narration includes functional RNA as well as proteins.",
+      "pt-BR": "A definição trata da herança. A narração inclui tanto proteínas quanto RNAs funcionais."
+    }
+  },
+  {
+    "from": "claim:lph-pairs",
+    "type": "evidence",
+    "to": "source:lph-inheritance",
+    "stance": "supports",
+    "locator": "§12.2, opening and Phenotypes and Genotypes through Dominant and Recessive Alleles",
+    "why": {
+      "en": "The text distinguishes the two copies, different versions and cases where two pairings look alike.",
+      "pt-BR": "O trecho distingue as duas cópias e suas versões e traz casos em que dois pares resultam na mesma aparência."
+    }
+  },
+  {
+    "from": "claim:lph-traits",
+    "type": "evidence",
+    "to": "source:lph-phenotype",
+    "stance": "supports",
+    "locator": "Definition",
+    "why": {
+      "en": "The glossary names both genetic and environmental contributions.",
+      "pt-BR": "O glossário menciona tanto a genética quanto o ambiente."
+    }
+  },
+  {
+    "from": "claim:lph-traits",
+    "type": "evidence",
+    "to": "source:lph-inheritance",
+    "stance": "supports",
+    "locator": "§12.2, Phenotypes and Genotypes",
+    "why": {
+      "en": "The plant example distinguishes visible traits from the underlying alleles.",
+      "pt-BR": "O exemplo com plantas distingue características visíveis dos alelos envolvidos."
+    }
+  },
+  {
+    "from": "claim:lph-green",
+    "type": "evidence",
+    "to": "source:lph-photosynthesis",
+    "stance": "supports",
+    "locator": "§8.1, overall equation near figure 8.5 and Basic Photosynthetic Structures",
+    "why": {
+      "en": "The equation identifies the inputs and products. The next section locates the process in the leaf.",
+      "pt-BR": "A equação identifica reagentes e produtos. A seção seguinte situa o processo na folha."
+    }
+  },
+  {
+    "from": "claim:lph-green",
+    "type": "evidence",
+    "to": "source:lph-cell-parts",
+    "stance": "supports",
+    "locator": "§4.3, Chloroplasts",
+    "why": {
+      "en": "The section identifies the organelle and its own DNA.",
+      "pt-BR": "A seção identifica a organela e menciona que ela tem DNA próprio."
+    }
+  },
+  {
+    "from": "claim:lph-pore",
+    "type": "evidence",
+    "to": "source:lph-leaf",
+    "stance": "supports",
+    "locator": "§30.4, paragraph introducing figure 30.24",
+    "why": {
+      "en": "The passage describes the epidermis, stomata and guard cells.",
+      "pt-BR": "O trecho descreve a epiderme, os estômatos e as células-guarda."
+    }
+  },
+  {
+    "from": "claim:lph-pore",
+    "type": "evidence",
+    "to": "source:lph-photosynthesis",
+    "stance": "supports",
+    "locator": "§8.1, Basic Photosynthetic Structures, opening paragraphs",
+    "why": {
+      "en": "The leaf openings allow exchange of carbon dioxide and oxygen.",
+      "pt-BR": "As aberturas da folha permitem trocas de gás carbônico e oxigênio."
+    }
+  },
+  {
+    "from": "claim:lph-per-area",
+    "type": "evidence",
+    "to": "source:lph-privet",
+    "stance": "supports",
+    "locator": "Materials and Methods, paragraph specifying stomata density in number per square millimetre",
+    "why": {
+      "en": "The measurement has an area denominator. It differs from mass per volume.",
+      "pt-BR": "A área entra no denominador dessa medida. É outra grandeza que não a massa por volume."
+    }
+  },
+  {
+    "from": "claim:lph-per-area",
+    "type": "evidence",
+    "to": "source:lph-miconia",
+    "stance": "supports",
+    "locator": "Material e Métodos, análise da face abaxial, e tabela 1",
+    "why": {
+      "en": "The study identifies the surface and reports density separately from stomatal index.",
+      "pt-BR": "O estudo identifica a face examinada e apresenta a densidade separadamente do índice estomático."
+    }
+  },
+  {
+    "from": "claim:lph-sun-miconia",
+    "type": "evidence",
+    "to": "source:lph-miconia",
+    "stance": "supports",
+    "locator": "Resumo, Área de estudo, Resultados, tabela 1 e Discussão sobre a densidade estomática",
+    "why": {
+      "en": "The authors compare 15 plants per setting and report the direction of the density difference.",
+      "pt-BR": "Os autores comparam 15 plantas em cada ambiente e informam em qual deles a densidade era maior."
+    }
+  },
+  {
+    "from": "claim:lph-sun-privet",
+    "type": "evidence",
+    "to": "source:lph-privet",
+    "stance": "supports",
+    "locator": "Material and Methods, Leaf morphology and anatomy analysis, then Results, opening paragraphs and table 1",
+    "why": {
+      "en": "The results separate total thickness from stomatal density in this comparison.",
+      "pt-BR": "Os resultados distinguem a espessura total da densidade estomática nessa comparação."
+    }
+  },
+  {
+    "from": "claim:lph-web",
+    "type": "evidence",
+    "to": "source:lph-ecosystems",
+    "stance": "supports",
+    "locator": "§46.1, opening on the physical environment and discussion around figure 46.6",
+    "why": {
+      "en": "A web records multiple paths in a community. Physical conditions supply further context.",
+      "pt-BR": "Uma teia registra vários caminhos na comunidade. As condições físicas ajudam a entender o contexto."
+    }
+  },
+  {
+    "from": "claim:lph-web",
+    "type": "evidence",
+    "to": "source:lph-photosynthesis",
+    "stance": "supports",
+    "locator": "§8.1, description of photoautotrophs and heterotrophs",
+    "why": {
+      "en": "This passage connects photosynthetic producers to consumers.",
+      "pt-BR": "O trecho relaciona produtores que fazem fotossíntese aos consumidores."
+    }
+  },
+  {
+    "from": "claim:lph-shade",
+    "type": "evidence",
+    "to": "source:lph-garden",
+    "stance": "supports",
+    "locator": "1. Site Characteristics, paragraph on sun and shade and bullet on seasonal notes",
+    "why": {
+      "en": "The guide recommends noting shade within the day and revisiting the map across the season.",
+      "pt-BR": "O guia recomenda anotar a sombra ao longo do dia e voltar ao mapa durante a estação."
+    }
+  },
+  {
+    "from": "claim:lph-lungs",
+    "type": "evidence",
+    "to": "source:lph-lungs",
+    "stance": "supports",
+    "locator": "Inhalation passage before Gas exchange, then Gas exchange, first through final paragraph",
+    "why": {
+      "en": "The text distinguishes air entering the lungs from oxygen entering blood and traces carbon dioxide on the way out.",
+      "pt-BR": "O texto distingue a entrada de ar nos pulmões da passagem de oxigênio para o sangue e acompanha a saída de gás carbônico."
+    }
+  },
+  {
+    "from": "claim:lph-lungs",
+    "type": "evidence",
+    "to": "source:lph-gradients",
+    "stance": "supports",
+    "locator": "§39.2, paragraphs on alveolar oxygen and capillary blood",
+    "why": {
+      "en": "The gas passes across the exchange surface. Blood then carries oxygen toward other tissues.",
+      "pt-BR": "O gás atravessa a superfície de troca. O sangue então transporta oxigênio para outros tecidos."
+    }
+  },
+  {
+    "from": "claim:lph-gradient",
+    "type": "evidence",
+    "to": "source:lph-gradients",
+    "stance": "supports",
+    "locator": "§39.2, Basic Principles of Gas Exchange and comparison of alveolar and incoming capillary oxygen partial pressures",
+    "why": {
+      "en": "The text compares oxygen specifically in the two compartments.",
+      "pt-BR": "O texto compara especificamente o oxigênio nos dois compartimentos."
+    }
+  },
+  {
+    "from": "claim:lph-gills",
+    "type": "evidence",
+    "to": "source:lph-fish",
+    "stance": "supports",
+    "locator": "§39.1, Skin and Gills, paragraphs immediately before figure 39.4 and carp caption",
+    "why": {
+      "en": "The section identifies dissolved oxygen as the gas that enters the bloodstream.",
+      "pt-BR": "A seção identifica o oxigênio dissolvido como o gás que passa para o sangue."
+    }
+  },
+  {
+    "from": "claim:lph-gills",
+    "type": "evidence",
+    "to": "source:lph-guelras",
+    "stance": "supports",
+    "locator": "Quero saber…, seção sobre peixes, parágrafo que começa por Funciona assim",
+    "why": {
+      "en": "The paragraph follows water past the gills and oxygen across the filaments. The lesson keeps this claim specific to the example.",
+      "pt-BR": "O parágrafo acompanha a água que passa pelas brânquias e o oxigênio que atravessa os filamentos. A atividade restringe essa afirmação ao exemplo."
+    }
+  },
+  {
+    "from": "claim:lph-comparison",
+    "type": "evidence",
+    "to": "source:lph-design",
+    "stance": "supports",
+    "locator": "§1.4, opening example and paragraph defining lurking variables",
+    "why": {
+      "en": "Other factors could help explain a difference even when the proposed explanation is plausible.",
+      "pt-BR": "Outros fatores podem ajudar a explicar uma diferença mesmo quando a explicação proposta é plausível."
+    }
+  },
+  {
+    "from": "claim:lph-denominator",
+    "type": "evidence",
+    "to": "source:lph-numbers",
+    "stance": "supports",
+    "locator": "NG197, page 15, recommendations 1.4.7 to 1.4.10",
+    "why": {
+      "en": "This guideline recommends clear counts, a common denominator and a time period for risk. The survey borrows just the communication principle.",
+      "pt-BR": "A diretriz recomenda apresentar contagens claras, denominador comum e período ao comunicar riscos. Na pesquisa, usamos apenas esse princípio de comunicação."
+    }
+  },
+  {
+    "from": "claim:lph-denominator",
+    "type": "evidence",
+    "to": "source:lph-points",
+    "stance": "supports",
+    "locator": "3 Percentage points, opening example",
+    "why": {
+      "en": "The example expresses a share of a group as a percentage.",
+      "pt-BR": "O exemplo expressa uma parcela do grupo como porcentagem."
+    }
+  },
+  {
+    "from": "claim:lph-points",
+    "type": "evidence",
+    "to": "source:lph-points",
+    "stance": "supports",
+    "locator": "3 Percentage points, opening definition and headline example",
+    "why": {
+      "en": "The distinction is between a difference in points and change measured against a starting value.",
+      "pt-BR": "A seção distingue a diferença em pontos da mudança medida em relação ao valor inicial."
+    }
+  },
+  {
+    "from": "claim:lph-points",
+    "type": "evidence",
+    "to": "source:lph-numbers",
+    "stance": "supports",
+    "locator": "NG197, p. 15, recommendation 1.4.7",
+    "why": {
+      "en": "The example contrasts relative wording with the underlying values.",
+      "pt-BR": "O exemplo compara uma expressão relativa com os valores que lhe dão origem."
+    }
+  },
+  {
+    "from": "claim:lph-source-check",
+    "type": "evidence",
+    "to": "source:lph-read-news",
+    "stance": "supports",
+    "locator": "Sobre as contas ou perfis e Sobre os conteúdos ou mensagens",
+    "why": {
+      "en": "The guidance covers authorship, date, context and comparison with other sources.",
+      "pt-BR": "As orientações tratam de autoria, data, contexto e comparação com outras fontes."
+    }
+  },
+  {
+    "from": "claim:lph-sun-privet",
+    "type": "evidence",
+    "to": "source:lph-uncertainty",
+    "locator": "§9.4, Decision and Conclusion, final bullet on not rejecting the null hypothesis",
+    "stance": "qualifies",
+    "why": {
+      "en": "A test that fails to reject equality does not establish exact equality.",
+      "pt-BR": "Quando um teste não rejeita a hipótese de igualdade, isso não comprova uma igualdade exata."
+    }
+  },
+  {
+    "from": "claim:lph-habitat",
+    "type": "evidence",
+    "to": "source:lph-habitat",
+    "stance": "supports",
+    "locator": "Article 2, entries for Habitat and Ecosystem",
+    "why": {
+      "en": "These definitions distinguish the place a population occupies from the interactions in a system.",
+      "pt-BR": "As duas definições distinguem o lugar em que vive uma população das interações em um sistema."
+    }
+  },
+  {
+    "from": "claim:lph-habitat",
+    "type": "evidence",
+    "to": "source:lph-ecosystems",
+    "stance": "supports",
+    "locator": "§46.1, introduction to ecosystem ecology",
+    "why": {
+      "en": "Living organisms interact with each other and with physical factors.",
+      "pt-BR": "Os seres vivos interagem entre si e com fatores físicos do ambiente."
+    }
+  },
+  {
+    "from": "pathway:lph-living",
+    "type": "association",
+    "to": "question:lph-look-alikes",
+    "why": {
+      "en": "Begin with what a drawing can reveal about inheritance.",
+      "pt-BR": "Comece pelo que um desenho pode revelar sobre a herança."
+    }
+  },
+  {
+    "from": "pathway:lph-garden",
+    "type": "association",
+    "to": "question:lph-garden",
+    "why": {
+      "en": "Compare the times of day with the feeding links in a bed.",
+      "pt-BR": "Compare os horários com as relações de alimentação de um canteiro."
+    }
+  },
+  {
+    "from": "pathway:lph-exchange",
+    "type": "association",
+    "to": "question:lph-breathe",
+    "why": {
+      "en": "Choose one gas and trace its route through either surface.",
+      "pt-BR": "Escolha um gás e acompanhe o trajeto por uma das superfícies."
+    }
+  },
+  {
+    "from": "pathway:lph-news",
+    "type": "association",
+    "to": "question:lph-twice",
+    "why": {
+      "en": "Test a claim about a health article against the poll question.",
+      "pt-BR": "Compare a afirmação sobre a notícia de saúde com a pergunta da enquete."
+    }
+  },
+  {
+    "from": "question:lph-look-alikes",
+    "type": "association",
+    "to": "question:lph-sun",
+    "why": {
+      "en": "Compare a rule invented for stripes with observations of traits in real leaves.",
+      "pt-BR": "Compare a regra inventada para listras com observações de características de folhas reais."
+    }
+  },
+  {
+    "from": "question:lph-garden",
+    "type": "association",
+    "to": "question:lph-sun",
+    "why": {
+      "en": "A map of shade suggests a question about leaves in different places.",
+      "pt-BR": "Um mapa de sombra sugere uma pergunta sobre folhas em lugares diferentes."
+    }
+  },
+  {
+    "from": "question:lph-garden",
+    "type": "association",
+    "to": "project:lph-shade",
+    "why": {
+      "en": "Imagine a different time of day and describe what the map can still tell you.",
+      "pt-BR": "Imagine outro horário e descreva o que o mapa ainda permite afirmar."
+    }
+  },
+  {
+    "from": "question:lph-twice",
+    "type": "association",
+    "to": "project:lph-headline",
+    "why": {
+      "en": "Give two accurate accounts of the same invented poll.",
+      "pt-BR": "Conte de duas formas precisas o que a mesma enquete fictícia mostrou."
+    }
+  },
+  {
+    "from": "question:lph-sun",
+    "type": "association",
+    "to": "question:lph-twice",
+    "why": {
+      "en": "Both comparisons leave other explanations open. Check the groups before naming a cause.",
+      "pt-BR": "As duas comparações admitem outras explicações. Confira os grupos antes de apontar uma causa."
+    }
+  },
+  {
+    "from": "question:lph-look-alikes",
+    "type": "association",
+    "to": "skill:lph-decode",
+    "why": {
+      "en": "Look for a second pairing that explains the same stripes.",
+      "pt-BR": "Procure outro par que explique as mesmas listras."
+    }
+  },
+  {
+    "from": "question:lph-sun",
+    "type": "association",
+    "to": "skill:lph-compare",
+    "why": {
+      "en": "The size of a patch affects how to read its count.",
+      "pt-BR": "O tamanho da área influencia a interpretação da contagem."
+    }
+  },
+  {
+    "from": "question:lph-twice",
+    "type": "association",
+    "to": "skill:lph-check",
+    "why": {
+      "en": "Ask whether the verb in a headline matches the original question.",
+      "pt-BR": "Verifique se o verbo da manchete corresponde à pergunta original."
+    }
+  },
+  {
+    "from": "question:lph-breathe",
+    "type": "association",
+    "to": "concept:lph-gill",
+    "why": {
+      "en": "Compare air in a sac with water beside a filament.",
+      "pt-BR": "Compare o ar dentro de uma bolsa com a água junto a um filamento."
+    }
+  },
+  {
+    "from": "question:lph-breathe",
+    "type": "association",
+    "to": "concept:lph-alveolus",
+    "why": {
+      "en": "Draw a separate path for each gas at the lung surface.",
+      "pt-BR": "Na superfície pulmonar, trace um caminho para cada gás."
+    }
+  },
+  {
+    "from": "concept:lph-alveolus",
+    "type": "association",
+    "to": "concept:lph-capillary",
+    "why": {
+      "en": "The air space and blood vessel sit on opposite sides of the exchange barrier.",
+      "pt-BR": "O espaço com ar e o vaso sanguíneo ficam em lados opostos da barreira de troca."
+    }
+  },
+  {
+    "from": "concept:lph-alveolus",
+    "type": "association",
+    "to": "concept:lph-gill",
+    "why": {
+      "en": "These structures meet different surroundings and both enable gas exchange.",
+      "pt-BR": "Essas estruturas fazem trocas gasosas em meios diferentes."
+    }
+  },
+  {
+    "from": "concept:lph-diffusion",
+    "type": "association",
+    "to": "concept:lph-membrane",
+    "why": {
+      "en": "A barrier can let some particles through and slow others.",
+      "pt-BR": "Uma barreira pode dar passagem a certas partículas e dificultar a passagem de outras."
+    }
+  },
+  {
+    "from": "concept:lph-cell",
+    "type": "association",
+    "to": "concept:lph-membrane",
+    "why": {
+      "en": "Trace one boundary shared by plant and animal cells.",
+      "pt-BR": "Siga o contorno de uma estrutura comum a células vegetais e animais."
+    }
+  },
+  {
+    "from": "concept:lph-cell",
+    "type": "association",
+    "to": "concept:lph-chloroplast",
+    "why": {
+      "en": "Change scale from a green cell to one structure inside it.",
+      "pt-BR": "Mude a escala para passar da célula verde a uma estrutura dentro dela."
+    }
+  },
+  {
+    "from": "concept:lph-dna",
+    "type": "association",
+    "to": "concept:lph-chloroplast",
+    "why": {
+      "en": "A leaf cell can have DNA in more than one place.",
+      "pt-BR": "Pode haver DNA em mais de um lugar na célula de uma folha."
+    }
+  },
+  {
+    "from": "concept:lph-dna",
+    "type": "association",
+    "to": "concept:lph-gene",
+    "why": {
+      "en": "Mark a stretch of a longer molecule to picture one gene.",
+      "pt-BR": "Marque um trecho de uma molécula mais longa para representar um gene."
+    }
+  },
+  {
+    "from": "concept:lph-gene",
+    "type": "association",
+    "to": "concept:lph-allele",
+    "why": {
+      "en": "Use a pair of copies to ask how many versions occur.",
+      "pt-BR": "Compare duas cópias para saber quantas versões aparecem."
+    }
+  },
+  {
+    "from": "concept:lph-allele",
+    "type": "association",
+    "to": "concept:lph-phenotype",
+    "why": {
+      "en": "The same visible pattern can fit different pairs in the model.",
+      "pt-BR": "No modelo, pares diferentes podem produzir o mesmo padrão visível."
+    }
+  },
+  {
+    "from": "concept:lph-phenotype",
+    "type": "association",
+    "to": "concept:lph-density",
+    "why": {
+      "en": "A measurable trait can require a count and a unit of area.",
+      "pt-BR": "Uma característica mensurável pode exigir uma contagem e uma unidade de área."
+    }
+  },
+  {
+    "from": "concept:lph-density",
+    "type": "association",
+    "to": "concept:lph-stoma",
+    "why": {
+      "en": "Compare how many pores occur with how far each opens.",
+      "pt-BR": "Compare a quantidade de poros com a largura da abertura de cada um."
+    }
+  },
+  {
+    "from": "concept:lph-stoma",
+    "type": "association",
+    "to": "concept:lph-photosynthesis",
+    "why": {
+      "en": "Trace carbon dioxide from a pore to a cell using light.",
+      "pt-BR": "Acompanhe o gás carbônico desde o poro até uma célula que usa luz."
+    }
+  },
+  {
+    "from": "concept:lph-photosynthesis",
+    "type": "association",
+    "to": "concept:lph-chloroplast",
+    "why": {
+      "en": "Locate the structure that captures light energy in a leaf cell.",
+      "pt-BR": "Localize a estrutura que capta energia luminosa numa célula da folha."
+    }
+  },
+  {
+    "from": "concept:lph-photosynthesis",
+    "type": "association",
+    "to": "concept:lph-web",
+    "why": {
+      "en": "Follow a possible route for carbon from a leaf to an insect.",
+      "pt-BR": "Siga um caminho possível para o carbono da folha até um inseto."
+    }
+  },
+  {
+    "from": "concept:lph-web",
+    "type": "association",
+    "to": "concept:lph-habitat",
+    "why": {
+      "en": "A place has physical features as well as feeding relationships.",
+      "pt-BR": "Um lugar reúne condições físicas e relações de alimentação."
+    }
+  },
+  {
+    "from": "concept:lph-denominator",
+    "type": "association",
+    "to": "concept:lph-points",
+    "why": {
+      "en": "Identify each base before you subtract percentages.",
+      "pt-BR": "Identifique a base de cada porcentagem antes de fazer a subtração."
+    }
+  },
+  {
+    "from": "learning-object:lph-stripe-cards",
+    "type": "association",
+    "to": "learning-object:lph-stripe-table",
+    "why": {
+      "en": "Read the same three pairs as sentences or rows.",
+      "pt-BR": "Leia os três pares em frases ou linhas de uma tabela."
+    }
+  },
+  {
+    "from": "learning-object:lph-patch-cards",
+    "type": "association",
+    "to": "learning-object:lph-patch-table",
+    "why": {
+      "en": "Use the same two areas in a description or a table.",
+      "pt-BR": "Compare as mesmas duas áreas por descrição ou tabela."
+    }
+  },
+  {
+    "from": "learning-object:lph-poll-cards",
+    "type": "association",
+    "to": "learning-object:lph-poll-table",
+    "why": {
+      "en": "Check the same poll in sentences or rows.",
+      "pt-BR": "Confira a mesma enquete em frases ou linhas de uma tabela."
+    }
+  },
+  {
+    "from": "project:lph-shade",
+    "type": "association",
+    "to": "learning-object:lph-patch-cards",
+    "why": {
+      "en": "The fictional counts omit the bed locations. Decide where to note that gap.",
+      "pt-BR": "As contagens fictícias não indicam os canteiros. Decida onde registrar essa lacuna."
+    }
+  },
+  {
+    "from": "project:lph-headline",
+    "type": "association",
+    "to": "learning-object:lph-poll-table",
+    "why": {
+      "en": "Check both headlines against the row totals.",
+      "pt-BR": "Confira as duas manchetes pelos totais das linhas."
+    }
+  },
+  {
+    "from": "concept:lph-density",
+    "type": "association",
+    "to": "concept:lph-denominator",
+    "why": {
+      "en": "Both examples ask what a count is compared with. Leaf area and the number of respondents have different units.",
+      "pt-BR": "Nos dois exemplos, pergunte com que se compara uma contagem. A área da folha e o número de participantes têm unidades diferentes."
+    }
+  },
+  {
+    "from": "concept:lph-allele",
+    "type": "application",
+    "to": "skill:lph-decode",
+    "why": {
+      "en": "Match a pair of versions to a leaf pattern.",
+      "pt-BR": "Associe um par de versões a um padrão da folha."
+    }
+  },
+  {
+    "from": "concept:lph-density",
+    "type": "application",
+    "to": "skill:lph-compare",
+    "why": {
+      "en": "Make the units of area agree before comparing patches.",
+      "pt-BR": "Use a mesma unidade de área antes de comparar trechos."
+    }
+  },
+  {
+    "from": "concept:lph-denominator",
+    "type": "application",
+    "to": "skill:lph-check",
+    "why": {
+      "en": "Rebuild the fractions behind a headline.",
+      "pt-BR": "Reconstrua as frações por trás da manchete."
+    }
+  },
+  {
+    "from": "concept:lph-points",
+    "type": "application",
+    "to": "project:lph-headline",
+    "why": {
+      "en": "Report a gap with its unit in a caption.",
+      "pt-BR": "Use a unidade da diferença na legenda."
+    }
+  },
+  {
+    "from": "concept:lph-habitat",
+    "type": "application",
+    "to": "project:lph-shade",
+    "why": {
+      "en": "Map a physical feature for each patch and time.",
+      "pt-BR": "Registre uma condição física para cada trecho e horário."
+    }
+  },
+  {
+    "from": "skill:lph-decode",
+    "type": "application",
+    "to": "learning-object:lph-stripe-cards",
+    "why": {
+      "en": "Try a spoken solution by comparing pairs.",
+      "pt-BR": "Experimente resolver a comparação de pares em voz alta."
+    }
+  },
+  {
+    "from": "skill:lph-decode",
+    "type": "application",
+    "to": "learning-object:lph-stripe-table",
+    "why": {
+      "en": "Check all the possible pairs row by row.",
+      "pt-BR": "Confira todos os pares possíveis linha por linha."
+    }
+  },
+  {
+    "from": "skill:lph-compare",
+    "type": "application",
+    "to": "learning-object:lph-patch-cards",
+    "why": {
+      "en": "Use descriptions to recover the area of each patch.",
+      "pt-BR": "Use as descrições para descobrir a área de cada trecho."
+    }
+  },
+  {
+    "from": "skill:lph-compare",
+    "type": "application",
+    "to": "learning-object:lph-patch-table",
+    "why": {
+      "en": "Check which patch has the larger count per square millimetre.",
+      "pt-BR": "Confira qual trecho tem a maior contagem por milímetro quadrado."
+    }
+  },
+  {
+    "from": "skill:lph-check",
+    "type": "application",
+    "to": "learning-object:lph-poll-cards",
+    "why": {
+      "en": "Try the check with a poll told in words.",
+      "pt-BR": "Faça a verificação com uma enquete descrita em palavras."
+    }
+  },
+  {
+    "from": "skill:lph-check",
+    "type": "application",
+    "to": "learning-object:lph-poll-table",
+    "why": {
+      "en": "Use both rows to check which share doubled.",
+      "pt-BR": "Use as duas linhas para conferir qual proporção corresponde ao dobro da outra."
+    }
+  },
+  {
+    "from": "skill:lph-compare",
+    "type": "application",
+    "to": "project:lph-shade",
+    "why": {
+      "en": "Explain which details an area measurement leaves out.",
+      "pt-BR": "Explique o que a medida de uma área deixa de fora."
+    }
+  },
+  {
+    "from": "skill:lph-check",
+    "type": "application",
+    "to": "project:lph-headline",
+    "why": {
+      "en": "Choose words that describe the measured outcome.",
+      "pt-BR": "Escolha palavras que descrevam o resultado medido."
+    }
+  },
+  {
+    "from": "question:lph-breathe",
+    "type": "soft-foundation",
+    "to": "concept:lph-diffusion",
+    "why": {
+      "en": "If the arrows seem puzzling, try counting the crossings of dots.",
+      "pt-BR": "Se as setas causarem dúvida, experimente contar as passagens dos pontos."
+    },
+    "advisory": true
+  },
+  {
+    "from": "question:lph-look-alikes",
+    "type": "soft-foundation",
+    "to": "concept:lph-gene",
+    "why": {
+      "en": "A marked stretch of DNA offers one way to picture a gene.",
+      "pt-BR": "Um trecho de DNA demarcado ajuda a imaginar um gene."
+    },
+    "advisory": true
+  },
+  {
+    "from": "question:lph-sun",
+    "type": "soft-foundation",
+    "to": "concept:lph-density",
+    "why": {
+      "en": "A pair of adjacent squares can help explain the unit.",
+      "pt-BR": "Dois quadrados vizinhos ajudam a entender a unidade."
+    },
+    "advisory": true
+  },
+  {
+    "from": "question:lph-twice",
+    "type": "soft-foundation",
+    "to": "concept:lph-points",
+    "why": {
+      "en": "For a second example, try comparing two percentages when one is zero.",
+      "pt-BR": "Para ver outro exemplo, compare duas porcentagens quando uma delas é zero."
+    },
+    "advisory": true
+  },
+  {
+    "from": "question:lph-garden",
+    "type": "soft-foundation",
+    "to": "concept:lph-web",
+    "why": {
+      "en": "A second insect adds another way for food to reach the bird.",
+      "pt-BR": "Um segundo inseto cria outro caminho para o alimento chegar ao pássaro."
+    },
+    "advisory": true
+  }
+]

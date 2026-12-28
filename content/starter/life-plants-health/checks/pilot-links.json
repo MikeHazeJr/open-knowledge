@@ -1,0 +1,83 @@
+[
+  {
+    "from": "question:lph-sun",
+    "type": "association",
+    "to": "learning-object:stage-data",
+    "why": {
+      "en": "Try another fictional comparison. Assume reliable checks at the same hour from the same angle and a first true leaf that stays visible. On plant 102 the leaf appeared after the day 3 check and by the day 4 check, in (3, 4]. That was earlier than on plant 101, in (5, 6]. Yet on day 9 the whole seedlings had dry masses of 36 mg and 48 mg respectively. The checks bound the timing. The masses measure a different outcome. Neither explains the cause.",
+      "pt-BR": "Experimente outra comparação fictícia. Suponha observações confiáveis, no mesmo horário e do mesmo ângulo, e que a primeira folha verdadeira continue visível. Na planta 102, a folha apareceu depois da observação do dia 3 e até a do dia 4, no intervalo (3, 4], antes da folha da planta 101, em (5, 6]. No dia 9, porém, a massa seca da plântula inteira era de 36 mg na 102 e 48 mg na 101. As observações delimitam o momento em que a folha apareceu. A massa mede outra coisa. Os dados não explicam a causa."
+    }
+  },
+  {
+    "from": "concept:lph-phenotype",
+    "type": "association",
+    "to": "concept:observation-window",
+    "why": {
+      "en": "A visible change can be a trait of interest. Which times are possible between two checks?",
+      "pt-BR": "Uma mudança visível pode ser uma característica de interesse. Em que momentos ela pode ter ocorrido entre duas observações?"
+    }
+  },
+  {
+    "from": "concept:lph-allele",
+    "type": "association",
+    "to": "concept:genetic-variation",
+    "why": {
+      "en": "Follow a fictional example of two versions to a question about variation in seed dormancy. The stripe rule stays with the example.",
+      "pt-BR": "Passe do exemplo fictício de duas versões à variação na dormência de sementes. A regra das listras só vale para o exemplo."
+    }
+  },
+  {
+    "from": "concept:lph-photosynthesis",
+    "type": "association",
+    "to": "concept:respiration",
+    "why": {
+      "en": "Compare where a plant stores chemical energy with how cells use stored compounds.",
+      "pt-BR": "Compare onde a planta armazena energia química com a forma como as células usam substâncias armazenadas."
+    }
+  },
+  {
+    "from": "concept:lph-photosynthesis",
+    "type": "association",
+    "to": "concept:biomass",
+    "why": {
+      "en": "Carbon can enter a leaf as carbon dioxide. What does a dry mass reading at one time actually tell you?",
+      "pt-BR": "O carbono pode entrar na folha como gás carbônico. O que uma medida de massa seca em um único momento permite saber?"
+    }
+  },
+  {
+    "from": "project:lph-shade",
+    "type": "association",
+    "to": "concept:light-signal",
+    "why": {
+      "en": "Compare the timing of a shadow in the garden with a light cue for development. A shade map alone cannot demonstrate a response.",
+      "pt-BR": "Compare o horário de uma sombra na horta com um sinal luminoso para o desenvolvimento. O mapa de sombra sozinho não demonstra uma resposta."
+    }
+  },
+  {
+    "from": "project:lph-shade",
+    "type": "association",
+    "to": "concept:sampling-interval",
+    "why": {
+      "en": "Try changing the spacing between observations. Which movements of a shadow could the map miss?",
+      "pt-BR": "Experimente variar o intervalo entre observações. Que movimentos da sombra poderiam ficar de fora do mapa?"
+    }
+  },
+  {
+    "from": "question:lph-twice",
+    "type": "association",
+    "to": "concept:confounding",
+    "why": {
+      "en": "Compare two groups that chose their reading format with two plants growing in different locations. What else might differ between groups?",
+      "pt-BR": "Compare dois grupos que escolheram o formato de leitura com duas plantas em locais diferentes. Que outros fatores poderiam variar entre os grupos?"
+    }
+  },
+  {
+    "from": "concept:lph-habitat",
+    "type": "association",
+    "to": "concept:plant-root",
+    "why": {
+      "en": "Add a feature below ground. Where could water reach a plant in this habitat?",
+      "pt-BR": "Acrescente um elemento abaixo do solo. Por onde a planta poderia receber água nesse hábitat?"
+    }
+  }
+]
