@@ -425,8 +425,8 @@
       "pt-BR": "Cinco acertos em oito jogadas. E na próxima?"
     },
     "summary": {
-      "en": "Five eighths describes the eight recorded slides. It is also the chance of drawing a hit if each record is equally likely. A new slide could come from different conditions.",
-      "pt-BR": "Cinco oitavos descreve as oito jogadas registradas. Também é a chance de sortear um acerto se cada registro tiver a mesma chance de sair. Uma nova jogada pode ocorrer em outras condições."
+      "en": "Five of the eight recorded slides were hits. If each record has the same chance of being drawn, the probability of drawing a hit is five eighths. Conditions can change before the next slide.",
+      "pt-BR": "Das oito jogadas registradas, cinco foram acertos. Se cada registro tem a mesma chance de sair, a probabilidade de sortear um acerto é de cinco oitavos. As condições da próxima jogada podem mudar."
     },
     "domains": [
       "math-reasoning",
@@ -541,7 +541,7 @@
       }
     ],
     "editorial": {
-      "revision": 1,
+      "revision": 2,
       "author": "Open Knowledge machine-authored starter draft",
       "rights": "mpt-original",
       "risk": "standard",
@@ -3510,8 +3510,8 @@
       "pt-BR": "Aceleração em linha reta"
     },
     "summary": {
-      "en": "Acceleration describes how velocity changes with time. A change of 1 meter per second in each second has magnitude 1 m/s², read as one meter per second squared.",
-      "pt-BR": "A aceleração descreve como a velocidade varia com o tempo. Uma variação de 1 metro por segundo a cada segundo tem módulo de 1 m/s², que se lê um metro por segundo ao quadrado."
+      "en": "Acceleration describes how velocity changes with time. If the velocity along a line increases steadily by 1 meter per second each second, the acceleration is 1 m/s². Read this as one meter per second squared.",
+      "pt-BR": "A aceleração descreve como a velocidade varia com o tempo. Se a velocidade ao longo de uma reta aumenta de modo uniforme em 1 metro por segundo a cada segundo, a aceleração é de 1 m/s². Lê-se um metro por segundo ao quadrado."
     },
     "domains": [
       "physical-science",
@@ -3615,7 +3615,7 @@
       }
     ],
     "editorial": {
-      "revision": 1,
+      "revision": 2,
       "author": "Open Knowledge machine-authored starter draft",
       "rights": "mpt-original",
       "risk": "standard",
@@ -4894,8 +4894,8 @@
       "pt-BR": "Dois sorteios dependem de uma regra"
     },
     "summary": {
-      "en": "For two uniform draws from eight distinct cards with five hits, both are hits in 25 of 64 ordered pairs if the first card goes back and the deck is mixed independently. Without replacement, 20 of 56 pairs are hits twice.",
-      "pt-BR": "Em oito cartões diferentes, cinco indicam acerto. Se o primeiro cartão voltar ao conjunto e o segundo sorteio for independente, há dois acertos em 25 dos 64 pares ordenados possíveis. Sem reposição, são 20 dos 56 pares."
+      "en": "Five of eight distinct cards show a hit. Give each available card the same chance at each draw. With replacement and an independent second draw, both cards show hits in 25 of 64 possible ordered pairs. Without replacement, both show hits in 20 of 56 pairs.",
+      "pt-BR": "Cinco de oito cartões distintos indicam acerto. Dê a cada cartão disponível a mesma chance de sair. Com reposição e um segundo sorteio independente, há dois acertos em 25 dos 64 pares ordenados possíveis. Sem reposição, há dois acertos em 20 dos 56 pares."
     },
     "kind": "inference",
     "scope": {
@@ -4903,7 +4903,7 @@
       "pt-BR": "Em cada sorteio, todos os cartões disponíveis precisam ter a mesma chance. Os números descrevem um conjunto fictício. Para prever outra jogada com o disco, é preciso um modelo para os lançamentos."
     },
     "editorial": {
-      "revision": 1,
+      "revision": 2,
       "author": "Open Knowledge machine-authored starter draft",
       "rights": "mpt-original",
       "risk": "standard",

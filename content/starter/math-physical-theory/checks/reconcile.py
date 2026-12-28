@@ -14,7 +14,7 @@ HERE = Path(__file__).resolve().parent
 STARTER = HERE.parent
 PILOT = ROOT / "content/pilot"
 PILOT_DIGEST = "b1f2351a2be0e8ad55236528f392180aea099648291967dde10f7d40855aa7b0"
-STARTER_DIGEST = "c73a22bfdc64cf3bd856e817e62abe6120f888a8d5ac72c6c742ed6fc39fce45"
+STARTER_DIGEST = "56caf1f72df6ebc1c2a5eac2228ebbbbe0288ec4954fefe1631f3f8105db7a88"
 
 # Select a few representative cells. Preserve M3's choices, including motion.
 # The plan has no table slots for models or chance. Count only actual formats.
