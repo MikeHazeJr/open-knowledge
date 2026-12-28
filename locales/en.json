@@ -1,4 +1,14 @@
 {
+  "offline.requiresConnection": "Connection required",
+  "offline.glossary": "Terms in this edition",
+  "offline.inspect": "Before you save",
+  "offline.compressed": "Download size in bytes",
+  "offline.expanded": "Space after extraction in bytes",
+  "offline.passage": "Passage",
+  "offline.field": "Field",
+  "offline.shown": "Language shown",
+  "offline.complete": "All required fields are available in this language.",
+  "offline.hold": "For local inspection only. Distribution has not been cleared.",
   "reader.skip": "Skip to content",
   "reader.search": "Search",
   "reader.language": "Language",
@@ -42,7 +52,7 @@
   "offline.symmetric": "Related",
   "offline.noLinks": "No connections in this edition.",
   "offline.credits": "Credits and rights",
-  "offline.catalog": "Catalog with sources, rights and review history (JSON)",
+  "offline.catalog": "Catalog with sources, rights and review records (JSON)",
   "offline.citations": "External sources require a connection. This copy includes citations only.",
   "offline.revision": "Catalog revision",
   "offline.top": "Back to guide"

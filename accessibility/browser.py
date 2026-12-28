@@ -1,0 +1,121 @@
+"""Reusable Playwright checks. No site, history, permission grants or outside requests."""
+
+import os
+from pathlib import Path
+import re
+import shutil
+import time
+from urllib.parse import urlsplit
+
+SURFACE = Path(__file__).with_name("surface.js").read_text(encoding="utf-8")
+ORIGIN = "https://offline.test"
+PREFIX = "/local/edition/moved/"
+MIME = {"html": "text/html", "css": "text/css", "mjs": "text/javascript",
+        "js": "text/javascript", "json": "application/json", "svg": "image/svg+xml"}
+
+
+def launch(playwright):
+    executable = os.environ.get("CHROMIUM_PATH", shutil.which("chromium")) or None
+    return playwright.chromium.launch(executable_path=executable, headless=True, timeout=120000)
+
+
+class LocalFiles:
+    """Serve only exact in-memory assets below a nested path with the network disabled."""
+
+    def __init__(self, browser, files, *, width=320, scripts=False, touch=False, state=None, delay_ms=0):
+        self.context = browser.new_context(
+            offline=True, java_script_enabled=scripts, service_workers="block",
+            storage_state=state, reduced_motion="reduce", has_touch=touch,
+            viewport={"width": width, "height": 760},
+        )
+        self.files = files
+        self.delay_ms = delay_ms
+        self.requests, self.errors = [], []
+        self.page = self.context.new_page()
+        self.page.set_default_timeout(15000)
+        self.context.route("**/*", self._respond)
+        self.page.on("pageerror", lambda error: self.errors.append(str(error)))
+
+    def _respond(self, route):
+        url = urlsplit(route.request.url)
+        key = url.path.removeprefix(PREFIX)
+        if (route.request.method != "GET" or f"{url.scheme}://{url.netloc}" != ORIGIN
+                or not url.path.startswith(PREFIX) or key not in self.files
+                or url.query and not re.fullmatch(r"view=[1-9][0-9]*", url.query)):
+            self.errors.append(f"unexpected {route.request.resource_type} request")
+            route.abort()
+            return
+        data = self.files[key]
+        if self.delay_ms:
+            # Controlled, serialized fixture delay. Never contact an actual slow service.
+            time.sleep(self.delay_ms / 1000)
+        self.requests.append((key, len(data)))
+        content_type = MIME[key.rsplit(".", 1)[-1]] + "; charset=utf-8"
+        route.fulfill(body=data, content_type=content_type)
+
+    def open(self, name, fragment=""):
+        self.page.goto(ORIGIN + PREFIX + name + ("#" + fragment if fragment else ""))
+        return self.page
+
+    def close(self):
+        self.context.close()
+        if self.errors:
+            raise AssertionError(self.errors[:5])
+
+
+def surface(page, *, targets="button, summary", graphics=None, focus=False, reduced=True, root="body", inline=None):
+    """Check an opaque, light-background fixture. Return measurements or explicit issues."""
+    scope = page.locator(root)
+    result = scope.evaluate(SURFACE, dict(targets=targets, graphics=graphics, focus=focus,
+                                          reduced=reduced, inline=inline))
+    for role in ("link", "button", "textbox", "searchbox", "combobox", "slider", "checkbox", "radio"):
+        count = scope.get_by_role(role, name="", exact=True).count()
+        if count:
+            result["issues"].append(f"{count} unnamed {role} controls")
+    if result["issues"]:
+        raise AssertionError(result["issues"][:10])
+    return result
+
+
+def enlarge(page):
+    """Exercise twice the root type size plus the four WCAG text-spacing overrides."""
+    page.evaluate("""css => {
+        const style = document.createElement('style');
+        style.textContent = css;
+        document.head.append(style);
+    }""", """
+        html { font-size: 200% !important }
+        * { line-height: 1.5 !important; letter-spacing: .12em !important;
+            word-spacing: .16em !important }
+        p { margin-block-end: 2em !important }
+    """)
+
+
+def guide_connections(page):
+    """Read actual visible link text, nearby domain, evidence and reasons from the guide."""
+    return page.locator("article[id]").evaluate_all("""
+    articles => {
+      const visible = el => el && !el.closest('[aria-hidden="true"]') &&
+        el.checkVisibility({visibilityProperty: true, opacityProperty: true});
+      return Object.fromEntries(articles.filter(visible).map(article => [
+        article.id, [...article.querySelectorAll('li[data-direction]')].filter(visible).map(li => {
+          const first = selector => {
+            const el = li.querySelector(selector);
+            return visible(el) ? el : null;
+          };
+          const text = selector => first(selector)?.textContent ?? null;
+          const target = selector => first(selector)?.hash.slice(1) ?? null;
+          return {
+            from: li.dataset.from, to: li.dataset.to, type: li.dataset.type,
+            direction: li.dataset.direction, target: target('.neighbor'),
+            name: text('.neighbor > bdi'), lang: first('.neighbor > bdi')?.lang,
+            domains: [...li.querySelectorAll('.domains > bdi')].filter(visible).map(n => n.textContent),
+            label: text('.kind > bdi'), why: text('.why > bdi'),
+            whyLang: first('.why > bdi')?.lang, advisory: Boolean(first('.advice')),
+            claim: target('.claim'), stance: first('[data-stance]')?.dataset.stance ?? null,
+            locator: text('.locator')
+          };
+        })
+      ]));
+    }
+    """)

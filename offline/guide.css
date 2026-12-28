@@ -1,0 +1,124 @@
+/* System fonts and local CSS only. Data and headings also work without this file. */
+:root {
+  --ink: #152f31;
+  --muted: #375657;
+  --pine: #00534e;
+  --line: #a4bdb6;
+  --paper: #faf9f3;
+  --soft: #e7f1eb;
+  --focus: #9f3400;
+  color: var(--ink);
+  background: var(--paper);
+  font: 1.075rem/1.55 system-ui, sans-serif;
+  overflow-wrap: anywhere;
+}
+* { box-sizing: border-box }
+body { max-inline-size: 66rem; margin: auto; padding: 0 clamp(1rem,4vw,3rem) 4rem }
+header, .jump, .versions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .2rem 1.1rem;
+  align-items: center;
+}
+header, .jump {
+  padding-block: 1rem;
+  border-block-end: 1px solid var(--line);
+  justify-content: space-between;
+}
+header > bdi { font-weight: 750; letter-spacing: -.03em }
+a { color: var(--pine); text-underline-offset: .18em; text-decoration-thickness: .08em }
+a:hover { text-decoration-thickness: .14em }
+a:focus, :target { outline: 3px solid var(--focus); outline-offset: 3px }
+:target { scroll-margin-block-start: 1rem }
+:focus-within:not(:focus):target, body:focus-within :target:not(:focus) { outline: none }
+.skip { position: absolute; inset-inline-start: 1rem; top: -20rem }
+.skip:focus { top: .5rem; background: white; padding: .65rem; z-index: 2 }
+.versions > *, .jump a, footer a, article > a, .directory a, .neighbor, .claim, th a {
+  display: inline-block;
+  max-width: 100%;
+  min-block-size: 2.6rem;
+  padding-block: .5rem;
+}
+[aria-current] { font-weight: 750 }
+[aria-current]::before { content: ""; display: inline-block; background: var(--pine);
+  width: .55rem; height: .55rem; margin-inline-end: .5rem; border-radius: 50% }
+.lead { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr);
+  gap: clamp(1rem,4vw,4rem); align-items: center; padding-block: 2.3rem }
+h1, h2, h3, figcaption { line-height: 1.2; text-wrap: balance }
+h1, h2 { font-family: Georgia, serif; font-weight: 500; letter-spacing: -.03em }
+:lang(ar) { letter-spacing: normal }
+h1 { font-size: clamp(2.45rem,6vw,4.3rem); margin: 0 }
+h2 { font-size: clamp(2rem,4.5vw,3rem); margin-block: 2.4rem 1rem }
+h3, figcaption { margin: 0; font-weight: 700; font-size: 1.28rem }
+.action { display: inline-block; background-color: var(--pine); color: white; font-weight: 650;
+  padding: .78rem 1.1rem; border-radius: .33rem; text-decoration: none }
+.action:hover { text-decoration: underline }
+.notice, .domains, .scale, .coverage p, small { color: var(--muted); font-size: .92rem }
+.notice { border-inline-start: .23rem solid #a65018; padding-inline-start: .8rem; margin-block-end: 0 }
+.coverage, figure { background: var(--soft); border-radius: .65rem;
+  padding: clamp(.8rem,2.6vw,1.6rem); margin: 0 }
+.coverage p { margin-block-end: 0 }
+.jump { border-block: 1px solid var(--line); justify-content: start; padding: .38rem 0 }
+table { width: 100%; table-layout: fixed; border-collapse: collapse; font-variant-numeric: tabular-nums }
+caption { font-size: 1.05rem; font-weight: 700; text-align: start; margin-block-end: .6rem }
+th, td { text-align: start; padding: .4rem .25rem; border-block-end: 1px solid #748d85 }
+thead th { vertical-align: bottom; font-size: .9rem }
+.coverage td { text-align: center }
+.coverage thead th:not(:first-child) { text-align: center }
+.coverage th:first-child { width: 42% }
+.coverage tbody th { padding-block: 0 }
+figure + figure { margin-block-start: 1rem }
+.strips { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(16rem,100%),1fr));
+  gap: 1rem; margin-block: 1.3rem .65rem }
+.series { padding: 1rem; background: #fff; border-radius: .4rem }
+.observation { display: grid; grid-template-columns: minmax(0,32%) 1fr minmax(0,15%);
+  gap: .55rem; align-items: center; margin-block-start: .65rem; font-variant-numeric: tabular-nums }
+.observation > bdi { font-weight: 750; text-align: end }
+.track { background: #e5ebe8; border-inline-start: 1px solid var(--muted) }
+.bar { display: block; height: .8rem; background: var(--pine) }
+.series:nth-child(even) .bar { background: #963d17 }
+.scale { margin-block: 0 1.4rem }
+.directory { list-style: none; padding: 0; display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(min(19rem,100%),1fr)); gap: .25rem 1.5rem }
+.directory li { border-block-end: 1px solid var(--line); padding-block: .25rem }
+article { margin-block: 1rem; border-block-start: 2px solid var(--pine); padding: 1.15rem .1rem 0 }
+article ol { list-style: none; padding: 0 }
+article li { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,2.3fr);
+  padding: .8rem; background: var(--soft); margin-block: .6rem; gap: .4rem 1.25rem }
+.relation { color: var(--muted); margin-block: .5rem }
+.relation span:first-child { display: block }
+.kind, .neighbor { font-weight: 700 }
+.domains { margin-block: .4rem }
+.why { margin-block: .25rem }
+footer { border-block-start: 2px solid var(--pine); margin-block-start: 2rem }
+footer a { margin-inline-end: 1.25rem }
+@media (max-width: 50rem) {
+  .lead, article li { grid-template-columns: minmax(0,1fr) }
+  .lead { padding-block: 1.5rem }
+  .coverage { padding-inline: .5rem }
+  .relation { margin: 0 }
+}
+@media (prefers-reduced-motion: reduce) {
+  * { scroll-behavior: auto; animation: none; transition: none }
+}
+@media (forced-colors: active) {
+  a:focus, :target { outline-color: Highlight }
+  .bar { background: CanvasText; forced-color-adjust: none }
+  .action { border: 2px solid LinkText }
+}
+@media print {
+  :root { background: white; color: black; font-size: 10pt }
+  body { max-inline-size: none; padding: 0 }
+  .skip, .versions, .jump, .action, article > a, footer > a, .directory { display: none }
+  .lead, article li { display: block }
+  .lead { padding-block: 0 }
+  h1 { font-size: 24pt }
+  h2 { font-size: 18pt }
+  h2, h3, caption { break-after: avoid }
+  table, figure, article li { break-inside: avoid }
+  .bar { background: transparent; border-block-end: .4rem solid black }
+  a { color: black; text-decoration: none }
+  .coverage, figure, article li { padding: .25rem }
+  article .neighbor, th a { min-block-size: 0; padding: 0 }
+  :target { outline: 0 }
+}

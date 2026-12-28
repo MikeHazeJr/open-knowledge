@@ -1,4 +1,14 @@
 {
+  "offline.requiresConnection": "يتطلب اتصالًا بالإنترنت",
+  "offline.glossary": "مصطلحات هذه النسخة",
+  "offline.inspect": "قبل الحفظ",
+  "offline.compressed": "حجم التنزيل بالبايت",
+  "offline.expanded": "المساحة بعد فك الضغط بالبايت",
+  "offline.passage": "المقطع",
+  "offline.field": "الحقل",
+  "offline.shown": "لغة العرض",
+  "offline.complete": "تتوفر جميع الحقول المطلوبة بهذه اللغة.",
+  "offline.hold": "للمعاينة المحلية فقط. لم يُؤذن بالتوزيع.",
   "reader.skip": "انتقل إلى المحتوى",
   "reader.search": "بحث",
   "reader.language": "اللغة",
@@ -42,7 +52,7 @@
   "offline.symmetric": "صلة متبادلة",
   "offline.noLinks": "لا روابط في هذه النسخة.",
   "offline.credits": "نسب الأعمال والحقوق",
-  "offline.catalog": "الفهرس مع المصادر والحقوق وسجل المراجعات (JSON)",
+  "offline.catalog": "الفهرس مع المصادر والحقوق والمراجعات (JSON)",
   "offline.citations": "تحتاج المصادر الخارجية إلى اتصال بالإنترنت. تشمل هذه النسخة المراجع فقط.",
   "offline.revision": "مراجعة الفهرس",
   "offline.top": "العودة إلى الدليل"
