@@ -28,7 +28,7 @@ local checks, their limits and the remaining acceptance criteria.
 | [M3 Pilot](../../content/pilot/CORRECTIONS.md) | [e08344c](https://github.com/MikeHazeJr/open-knowledge/commit/e08344c9b4d15bd7c38486286914ac2126058b9a) | [e7b21ac](https://github.com/MikeHazeJr/open-knowledge/commit/e7b21ac5adec1538c974065f585e9b661c554bfa) · [CI](https://github.com/MikeHazeJr/open-knowledge/actions/runs/52299764389) | 23 pilot tests, 17 editorial checks and 11 model tests passed. Both editions kept all 620 addresses and 150 term returns. The ideal string example uses the workshop’s 0.25–1 m range. The 58 proposed inventory entries remain separate. Recheck the PubMed locator and item rights before release. |
 | [M4 Activities](../../activities/INTEGRATION.md) | [eada923](https://github.com/MikeHazeJr/open-knowledge/commit/eada923753db75a09d9b9ca841c25c7a1fd3f7b3) | [ffd5d01](https://github.com/MikeHazeJr/open-knowledge/commit/ffd5d01de11bc6599a79feebe54a228bd80b06c4) · [CI](https://github.com/MikeHazeJr/open-knowledge/actions/runs/52298419793) | 20 Node and 35 Python tests passed. Both languages matched 329 settings. Two trials survived 20 switches from each language with storage refused. Without gzip support the workshop warns before starting fresh. Firefox and the inclusion check needed longer waits. Narration, accessibility and independent reviews remain open. |
 | [M5 Studio](../../studio/GOALS.md) | [04b811a](https://github.com/MikeHazeJr/open-knowledge/commit/04b811af79d5120ba2ac5adb705b44ceaf76aaed) | [7ada028](https://github.com/MikeHazeJr/open-knowledge/commit/7ada0284f940e4f79d4e9891cff7a28ee1a25b63) · [CI](https://github.com/MikeHazeJr/open-knowledge/actions/runs/52288666507) | 42 Studio tests and seven offline checks passed. One of six guest tests needed a longer navigation wait for the 196 routes. The first visit and Resume reappear after clearing filtered history in both languages. A test host connects the reader, activities and offline edition. The shared interface and device review remain open. |
-| [M6 Access and offline use](../../accessibility/GOALS.md) | [c7dab0f](https://github.com/MikeHazeJr/open-knowledge/commit/c7dab0fdf16ff560b46f4c9fed45ab0faee4750e) | [60e2419](https://github.com/MikeHazeJr/open-knowledge/commit/60e2419a0fb56bdd96e19e7cbfbed55bc5923639) · [CI](https://github.com/MikeHazeJr/open-knowledge/actions/runs/52273744586) | 43 checks and three reader tests passed. The example archive reproduced exactly with 2,328 local links. Supply 13 missing English and 99 missing pt-BR fields. Keep the pilot and four-language example separate. |
+| [M6 Access and offline use](../../accessibility/GOALS.md) | [c7dab0f](https://github.com/MikeHazeJr/open-knowledge/commit/c7dab0fdf16ff560b46f4c9fed45ab0faee4750e) | [60e2419](https://github.com/MikeHazeJr/open-knowledge/commit/60e2419a0fb56bdd96e19e7cbfbed55bc5923639) · [CI](https://github.com/MikeHazeJr/open-knowledge/actions/runs/52273744586) | 43 checks and three reader tests passed. The example archive reproduced exactly with 2,328 local links. The [bilingual draft](#bilingual-seedling-draft) fills the gaps separately. The four-language example still exercises fallback. |
 | [M7 Authoring](../../authoring/GOALS.md) | [8bb7a23](https://github.com/MikeHazeJr/open-knowledge/commit/8bb7a231cbd589d624b6af42e22bab81c60aede3) | [c58525c](https://github.com/MikeHazeJr/open-knowledge/commit/c58525c69b7701362725eb3ad8d530b177973d76) · [CI](https://github.com/MikeHazeJr/open-knowledge/actions/runs/52274191152) | 61 tests and two atlas checks passed. The desk exported the draft unchanged. Only fictional approvals were exercised. Verify reviewer authority and rights for each source and original. |
 
 The pilot remains an inspection copy. Its 6,872 local links resolved.
@@ -75,6 +75,52 @@ the same term with JavaScript disabled. The workshop and pilot
 remain separate views. The workshop lacks a direct link to this passage.
 Text mode still shows the hidden diagram’s caption.
 These observations cover the interface and idealized calculation only.
+
+### Bilingual seedling draft
+
+The independent M6 and M7 checks approved [24bcb75](https://github.com/MikeHazeJr/open-knowledge/commit/24bcb75b2153f6d7a551259637e316580a3a70e1)
+against [9902766](https://github.com/MikeHazeJr/open-knowledge/commit/990276603e20ec48a8f094a953cd27319c1d0ab2)
+for **technical draft integration only**. [2e2d676](https://github.com/MikeHazeJr/open-knowledge/commit/2e2d67628caa95b4bbbcb62ac25283a8041b5fcd)
+adds the [inspection instructions, separate catalog and checks](../../content/example/README.md).
+The six original files remain unchanged so the default example still exercises
+fallback, Arabic and Spanish. The pilot and shared inventory are unchanged.
+
+- The draft fills 13 English and 99 Brazilian Portuguese fields. All 174 required
+  text maps and four vocabulary maps have both languages. Its 72 translations
+  are marked as machine drafts. The English seedling claim selects three
+  milestones from a four-stage account. The Portuguese swelling claim preserves
+  the original limits. Both translations are revision 2 against source revision 1.
+- The combined preview matched the earlier 93,675-byte offline ZIP byte for byte.
+  Packing, verifying and restoring it checked 12 files and 2,328 local links.
+  The earlier reading check on these same bytes opened 19 depths per
+  language and matched 158 source comparisons across the two editions.
+  The combined catalog had no missing, stale or fallback fields in either
+  launch language. These checks cover the offline reading pages only.
+- [Hosted verification](https://github.com/MikeHazeJr/open-knowledge/actions/runs/52329038620) passed all 83 shared tests.
+  Eight local example tests and 17 M6/M7 publication tests passed.
+  In Chromium 151 at 320 CSS pixels with scripts off, focus returned to
+  the same term in both languages, including after a language switch.
+  M7 reported two timeouts with system Chromium. The unchanged suite
+  passed with the CI browser and the keyboard case passed on retry.
+  The cause of those timeouts remains open.
+- Both strict publication commands refused the draft. Each language still
+  has 32 targets awaiting qualified review. The eight citation-only sources
+  need individual rights evidence, and permission to distribute the original
+  work is pending. The inventory stays at 15 draft entries and 765 planned,
+  with none reviewed or published. Earned WP remain 18 of 220.
+
+### Remaining integration checks
+
+- Connect the [optional Studio](../../studio/design.md) to
+  the reader outside its test host. Keep history off by default. Recheck cold
+  links, Resume, deletion and blocked storage in both languages.
+- Link the string workshop to its pilot passage and back, preserving the trial,
+  language and focus. In text mode, pair the explanation with its table
+  and remove the stray caption for the hidden diagram. Compare the offline
+  copy with the same lesson and media revisions.
+- Keep technical checks separate from qualified language, subject and safety
+  review, item permissions, real-device and assistive-technology checks and
+  a consented learner study. M8 drafts remain outside this integration.
 
 ## Open for the user
 
