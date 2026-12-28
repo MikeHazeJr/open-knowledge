@@ -1,0 +1,24 @@
+{
+  "format": "open-knowledge.catalog/1",
+  "mode": "draft",
+  "access": "free-unconditional",
+  "defaultLocale": "en",
+  "sourceLocale": "en",
+  "editorial": {
+    "revision": 1,
+    "author": "Open Knowledge AI-assisted starter draft",
+    "rights": "tam-package",
+    "risk": "safety",
+    "state": "draft"
+  },
+  "locales": {
+    "en": {
+      "name": "English",
+      "dir": "ltr"
+    },
+    "pt-BR": {
+      "name": "Português do Brasil",
+      "dir": "ltr"
+    }
+  }
+}

@@ -1,0 +1,85 @@
+* { box-sizing: border-box }
+html {
+  font: 112.5%/1.5 system-ui, sans-serif;
+  font-variant-numeric: tabular-nums;
+  background: #f8f6ef;
+  color: #152f3a;
+  overflow-wrap: anywhere;
+}
+body { max-width: 58rem; padding: 0 clamp(.75rem, 3vw, 2rem) 2rem; margin: auto }
+main { container-type: inline-size }
+header, footer, .reading { display: flex; flex-wrap: wrap; gap: .3rem 1rem; align-items: center }
+header, footer { padding-block: .7rem; font-size: .93rem }
+header { border-bottom: 1px solid; justify-content: space-between }
+footer { border-top: 1px solid }
+a {
+  color: #005858;
+  display: inline-flex;
+  min-block-size: 2.6rem;
+  align-items: center;
+  text-underline-offset: .2em;
+}
+:focus { outline: .18rem solid #912805; outline-offset: .2rem }
+h1, h2, h3 { line-height: 1.15; text-wrap: balance }
+h1 { font: bold clamp(2.1rem, 6vw, 3.6rem)/1.1 Georgia, serif; margin-block: .6em .3em }
+h2 { margin-block: 1em .6em; font-size: 1.4rem }
+h3 { font-size: 1.15rem; margin-block: 0 .35rem }
+p, caption { max-width: 70ch; margin-block: .4rem .8rem }
+.pair { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 1rem }
+figure {
+  --ink: #00605c;
+  display: grid;
+  grid-template-rows: subgrid;
+  grid-row: span 7;
+  row-gap: .45rem;
+  background: #fff;
+  margin: 0;
+  padding: clamp(.7rem, 2vw, 1.3rem);
+  border-top: .25rem solid var(--ink);
+}
+.cut { --ink: #963809 }
+figcaption { padding-block-end: .3rem }
+figcaption, figure p, .axis { font-size: .93rem }
+h3, figure p b { color: var(--ink, #152f3a) }
+figure p { margin-block-end: 0 }
+figure p b { font-size: 1.35rem }
+.reading { justify-content: space-between }
+.track { display: grid; grid-template-columns: repeat(var(--maximum),1fr); background: #edf0ef; block-size: 1.2rem }
+.bar { grid-row: 1; background: var(--ink); border: .1rem solid var(--ink) }
+.cut .track::before {
+  content: "";
+  grid-area: 1 / 1 / auto / span var(--cut);
+  border-inline-end: .12rem dashed currentColor;
+  background: repeating-linear-gradient(-45deg,transparent 0 .23rem,#adbab9 .23rem .33rem);
+}
+.axis { display: grid; grid-template-columns: 1fr auto 1fr; border-block-start: 1px solid }
+.axis span:last-child { text-align: end }
+.answer { margin-block: 1.4rem 2rem; padding-inline-start: 1rem; border-inline-start: .24rem solid }
+table { border-collapse: collapse; width: 100%; margin-block-end: 1.4rem }
+caption, th, td { text-align: start }
+caption { margin-block-end: .6rem }
+th, td { padding: .45rem; border: 1px solid #647b7d }
+th:first-child { width: 56% }
+th:not(:first-child), td { white-space: nowrap; text-align: center }
+th { background: #e2ebe5 }
+@media (max-width: 43rem) {
+  .pair { grid-template-columns: minmax(0,1fr) }
+  figure { grid-template-rows: auto; grid-row: auto }
+}
+@media (max-width: 31em) {
+  table { font-size: .9rem }
+  th, td { padding: .3rem .15rem }
+}
+@container (width < 14em) {
+  table, caption, thead, tbody { display: block }
+  tr { display: grid; grid-template-columns: 1fr 1fr }
+  th:first-child { width: auto; grid-column: 1 / -1 }
+  th, td { padding: .2rem .25rem }
+}
+@media (forced-colors: active) {
+  .bar { border: .25rem solid CanvasText }
+}
+@media print {
+  body { padding: 0 }
+  figure, table { break-inside: avoid }
+}

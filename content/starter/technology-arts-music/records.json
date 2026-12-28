@@ -1,0 +1,5095 @@
+[
+  {
+    "id": "question:tam-echo",
+    "sourceLocale": "en",
+    "label": {
+      "en": "Why did the bell get an extra cue?",
+      "pt-BR": "Por que o sino recebeu um sinal a mais?"
+    },
+    "summary": {
+      "en": "In our paper theatre a cue should happen once per gesture. A rule that becomes ready again too soon can split one gesture into two. Test the rule against the log.",
+      "pt-BR": "No nosso teatro de papel, cada gesto deve dar um só sinal. Se a regra liberar o próximo aviso cedo demais, um gesto pode contar como dois. Confira a regra no registro."
+    },
+    "domains": [
+      "technology-engineering",
+      "arts-media"
+    ],
+    "lenses": [
+      "systems",
+      "evidence"
+    ],
+    "claims": [
+      "claim:tam-threshold",
+      "claim:tam-decision",
+      "claim:tam-memory",
+      "claim:tam-band",
+      "claim:tam-boundaries"
+    ],
+    "about": [
+      "concept:tam-hysteresis",
+      "concept:tam-threshold",
+      "concept:tam-state",
+      "concept:tam-boundary"
+    ],
+    "levels": [
+      {
+        "id": "scene",
+        "label": {
+          "en": "Look for the extra mark",
+          "pt-BR": "Encontre a marca a mais"
+        },
+        "body": {
+          "en": [
+            "A sheet calls for bell cues at 0 and 1,500 milliseconds (ms), but a third mark appears at 500 ms. The first three sensor codes are 4, 3, 4. Start ready. While ready, give one cue at 4 or more, then wait. Become ready again only at 2 or below. Which ",
+            {
+              "anchor": "card",
+              "text": "state",
+              "target": "concept:tam-state",
+              "level": "idea"
+            },
+            " should the middle reading leave on the card?"
+          ],
+          "pt-BR": [
+            "A folha de marcações prevê sinais para o sino em 0 e 1.500 milissegundos (ms), mas há uma marca extra em 500 ms. Os três primeiros códigos do sensor são 4, 3, 4. Comece em “pronto”. Nesse estado, com 4 ou mais, dê um sinal e espere. Volte a “pronto” só com 2 ou menos. Em que ",
+            {
+              "anchor": "card",
+              "text": "estado",
+              "target": "concept:tam-state",
+              "level": "idea"
+            },
+            " a leitura do meio deve deixar o cartão?"
+          ]
+        }
+      },
+      {
+        "id": "trace",
+        "label": {
+          "en": "Try the two limits",
+          "pt-BR": "Experimente os dois limites"
+        },
+        "body": {
+          "en": [
+            "Start ready. The first 4 gives a cue. The 3 leaves the card waiting, so the next 4 gives none. This use of two limits is ",
+            {
+              "anchor": "band",
+              "text": "hysteresis",
+              "target": "concept:tam-hysteresis",
+              "level": "idea"
+            },
+            ". Change only the return limit to 3. Now the middle reading makes the card ready and the last 4 gives an extra cue."
+          ],
+          "pt-BR": [
+            "Comece em “pronto”. O primeiro 4 dá o sinal. O 3 mantém o cartão “em espera”, então o 4 seguinte não dá sinal. Esse uso de dois limites é um exemplo de ",
+            {
+              "anchor": "band",
+              "text": "histerese",
+              "target": "concept:tam-hysteresis",
+              "level": "idea"
+            },
+            ". Mude apenas o limite de retorno para 3. Agora a leitura do meio libera o cartão e o último 4 dá um sinal a mais."
+          ]
+        }
+      },
+      {
+        "id": "test",
+        "label": {
+          "en": "Can two errors look alike?",
+          "pt-BR": "Dois erros podem parecer iguais?"
+        },
+        "body": {
+          "en": [
+            "Both a return limit of 3 and a rule that signals on every 4 or higher would give two cues for 4, 3, 4. Try 4 then 5, starting ready. The first rule gives one cue because it is still waiting. The second gives two. This test separates those explanations. The log alone cannot prove how the controller was written."
+          ],
+          "pt-BR": [
+            "Tanto um limite de retorno igual a 3 quanto uma regra que avisa a cada leitura de 4 ou mais dariam dois sinais para 4, 3, 4. Comece em “pronto” e teste 4 e depois 5. A primeira regra dá um sinal, pois continua em espera. A segunda dá dois. Esse teste distingue as duas explicações. O registro sozinho não prova como o controle foi programado."
+          ]
+        }
+      }
+    ],
+    "editorial": {
+      "revision": 1,
+      "author": "Open Knowledge AI-assisted starter draft",
+      "rights": "tam-writing",
+      "risk": "safety",
+      "state": "draft"
+    }
+  },
+  {
+    "id": "question:tam-hidden",
+    "sourceLocale": "pt-BR",
+    "label": {
+      "en": "Did the bell leave the stage?",
+      "pt-BR": "O sino saiu do palco?"
+    },
+    "summary": {
+      "en": "A closer view can hide the bell even while it stays put. Compare what the frame shows, what the soundtrack tells you and what the audience has to infer.",
+      "pt-BR": "Um plano mais fechado pode esconder o sino mesmo que ele fique no lugar. Compare o que aparece no quadro, o que o som revela e o que fica por conta de quem acompanha a cena."
+    },
+    "domains": [
+      "arts-media",
+      "music"
+    ],
+    "lenses": [
+      "perspective",
+      "design"
+    ],
+    "claims": [
+      "claim:tam-shot",
+      "claim:tam-space",
+      "claim:tam-cut",
+      "claim:tam-caption",
+      "claim:tam-description"
+    ],
+    "about": [
+      "concept:tam-frame",
+      "concept:tam-cut",
+      "concept:tam-captions",
+      "concept:tam-space"
+    ],
+    "levels": [
+      {
+        "id": "scene",
+        "label": {
+          "en": "Describe a small stage",
+          "pt-BR": "Descreva um palco pequeno"
+        },
+        "body": {
+          "en": [
+            "Number nine equal squares from left to right. A bird fills 2 through 4. A bell fills 7 and 8. All other squares are empty. Imagine a new ",
+            {
+              "anchor": "view",
+              "text": "frame",
+              "target": "concept:tam-frame",
+              "level": "idea"
+            },
+            " that shows only 2 through 4. You see all of the bird. Could someone have taken away the bell without changing this picture?"
+          ],
+          "pt-BR": [
+            "Numere nove casas iguais da esquerda para a direita. O pássaro ocupa as casas de 2 a 4. O sino ocupa as casas 7 e 8. As demais estão vazias. Imagine um novo ",
+            {
+              "anchor": "view",
+              "text": "enquadramento",
+              "target": "concept:tam-frame",
+              "level": "idea"
+            },
+            " que mostre só as casas de 2 a 4. O pássaro aparece inteiro. Alguém poderia ter tirado o sino sem alterar essa imagem?"
+          ]
+        }
+      },
+      {
+        "id": "edit",
+        "label": {
+          "en": "Make two versions",
+          "pt-BR": "Crie duas versões"
+        },
+        "body": {
+          "en": [
+            "Yes. The bell could stay or go. In one version the bird starts a bow in the wide shot and finishes it in close view. In another it is already upright after the cut. Which version uses a ",
+            {
+              "anchor": "move",
+              "text": "match on action",
+              "target": "concept:tam-cut",
+              "level": "idea"
+            },
+            "? The first continues the movement. The second leaves a gap in what we see."
+          ],
+          "pt-BR": [
+            "Sim. O sino pode ter ficado ou saído. Numa versão, o pássaro começa a reverência no plano geral e termina no plano fechado. Em outra, ele já aparece de pé depois do corte. Qual versão tem ",
+            {
+              "anchor": "move",
+              "text": "continuidade de movimento",
+              "target": "concept:tam-cut",
+              "level": "idea"
+            },
+            "? A primeira mantém o gesto. A segunda deixa uma lacuna no que vemos."
+          ]
+        }
+      },
+      {
+        "id": "words",
+        "label": {
+          "en": "Give the hidden sound a place",
+          "pt-BR": "Dê lugar ao som fora de quadro"
+        },
+        "body": {
+          "en": [
+            "Suppose the soundtrack contains a bell sound during the close view. Time a ",
+            {
+              "anchor": "access",
+              "text": "caption",
+              "target": "concept:tam-captions",
+              "level": "idea"
+            },
+            " to it. A descriptive transcript might read “A bell rings as the bird lowers its beak. Only the bird is visible.” The sound alone cannot locate the prop. Add a wider view if the location matters."
+          ],
+          "pt-BR": [
+            "Imagine um toque de sino na trilha sonora durante o plano fechado. Sincronize uma ",
+            {
+              "anchor": "access",
+              "text": "legenda",
+              "target": "concept:tam-captions",
+              "level": "idea"
+            },
+            " com ele. Uma transcrição descritiva poderia dizer “Um sino toca enquanto o pássaro abaixa o bico. Só o pássaro aparece.” O som sozinho não localiza o objeto de cena. Acrescente um plano aberto se a posição for importante."
+          ]
+        }
+      }
+    ],
+    "editorial": {
+      "revision": 1,
+      "author": "Open Knowledge AI-assisted starter draft",
+      "rights": "tam-writing",
+      "risk": "standard",
+      "state": "draft"
+    }
+  },
+  {
+    "id": "question:tam-count",
+    "sourceLocale": "pt-BR",
+    "label": {
+      "en": "Can the same six beats have two groupings?",
+      "pt-BR": "É possível agrupar os mesmos seis tempos de duas formas?"
+    },
+    "summary": {
+      "en": "Yes. Make three pairs or two groups of three. The fourth beat takes a different role in each plan even if the clock stays the same.",
+      "pt-BR": "Sim. Forme três pares ou dois grupos de três. O quarto tempo muda de função mesmo com o relógio marcando os mesmos instantes."
+    },
+    "domains": [
+      "music",
+      "arts-media"
+    ],
+    "lenses": [
+      "patterns",
+      "change"
+    ],
+    "claims": [
+      "claim:tam-metre",
+      "claim:tam-beat",
+      "claim:tam-tempo",
+      "claim:tam-rhythm"
+    ],
+    "about": [
+      "concept:tam-pulse",
+      "concept:tam-meter",
+      "concept:tam-rhythm",
+      "concept:tam-tempo"
+    ],
+    "levels": [
+      {
+        "id": "scene",
+        "label": {
+          "en": "Where does the bird bow?",
+          "pt-BR": "Em que momento o pássaro se curva?"
+        },
+        "body": {
+          "en": [
+            "Imagine six equally spaced marks, one per ",
+            {
+              "anchor": "tick",
+              "text": "beat",
+              "target": "concept:tam-pulse",
+              "level": "idea"
+            },
+            ". A paper bird bows at 1 and 4. If each group begins with a bow, where should the dividing line go? Draw it or say the two groups. Count 1, 2, 3 together and 4, 5, 6 together."
+          ],
+          "pt-BR": [
+            "Imagine seis marcas igualmente espaçadas, uma por ",
+            {
+              "anchor": "tick",
+              "text": "tempo",
+              "target": "concept:tam-pulse",
+              "level": "idea"
+            },
+            ". Um pássaro de papel faz uma reverência em 1 e em 4. Se cada grupo começa com uma reverência, onde fica a divisão? Faça um traço ou diga os grupos. Conte 1, 2, 3 juntos e depois 4, 5, 6."
+          ]
+        }
+      },
+      {
+        "id": "compare",
+        "label": {
+          "en": "Keep the gestures, change the count",
+          "pt-BR": "Mantenha os gestos e mude a contagem"
+        },
+        "body": {
+          "en": [
+            "Keep bows at 1 and 4, but now start pairs at 1, 3 and 5. The second bow falls on the second beat of a pair. Both ",
+            {
+              "anchor": "groups",
+              "text": "groupings",
+              "target": "concept:tam-meter",
+              "level": "idea"
+            },
+            " fit the same starts. The two gestures alone give no instruction about which grouping to use or how long each ",
+            {
+              "anchor": "length",
+              "text": "sound",
+              "target": "concept:tam-rhythm",
+              "level": "idea"
+            },
+            " lasts."
+          ],
+          "pt-BR": [
+            "Mantenha as reverências em 1 e 4, mas comece os pares em 1, 3 e 5. A segunda reverência cai no segundo tempo de um par. Os dois ",
+            {
+              "anchor": "groups",
+              "text": "agrupamentos",
+              "target": "concept:tam-meter",
+              "level": "idea"
+            },
+            " admitem os mesmos inícios. Os gestos sozinhos não dizem qual contagem adotar nem quanto dura cada ",
+            {
+              "anchor": "length",
+              "text": "som",
+              "target": "concept:tam-rhythm",
+              "level": "idea"
+            },
+            "."
+          ]
+        }
+      },
+      {
+        "id": "clock",
+        "label": {
+          "en": "Change one assumption",
+          "pt-BR": "Mude uma hipótese"
+        },
+        "body": {
+          "en": [
+            "Now hold the ",
+            {
+              "anchor": "rate",
+              "text": "tempo",
+              "target": "concept:tam-tempo",
+              "level": "idea"
+            },
+            " at 120 beats per minute. Each beat lasts 500 ms. From the start of beat 1 to the start of beat 4 there are three intervals, or 1,500 ms. At 60 beats per minute the gap would be 3,000 ms. The group labels could stay the same."
+          ],
+          "pt-BR": [
+            "Agora fixe o ",
+            {
+              "anchor": "rate",
+              "text": "andamento",
+              "target": "concept:tam-tempo",
+              "level": "idea"
+            },
+            " em 120 batidas por minuto. Cada tempo dura 500 ms. Do início do tempo 1 ao início do tempo 4 há três intervalos, ou 1.500 ms. A 60 batidas por minuto, a distância seria de 3.000 ms. Os agrupamentos poderiam ser mantidos."
+          ]
+        }
+      }
+    ],
+    "editorial": {
+      "revision": 1,
+      "author": "Open Knowledge AI-assisted starter draft",
+      "rights": "tam-writing",
+      "risk": "standard",
+      "state": "draft"
+    }
+  },
+  {
+    "id": "question:tam-silence",
+    "sourceLocale": "en",
+    "label": {
+      "en": "Does a zero in the mix mean the scene went quiet?",
+      "pt-BR": "Um zero na mixagem quer dizer que a cena ficou em silêncio?"
+    },
+    "summary": {
+      "en": "One sample cannot establish a silent interval. Two nonzero track values can cancel at a single instant.",
+      "pt-BR": "Uma amostra não basta para identificar uma pausa silenciosa. Os valores de duas faixas podem ser diferentes de zero e se anular num instante."
+    },
+    "domains": [
+      "music",
+      "technology-engineering"
+    ],
+    "lenses": [
+      "evidence",
+      "flows"
+    ],
+    "claims": [
+      "claim:tam-mix",
+      "claim:tam-gain"
+    ],
+    "about": [
+      "concept:tam-mix",
+      "concept:tam-gain"
+    ],
+    "levels": [
+      {
+        "id": "scene",
+        "label": {
+          "en": "Imagine two tracks",
+          "pt-BR": "Imagine duas faixas"
+        },
+        "body": {
+          "en": [
+            "At one instant the wing track reads 6 and the bell track reads −3. Both are on the same invented scale. Use ",
+            {
+              "anchor": "factor",
+              "text": "gain",
+              "target": "concept:tam-gain",
+              "level": "idea"
+            },
+            " 0.5 on the wing and 1 on the bell. What is the ",
+            {
+              "anchor": "sum",
+              "text": "sum",
+              "target": "concept:tam-mix",
+              "level": "idea"
+            },
+            "? The wing contributes 3 and the bell −3. Together they give 0."
+          ],
+          "pt-BR": [
+            "Num instante, a faixa das asas vale 6 e a do sino, −3. As duas usam a mesma escala fictícia. Aplique ",
+            {
+              "anchor": "factor",
+              "text": "ganho",
+              "target": "concept:tam-gain",
+              "level": "idea"
+            },
+            " 0,5 às asas e 1 ao sino. Qual é a ",
+            {
+              "anchor": "sum",
+              "text": "soma",
+              "target": "concept:tam-mix",
+              "level": "idea"
+            },
+            "? As asas contribuem com 3 e o sino com −3. Juntos dão 0."
+          ]
+        }
+      },
+      {
+        "id": "check",
+        "label": {
+          "en": "Ask for a second reading",
+          "pt-BR": "Peça outra leitura"
+        },
+        "body": {
+          "en": [
+            "At the next instant let the inputs be 4 and 1. With the same gains, 2 + 1 = 3. Only the first sum was zero. If the two inputs had both been zero at the first instant, the same output would have hidden a different explanation. To tell which happened, ask for the individual tracks."
+          ],
+          "pt-BR": [
+            "No instante seguinte, use 4 e 1 como entradas. Com os mesmos ganhos, 2 + 1 = 3. Só a primeira soma deu zero. Se as duas entradas tivessem sido nulas no primeiro instante, a mesma saída teria escondido outra explicação. Para distinguir as situações, peça os valores de cada faixa."
+          ]
+        }
+      }
+    ],
+    "editorial": {
+      "revision": 1,
+      "author": "Open Knowledge AI-assisted starter draft",
+      "rights": "tam-writing",
+      "risk": "standard",
+      "state": "draft"
+    }
+  },
+  {
+    "id": "question:tam-transfer",
+    "sourceLocale": "en",
+    "label": {
+      "en": "What can a cue sheet leave out?",
+      "pt-BR": "O que pode faltar numa folha de marcações?"
+    },
+    "summary": {
+      "en": "A time tells you when a cue is planned. It cannot by itself establish the rule that generated it, what is in the picture or which sound reached the mix.",
+      "pt-BR": "A marcação de tempo indica quando se planeja dar um sinal. Por si só, não revela a regra que o gerou, o que aparece na imagem nem que som chegou à mixagem."
+    },
+    "domains": [
+      "technology-engineering",
+      "arts-media",
+      "music"
+    ],
+    "lenses": [
+      "evidence",
+      "perspective"
+    ],
+    "claims": [
+      "claim:tam-memory",
+      "claim:tam-shot",
+      "claim:tam-caption",
+      "claim:tam-description",
+      "claim:tam-beat",
+      "claim:tam-tempo",
+      "claim:tam-metre",
+      "claim:tam-mix"
+    ],
+    "about": [
+      "concept:tam-state",
+      "concept:tam-frame",
+      "concept:tam-pulse",
+      "concept:tam-captions"
+    ],
+    "levels": [
+      {
+        "id": "plan",
+        "label": {
+          "en": "Read one line three ways",
+          "pt-BR": "Leia uma linha de três maneiras"
+        },
+        "body": {
+          "en": [
+            "An imaginary cue sheet says “Bell, 1,500 ms”. On a steady ",
+            {
+              "anchor": "clock",
+              "text": "pulse",
+              "target": "concept:tam-pulse",
+              "level": "idea"
+            },
+            " of 120 beats per minute starting at zero, this is beat 4. A director could put the bell outside the ",
+            {
+              "anchor": "image",
+              "text": "frame",
+              "target": "concept:tam-frame",
+              "level": "idea"
+            },
+            ". A controller might still be waiting after a previous cue. Ask for the counting plan, a wider view and the ",
+            {
+              "anchor": "last",
+              "text": "state",
+              "target": "concept:tam-state",
+              "level": "idea"
+            },
+            " before the reading."
+          ],
+          "pt-BR": [
+            "Uma folha fictícia de marcações diz “Sino, 1.500 ms”. Com uma ",
+            {
+              "anchor": "clock",
+              "text": "pulsação",
+              "target": "concept:tam-pulse",
+              "level": "idea"
+            },
+            " regular de 120 batidas por minuto a partir de zero, esse é o tempo 4. A direção pode deixar o sino fora de ",
+            {
+              "anchor": "image",
+              "text": "quadro",
+              "target": "concept:tam-frame",
+              "level": "idea"
+            },
+            ". O controle talvez ainda esteja em espera por causa de um aviso anterior. Peça a contagem, um plano aberto e o ",
+            {
+              "anchor": "last",
+              "text": "estado",
+              "target": "concept:tam-state",
+              "level": "idea"
+            },
+            " anterior à leitura."
+          ]
+        }
+      },
+      {
+        "id": "check",
+        "label": {
+          "en": "What would change your mind?",
+          "pt-BR": "O que faria você mudar de ideia?"
+        },
+        "body": {
+          "en": [
+            "Imagine that only a close view survives. A note says “Bird bows”. That could describe the image whether or not the sound was present. If a ",
+            {
+              "anchor": "words",
+              "text": "caption",
+              "target": "concept:tam-captions",
+              "level": "idea"
+            },
+            " is planned, check it against the actual soundtrack before deciding what to write. A cue sheet gives an intention. A transcript should describe what the finished scene conveys."
+          ],
+          "pt-BR": [
+            "Imagine que só restou um plano fechado e a anotação “O pássaro faz uma reverência”. A anotação combina com a imagem tanto com som quanto sem ele. Antes de escrever a ",
+            {
+              "anchor": "words",
+              "text": "legenda",
+              "target": "concept:tam-captions",
+              "level": "idea"
+            },
+            ", confira a trilha que de fato acompanha a cena. A folha de marcações registra uma intenção. Já a transcrição deve descrever o que a cena pronta comunica."
+          ]
+        }
+      }
+    ],
+    "editorial": {
+      "revision": 1,
+      "author": "Open Knowledge AI-assisted starter draft",
+      "rights": "tam-writing",
+      "risk": "standard",
+      "state": "draft"
+    }
+  },
+  {
+    "id": "pathway:tam-control",
+    "sourceLocale": "en",
+    "label": {
+      "en": "Technology and engineering. One cue per gesture",
+      "pt-BR": "Tecnologia e engenharia. Um sinal por gesto"
+    },
+    "summary": {
+      "en": "Why does one gesture sometimes get counted twice? Start with a fictional sensor, trace a decision on paper or design a test. No electronics or programming experience is needed.",
+      "pt-BR": "Por que um gesto às vezes conta como dois? Comece por um sensor fictício, acompanhe uma decisão no papel ou crie um teste. A atividade dispensa conhecimentos prévios de eletrônica ou programação."
+    },
+    "domains": [
+      "technology-engineering",
+      "arts-media"
+    ],
+    "lenses": [
+      "systems",
+      "evidence",
+      "design"
+    ],
+    "claims": [
+      "claim:tam-codes",
+      "claim:tam-threshold",
+      "claim:tam-memory",
+      "claim:tam-decision",
+      "claim:tam-band",
+      "claim:tam-boundaries"
+    ],
+    "optional": true,
+    "steps": [
+      "question:tam-echo",
+      "concept:tam-quantization",
+      "concept:tam-threshold",
+      "concept:tam-branch",
+      "concept:tam-state",
+      "concept:tam-hysteresis",
+      "concept:tam-boundary",
+      "skill:tam-trace",
+      "learning-object:tam-call-sheet",
+      "learning-object:tam-call-log",
+      "project:tam-control",
+      "question:tam-transfer"
+    ],
+    "levels": [
+      {
+        "id": "map",
+        "label": {
+          "en": "Choose what you want to inspect",
+          "pt-BR": "Escolha o que investigar"
+        },
+        "body": {
+          "en": [
+            "Engineering begins here with a request from the director. Give one cue per gesture. To explore electronics, see how a ",
+            {
+              "anchor": "code",
+              "text": "reading becomes a code",
+              "target": "concept:tam-quantization",
+              "level": "idea"
+            },
+            ". To try software reasoning, decide which ",
+            {
+              "anchor": "act",
+              "text": "action",
+              "target": "concept:tam-branch",
+              "level": "idea"
+            },
+            " follows a test. To check the design, compare the written log or the table with the rule. Go straight to any step."
+          ],
+          "pt-BR": [
+            "Aqui a engenharia parte de um pedido da direção. Dê um sinal por gesto. Para explorar a eletrônica, veja como uma ",
+            {
+              "anchor": "code",
+              "text": "leitura vira código",
+              "target": "concept:tam-quantization",
+              "level": "idea"
+            },
+            ". Para experimentar o raciocínio da programação, decida qual ",
+            {
+              "anchor": "act",
+              "text": "ação",
+              "target": "concept:tam-branch",
+              "level": "idea"
+            },
+            " vem depois de um teste. Para conferir o projeto, compare a regra com o relato ou com a tabela. Entre por qualquer etapa."
+          ]
+        }
+      },
+      {
+        "id": "detour",
+        "label": {
+          "en": "Follow a disagreement",
+          "pt-BR": "Investigue uma divergência"
+        },
+        "body": {
+          "en": [
+            "For a cue that repeats, ask when the controller became ready again. Examine the ",
+            {
+              "anchor": "return",
+              "text": "return limit",
+              "target": "concept:tam-hysteresis",
+              "level": "detail"
+            },
+            " or invent a ",
+            {
+              "anchor": "case",
+              "text": "test at a boundary",
+              "target": "concept:tam-boundary",
+              "level": "idea"
+            },
+            ". A revised rule can be good for one performance and poor for another. Write what counts as a new gesture before comparing designs."
+          ],
+          "pt-BR": [
+            "Se o sinal se repete, descubra quando o controle voltou a ficar pronto. Examine o ",
+            {
+              "anchor": "return",
+              "text": "limite de retorno",
+              "target": "concept:tam-hysteresis",
+              "level": "detail"
+            },
+            " ou invente um ",
+            {
+              "anchor": "case",
+              "text": "teste de fronteira",
+              "target": "concept:tam-boundary",
+              "level": "idea"
+            },
+            ". Uma regra revista pode servir para um espetáculo e atrapalhar outro. Defina o que conta como novo gesto antes de comparar os projetos."
+          ]
+        }
+      }
+    ],
+    "editorial": {
+      "revision": 1,
+      "author": "Open Knowledge AI-assisted starter draft",
+      "rights": "tam-writing",
+      "risk": "safety",
+      "state": "draft"
+    }
+  },
+  {
+    "id": "pathway:tam-scene",
+    "sourceLocale": "pt-BR",
+    "label": {
+      "en": "Arts and media. The bell outside the frame",
+      "pt-BR": "Artes e produção criativa. O sino fora de quadro"
+    },
+    "summary": {
+      "en": "Where did the bell go? Choose a composition, an edit or a description for a paper theatre. You can tell the entire story in words.",
+      "pt-BR": "Para onde foi o sino? Escolha a composição, a montagem ou a descrição de uma cena de teatro de papel. Dá para contar a história inteira por escrito."
+    },
+    "domains": [
+      "arts-media",
+      "music"
+    ],
+    "lenses": [
+      "form",
+      "perspective",
+      "design"
+    ],
+    "claims": [
+      "claim:tam-space",
+      "claim:tam-focus",
+      "claim:tam-shot",
+      "claim:tam-cut",
+      "claim:tam-caption",
+      "claim:tam-description",
+      "claim:tam-baseline"
+    ],
+    "optional": true,
+    "steps": [
+      "question:tam-hidden",
+      "concept:tam-space",
+      "concept:tam-emphasis",
+      "concept:tam-frame",
+      "concept:tam-cut",
+      "concept:tam-captions",
+      "skill:tam-compose",
+      "learning-object:tam-view-notes",
+      "learning-object:tam-view-chart",
+      "project:tam-stage",
+      "concept:tam-baseline",
+      "question:tam-transfer"
+    ],
+    "levels": [
+      {
+        "id": "map",
+        "label": {
+          "en": "Choose a way into the scene",
+          "pt-BR": "Escolha uma entrada para a cena"
+        },
+        "body": {
+          "en": [
+            "Try the ",
+            {
+              "anchor": "gap",
+              "text": "space between shapes",
+              "target": "concept:tam-space",
+              "level": "idea"
+            },
+            " as a designer. Follow one bow across a ",
+            {
+              "anchor": "join",
+              "text": "cut",
+              "target": "concept:tam-cut",
+              "level": "idea"
+            },
+            " as an editor. As a writer, give a sound its ",
+            {
+              "anchor": "text",
+              "text": "caption",
+              "target": "concept:tam-captions",
+              "level": "idea"
+            },
+            " and describe the silent movement. Start with the ending if you prefer. The square map and the prose describe the same views."
+          ],
+          "pt-BR": [
+            "Pense no ",
+            {
+              "anchor": "gap",
+              "text": "espaço entre as figuras",
+              "target": "concept:tam-space",
+              "level": "idea"
+            },
+            " para compor a cena. Na montagem, acompanhe uma reverência antes e depois de um ",
+            {
+              "anchor": "join",
+              "text": "corte",
+              "target": "concept:tam-cut",
+              "level": "idea"
+            },
+            ". Na escrita, prepare uma ",
+            {
+              "anchor": "text",
+              "text": "legenda",
+              "target": "concept:tam-captions",
+              "level": "idea"
+            },
+            " para o som e descreva o movimento silencioso. Se quiser, comece pelo final. O mapa de casas e o texto descrevem os mesmos planos."
+          ]
+        }
+      },
+      {
+        "id": "detour",
+        "label": {
+          "en": "When does a crop mislead?",
+          "pt-BR": "Quando um recorte engana?"
+        },
+        "body": {
+          "en": [
+            "A close view can keep the bell a mystery. A crop in a chart can hide where a measurement starts. Try moving the ",
+            {
+              "anchor": "zero",
+              "text": "baseline",
+              "target": "concept:tam-baseline",
+              "level": "idea"
+            },
+            " of two bars. Which details can a storyteller withhold for effect? Which details must be present to compare totals fairly?"
+          ],
+          "pt-BR": [
+            "Um plano fechado pode preservar o mistério do sino. Um recorte num gráfico pode esconder onde começa a medida. Experimente deslocar a ",
+            {
+              "anchor": "zero",
+              "text": "linha de base",
+              "target": "concept:tam-baseline",
+              "level": "idea"
+            },
+            " de duas barras. O que uma narrativa pode deixar em suspense? O que precisa ficar explícito para comparar totais de forma justa?"
+          ]
+        }
+      }
+    ],
+    "editorial": {
+      "revision": 1,
+      "author": "Open Knowledge AI-assisted starter draft",
+      "rights": "tam-writing",
+      "risk": "standard",
+      "state": "draft"
+    }
+  },
+  {
+    "id": "pathway:tam-music",
+    "sourceLocale": "pt-BR",
+    "label": {
+      "en": "Music and sound. A bow on beat four",
+      "pt-BR": "Música e som. Uma reverência no quarto tempo"
+    },
+    "summary": {
+      "en": "Can two ways of counting fit the same gestures? Plan six beats or explore what happens when two audio tracks meet. No playback or notation is required.",
+      "pt-BR": "Duas contagens diferentes podem acompanhar os mesmos gestos? Planeje seis tempos ou explore o encontro de duas faixas de som. A atividade dispensa áudio e leitura de partitura."
+    },
+    "domains": [
+      "music",
+      "arts-media",
+      "technology-engineering"
+    ],
+    "lenses": [
+      "patterns",
+      "flows",
+      "scale"
+    ],
+    "claims": [
+      "claim:tam-beat",
+      "claim:tam-tempo",
+      "claim:tam-metre",
+      "claim:tam-rhythm",
+      "claim:tam-gain",
+      "claim:tam-mix"
+    ],
+    "optional": true,
+    "steps": [
+      "question:tam-count",
+      "concept:tam-pulse",
+      "concept:tam-tempo",
+      "concept:tam-meter",
+      "concept:tam-rhythm",
+      "skill:tam-align",
+      "learning-object:tam-pulse-notes",
+      "learning-object:tam-pulse-chart",
+      "question:tam-silence",
+      "concept:tam-gain",
+      "concept:tam-mix",
+      "skill:tam-balance",
+      "learning-object:tam-mix-notes",
+      "learning-object:tam-mix-chart",
+      "project:tam-timing",
+      "question:tam-transfer"
+    ],
+    "levels": [
+      {
+        "id": "map",
+        "label": {
+          "en": "Start with time or sound",
+          "pt-BR": "Comece pelo tempo ou pelo som"
+        },
+        "body": {
+          "en": [
+            "Follow a ",
+            {
+              "anchor": "beat",
+              "text": "pulse",
+              "target": "concept:tam-pulse",
+              "level": "idea"
+            },
+            " through rests, change the ",
+            {
+              "anchor": "rate",
+              "text": "tempo",
+              "target": "concept:tam-tempo",
+              "level": "idea"
+            },
+            " or put the beats into different ",
+            {
+              "anchor": "groups",
+              "text": "groups",
+              "target": "concept:tam-meter",
+              "level": "idea"
+            },
+            ". For sound production, take the separate route through ",
+            {
+              "anchor": "levels",
+              "text": "gain",
+              "target": "concept:tam-gain",
+              "level": "idea"
+            },
+            " and ",
+            {
+              "anchor": "sum",
+              "text": "mixing",
+              "target": "concept:tam-mix",
+              "level": "idea"
+            },
+            ". The timing plan and the sample values answer different questions. Try either one in prose or in a table."
+          ],
+          "pt-BR": [
+            "Siga a ",
+            {
+              "anchor": "beat",
+              "text": "pulsação",
+              "target": "concept:tam-pulse",
+              "level": "idea"
+            },
+            " durante as pausas, mude o ",
+            {
+              "anchor": "rate",
+              "text": "andamento",
+              "target": "concept:tam-tempo",
+              "level": "idea"
+            },
+            " ou organize os tempos em ",
+            {
+              "anchor": "groups",
+              "text": "grupos",
+              "target": "concept:tam-meter",
+              "level": "idea"
+            },
+            " diferentes. Para explorar a produção de som, siga pelo ",
+            {
+              "anchor": "levels",
+              "text": "ganho",
+              "target": "concept:tam-gain",
+              "level": "idea"
+            },
+            " e pela ",
+            {
+              "anchor": "sum",
+              "text": "mixagem",
+              "target": "concept:tam-mix",
+              "level": "idea"
+            },
+            ". O plano de tempos e os valores das amostras respondem a perguntas diferentes. Explore qualquer um deles em texto ou tabela."
+          ]
+        }
+      },
+      {
+        "id": "detour",
+        "label": {
+          "en": "Two meanings of time",
+          "pt-BR": "Dois usos do tempo"
+        },
+        "body": {
+          "en": [
+            "A beat can contain many changes in a sound. A single sample tells us about just one instant. Give two possible ",
+            {
+              "anchor": "length",
+              "text": "durations",
+              "target": "concept:tam-rhythm",
+              "level": "idea"
+            },
+            " for a bell that begins at beat 4. What else would you need to know to describe how the sample values change during that span?"
+          ],
+          "pt-BR": [
+            "Um som pode mudar várias vezes durante um tempo musical. Uma amostra informa apenas um instante. Proponha duas ",
+            {
+              "anchor": "length",
+              "text": "durações",
+              "target": "concept:tam-rhythm",
+              "level": "idea"
+            },
+            " para um toque de sino que começa no tempo 4. Que informações faltam para descrever como os valores das amostras variam nesse trecho?"
+          ]
+        }
+      }
+    ],
+    "editorial": {
+      "revision": 1,
+      "author": "Open Knowledge AI-assisted starter draft",
+      "rights": "tam-writing",
+      "risk": "standard",
+      "state": "draft"
+    }
+  },
+  {
+    "id": "project:tam-control",
+    "sourceLocale": "en",
+    "label": {
+      "en": "A cue card for a paper theatre",
+      "pt-BR": "Um cartão de sinais para o teatro de papel"
+    },
+    "summary": {
+      "en": "Make a card, a spoken explanation or a short rule in words. The director wants one cue per gesture, even if the reading dips briefly.",
+      "pt-BR": "Faça um cartão, explique de viva voz ou escreva uma regra curta. A direção quer um único sinal por gesto, mesmo que a leitura caia um pouco."
+    },
+    "domains": [
+      "technology-engineering",
+      "arts-media"
+    ],
+    "lenses": [
+      "design",
+      "evidence"
+    ],
+    "claims": [
+      "claim:tam-memory",
+      "claim:tam-decision",
+      "claim:tam-threshold",
+      "claim:tam-band",
+      "claim:tam-boundaries"
+    ],
+    "uses": [
+      "learning-object:tam-call-sheet",
+      "learning-object:tam-call-log"
+    ],
+    "hints": [
+      {
+        "en": "Draw two sides labeled ready and waiting. Start ready. Turn to waiting and give a cue at 4 or above.",
+        "pt-BR": "Marque dois lados, “pronto” e “em espera”. Comece em “pronto”. Ao ler 4 ou mais, passe para “em espera” e dê um sinal."
+      },
+      {
+        "en": "While waiting, allow a new gesture only after 2 or less. Check 4, 3, 4 and 4, 2, 4 separately.",
+        "pt-BR": "Durante a espera, só libere outro gesto após uma leitura de 2 ou menos. Teste 4, 3, 4 e 4, 2, 4 separadamente."
+      },
+      {
+        "en": "Try 4, 5 as well. It separates a rule that reacts to every high value from a rule that remembers the first.",
+        "pt-BR": "Experimente também 4, 5. Assim dá para distinguir uma regra que reage a todo valor alto de outra que guarda a primeira ocorrência."
+      }
+    ],
+    "levels": [
+      {
+        "id": "make",
+        "label": {
+          "en": "Decide what counts as a gesture",
+          "pt-BR": "Defina o que conta como gesto"
+        },
+        "body": {
+          "en": [
+            "Use invented codes from 0 to 7, without a device. From the ",
+            {
+              "anchor": "start",
+              "text": "ready state",
+              "target": "concept:tam-state",
+              "level": "idea"
+            },
+            ", a code of 4 or more starts a gesture. A dip to 3 must leave it in progress. A reading of 2 or less should end it. Write what happens at each limit and say when a new cue becomes possible. Test a long hold, a brief dip and a full release."
+          ],
+          "pt-BR": [
+            "Use códigos fictícios de 0 a 7, sem aparelho. A partir do ",
+            {
+              "anchor": "start",
+              "text": "estado “pronto”",
+              "target": "concept:tam-state",
+              "level": "idea"
+            },
+            ", um código de 4 ou mais inicia um gesto. Se a leitura cair para 3, o gesto deve continuar. Uma leitura de 2 ou menos deve encerrá-lo. Escreva o que acontece em cada limite e quando é possível dar um novo sinal. Teste uma leitura alta mantida, uma pequena queda e uma liberação completa."
+          ]
+        }
+      },
+      {
+        "id": "revise",
+        "label": {
+          "en": "A second director changes the brief",
+          "pt-BR": "A direção muda o pedido"
+        },
+        "body": {
+          "en": [
+            "The original rule gives one cue for 4, 3, 4 and two for 4, 2, 4. A second director wants 3 to release the card. Change just that limit. Which sequence changes its cue count? Only the first changes. Name the kind of gesture your revision now treats differently. Either rule can suit a different production."
+          ],
+          "pt-BR": [
+            "A regra original dá um sinal para 4, 3, 4 e dois para 4, 2, 4. Agora a direção quer que 3 libere o cartão. Mude apenas esse limite. Em qual sequência muda o número de sinais? Só na primeira. Explique que tipo de gesto sua revisão passou a tratar de outra forma. Cada regra pode servir para uma montagem diferente."
+          ]
+        }
+      }
+    ],
+    "editorial": {
+      "revision": 1,
+      "author": "Open Knowledge AI-assisted starter draft",
+      "rights": "tam-writing",
+      "risk": "safety",
+      "state": "draft"
+    }
+  },
+  {
+    "id": "project:tam-stage",
+    "sourceLocale": "pt-BR",
+    "label": {
+      "en": "Two endings for a paper bird",
+      "pt-BR": "Dois finais para um pássaro de papel"
+    },
+    "summary": {
+      "en": "Design a short scene with a choice of endings. A list of views, a written script and a described sketch are equally welcome.",
+      "pt-BR": "Crie uma cena curta com duas opções de final. Vale fazer uma lista de planos, escrever um roteiro ou acompanhar um esboço com uma descrição."
+    },
+    "domains": [
+      "arts-media",
+      "music"
+    ],
+    "lenses": [
+      "perspective",
+      "design"
+    ],
+    "claims": [
+      "claim:tam-shot",
+      "claim:tam-space",
+      "claim:tam-focus",
+      "claim:tam-cut",
+      "claim:tam-caption",
+      "claim:tam-description"
+    ],
+    "uses": [
+      "learning-object:tam-view-notes",
+      "learning-object:tam-view-chart"
+    ],
+    "hints": [
+      {
+        "en": "In nine squares, put the bird at 2 to 4 and the bell at 7 and 8. Say which squares each view keeps.",
+        "pt-BR": "Em nove casas, ponha o pássaro de 2 a 4 e o sino em 7 e 8. Diga quais casas entram em cada plano."
+      },
+      {
+        "en": "Begin the bow in a wide view. At the cut, follow the beak into a closer view or make the movement start over.",
+        "pt-BR": "Inicie a reverência num plano aberto. No corte, acompanhe o bico num plano fechado ou faça o movimento recomeçar."
+      },
+      {
+        "en": "Read the scene without the drawing. Can you follow the beak’s movement and tell whether the bell was in view?",
+        "pt-BR": "Leia a cena sem o desenho. Dá para acompanhar o movimento do bico e saber se o sino estava no quadro?"
+      }
+    ],
+    "levels": [
+      {
+        "id": "make",
+        "label": {
+          "en": "Choose what to reveal",
+          "pt-BR": "Escolha o que revelar"
+        },
+        "body": {
+          "en": [
+            "A paper bird bows at a bell sound. Plan a wide opening, then two possible last ",
+            {
+              "anchor": "views",
+              "text": "shots",
+              "target": "concept:tam-frame",
+              "level": "idea"
+            },
+            ". One reveals the bell. The other leaves it offscreen. Use the same sound in both. Supply a ",
+            {
+              "anchor": "caption",
+              "text": "caption",
+              "target": "concept:tam-captions",
+              "level": "idea"
+            },
+            " for the sound and words for each visible change. You can keep both versions private and work entirely in text."
+          ],
+          "pt-BR": [
+            "Um pássaro de papel faz uma reverência ao toque de um sino. Planeje uma abertura em plano geral e duas opções de ",
+            {
+              "anchor": "views",
+              "text": "plano",
+              "target": "concept:tam-frame",
+              "level": "idea"
+            },
+            " final. Uma revela o sino. A outra o deixa fora de quadro. Use o mesmo som nas duas. Prepare uma ",
+            {
+              "anchor": "caption",
+              "text": "legenda",
+              "target": "concept:tam-captions",
+              "level": "idea"
+            },
+            " para o som e descreva cada mudança visível. Você pode guardar as duas versões para si e fazer tudo por escrito."
+          ]
+        }
+      },
+      {
+        "id": "revise",
+        "label": {
+          "en": "Change the reading",
+          "pt-BR": "Mude a interpretação"
+        },
+        "body": {
+          "en": [
+            "Try a ",
+            {
+              "anchor": "join",
+              "text": "cut that continues the bow",
+              "target": "concept:tam-cut",
+              "level": "idea"
+            },
+            ", then a cut that interrupts it. For each version write one fact a reader can check and one possible feeling. “The bird pauses with its beak halfway down” can be checked against the script. “The bird hesitates” is a reading. What shape or empty space would support another reading?"
+          ],
+          "pt-BR": [
+            "Experimente um ",
+            {
+              "anchor": "join",
+              "text": "corte que dê continuidade à reverência",
+              "target": "concept:tam-cut",
+              "level": "idea"
+            },
+            " e depois um corte que a interrompa. Para cada versão, indique um fato que se possa conferir e uma possível emoção. Dá para conferir no roteiro se “o pássaro para com o bico a meio caminho do chão”. Já “o pássaro hesita” é uma interpretação. Que forma ou espaço livre sugeriria outra leitura?"
+          ]
+        }
+      }
+    ],
+    "editorial": {
+      "revision": 1,
+      "author": "Open Knowledge AI-assisted starter draft",
+      "rights": "tam-writing",
+      "risk": "standard",
+      "state": "draft"
+    }
+  },
+  {
+    "id": "project:tam-timing",
+    "sourceLocale": "pt-BR",
+    "label": {
+      "en": "Direct a three-second scene",
+      "pt-BR": "Dirija uma cena de três segundos"
+    },
+    "summary": {
+      "en": "Plan the gestures and sounds of a paper bird using only words or numbers. Decide what follows a beat and what stays on the clock.",
+      "pt-BR": "Planeje os gestos e sons de um pássaro de papel usando só palavras ou números. Decida o que segue a pulsação e o que fica preso ao relógio."
+    },
+    "domains": [
+      "music",
+      "arts-media",
+      "technology-engineering"
+    ],
+    "lenses": [
+      "patterns",
+      "design"
+    ],
+    "claims": [
+      "claim:tam-beat",
+      "claim:tam-tempo",
+      "claim:tam-metre",
+      "claim:tam-rhythm",
+      "claim:tam-gain",
+      "claim:tam-mix",
+      "claim:tam-caption",
+      "claim:tam-description"
+    ],
+    "uses": [
+      "learning-object:tam-pulse-notes",
+      "learning-object:tam-pulse-chart",
+      "learning-object:tam-mix-notes",
+      "learning-object:tam-mix-chart"
+    ],
+    "hints": [
+      {
+        "en": "At 120 beats per minute, make six slots of 500 ms. Label the first start 0 ms.",
+        "pt-BR": "A 120 batidas por minuto, faça seis espaços de 500 ms. Marque 0 ms no início do primeiro."
+      },
+      {
+        "en": "Try bows on beats 1 and 4. Add a short sound at each bow and choose how long it lasts. Describe the silence in between.",
+        "pt-BR": "Experimente reverências nos tempos 1 e 4. Acrescente um som curto a cada gesto e escolha quanto ele dura. Descreva a pausa entre os sons."
+      },
+      {
+        "en": "On a separate line, try one pair of sample values. State the gain on each track and add the two contributions.",
+        "pt-BR": "Em outra linha, experimente um par de amostras. Informe o ganho de cada faixa e some as duas contribuições."
+      }
+    ],
+    "levels": [
+      {
+        "id": "make",
+        "label": {
+          "en": "Mark a beginning and an ending",
+          "pt-BR": "Marque o começo e o fim"
+        },
+        "body": {
+          "en": [
+            "At 120 beats per minute, use six beats for a scene that ends at 3 seconds. Plan two gestures. Place a sound at each start and leave some silence. Give the start and duration of each sound. Include the ",
+            {
+              "anchor": "words",
+              "text": "words",
+              "target": "concept:tam-captions",
+              "level": "idea"
+            },
+            " someone would need to follow the sounds and movements. No recording is needed."
+          ],
+          "pt-BR": [
+            "A 120 batidas por minuto, use seis tempos numa cena que termina aos 3 segundos. Planeje dois gestos. Marque um som no início de cada gesto e reserve uma pausa. Informe o início e a duração dos sons. Inclua as ",
+            {
+              "anchor": "words",
+              "text": "palavras",
+              "target": "concept:tam-captions",
+              "level": "idea"
+            },
+            " necessárias para acompanhar os sons e os movimentos. Não é preciso gravar nada."
+          ]
+        }
+      },
+      {
+        "id": "revise",
+        "label": {
+          "en": "Can you keep both promises?",
+          "pt-BR": "Dá para cumprir os dois pedidos?"
+        },
+        "body": {
+          "en": [
+            "Slow to 60 beats per minute. Six complete beats now take 6 seconds. To keep the three-second ending at this ",
+            {
+              "anchor": "pace",
+              "text": "tempo",
+              "target": "concept:tam-tempo",
+              "level": "idea"
+            },
+            ", use three full beats. Which choice preserves your idea? As a separate sound check, give two possible pairs of ",
+            {
+              "anchor": "samples",
+              "text": "track values",
+              "target": "concept:tam-mix",
+              "level": "idea"
+            },
+            " that add to zero. Could the same cue sheet fit both?"
+          ],
+          "pt-BR": [
+            "Reduza o andamento para 60 batidas por minuto. Seis tempos completos agora duram 6 segundos. Para manter o fim em 3 segundos nesse ",
+            {
+              "anchor": "pace",
+              "text": "andamento",
+              "target": "concept:tam-tempo",
+              "level": "idea"
+            },
+            ", use três tempos completos. Que escolha preserva sua ideia? Numa verificação à parte, proponha dois pares de ",
+            {
+              "anchor": "samples",
+              "text": "valores das faixas",
+              "target": "concept:tam-mix",
+              "level": "idea"
+            },
+            " que somem zero. A mesma folha de marcações serviria para ambos?"
+          ]
+        }
+      }
+    ],
+    "editorial": {
+      "revision": 1,
+      "author": "Open Knowledge AI-assisted starter draft",
+      "rights": "tam-writing",
+      "risk": "standard",
+      "state": "draft"
+    }
+  },
+  {
+    "id": "learning-object:tam-call-sheet",
+    "sourceLocale": "en",
+    "label": {
+      "en": "A bell log in words",
+      "pt-BR": "O registro do sino por extenso"
+    },
+    "summary": {
+      "en": "Read the fictional calls in order. A cue should appear only when the card changes from ready to waiting.",
+      "pt-BR": "Leia os avisos fictícios na ordem. Só deve haver um sinal quando o cartão passa de “pronto” para “em espera”."
+    },
+    "domains": [
+      "technology-engineering"
+    ],
+    "lenses": [
+      "systems",
+      "evidence"
+    ],
+    "claims": [
+      "claim:tam-memory",
+      "claim:tam-band",
+      "claim:tam-threshold",
+      "claim:tam-boundaries"
+    ],
+    "objective": "skill:tam-trace",
+    "representation": {
+      "kind": "text"
+    },
+    "levels": [
+      {
+        "id": "trace",
+        "label": {
+          "en": "Find the first extra cue",
+          "pt-BR": "Ache o primeiro sinal extra"
+        },
+        "body": {
+          "en": [
+            "Start ready. From ready, 4 or more gives a cue and starts the wait. When waiting, 2 or less makes the card ready without a cue. Otherwise keep the ",
+            {
+              "anchor": "card",
+              "text": "state",
+              "target": "concept:tam-state",
+              "level": "idea"
+            },
+            " and give no cue. Times are in milliseconds (ms). At 0 ms the code is 4 and a cue is logged. At 250 ms it is 3, no cue. At 500 ms it is 4, cue. At 750 ms it is 5, no cue. At 1,000 ms it is 2, no cue. At 1,250 ms it is 3, no cue. At 1,500 ms it is 4, cue. Which entry would you question first?"
+          ],
+          "pt-BR": [
+            "Comece em “pronto”. Nesse estado, 4 ou mais dá um sinal e inicia a espera. Durante a espera, 2 ou menos devolve o cartão a “pronto” sem dar sinal. Nos demais casos, mantenha o ",
+            {
+              "anchor": "card",
+              "text": "estado",
+              "target": "concept:tam-state",
+              "level": "idea"
+            },
+            " e não dê sinal. Os instantes estão em milissegundos (ms). Em 0 ms o código é 4 e há sinal no registro. Em 250 ms vem 3, sem sinal. Em 500 ms vem 4, com sinal. Em 750 ms vem 5, sem sinal. Em 1.000 ms vem 2, sem sinal. Em 1.250 ms vem 3, sem sinal. Em 1.500 ms vem 4, com sinal. Qual é o primeiro registro que merece uma revisão?"
+          ]
+        }
+      },
+      {
+        "id": "feedback",
+        "label": {
+          "en": "Trace backward one step",
+          "pt-BR": "Volte uma leitura"
+        },
+        "body": {
+          "en": [
+            "Question the cue at 500 ms. The 3 at 250 ms should have kept the card waiting. The 2 at 1,000 ms finally releases it. Expect cues only at 0 and 1,500 ms. If you also marked 750 ms, check whether you counted every high reading instead of a change of state. With a return limit of 3, every logged cue fits. Restore the original limit and change only the code at 250 ms to 2. The same log fits again. Which change affects the rule itself?"
+          ],
+          "pt-BR": [
+            "Questione o sinal em 500 ms. O 3 em 250 ms deveria ter mantido o cartão em espera. Só o 2 em 1.000 ms libera o próximo aviso. Espere sinais apenas em 0 e 1.500 ms. Se marcou também 750 ms, confira se contou toda leitura alta em vez de contar só a mudança de estado. Com limite de retorno igual a 3, todos os sinais registrados batem. Restaure o limite original e troque só o código de 250 ms por 2. O mesmo registro volta a fazer sentido. Qual mudança mexe na regra em si?"
+          ]
+        }
+      }
+    ],
+    "editorial": {
+      "revision": 1,
+      "author": "Open Knowledge AI-assisted starter draft",
+      "rights": "tam-writing",
+      "risk": "safety",
+      "state": "draft"
+    }
+  },
+  {
+    "id": "learning-object:tam-call-log",
+    "sourceLocale": "en",
+    "label": {
+      "en": "Find the extra bell cue in the log",
+      "pt-BR": "Encontre o sinal extra na tabela"
+    },
+    "summary": {
+      "en": "Cover the last column if you like. Predict a log of your own before comparing it with the recorded one.",
+      "pt-BR": "Se quiser, cubra a última coluna. Faça sua previsão antes de compará-la com o registro."
+    },
+    "domains": [
+      "technology-engineering"
+    ],
+    "lenses": [
+      "systems",
+      "evidence"
+    ],
+    "claims": [
+      "claim:tam-memory",
+      "claim:tam-band",
+      "claim:tam-threshold",
+      "claim:tam-boundaries"
+    ],
+    "objective": "skill:tam-trace",
+    "representation": {
+      "kind": "table",
+      "origin": "fictional",
+      "caption": {
+        "en": "Fictional cue log. A 1 in the last column means a cue was recorded and 0 means none. One entry disagrees with the intended rule.",
+        "pt-BR": "Registro fictício. Na última coluna, 1 indica um sinal registrado e 0 indica que nenhum foi anotado. Uma anotação diverge da regra prevista."
+      },
+      "columns": [
+        {
+          "en": "Time (ms)",
+          "pt-BR": "Instante (ms)"
+        },
+        {
+          "en": "Sensor code",
+          "pt-BR": "Código do sensor"
+        },
+        {
+          "en": "Cue logged",
+          "pt-BR": "Sinal registrado"
+        }
+      ],
+      "rows": [
+        [
+          "0",
+          "4",
+          "1"
+        ],
+        [
+          "250",
+          "3",
+          "0"
+        ],
+        [
+          "500",
+          "4",
+          "1"
+        ],
+        [
+          "750",
+          "5",
+          "0"
+        ],
+        [
+          "1000",
+          "2",
+          "0"
+        ],
+        [
+          "1250",
+          "3",
+          "0"
+        ],
+        [
+          "1500",
+          "4",
+          "1"
+        ]
+      ]
+    },
+    "levels": [
+      {
+        "id": "trace",
+        "label": {
+          "en": "Keep track of the waiting card",
+          "pt-BR": "Acompanhe o cartão em espera"
+        },
+        "body": {
+          "en": [
+            "Start ready. While ready, give a cue on 4 or more and switch to waiting. While waiting, return to ready on 2 or less without giving a cue. Otherwise keep the same ",
+            {
+              "anchor": "card",
+              "text": "state",
+              "target": "concept:tam-state",
+              "level": "idea"
+            },
+            " and give no cue. At which instant does your prediction first differ from the last column?"
+          ],
+          "pt-BR": [
+            "Comece em “pronto”. Nesse estado, dê um sinal ao ler 4 ou mais e passe para “em espera”. Durante a espera, volte a “pronto” com 2 ou menos, sem dar sinal. Nos outros casos, conserve o ",
+            {
+              "anchor": "card",
+              "text": "estado",
+              "target": "concept:tam-state",
+              "level": "idea"
+            },
+            " e não dê sinal. Em que instante sua previsão diverge pela primeira vez da última coluna?"
+          ]
+        }
+      },
+      {
+        "id": "feedback",
+        "label": {
+          "en": "Check the return limit",
+          "pt-BR": "Confira o limite de retorno"
+        },
+        "body": {
+          "en": [
+            "The expected column is 1, 0, 0, 0, 0, 0, 1. At 500 ms the card is still waiting. A return limit of 3 would reproduce the extra cue. A rule that signals on every 4 or higher would also give a cue at 750 ms. That extra prediction conflicts with the log. Try changing only the reading at 250 ms to 2. Now the recorded cues fit the intended rule."
+          ],
+          "pt-BR": [
+            "A coluna esperada é 1, 0, 0, 0, 0, 0, 1. Em 500 ms, o cartão ainda está em espera. Um limite de retorno igual a 3 reproduziria o aviso extra. Uma regra que avisasse a cada leitura de 4 ou mais também daria sinal em 750 ms. Essa previsão entra em conflito com o registro. Troque apenas a leitura de 250 ms por 2. Agora os sinais registrados batem com a regra prevista."
+          ]
+        }
+      }
+    ],
+    "editorial": {
+      "revision": 1,
+      "author": "Open Knowledge AI-assisted starter draft",
+      "rights": "tam-writing",
+      "risk": "safety",
+      "state": "draft"
+    }
+  },
+  {
+    "id": "learning-object:tam-view-notes",
+    "sourceLocale": "pt-BR",
+    "label": {
+      "en": "Four views in words",
+      "pt-BR": "Quatro enquadramentos por extenso"
+    },
+    "summary": {
+      "en": "Imagine four crops of the same fictional stage at one instant. Use the square numbers as a text map.",
+      "pt-BR": "Imagine quatro recortes do mesmo palco fictício num único instante. Use os números das casas como mapa em texto."
+    },
+    "domains": [
+      "arts-media"
+    ],
+    "lenses": [
+      "perspective",
+      "form"
+    ],
+    "claims": [
+      "claim:tam-shot",
+      "claim:tam-space",
+      "claim:tam-caption",
+      "claim:tam-description"
+    ],
+    "objective": "skill:tam-compose",
+    "representation": {
+      "kind": "text"
+    },
+    "levels": [
+      {
+        "id": "compare",
+        "label": {
+          "en": "Describe what is left",
+          "pt-BR": "Descreva o que ficou no quadro"
+        },
+        "body": {
+          "en": [
+            "From left to right, a nine-square stage has a free square at 1, a bird in 2 through 4, two free squares at 5 and 6, a bell in 7 and 8 and a free square at 9. View 1 shows 1 through 9. View 2 shows 2 through 4. View 3 shows 4 through 8. View 4 shows 5 and 6. In which ",
+            {
+              "anchor": "window",
+              "text": "view",
+              "target": "concept:tam-frame",
+              "level": "idea"
+            },
+            " does a whole bell share the picture with only part of the bird? Count how many squares of each subject you see in each view. Which view shows just the gap? If you heard a bell then, what would you put in a caption?"
+          ],
+          "pt-BR": [
+            "Da esquerda para a direita, um palco de nove casas tem a casa 1 livre, um pássaro de 2 a 4, duas casas livres em 5 e 6, um sino em 7 e 8 e a casa 9 livre. O plano 1 vai de 1 a 9. O plano 2 vai de 2 a 4. O plano 3 vai de 4 a 8. O plano 4 mostra 5 e 6. Em qual ",
+            {
+              "anchor": "window",
+              "text": "enquadramento",
+              "target": "concept:tam-frame",
+              "level": "idea"
+            },
+            " aparece o sino inteiro ao lado de uma parte do pássaro? Conte quantas casas de cada figura aparecem em cada plano. Qual plano mostra só o vão? Se ouvisse um sino nesse momento, o que escreveria na legenda?"
+          ]
+        }
+      },
+      {
+        "id": "feedback",
+        "label": {
+          "en": "Name the visible parts",
+          "pt-BR": "Diga quais partes aparecem"
+        },
+        "body": {
+          "en": [
+            "View 3 keeps square 4 of the bird, the two free squares and the whole bell. View 1 shows both subjects in full. View 2 shows just the whole bird. View 4 shows only the gap. An empty view cannot establish that the stage is empty. In order, the bird occupies 3, 3, 1 and 0 visible squares. The bell occupies 2, 0, 2 and 0. Use “Bell rings” for the sound. For a descriptive transcript, add “Only the gap between the props is visible.”"
+          ],
+          "pt-BR": [
+            "O plano 3 mantém a casa 4 do pássaro, as duas casas livres e o sino inteiro. O plano 1 mostra as duas figuras por inteiro. No plano 2 aparece só o pássaro, inteiro. O plano 4 mostra apenas o vão. Um quadro vazio não prova que o palco esteja vazio. Na ordem dos planos, o pássaro ocupa 3, 3, 1 e 0 casas visíveis. O sino ocupa 2, 0, 2 e 0. Use “Sino toca” para o som. Na transcrição descritiva, acrescente “Só aparece o vão entre os objetos de cena.”"
+          ]
+        }
+      }
+    ],
+    "editorial": {
+      "revision": 1,
+      "author": "Open Knowledge AI-assisted starter draft",
+      "rights": "tam-writing",
+      "risk": "standard",
+      "state": "draft"
+    }
+  },
+  {
+    "id": "learning-object:tam-view-chart",
+    "sourceLocale": "pt-BR",
+    "label": {
+      "en": "Choose the edges of the frame",
+      "pt-BR": "Escolha os limites do quadro"
+    },
+    "summary": {
+      "en": "Compare the cropped views. Number the nine squares from left to right. Any square without a subject is free.",
+      "pt-BR": "Compare os recortes. Numere as nove casas da esquerda para a direita. Toda casa sem figura fica livre."
+    },
+    "domains": [
+      "arts-media"
+    ],
+    "lenses": [
+      "perspective",
+      "form"
+    ],
+    "claims": [
+      "claim:tam-shot",
+      "claim:tam-space",
+      "claim:tam-caption",
+      "claim:tam-description"
+    ],
+    "objective": "skill:tam-compose",
+    "representation": {
+      "kind": "table",
+      "origin": "fictional",
+      "caption": {
+        "en": "Four fictional views of the same instant. Include the first and last squares. The bird fills 2 through 4 and the bell fills 7 and 8.",
+        "pt-BR": "Quatro planos fictícios do mesmo instante. Inclua a primeira e a última casa. O pássaro ocupa de 2 a 4, e o sino ocupa 7 e 8."
+      },
+      "columns": [
+        {
+          "en": "View",
+          "pt-BR": "Plano"
+        },
+        {
+          "en": "First square",
+          "pt-BR": "Primeira casa"
+        },
+        {
+          "en": "Last square",
+          "pt-BR": "Última casa"
+        }
+      ],
+      "rows": [
+        [
+          "1",
+          "1",
+          "9"
+        ],
+        [
+          "2",
+          "2",
+          "4"
+        ],
+        [
+          "3",
+          "4",
+          "8"
+        ],
+        [
+          "4",
+          "5",
+          "6"
+        ]
+      ]
+    },
+    "levels": [
+      {
+        "id": "compare",
+        "label": {
+          "en": "Track the two subjects",
+          "pt-BR": "Localize as duas figuras"
+        },
+        "body": {
+          "en": [
+            "For each row, count the visible squares of the bird and then the bell. Which ",
+            {
+              "anchor": "window",
+              "text": "frame",
+              "target": "concept:tam-frame",
+              "level": "idea"
+            },
+            " shows only part of the bird but all of the bell? Which isolates the ",
+            {
+              "anchor": "gap",
+              "text": "gap",
+              "target": "concept:tam-space",
+              "level": "idea"
+            },
+            "? Imagine a bell sound over that empty view. Which information belongs in a caption?"
+          ],
+          "pt-BR": [
+            "Em cada linha, conte as casas visíveis do pássaro e depois as do sino. Qual ",
+            {
+              "anchor": "window",
+              "text": "quadro",
+              "target": "concept:tam-frame",
+              "level": "idea"
+            },
+            " mostra só uma parte do pássaro e todo o sino? Qual isola o ",
+            {
+              "anchor": "gap",
+              "text": "vão",
+              "target": "concept:tam-space",
+              "level": "idea"
+            },
+            "? Imagine um toque de sino sobre esse quadro vazio. Que informação deve entrar na legenda?"
+          ]
+        }
+      },
+      {
+        "id": "feedback",
+        "label": {
+          "en": "Count squares, then describe the sound",
+          "pt-BR": "Conte as casas e descreva o som"
+        },
+        "body": {
+          "en": [
+            "The bird covers 3, 3, 1 and 0 visible squares. The bell covers 2, 0, 2 and 0. View 3 keeps just square 4 of the bird and the whole bell. View 4 isolates the empty gap. “Bell rings” describes the sound. For a reader using the transcript, add “The frame shows only the empty space between the props.”"
+          ],
+          "pt-BR": [
+            "O pássaro ocupa 3, 3, 1 e 0 casas visíveis. O sino ocupa 2, 0, 2 e 0. O plano 3 mantém apenas a casa 4 do pássaro e o sino inteiro. O plano 4 isola o vão. “Sino toca” descreve o som. Na transcrição, acrescente “O quadro mostra só o espaço vazio entre os objetos de cena.”"
+          ]
+        }
+      }
+    ],
+    "editorial": {
+      "revision": 1,
+      "author": "Open Knowledge AI-assisted starter draft",
+      "rights": "tam-writing",
+      "risk": "standard",
+      "state": "draft"
+    }
+  },
+  {
+    "id": "learning-object:tam-pulse-notes",
+    "sourceLocale": "pt-BR",
+    "label": {
+      "en": "Six beats in words",
+      "pt-BR": "Seis tempos por extenso"
+    },
+    "summary": {
+      "en": "A fictional scene lasts six beats at 120 beats per minute. It begins with a bow and has another on beat 4.",
+      "pt-BR": "Uma cena fictícia dura seis tempos a 120 batidas por minuto. Ela começa com uma reverência e tem outra no tempo 4."
+    },
+    "domains": [
+      "music",
+      "arts-media"
+    ],
+    "lenses": [
+      "scale",
+      "patterns"
+    ],
+    "claims": [
+      "claim:tam-beat",
+      "claim:tam-tempo",
+      "claim:tam-metre"
+    ],
+    "objective": "skill:tam-align",
+    "representation": {
+      "kind": "text"
+    },
+    "levels": [
+      {
+        "id": "compare",
+        "label": {
+          "en": "Find two different starts",
+          "pt-BR": "Encontre dois inícios diferentes"
+        },
+        "body": {
+          "en": [
+            "Beat 1 begins at 0 ms with a bow. Beat 2 begins at 500 ms and beat 3 at 1,000 ms. Beat 4 brings a second bow at 1,500 ms. Beat 5 starts at 2,000 ms and beat 6 at 2,500 ms. No other bows are planned. At this ",
+            {
+              "anchor": "rate",
+              "text": "tempo",
+              "target": "concept:tam-tempo",
+              "level": "idea"
+            },
+            ", when does the scene end? Do both bows begin groups of two or groups of three if the first group starts at beat 1? Predict the start of the second bow and the end of the scene at 60 beats per minute, keeping the bow on beat 4."
+          ],
+          "pt-BR": [
+            "O tempo 1 começa em 0 ms, com uma reverência. O tempo 2 começa em 500 ms e o tempo 3 em 1.000 ms. O tempo 4 traz outra reverência em 1.500 ms. O tempo 5 começa em 2.000 ms e o tempo 6 em 2.500 ms. Não há outras reverências previstas. Nesse ",
+            {
+              "anchor": "rate",
+              "text": "andamento",
+              "target": "concept:tam-tempo",
+              "level": "idea"
+            },
+            ", quando a cena termina? Se o primeiro grupo começa no tempo 1, as duas reverências abrem grupos de dois ou de três? Preveja o início da segunda reverência e o fim da cena a 60 batidas por minuto. Mantenha a segunda reverência no tempo 4."
+          ]
+        }
+      },
+      {
+        "id": "feedback",
+        "label": {
+          "en": "Give the last beat its duration",
+          "pt-BR": "Conte a duração do último tempo"
+        },
+        "body": {
+          "en": [
+            "The last beat begins at 2,500 ms and lasts 500 ms. The scene ends at 3,000 ms. Groups of three begin with the bows at 1 and 4. Pairs begin at 1, 3 and 5. The second bow would close the second pair. At 60 beats per minute, each beat lasts twice as long. The second bow starts at 3,000 ms and the scene ends at 6,000 ms."
+          ],
+          "pt-BR": [
+            "O último tempo começa em 2.500 ms e dura 500 ms. A cena termina em 3.000 ms. Os grupos de três começam com as reverências em 1 e 4. Os pares começam em 1, 3 e 5. A segunda reverência fecharia o segundo par. A 60 batidas por minuto, cada tempo dura o dobro. A segunda reverência começa em 3.000 ms e a cena termina em 6.000 ms."
+          ]
+        }
+      }
+    ],
+    "editorial": {
+      "revision": 1,
+      "author": "Open Knowledge AI-assisted starter draft",
+      "rights": "tam-writing",
+      "risk": "standard",
+      "state": "draft"
+    }
+  },
+  {
+    "id": "learning-object:tam-pulse-chart",
+    "sourceLocale": "pt-BR",
+    "label": {
+      "en": "Count the beats between bows",
+      "pt-BR": "Conte os tempos entre as reverências"
+    },
+    "summary": {
+      "en": "The rows mark starts. Decide which groupings fit the director’s request for a bow at the beginning of each group.",
+      "pt-BR": "Cada linha marca um início. A direção pediu uma reverência no começo de cada grupo. Que agrupamento atende ao pedido?"
+    },
+    "domains": [
+      "music",
+      "arts-media"
+    ],
+    "lenses": [
+      "scale",
+      "patterns"
+    ],
+    "claims": [
+      "claim:tam-beat",
+      "claim:tam-tempo",
+      "claim:tam-metre"
+    ],
+    "objective": "skill:tam-align",
+    "representation": {
+      "kind": "table",
+      "origin": "fictional",
+      "caption": {
+        "en": "Invented timing plan at 120 beats per minute. The final column uses 1 for a bow starting and 0 for no new bow.",
+        "pt-BR": "Plano fictício a 120 batidas por minuto. Na última coluna, 1 indica o início de uma reverência e 0 indica que não começa outra."
+      },
+      "columns": [
+        {
+          "en": "Beat",
+          "pt-BR": "Tempo"
+        },
+        {
+          "en": "Start (ms)",
+          "pt-BR": "Início (ms)"
+        },
+        {
+          "en": "Bow starts",
+          "pt-BR": "Início do gesto"
+        }
+      ],
+      "rows": [
+        [
+          "1",
+          "0",
+          "1"
+        ],
+        [
+          "2",
+          "500",
+          "0"
+        ],
+        [
+          "3",
+          "1000",
+          "0"
+        ],
+        [
+          "4",
+          "1500",
+          "1"
+        ],
+        [
+          "5",
+          "2000",
+          "0"
+        ],
+        [
+          "6",
+          "2500",
+          "0"
+        ]
+      ]
+    },
+    "levels": [
+      {
+        "id": "compare",
+        "label": {
+          "en": "Which groups fit?",
+          "pt-BR": "Quais grupos servem?"
+        },
+        "body": {
+          "en": [
+            "Choose ",
+            {
+              "anchor": "group",
+              "text": "pairs or groups of three",
+              "target": "concept:tam-meter",
+              "level": "idea"
+            },
+            ", starting at beat 1. Read the first beat of each group. When does the second bow begin? When do six full beats end? Predict both times at 60 beats per minute if you keep the bows on the same beat numbers."
+          ],
+          "pt-BR": [
+            "Escolha ",
+            {
+              "anchor": "group",
+              "text": "pares ou grupos de três",
+              "target": "concept:tam-meter",
+              "level": "idea"
+            },
+            " a partir do tempo 1. Leia o primeiro tempo de cada grupo. Quando começa a segunda reverência? Quando terminam seis tempos completos? Preveja os dois instantes a 60 batidas por minuto, mantendo as reverências nos mesmos tempos da contagem."
+          ]
+        }
+      },
+      {
+        "id": "feedback",
+        "label": {
+          "en": "Compare the clocks",
+          "pt-BR": "Compare os relógios"
+        },
+        "body": {
+          "en": [
+            "The groups of three start at 1 and 4. Pairs would start at 1, 3 and 5. At 120 beats per minute, the second bow begins at 1,500 ms and the scene ends at 3,000 ms. At 60, those times double to 3,000 ms and 6,000 ms. If you chose 2,500 ms for the original ending, you stopped as beat 6 began."
+          ],
+          "pt-BR": [
+            "Os grupos de três começam em 1 e 4. Os pares começariam em 1, 3 e 5. A 120 batidas por minuto, a segunda reverência começa em 1.500 ms e a cena termina em 3.000 ms. A 60, esses valores dobram para 3.000 ms e 6.000 ms. Se escolheu 2.500 ms para o fim da cena original, você parou quando o tempo 6 começou."
+          ]
+        }
+      }
+    ],
+    "editorial": {
+      "revision": 1,
+      "author": "Open Knowledge AI-assisted starter draft",
+      "rights": "tam-writing",
+      "risk": "standard",
+      "state": "draft"
+    }
+  },
+  {
+    "id": "learning-object:tam-mix-notes",
+    "sourceLocale": "en",
+    "label": {
+      "en": "Read two tracks in words",
+      "pt-BR": "Leia duas faixas por extenso"
+    },
+    "summary": {
+      "en": "Three invented pairs give signed sample values in the same arbitrary unit. The wing track is first in each pair.",
+      "pt-BR": "Três pares fictícios trazem valores de amostras com sinal na mesma unidade arbitrária. A faixa das asas vem primeiro em cada par."
+    },
+    "domains": [
+      "music",
+      "technology-engineering"
+    ],
+    "lenses": [
+      "flows",
+      "evidence"
+    ],
+    "claims": [
+      "claim:tam-gain",
+      "claim:tam-mix"
+    ],
+    "objective": "skill:tam-balance",
+    "representation": {
+      "kind": "text"
+    },
+    "levels": [
+      {
+        "id": "compare",
+        "label": {
+          "en": "Compare with numbers alone",
+          "pt-BR": "Compare só pelos números"
+        },
+        "body": {
+          "en": [
+            "The first instant has 6 for the wings and −3 for the bell. The second has 4 and 1. The third has −2 and 1. Halve each wing value using ",
+            {
+              "anchor": "level",
+              "text": "gain",
+              "target": "concept:tam-gain",
+              "level": "idea"
+            },
+            " 0.5. Leave the bell at gain 1. Add each pair after adjusting. Which sums are zero? Repeat with gain 1 on both tracks. Can you tell how loud either version would sound?"
+          ],
+          "pt-BR": [
+            "No primeiro instante, as asas valem 6 e o sino, −3. No segundo, valem 4 e 1. No terceiro, −2 e 1. Use ",
+            {
+              "anchor": "level",
+              "text": "ganho",
+              "target": "concept:tam-gain",
+              "level": "idea"
+            },
+            " 0,5 para reduzir à metade cada valor das asas. Mantenha o ganho do sino em 1. Some cada par após o ajuste. Quais somas dão zero? Refaça a conta com ganho 1 nas duas faixas. Dá para dizer que volume alguém perceberia em cada versão?"
+          ]
+        }
+      },
+      {
+        "id": "feedback",
+        "label": {
+          "en": "Keep the signs",
+          "pt-BR": "Preserve os sinais"
+        },
+        "body": {
+          "en": [
+            "The contributions are 3 and −3, then 2 and 1, then −1 and 1. The totals are 0, 3 and 0. The first and third pairs cancel. The middle value rules out an all-zero sequence. If you got 2 for the last sum, check the minus sign on the wing track. With both gains at 1 the totals are 3, 5 and −1. None is zero. These three sums cannot tell us how loud the mix would seem."
+          ],
+          "pt-BR": [
+            "As contribuições são 3 e −3, depois 2 e 1, depois −1 e 1. Os totais são 0, 3 e 0. Os valores do primeiro e do terceiro par se anulam. O resultado do meio mostra que a sequência não é toda nula. Se a última soma deu 2, confira o sinal de menos na faixa das asas. Com os dois ganhos em 1, os totais são 3, 5 e −1. Nenhum é zero. Essas três somas não bastam para dizer que volume alguém perceberia na mixagem."
+          ]
+        }
+      }
+    ],
+    "editorial": {
+      "revision": 1,
+      "author": "Open Knowledge AI-assisted starter draft",
+      "rights": "tam-writing",
+      "risk": "standard",
+      "state": "draft"
+    }
+  },
+  {
+    "id": "learning-object:tam-mix-chart",
+    "sourceLocale": "en",
+    "label": {
+      "en": "Where do the tracks cancel?",
+      "pt-BR": "Onde as faixas se anulam?"
+    },
+    "summary": {
+      "en": "Work with signed numbers only. No playback or audio equipment is needed.",
+      "pt-BR": "Trabalhe só com números com sinal. A atividade dispensa reprodução de áudio e aparelhos de som."
+    },
+    "domains": [
+      "music",
+      "technology-engineering"
+    ],
+    "lenses": [
+      "flows",
+      "evidence"
+    ],
+    "claims": [
+      "claim:tam-gain",
+      "claim:tam-mix"
+    ],
+    "objective": "skill:tam-balance",
+    "representation": {
+      "kind": "table",
+      "origin": "fictional",
+      "caption": {
+        "en": "Fictional mono inputs at three successive instants. Both columns use the same arbitrary unit before gain. A minus sign is part of the value.",
+        "pt-BR": "Entradas fictícias em mono em três instantes sucessivos. As duas faixas usam a mesma unidade arbitrária antes do ganho. O sinal de menos faz parte do valor."
+      },
+      "columns": [
+        {
+          "en": "Instant",
+          "pt-BR": "Instante"
+        },
+        {
+          "en": "Wings",
+          "pt-BR": "Asas"
+        },
+        {
+          "en": "Bell",
+          "pt-BR": "Sino"
+        }
+      ],
+      "rows": [
+        [
+          "1",
+          "6",
+          "−3"
+        ],
+        [
+          "2",
+          "4",
+          "1"
+        ],
+        [
+          "3",
+          "−2",
+          "1"
+        ]
+      ]
+    },
+    "levels": [
+      {
+        "id": "compare",
+        "label": {
+          "en": "Try two mixes",
+          "pt-BR": "Experimente duas mixagens"
+        },
+        "body": {
+          "en": [
+            "First use ",
+            {
+              "anchor": "level",
+              "text": "gain",
+              "target": "concept:tam-gain",
+              "level": "idea"
+            },
+            " 0.5 on the wings and 1 on the bell. ",
+            {
+              "anchor": "sum",
+              "text": "Add",
+              "target": "concept:tam-mix",
+              "level": "idea"
+            },
+            " the two contributions in each row. Next set both gains to 1. Which instants give zero in each version? Could two nonzero inputs explain a zero in the result?"
+          ],
+          "pt-BR": [
+            "Primeiro use ",
+            {
+              "anchor": "level",
+              "text": "ganho",
+              "target": "concept:tam-gain",
+              "level": "idea"
+            },
+            " 0,5 para as asas e 1 para o sino. ",
+            {
+              "anchor": "sum",
+              "text": "Some",
+              "target": "concept:tam-mix",
+              "level": "idea"
+            },
+            " as duas contribuições em cada linha. Depois, ponha os dois ganhos em 1. Em quais instantes o resultado é zero em cada versão? Duas entradas diferentes de zero poderiam explicar um zero na saída?"
+          ]
+        }
+      },
+      {
+        "id": "feedback",
+        "label": {
+          "en": "Compare each pair before and after",
+          "pt-BR": "Compare cada par antes e depois"
+        },
+        "body": {
+          "en": [
+            "Half the wing values are 3, 2 and −1. Adding the bell gives 0, 3 and 0. At instants 1 and 3 the contributions have opposite signs and equal sizes. At gain 1 on both tracks the totals are 3, 5 and −1. None is zero. The numbers alone do not establish how loud a listener would find either mix."
+          ],
+          "pt-BR": [
+            "As metades dos valores das asas são 3, 2 e −1. Somando o sino, obtemos 0, 3 e 0. Nos instantes 1 e 3 as contribuições têm sinais opostos e o mesmo valor absoluto. Com ganho 1 nas duas faixas, os totais são 3, 5 e −1. Nenhum é zero. Só com esses números não dá para dizer que volume alguém perceberia em cada mixagem."
+          ]
+        }
+      }
+    ],
+    "editorial": {
+      "revision": 1,
+      "author": "Open Knowledge AI-assisted starter draft",
+      "rights": "tam-writing",
+      "risk": "standard",
+      "state": "draft"
+    }
+  },
+  {
+    "id": "skill:tam-trace",
+    "sourceLocale": "en",
+    "label": {
+      "en": "Trace a cue rule",
+      "pt-BR": "Acompanhar uma regra de sinalização"
+    },
+    "summary": {
+      "en": "Compare an expected action with a log by tracking one state change at a time.",
+      "pt-BR": "Compare a ação prevista com o registro, acompanhando uma mudança de estado por vez."
+    },
+    "domains": [
+      "technology-engineering"
+    ],
+    "lenses": [
+      "systems",
+      "evidence"
+    ],
+    "claims": [
+      "claim:tam-decision",
+      "claim:tam-memory",
+      "claim:tam-band",
+      "claim:tam-boundaries"
+    ],
+    "criterion": {
+      "en": "Given the starting state and both limits, show the first unexpected cue, justify it from the preceding reading and propose a test that separates two explanations.",
+      "pt-BR": "Com o estado inicial e os dois limites em mãos, localize o primeiro sinal inesperado, use a leitura anterior para justificar a diferença e proponha um teste que diferencie duas explicações."
+    },
+    "levels": [
+      {
+        "id": "method",
+        "label": {
+          "en": "Use a card or a sentence",
+          "pt-BR": "Use um cartão ou uma frase"
+        },
+        "body": {
+          "en": [
+            "For each reading say the old ",
+            {
+              "anchor": "side",
+              "text": "state",
+              "target": "concept:tam-state",
+              "level": "idea"
+            },
+            ", the number, the action and the new state. A card turned to “waiting” records a state. A separate pencil mark records the moment a cue occurs. Keep these two records distinct."
+          ],
+          "pt-BR": [
+            "Para cada leitura, diga o ",
+            {
+              "anchor": "side",
+              "text": "estado",
+              "target": "concept:tam-state",
+              "level": "idea"
+            },
+            " anterior, o número, a ação e o novo estado. Um cartão virado para “em espera” registra um estado. Um risco à parte indica o instante do sinal. Mantenha esses dois registros separados."
+          ]
+        }
+      },
+      {
+        "id": "example",
+        "label": {
+          "en": "Try one change",
+          "pt-BR": "Experimente uma mudança"
+        },
+        "body": {
+          "en": [
+            "Begin ready. A 4 gives one cue and leaves you waiting. A return limit of 2 means that 3 leaves you waiting. Predict what a second 4 would do. It gives no cue. Reset and replace 3 with 2. Now you are ready in time for that second 4."
+          ],
+          "pt-BR": [
+            "Comece em “pronto”. Um 4 dá o sinal e deixa o cartão “em espera”. Com limite de retorno 2, o 3 mantém a espera. O que acontece se vier outro 4? Não há sinal. Recomece e troque o 3 por 2. Agora o cartão já está em “pronto” quando chega o segundo 4."
+          ]
+        }
+      }
+    ],
+    "editorial": {
+      "revision": 1,
+      "author": "Open Knowledge AI-assisted starter draft",
+      "rights": "tam-writing",
+      "risk": "safety",
+      "state": "draft"
+    }
+  },
+  {
+    "id": "skill:tam-compose",
+    "sourceLocale": "pt-BR",
+    "label": {
+      "en": "Show and describe a crop",
+      "pt-BR": "Escolher e descrever um recorte"
+    },
+    "summary": {
+      "en": "Compare what two frames reveal and give the same information to someone using only words.",
+      "pt-BR": "Compare o que dois enquadramentos revelam e passe as mesmas informações a quem acompanha a cena só por palavras."
+    },
+    "domains": [
+      "arts-media"
+    ],
+    "lenses": [
+      "perspective",
+      "design"
+    ],
+    "claims": [
+      "claim:tam-shot",
+      "claim:tam-space",
+      "claim:tam-caption",
+      "claim:tam-description"
+    ],
+    "criterion": {
+      "en": "Name what is fully visible, partly visible or outside each frame. Describe one action and one relevant sound separately, leaving uncertain details open.",
+      "pt-BR": "Indique o que aparece por inteiro, o que aparece em parte e o que fica fora de cada quadro. Descreva uma ação e um som relevante separadamente, sem preencher as lacunas com suposições."
+    },
+    "levels": [
+      {
+        "id": "method",
+        "label": {
+          "en": "List the shared squares",
+          "pt-BR": "Liste as casas em comum"
+        },
+        "body": {
+          "en": [
+            "Write the squares occupied by a shape and the squares inside the ",
+            {
+              "anchor": "edge",
+              "text": "frame",
+              "target": "concept:tam-frame",
+              "level": "idea"
+            },
+            ". Keep only the numbers that appear on both lists. Count the endpoints too. If you kept every square of the shape, it is fully visible. If you kept none, it is out of view."
+          ],
+          "pt-BR": [
+            "Anote as casas ocupadas pela figura e as que estão dentro do ",
+            {
+              "anchor": "edge",
+              "text": "quadro",
+              "target": "concept:tam-frame",
+              "level": "idea"
+            },
+            ". Separe os números que aparecem nas duas listas. Inclua as pontas. Se sobraram todas as casas da figura, ela aparece inteira. Se não sobrou nenhuma, ela ficou fora de vista."
+          ]
+        }
+      },
+      {
+        "id": "example",
+        "label": {
+          "en": "Check the words against the view",
+          "pt-BR": "Confira o texto com o enquadramento"
+        },
+        "body": {
+          "en": [
+            "A wing covers 3 and 4. The frame shows 4 to 8. Only the part in 4 appears. If a bell rings, “Bell rings” can carry the sound. “The whole wing is visible” would give someone reading a different view. Say which part actually appears."
+          ],
+          "pt-BR": [
+            "Uma asa ocupa as casas 3 e 4. O quadro mostra de 4 a 8. Só aparece a parte da casa 4. Se o sino tocar, “Sino toca” pode indicar o som. Escrever “A asa inteira está visível” daria a quem lê uma imagem diferente. Diga qual parte aparece de fato."
+          ]
+        }
+      }
+    ],
+    "editorial": {
+      "revision": 1,
+      "author": "Open Knowledge AI-assisted starter draft",
+      "rights": "tam-writing",
+      "risk": "standard",
+      "state": "draft"
+    }
+  },
+  {
+    "id": "skill:tam-align",
+    "sourceLocale": "pt-BR",
+    "label": {
+      "en": "Place a cue on a beat",
+      "pt-BR": "Marcar um sinal na pulsação"
+    },
+    "summary": {
+      "en": "Move between elapsed time and a numbered beat. Test a second grouping on the same clock.",
+      "pt-BR": "Passe do tempo decorrido para a posição na pulsação. Experimente outra divisão em grupos sem mudar os instantes."
+    },
+    "domains": [
+      "music",
+      "arts-media"
+    ],
+    "lenses": [
+      "patterns",
+      "scale"
+    ],
+    "claims": [
+      "claim:tam-tempo",
+      "claim:tam-beat",
+      "claim:tam-metre"
+    ],
+    "criterion": {
+      "en": "Using a constant positive tempo, give the elapsed time at a chosen beat, explain the number of intervals and compare its place in two groupings.",
+      "pt-BR": "Com um andamento constante e positivo, informe o tempo decorrido até uma batida, explique quantos intervalos contou e compare a posição dela em dois agrupamentos."
+    },
+    "levels": [
+      {
+        "id": "method",
+        "label": {
+          "en": "Put zero under the first beat",
+          "pt-BR": "Ponha o zero sob a primeira batida"
+        },
+        "body": {
+          "en": [
+            "Make a number line or dictate a list. Let beat 1 begin at zero. Divide 60 seconds by the ",
+            {
+              "anchor": "speed",
+              "text": "tempo",
+              "target": "concept:tam-tempo",
+              "level": "idea"
+            },
+            " in beats per minute. To find a beat’s start, multiply the result by the number of completed beats before it."
+          ],
+          "pt-BR": [
+            "Faça uma reta numérica ou dite uma lista. Comece a batida 1 no instante zero. Divida 60 segundos pelo ",
+            {
+              "anchor": "speed",
+              "text": "andamento",
+              "target": "concept:tam-tempo",
+              "level": "idea"
+            },
+            " em batidas por minuto. Para encontrar o início de uma batida, multiplique o resultado pela quantidade de tempos completos que vieram antes dela."
+          ]
+        }
+      },
+      {
+        "id": "example",
+        "label": {
+          "en": "Check a different beat",
+          "pt-BR": "Confira outra batida"
+        },
+        "body": {
+          "en": [
+            "At 60 beats per minute, beat 3 begins at 2 seconds. In pairs it opens a new group. In threes it closes the first group. If you got 3 seconds, you found the end of beat 3. Show both points on your line or give both times in words."
+          ],
+          "pt-BR": [
+            "A 60 batidas por minuto, a batida 3 começa aos 2 segundos. Em pares, abre um novo grupo. Em trios, fecha o primeiro grupo. Se chegou a 3 segundos, você encontrou o fim do terceiro tempo. Marque os dois pontos na reta ou diga os dois instantes."
+          ]
+        }
+      }
+    ],
+    "editorial": {
+      "revision": 1,
+      "author": "Open Knowledge AI-assisted starter draft",
+      "rights": "tam-writing",
+      "risk": "standard",
+      "state": "draft"
+    }
+  },
+  {
+    "id": "skill:tam-balance",
+    "sourceLocale": "en",
+    "label": {
+      "en": "Check a two-track mix",
+      "pt-BR": "Conferir a mixagem de duas faixas"
+    },
+    "summary": {
+      "en": "Compute each contribution and compare the sum with the inputs at the same instant.",
+      "pt-BR": "Calcule cada contribuição e compare a soma com as entradas do mesmo instante."
+    },
+    "domains": [
+      "music",
+      "technology-engineering"
+    ],
+    "lenses": [
+      "flows",
+      "evidence"
+    ],
+    "claims": [
+      "claim:tam-gain",
+      "claim:tam-mix"
+    ],
+    "criterion": {
+      "en": "Show each signed contribution to a mono mix at two instants. Identify when cancellation occurs and explain why one zero does not describe the entire interval.",
+      "pt-BR": "Mostre a contribuição de cada faixa, com o sinal correto, na mixagem em mono em dois instantes. Localize o cancelamento e explique por que um zero não descreve o intervalo todo."
+    },
+    "levels": [
+      {
+        "id": "method",
+        "label": {
+          "en": "Pair the times",
+          "pt-BR": "Combine os instantes"
+        },
+        "body": {
+          "en": [
+            "Choose one instant. Multiply each track by its own ",
+            {
+              "anchor": "factor",
+              "text": "gain",
+              "target": "concept:tam-gain",
+              "level": "idea"
+            },
+            ", keeping the sign. Add those two results. Repeat with a different instant. A list of three numbers per instant can show the two contributions and the sum."
+          ],
+          "pt-BR": [
+            "Escolha um instante. Multiplique cada faixa pelo próprio ",
+            {
+              "anchor": "factor",
+              "text": "ganho",
+              "target": "concept:tam-gain",
+              "level": "idea"
+            },
+            ", preservando o sinal. Some os dois resultados. Repita com outro instante. Uma lista de três números por instante pode mostrar as duas contribuições e a soma."
+          ]
+        }
+      },
+      {
+        "id": "example",
+        "label": {
+          "en": "Check the other sign",
+          "pt-BR": "Confira o outro sinal"
+        },
+        "body": {
+          "en": [
+            "Take two fictional inputs, −6 and 3. Halve the first and leave the other alone. The sum is −3 + 3 = 0. At the next instant replace 3 with −3. The new sum is −6. If you still got zero, check the sign of the second input."
+          ],
+          "pt-BR": [
+            "Use duas entradas fictícias, −6 e 3. Reduza a primeira à metade e mantenha a outra. A soma é −3 + 3 = 0. No instante seguinte, troque 3 por −3. A nova soma é −6. Se ainda obteve zero, confira o sinal da segunda entrada."
+          ]
+        }
+      }
+    ],
+    "editorial": {
+      "revision": 1,
+      "author": "Open Knowledge AI-assisted starter draft",
+      "rights": "tam-writing",
+      "risk": "standard",
+      "state": "draft"
+    }
+  },
+  {
+    "id": "concept:tam-quantization",
+    "sourceLocale": "en",
+    "label": {
+      "en": "Quantization",
+      "pt-BR": "Quantização"
+    },
+    "summary": {
+      "en": "Quantization assigns one of a limited set of codes to a reading. Several different readings can end up with the same code.",
+      "pt-BR": "Quantizar é atribuir a uma leitura um código entre os disponíveis. Leituras diferentes podem receber o mesmo código."
+    },
+    "domains": [
+      "technology-engineering"
+    ],
+    "lenses": [
+      "scale",
+      "evidence"
+    ],
+    "claims": [
+      "claim:tam-codes"
+    ],
+    "vocabulary": {
+      "en": [
+        "analog-to-digital conversion",
+        "digital resolution",
+        "quantization step",
+        "quantizer",
+        "bits"
+      ],
+      "pt-BR": [
+        "conversão analógico-digital",
+        "resolução digital",
+        "passo de quantização",
+        "quantizador",
+        "bits"
+      ]
+    },
+    "levels": [
+      {
+        "id": "idea",
+        "label": {
+          "en": "Which slot holds the reading?",
+          "pt-BR": "Em qual faixa cabe a leitura?"
+        },
+        "body": {
+          "en": [
+            "Imagine a light sensor for a paper theatre. Give its invented scale eight equal slots, from 0 up to but excluding 8. Label the slots 0 to 7. The slot labeled 4 includes 4 and stops just before 5. Both 4.1 and 4.9 become code 4. A ",
+            {
+              "anchor": "decision",
+              "text": "threshold",
+              "target": "concept:tam-threshold",
+              "level": "idea"
+            },
+            " can act on the code even though some detail has been lost."
+          ],
+          "pt-BR": [
+            "Imagine um sensor de luz para um teatro de papel. Divida a escala fictícia em oito faixas iguais, de 0 até antes de 8. Numere as faixas de 0 a 7. A faixa 4 começa em 4 e vai até antes de 5. Tanto 4,1 quanto 4,9 recebem o código 4. Um ",
+            {
+              "anchor": "decision",
+              "text": "limiar",
+              "target": "concept:tam-threshold",
+              "level": "idea"
+            },
+            " permite tomar uma decisão com esse código, mesmo depois de perder parte da informação."
+          ]
+        }
+      },
+      {
+        "id": "detail",
+        "label": {
+          "en": "How many values can fit?",
+          "pt-BR": "Quantos valores cabem?"
+        },
+        "body": {
+          "en": [
+            "A bit has two possibilities. Three bits allow 2 × 2 × 2 = 8 codes. On the same ideal scale, four bits allow 16 slots, each half a unit wide. Now 4.1 and 4.9 fall in different slots. Writing down more readings per second would change when you look. It would leave the old slot width unchanged."
+          ],
+          "pt-BR": [
+            "Um bit tem duas possibilidades. Com três bits, há 2 × 2 × 2 = 8 códigos. Na mesma escala ideal, quatro bits permitem 16 faixas de meia unidade. Agora 4,1 e 4,9 caem em faixas diferentes. Anotar mais leituras por segundo mudaria os instantes de observação. A largura das faixas continuaria a mesma."
+          ]
+        }
+      }
+    ],
+    "editorial": {
+      "revision": 1,
+      "author": "Open Knowledge AI-assisted starter draft",
+      "rights": "tam-writing",
+      "risk": "safety",
+      "state": "draft"
+    }
+  },
+  {
+    "id": "concept:tam-threshold",
+    "sourceLocale": "pt-BR",
+    "label": {
+      "en": "Decision threshold",
+      "pt-BR": "Limiar de decisão"
+    },
+    "summary": {
+      "en": "A threshold is a limit used to decide whether a reading meets a condition. The rule must say what happens at the limit.",
+      "pt-BR": "O limiar é um limite usado para decidir se uma leitura satisfaz uma condição. A regra precisa dizer o que acontece no próprio limite."
+    },
+    "domains": [
+      "technology-engineering"
+    ],
+    "lenses": [
+      "systems",
+      "scale"
+    ],
+    "claims": [
+      "claim:tam-threshold",
+      "claim:tam-decision"
+    ],
+    "vocabulary": {
+      "en": [
+        "cutoff",
+        "comparator",
+        "threshold test",
+        "threshold"
+      ],
+      "pt-BR": [
+        "valor de corte",
+        "comparador",
+        "teste do limite",
+        "limiar"
+      ]
+    },
+    "levels": [
+      {
+        "id": "idea",
+        "label": {
+          "en": "Does 4 count?",
+          "pt-BR": "O 4 entra?"
+        },
+        "body": {
+          "en": [
+            "On a paper stage, show a bell symbol whenever the code is at least 4. Code 3 leaves it hidden. Codes 4 and 5 show it. Change the wording to “above 4” and only the middle answer changes. That makes 4 a useful ",
+            {
+              "anchor": "case",
+              "text": "test case",
+              "target": "concept:tam-boundary",
+              "level": "idea"
+            },
+            "."
+          ],
+          "pt-BR": [
+            "Num palco de papel, mostre a figura de um sino sempre que o código for pelo menos 4. Com 3, ele fica escondido. Com 4 ou 5, aparece. Troque a regra por “acima de 4”. Só a resposta do meio muda. Por isso, 4 é um bom ",
+            {
+              "anchor": "case",
+              "text": "caso de teste",
+              "target": "concept:tam-boundary",
+              "level": "idea"
+            },
+            "."
+          ]
+        }
+      },
+      {
+        "id": "detail",
+        "label": {
+          "en": "A level or a new cue?",
+          "pt-BR": "Um nível ou um novo sinal?"
+        },
+        "body": {
+          "en": [
+            "A comparator can compare a signal with a reference level. Our fictional rule compares whole numbers. If two consecutive codes are 5, both meet the condition. To give a cue just once while the condition holds, use a ",
+            {
+              "anchor": "kept",
+              "text": "stored state",
+              "target": "concept:tam-state",
+              "level": "idea"
+            },
+            " to remember the first cue."
+          ],
+          "pt-BR": [
+            "Um comparador pode comparar um sinal com um nível de referência. A regra fictícia compara números inteiros. Se duas leituras seguidas dão 5, ambas satisfazem a condição. Para dar um único sinal enquanto ela continuar valendo, use um ",
+            {
+              "anchor": "kept",
+              "text": "estado",
+              "target": "concept:tam-state",
+              "level": "idea"
+            },
+            " que registre se o aviso já foi dado."
+          ]
+        }
+      }
+    ],
+    "editorial": {
+      "revision": 1,
+      "author": "Open Knowledge AI-assisted starter draft",
+      "rights": "tam-writing",
+      "risk": "safety",
+      "state": "draft"
+    }
+  },
+  {
+    "id": "concept:tam-branch",
+    "sourceLocale": "pt-BR",
+    "label": {
+      "en": "Conditional branch",
+      "pt-BR": "Desvio condicional"
+    },
+    "summary": {
+      "en": "A conditional chooses what to do by testing a statement that can be true or false.",
+      "pt-BR": "Uma instrução condicional escolhe o que fazer ao testar uma afirmação que pode ser verdadeira ou falsa."
+    },
+    "domains": [
+      "technology-engineering"
+    ],
+    "lenses": [
+      "systems",
+      "patterns"
+    ],
+    "claims": [
+      "claim:tam-decision",
+      "claim:tam-boundaries"
+    ],
+    "vocabulary": {
+      "en": [
+        "if statement",
+        "condition",
+        "else",
+        "conditional",
+        "if"
+      ],
+      "pt-BR": [
+        "condição",
+        "se e senão",
+        "estrutura condicional",
+        "condicional",
+        "se"
+      ]
+    },
+    "levels": [
+      {
+        "id": "idea",
+        "label": {
+          "en": "Choose one instruction",
+          "pt-BR": "Escolha uma instrução"
+        },
+        "body": {
+          "en": [
+            "Imagine a director with numbered cards. If the card shows 4 or more, point to the bird. Otherwise, point to the curtain. A 4 goes to the bird. Name the smallest whole number that would change sides if the rule said “more than 4”. It is 4 itself."
+          ],
+          "pt-BR": [
+            "Imagine uma pessoa dirigindo a cena com cartões numerados. Se o cartão marcar 4 ou mais, aponte para o pássaro. Senão, aponte para a cortina. O 4 leva ao pássaro. Qual é o menor inteiro que mudaria de lado se a regra dissesse “mais de 4”? É o próprio 4."
+          ]
+        }
+      },
+      {
+        "id": "detail",
+        "label": {
+          "en": "When order matters",
+          "pt-BR": "Quando a ordem importa"
+        },
+        "body": {
+          "en": [
+            "Try one chain. If the number is at least 4, show the bird. Otherwise, if it is at least 6, show the moon. A 6 goes to the first branch, so the moon never appears. Put the test for 6 first. Try 3, 4 and 6 again. Which ",
+            {
+              "anchor": "test",
+              "text": "boundary",
+              "target": "concept:tam-boundary",
+              "level": "idea"
+            },
+            " would you also check?"
+          ],
+          "pt-BR": [
+            "Experimente uma sequência. Se o número for pelo menos 4, mostre o pássaro. Senão, se for pelo menos 6, mostre a lua. O 6 já satisfaz a primeira condição. A lua nunca aparece. Ponha primeiro o teste do 6. Tente de novo com 3, 4 e 6. Que outro ",
+            {
+              "anchor": "test",
+              "text": "valor de fronteira",
+              "target": "concept:tam-boundary",
+              "level": "idea"
+            },
+            " você testaria?"
+          ]
+        }
+      }
+    ],
+    "editorial": {
+      "revision": 1,
+      "author": "Open Knowledge AI-assisted starter draft",
+      "rights": "tam-writing",
+      "risk": "standard",
+      "state": "draft"
+    }
+  },
+  {
+    "id": "concept:tam-state",
+    "sourceLocale": "en",
+    "label": {
+      "en": "Stored state",
+      "pt-BR": "Estado de um sistema"
+    },
+    "summary": {
+      "en": "State is the information a system keeps for its next decision. The same input can lead to different actions in different states.",
+      "pt-BR": "O estado reúne as informações que o sistema guarda para decidir o que fazer em seguida. A mesma entrada pode gerar ações diferentes conforme o estado."
+    },
+    "domains": [
+      "technology-engineering"
+    ],
+    "lenses": [
+      "systems",
+      "change"
+    ],
+    "claims": [
+      "claim:tam-memory",
+      "claim:tam-decision"
+    ],
+    "vocabulary": {
+      "en": [
+        "finite state machine",
+        "state transition",
+        "initial state",
+        "state"
+      ],
+      "pt-BR": [
+        "máquina de estados finitos",
+        "transição de estado",
+        "estado inicial",
+        "estado"
+      ]
+    },
+    "levels": [
+      {
+        "id": "idea",
+        "label": {
+          "en": "Turn a card over",
+          "pt-BR": "Vire um cartão"
+        },
+        "body": {
+          "en": [
+            "Write “ready” on one side and “waiting” on the other, or keep the word in a note. Start ready. When ready, a reading of 4 or more gives a cue and turns the card to waiting. A reading of 2 or less returns it to ready without a cue. Otherwise nothing changes. Try 4, 4, 2, 4. The first and last readings give cues."
+          ],
+          "pt-BR": [
+            "Escreva “pronto” de um lado do cartão e “em espera” do outro, ou anote só a palavra que vale no momento. Comece em “pronto”. Nesse estado, uma leitura de 4 ou mais dá o sinal e vira o cartão para “em espera”. Com 2 ou menos, o cartão volta a “pronto” sem dar sinal. Nos outros casos, nada muda. Experimente 4, 4, 2, 4. A primeira e a última leituras dão sinais."
+          ]
+        }
+      },
+      {
+        "id": "detail",
+        "label": {
+          "en": "What can you forget?",
+          "pt-BR": "O que dá para esquecer?"
+        },
+        "body": {
+          "en": [
+            "For this card, the next action depends on the side showing and the new number. Once the card is updated, earlier numbers can be put away. To report how many cues occurred, the card alone is insufficient. Both 4 and the longer sequence 4, 2, 4 end in “waiting”. What extra count would you keep?"
+          ],
+          "pt-BR": [
+            "Para decidir a próxima ação, bastam o lado visível do cartão e o novo número. Depois de virar o cartão, as leituras anteriores podem ser guardadas à parte. Já para informar quantos sinais houve, o cartão não basta. Tanto o 4 sozinho quanto a sequência 4, 2, 4 deixam o cartão no estado “em espera”. Que contagem você guardaria também?"
+          ]
+        }
+      }
+    ],
+    "editorial": {
+      "revision": 1,
+      "author": "Open Knowledge AI-assisted starter draft",
+      "rights": "tam-writing",
+      "risk": "standard",
+      "state": "draft"
+    }
+  },
+  {
+    "id": "concept:tam-hysteresis",
+    "sourceLocale": "en",
+    "label": {
+      "en": "Hysteresis",
+      "pt-BR": "Histerese"
+    },
+    "summary": {
+      "en": "A switch with hysteresis has different limits for changing one way and changing back. Between the limits it keeps its previous state.",
+      "pt-BR": "Uma chave com histerese usa um limite para mudar de estado e outro para voltar. Entre os dois limites, conserva o estado anterior."
+    },
+    "domains": [
+      "technology-engineering"
+    ],
+    "lenses": [
+      "systems",
+      "change"
+    ],
+    "claims": [
+      "claim:tam-band",
+      "claim:tam-memory",
+      "claim:tam-threshold"
+    ],
+    "vocabulary": {
+      "en": [
+        "return threshold",
+        "two thresholds"
+      ],
+      "pt-BR": [
+        "limiar de retorno",
+        "dois limiares"
+      ]
+    },
+    "levels": [
+      {
+        "id": "idea",
+        "label": {
+          "en": "One reading, two possible histories",
+          "pt-BR": "Uma leitura, dois caminhos possíveis"
+        },
+        "body": {
+          "en": [
+            "Start with a card marked ready. While ready, a code of 4 or more changes it to waiting and gives a cue. A code of 2 or less makes it ready again. At 3 keep the ",
+            {
+              "anchor": "side",
+              "text": "state",
+              "target": "concept:tam-state",
+              "level": "idea"
+            },
+            " you had. After 4 then 3, the card reads waiting. After 2 then 3, it reads ready. The last number alone cannot tell you which side is up."
+          ],
+          "pt-BR": [
+            "Comece com o cartão em “pronto”. Nesse estado, um código igual ou superior a 4 dá o sinal e muda o cartão para “em espera”. Com 2 ou menos, ele volta a “pronto”. Com 3, conserve o ",
+            {
+              "anchor": "side",
+              "text": "estado",
+              "target": "concept:tam-state",
+              "level": "idea"
+            },
+            " anterior. Depois de 4 e 3, fica “em espera”. Depois de 2 e 3, fica “pronto”. O último número, sozinho, não revela qual lado está à mostra."
+          ]
+        }
+      },
+      {
+        "id": "detail",
+        "label": {
+          "en": "Find the trade-off",
+          "pt-BR": "O que se ganha e o que se perde?"
+        },
+        "body": {
+          "en": [
+            "Start ready and give a cue only when changing to waiting. Compare 4, 3, 4 with 4, 2, 4. Only the second sequence gives two cues. A small dip is ignored. If a performer meant the dip to 3 as a release, the rule would miss the next gesture. Write the intended behavior before choosing the ",
+            {
+              "anchor": "limits",
+              "text": "limits",
+              "target": "concept:tam-threshold",
+              "level": "idea"
+            },
+            "."
+          ],
+          "pt-BR": [
+            "Comece em “pronto” e dê o sinal só ao passar para “em espera”. Compare 4, 3, 4 com 4, 2, 4. Só a segunda sequência dá dois sinais. Uma pequena queda passa despercebida. Se a intenção em cena fosse usar a queda até 3 para liberar o próximo gesto, a regra deixaria esse gesto passar. Defina o comportamento desejado antes de escolher os ",
+            {
+              "anchor": "limits",
+              "text": "limites",
+              "target": "concept:tam-threshold",
+              "level": "idea"
+            },
+            "."
+          ]
+        }
+      }
+    ],
+    "editorial": {
+      "revision": 1,
+      "author": "Open Knowledge AI-assisted starter draft",
+      "rights": "tam-writing",
+      "risk": "safety",
+      "state": "draft"
+    }
+  },
+  {
+    "id": "concept:tam-boundary",
+    "sourceLocale": "pt-BR",
+    "label": {
+      "en": "Boundary value test",
+      "pt-BR": "Teste de valor de fronteira"
+    },
+    "summary": {
+      "en": "A boundary value test checks a rule at the point where an answer can change and at nearby values.",
+      "pt-BR": "O teste de valor de fronteira verifica uma regra no ponto em que a resposta pode mudar e também em valores próximos."
+    },
+    "domains": [
+      "technology-engineering"
+    ],
+    "lenses": [
+      "evidence",
+      "scale"
+    ],
+    "claims": [
+      "claim:tam-boundaries",
+      "claim:tam-decision",
+      "claim:tam-memory"
+    ],
+    "vocabulary": {
+      "en": [
+        "edge case",
+        "boundary testing",
+        "boundary"
+      ],
+      "pt-BR": [
+        "caso limite",
+        "análise de valor limite",
+        "valor de fronteira"
+      ]
+    },
+    "levels": [
+      {
+        "id": "idea",
+        "label": {
+          "en": "Keep the first condition the same",
+          "pt-BR": "Mantenha a mesma condição inicial"
+        },
+        "body": {
+          "en": [
+            "For a rule that accepts whole numbers starting at 4, try 3, 4 and 5 separately. Expect no, yes and yes. If 4 gives no while 5 gives yes, check whether the ",
+            {
+              "anchor": "choice",
+              "text": "condition",
+              "target": "concept:tam-branch",
+              "level": "idea"
+            },
+            " accidentally excludes 4. A single result is a clue. It cannot identify the cause by itself."
+          ],
+          "pt-BR": [
+            "Para uma regra que aceita números inteiros a partir de 4, teste 3, 4 e 5 separadamente. Espere não, sim e sim. Se 4 der não e 5 der sim, confira se a ",
+            {
+              "anchor": "choice",
+              "text": "condição",
+              "target": "concept:tam-branch",
+              "level": "idea"
+            },
+            " exclui o 4 por engano. Um resultado dá uma pista, mas não identifica a causa por si só."
+          ]
+        }
+      },
+      {
+        "id": "detail",
+        "label": {
+          "en": "Separate trials from sequences",
+          "pt-BR": "Separe testes isolados de sequências"
+        },
+        "body": {
+          "en": [
+            "Suppose a cue turns a card from ready to waiting. Test 4 from ready. Restore ready before testing 5, or the changed ",
+            {
+              "anchor": "start",
+              "text": "starting state",
+              "target": "concept:tam-state",
+              "level": "idea"
+            },
+            " could hide a correct answer. Then do a different test. Leave the card waiting and try 5 to check that a held signal stays quiet."
+          ],
+          "pt-BR": [
+            "Imagine que um aviso mude um cartão de “pronto” para “em espera”. Teste 4 a partir de “pronto”. Restaure “pronto” antes de testar 5, pois a mudança no ",
+            {
+              "anchor": "start",
+              "text": "estado inicial",
+              "target": "concept:tam-state",
+              "level": "idea"
+            },
+            " pode esconder uma resposta correta. Depois faça outro teste. Deixe o cartão “em espera” e experimente 5 para conferir se um sinal mantido evita um novo aviso."
+          ]
+        }
+      }
+    ],
+    "editorial": {
+      "revision": 1,
+      "author": "Open Knowledge AI-assisted starter draft",
+      "rights": "tam-writing",
+      "risk": "standard",
+      "state": "draft"
+    }
+  },
+  {
+    "id": "concept:tam-space",
+    "sourceLocale": "pt-BR",
+    "label": {
+      "en": "Negative space",
+      "pt-BR": "Espaço negativo"
+    },
+    "summary": {
+      "en": "Negative space is the area around and between the shapes you treat as subjects.",
+      "pt-BR": "Espaço negativo é a área ao redor das figuras principais e entre elas."
+    },
+    "domains": [
+      "arts-media"
+    ],
+    "lenses": [
+      "form",
+      "perspective"
+    ],
+    "claims": [
+      "claim:tam-space",
+      "claim:tam-focus"
+    ],
+    "vocabulary": {
+      "en": [
+        "positive space",
+        "gap",
+        "figure and ground",
+        "empty space"
+      ],
+      "pt-BR": [
+        "espaço positivo",
+        "vão",
+        "figura e fundo",
+        "espaço vazio"
+      ]
+    },
+    "levels": [
+      {
+        "id": "idea",
+        "label": {
+          "en": "Describe the gap",
+          "pt-BR": "Descreva o vão"
+        },
+        "body": {
+          "en": [
+            "Imagine a stage nine squares wide, numbered from left to right. A paper bird fills squares 2 to 4 and a bell fills 7 and 8. Treat both as the subjects. Squares 1, 5, 6 and 9 are free. Two of them separate the bird from the bell. You can describe the composition just by naming the gaps."
+          ],
+          "pt-BR": [
+            "Imagine um palco de nove casas numeradas da esquerda para a direita. Um pássaro de papel ocupa as casas de 2 a 4, e um sino ocupa as casas 7 e 8. Considere os dois como figuras principais. As casas 1, 5, 6 e 9 ficam livres. Duas delas separam o pássaro do sino. Dá para descrever a composição só pela posição dos vãos."
+          ]
+        }
+      },
+      {
+        "id": "detail",
+        "label": {
+          "en": "Move the gap, keep the area",
+          "pt-BR": "Mude o vão sem mudar a área"
+        },
+        "body": {
+          "en": [
+            "Move the bird to squares 3 to 5. The bell stays in 7 and 8. Four squares remain free, but only square 6 lies between the two subjects. Does the smaller gap suggest a meeting, a collision or neither? Give a reason for your reading. An equal count can hide a change in layout."
+          ],
+          "pt-BR": [
+            "Desloque o pássaro para as casas de 3 a 5. Mantenha o sino nas casas 7 e 8. Sobram quatro casas livres, mas agora só a casa 6 separa as figuras. Esse vão menor sugere um encontro, uma colisão ou nenhuma dessas ideias? Explique sua leitura. A contagem é a mesma e a composição mudou."
+          ]
+        }
+      }
+    ],
+    "editorial": {
+      "revision": 1,
+      "author": "Open Knowledge AI-assisted starter draft",
+      "rights": "tam-writing",
+      "risk": "standard",
+      "state": "draft"
+    }
+  },
+  {
+    "id": "concept:tam-emphasis",
+    "sourceLocale": "en",
+    "label": {
+      "en": "Visual emphasis",
+      "pt-BR": "Ênfase visual"
+    },
+    "summary": {
+      "en": "Emphasis is a way to draw attention to part of an image. A difference in shape, size or texture can suggest where to look.",
+      "pt-BR": "A ênfase destaca uma parte da imagem. Uma diferença de forma, tamanho ou textura pode sugerir para onde olhar."
+    },
+    "domains": [
+      "arts-media"
+    ],
+    "lenses": [
+      "form",
+      "design"
+    ],
+    "claims": [
+      "claim:tam-focus",
+      "claim:tam-space"
+    ],
+    "vocabulary": {
+      "en": [
+        "focal point",
+        "visual contrast",
+        "emphasis"
+      ],
+      "pt-BR": [
+        "ponto de destaque",
+        "contraste visual",
+        "ênfase"
+      ]
+    },
+    "levels": [
+      {
+        "id": "idea",
+        "label": {
+          "en": "What breaks the pattern?",
+          "pt-BR": "O que foge ao padrão?"
+        },
+        "body": {
+          "en": [
+            "Picture three paper shapes of equal width from left to right. The first and last are circles. The middle one is a triangle. Describe the row without color. To emphasize the middle shape in a second version, use three circles but make the middle one twice as wide. Which clue did you change?"
+          ],
+          "pt-BR": [
+            "Imagine três figuras de papel da mesma largura, lado a lado. A primeira e a última são círculos. A do meio é um triângulo. Descreva a fileira sem falar de cor. Numa segunda versão, use três círculos e deixe o do meio com o dobro da largura dos outros. Que recurso mudou?"
+          ]
+        }
+      },
+      {
+        "id": "detail",
+        "label": {
+          "en": "Test one choice at a time",
+          "pt-BR": "Experimente uma escolha de cada vez"
+        },
+        "body": {
+          "en": [
+            "Try a bell among several angular paper birds. Keep the bell the same size in two drawings. In the second, give it more ",
+            {
+              "anchor": "gap",
+              "text": "space",
+              "target": "concept:tam-space",
+              "level": "idea"
+            },
+            " on either side. Say what you meant to emphasize, then describe a second plausible reading. A design intention alone cannot tell you what someone else noticed first."
+          ],
+          "pt-BR": [
+            "Experimente colocar um sino entre vários pássaros de papel de contornos angulosos. Mantenha o tamanho do sino em dois desenhos. No segundo, deixe mais ",
+            {
+              "anchor": "gap",
+              "text": "espaço",
+              "target": "concept:tam-space",
+              "level": "idea"
+            },
+            " livre dos dois lados. Diga o que quis destacar e proponha outra leitura possível. A intenção de quem desenha não revela o que outra pessoa percebeu primeiro."
+          ]
+        }
+      }
+    ],
+    "editorial": {
+      "revision": 1,
+      "author": "Open Knowledge AI-assisted starter draft",
+      "rights": "tam-writing",
+      "risk": "standard",
+      "state": "draft"
+    }
+  },
+  {
+    "id": "concept:tam-frame",
+    "sourceLocale": "pt-BR",
+    "label": {
+      "en": "Framing and shot size",
+      "pt-BR": "Enquadramento e tamanho do plano"
+    },
+    "summary": {
+      "en": "Framing selects what stays inside the image. Shot size describes how much of that image the subject fills.",
+      "pt-BR": "O enquadramento seleciona o que fica dentro da imagem. O tamanho do plano indica quanto do quadro é ocupado pela figura."
+    },
+    "domains": [
+      "arts-media"
+    ],
+    "lenses": [
+      "perspective",
+      "scale"
+    ],
+    "claims": [
+      "claim:tam-shot",
+      "claim:tam-space"
+    ],
+    "vocabulary": {
+      "en": [
+        "wide shot",
+        "close-up",
+        "crop",
+        "frame",
+        "shot size"
+      ],
+      "pt-BR": [
+        "plano geral",
+        "plano fechado",
+        "recorte",
+        "quadro",
+        "enquadramento"
+      ]
+    },
+    "levels": [
+      {
+        "id": "idea",
+        "label": {
+          "en": "What disappeared from view?",
+          "pt-BR": "O que saiu de vista?"
+        },
+        "body": {
+          "en": [
+            "In a wide drawing, a bird occupies squares 2 to 4 of a nine-square stage. Its bell sits at 7 and 8. Keep just 2 to 4 and enlarge that part to fill a new panel. You can now show the bird in detail. The bell is outside the frame. That tells you nothing about whether it left the stage."
+          ],
+          "pt-BR": [
+            "Num desenho aberto do palco de nove casas, o pássaro ocupa as casas de 2 a 4. O sino fica nas casas 7 e 8. Recorte só as casas de 2 a 4 e amplie esse trecho até preencher outro quadro. Agora dá para mostrar o pássaro em detalhe. O sino ficou fora de quadro. Será que saiu do palco? O recorte não permite saber."
+          ]
+        }
+      },
+      {
+        "id": "detail",
+        "label": {
+          "en": "Compare proportions",
+          "pt-BR": "Compare as proporções"
+        },
+        "body": {
+          "en": [
+            "Use equal-width squares. Across the original nine, the bird fills three ninths of the width. Across a crop from 1 through 6 it fills three sixths. This changes its scale within the image. Cropping the same drawing cannot reveal a previously hidden side of the bird. For that, imagine a new viewpoint."
+          ],
+          "pt-BR": [
+            "Use casas da mesma largura. Nas nove casas originais, o pássaro ocupa três nonos da largura. Num recorte da casa 1 até a 6, ocupa três sextos. Muda a proporção da figura no quadro. Recortar o mesmo desenho não revela um lado antes escondido do pássaro. Para isso, imagine outro ponto de vista."
+          ]
+        }
+      }
+    ],
+    "editorial": {
+      "revision": 1,
+      "author": "Open Knowledge AI-assisted starter draft",
+      "rights": "tam-writing",
+      "risk": "standard",
+      "state": "draft"
+    }
+  },
+  {
+    "id": "concept:tam-cut",
+    "sourceLocale": "en",
+    "label": {
+      "en": "Match on action",
+      "pt-BR": "Continuidade de movimento no corte"
+    },
+    "summary": {
+      "en": "One shot starts an action. After the cut, the next shot carries the same movement forward.",
+      "pt-BR": "Uma ação começa em um plano. Depois do corte, o movimento continua no plano seguinte."
+    },
+    "domains": [
+      "arts-media"
+    ],
+    "lenses": [
+      "change",
+      "design"
+    ],
+    "claims": [
+      "claim:tam-cut",
+      "claim:tam-shot"
+    ],
+    "vocabulary": {
+      "en": [
+        "continuity editing",
+        "cutting on action",
+        "cut"
+      ],
+      "pt-BR": [
+        "continuidade na montagem",
+        "raccord de movimento",
+        "corte"
+      ]
+    },
+    "levels": [
+      {
+        "id": "idea",
+        "label": {
+          "en": "Follow the tip of the beak",
+          "pt-BR": "Acompanhe a ponta do bico"
+        },
+        "body": {
+          "en": [
+            "In a ",
+            {
+              "anchor": "wide",
+              "text": "wide shot",
+              "target": "concept:tam-frame",
+              "level": "idea"
+            },
+            ", a paper bird begins to bow. At the cut its beak is halfway down. The closer view picks up the descent and ends when the beak touches the floor. Read the same sequence as three phrases. The bird leans forward. The beak keeps dropping. It reaches the floor."
+          ],
+          "pt-BR": [
+            "Num ",
+            {
+              "anchor": "wide",
+              "text": "plano geral",
+              "target": "concept:tam-frame",
+              "level": "idea"
+            },
+            ", um pássaro de papel começa a fazer uma reverência. No corte, o bico está a meio caminho do chão. O plano mais fechado retoma a descida até o bico encostar no chão. Experimente ler a sequência em três frases. O pássaro se inclina. O bico continua descendo. Ele toca o chão."
+          ]
+        }
+      },
+      {
+        "id": "detail",
+        "label": {
+          "en": "Break continuity on purpose",
+          "pt-BR": "Interrompa a continuidade de propósito"
+        },
+        "body": {
+          "en": [
+            "Change only the start of the second shot. The bird is upright again and begins a fresh bow. A viewer might read a jump back in time or a second bow. Describe two readings, then add one detail to support the one you want. The cut alone cannot establish how many takes were used."
+          ],
+          "pt-BR": [
+            "Mude só o início do segundo plano. O pássaro reaparece de pé e começa outra reverência. Alguém pode interpretar a cena como uma volta no tempo ou como uma segunda saudação. Proponha duas leituras e acrescente um detalhe que favoreça a sua escolha. Só o corte não revela quantas tomadas foram gravadas."
+          ]
+        }
+      }
+    ],
+    "editorial": {
+      "revision": 1,
+      "author": "Open Knowledge AI-assisted starter draft",
+      "rights": "tam-writing",
+      "risk": "standard",
+      "state": "draft"
+    }
+  },
+  {
+    "id": "concept:tam-captions",
+    "sourceLocale": "pt-BR",
+    "label": {
+      "en": "Captions and descriptive transcripts",
+      "pt-BR": "Legendas e transcrições descritivas"
+    },
+    "summary": {
+      "en": "Captions keep important speech and sounds in time with the action. A descriptive transcript also gives the visual clues needed to follow the scene.",
+      "pt-BR": "As legendas acompanham as falas e os sons importantes no momento em que ocorrem. A transcrição descritiva inclui também as pistas visuais necessárias para acompanhar a cena."
+    },
+    "domains": [
+      "arts-media"
+    ],
+    "lenses": [
+      "design",
+      "evidence"
+    ],
+    "claims": [
+      "claim:tam-caption",
+      "claim:tam-description"
+    ],
+    "vocabulary": {
+      "en": [
+        "sound caption",
+        "descriptive transcript",
+        "accessible captions",
+        "captions",
+        "transcript"
+      ],
+      "pt-BR": [
+        "legenda descritiva",
+        "transcrição descritiva",
+        "LSE",
+        "legendas",
+        "legenda",
+        "transcrição"
+      ]
+    },
+    "levels": [
+      {
+        "id": "idea",
+        "label": {
+          "en": "What would be missing?",
+          "pt-BR": "O que ficaria faltando?"
+        },
+        "body": {
+          "en": [
+            "Plan a silent bow and a bell heard outside the ",
+            {
+              "anchor": "view",
+              "text": "frame",
+              "target": "concept:tam-frame",
+              "level": "idea"
+            },
+            ". For the soundtrack, time the caption “Bell rings” to the sound. A standalone account also needs the visible gesture. One version reads “As the bell rings offscreen, a paper bird lowers its beak.” No audio or image is needed to follow that account."
+          ],
+          "pt-BR": [
+            "Planeje uma reverência silenciosa e um sino que toca fora do ",
+            {
+              "anchor": "view",
+              "text": "quadro",
+              "target": "concept:tam-frame",
+              "level": "idea"
+            },
+            ". Na trilha sonora, sincronize a legenda “Sino toca” com o som. Para contar a cena só por escrito, inclua o gesto visível. Uma versão seria “Enquanto um sino toca fora de quadro, um pássaro de papel abaixa o bico.” Dá para acompanhar essa descrição sem áudio nem imagem."
+          ]
+        }
+      },
+      {
+        "id": "detail",
+        "label": {
+          "en": "Separate the cue from the interpretation",
+          "pt-BR": "Diferencie o sinal da interpretação"
+        },
+        "body": {
+          "en": [
+            "“The bird is afraid” offers a reading. “The bird lowers its beak at the second bell” describes a movement and its timing. If a speaker cannot be seen, identify who speaks when needed and known. Leave a source uncertain when the scene gives no way to identify it."
+          ],
+          "pt-BR": [
+            "“O pássaro está com medo” é uma interpretação. “O pássaro abaixa o bico ao segundo toque do sino” descreve o movimento e o momento em que ele ocorre. Se a voz vier de fora de quadro, identifique quem fala quando for necessário e houver essa informação. Preserve a dúvida quando a cena não indicar de quem é a voz."
+          ]
+        }
+      }
+    ],
+    "editorial": {
+      "revision": 1,
+      "author": "Open Knowledge AI-assisted starter draft",
+      "rights": "tam-writing",
+      "risk": "standard",
+      "state": "draft"
+    }
+  },
+  {
+    "id": "concept:tam-pulse",
+    "sourceLocale": "pt-BR",
+    "label": {
+      "en": "Musical pulse",
+      "pt-BR": "Pulsação musical"
+    },
+    "summary": {
+      "en": "A pulse gives regularly spaced reference points for counting time in this exercise. Each beat is one unit of that pulse.",
+      "pt-BR": "A pulsação dá uma referência regular para contar o tempo nesta atividade. Cada batida marca uma unidade dessa pulsação."
+    },
+    "domains": [
+      "music"
+    ],
+    "lenses": [
+      "patterns",
+      "scale"
+    ],
+    "claims": [
+      "claim:tam-beat",
+      "claim:tam-rhythm"
+    ],
+    "vocabulary": {
+      "en": [
+        "beat",
+        "steady pulse",
+        "pulse"
+      ],
+      "pt-BR": [
+        "pulso",
+        "batida",
+        "tempo musical",
+        "pulsação"
+      ]
+    },
+    "levels": [
+      {
+        "id": "idea",
+        "label": {
+          "en": "Count through the quiet",
+          "pt-BR": "Conte durante o silêncio"
+        },
+        "body": {
+          "en": [
+            "Imagine six evenly spaced marks. The paper bird bows on marks 1 and 4. Follow each mark with a finger, a word or a number. Even with no bow on marks 2 and 3, you still count those beats. The ",
+            {
+              "anchor": "events",
+              "text": "pattern of events",
+              "target": "concept:tam-rhythm",
+              "level": "idea"
+            },
+            " can leave space between gestures."
+          ],
+          "pt-BR": [
+            "Imagine seis marcas igualmente espaçadas. O pássaro de papel faz uma reverência nas marcas 1 e 4. Acompanhe cada marca com o dedo, uma palavra ou um número. Mesmo sem reverência nas marcas 2 e 3, conte esses tempos. O ",
+            {
+              "anchor": "events",
+              "text": "ritmo dos acontecimentos",
+              "target": "concept:tam-rhythm",
+              "level": "idea"
+            },
+            " pode deixar espaço entre um gesto e outro."
+          ]
+        }
+      },
+      {
+        "id": "detail",
+        "label": {
+          "en": "Halfway between two beats",
+          "pt-BR": "No meio do caminho entre dois tempos"
+        },
+        "body": {
+          "en": [
+            "Use a simple meter and put two equal slots in each beat. If one beat lasts 500 ms, each slot lasts 250 ms. A cue 250 ms after the first beat starts falls halfway through it. Adding that cue leaves the chosen ",
+            {
+              "anchor": "rate",
+              "text": "tempo",
+              "target": "concept:tam-tempo",
+              "level": "idea"
+            },
+            " unchanged."
+          ],
+          "pt-BR": [
+            "Em compasso simples, divida cada tempo em duas partes iguais. Se um tempo dura 500 ms, cada parte dura 250 ms. Um sinal dado 250 ms depois de começar o primeiro tempo cai bem no meio dele. Acrescentar esse sinal mantém o ",
+            {
+              "anchor": "rate",
+              "text": "andamento",
+              "target": "concept:tam-tempo",
+              "level": "idea"
+            },
+            " escolhido."
+          ]
+        }
+      }
+    ],
+    "editorial": {
+      "revision": 1,
+      "author": "Open Knowledge AI-assisted starter draft",
+      "rights": "tam-writing",
+      "risk": "standard",
+      "state": "draft"
+    }
+  },
+  {
+    "id": "concept:tam-tempo",
+    "sourceLocale": "pt-BR",
+    "label": {
+      "en": "Tempo",
+      "pt-BR": "Andamento"
+    },
+    "summary": {
+      "en": "Tempo specifies how fast the beats go by. At a steady 120 beats per minute, one beat lasts half a second.",
+      "pt-BR": "O andamento indica a velocidade da pulsação. A 120 batidas por minuto, cada tempo dura meio segundo."
+    },
+    "domains": [
+      "music"
+    ],
+    "lenses": [
+      "scale",
+      "change"
+    ],
+    "claims": [
+      "claim:tam-tempo",
+      "claim:tam-beat"
+    ],
+    "vocabulary": {
+      "en": [
+        "beats per minute",
+        "BPM",
+        "beat duration"
+      ],
+      "pt-BR": [
+        "batidas por minuto",
+        "BPM",
+        "velocidade da pulsação"
+      ]
+    },
+    "levels": [
+      {
+        "id": "idea",
+        "label": {
+          "en": "How long until beat four?",
+          "pt-BR": "Quanto falta para o quarto tempo?"
+        },
+        "body": {
+          "en": [
+            "Imagine a clock starting at the beginning of beat 1. At 120 beats per minute, 60 seconds divided by 120 gives 0.5 seconds per ",
+            {
+              "anchor": "unit",
+              "text": "beat",
+              "target": "concept:tam-pulse",
+              "level": "idea"
+            },
+            ". Beat 4 begins three intervals later, at 1.5 seconds. Counting four intervals would land you on beat 5."
+          ],
+          "pt-BR": [
+            "Imagine um relógio que começa a contar no início do tempo 1. A 120 batidas por minuto, 60 segundos divididos por 120 dão 0,5 segundo por ",
+            {
+              "anchor": "unit",
+              "text": "tempo",
+              "target": "concept:tam-pulse",
+              "level": "idea"
+            },
+            ". O tempo 4 começa três intervalos depois, após um segundo e meio. Se contar quatro intervalos, você chega ao tempo 5."
+          ]
+        }
+      },
+      {
+        "id": "detail",
+        "label": {
+          "en": "Change the clock",
+          "pt-BR": "Mude o andamento"
+        },
+        "body": {
+          "en": [
+            "Keep the same beat unit and slow to 90 beats per minute. One beat lasts 60 divided by 90, or two thirds of a second. Beat 4 begins at 2 seconds. A fixed cue at 1.5 seconds would now arrive half a second before beat 4. Decide whether your cue follows the clock or the beat."
+          ],
+          "pt-BR": [
+            "Mantenha a unidade de tempo e reduza o andamento para 90 batidas por minuto. Cada tempo dura 60 dividido por 90, ou dois terços de segundo. O tempo 4 começa aos 2 segundos. Um sinal fixado em 1,5 segundo agora chegaria meio segundo antes. Escolha se o sinal deve acompanhar o relógio ou a pulsação."
+          ]
+        }
+      }
+    ],
+    "editorial": {
+      "revision": 1,
+      "author": "Open Knowledge AI-assisted starter draft",
+      "rights": "tam-writing",
+      "risk": "standard",
+      "state": "draft"
+    }
+  },
+  {
+    "id": "concept:tam-meter",
+    "sourceLocale": "en",
+    "label": {
+      "en": "Musical meter",
+      "pt-BR": "Compasso musical"
+    },
+    "summary": {
+      "en": "Meter groups beats into recurring units. This exercise compares groups of two beats and groups of three.",
+      "pt-BR": "O compasso organiza os tempos em grupos que se repetem. Aqui comparamos grupos de dois e de três tempos."
+    },
+    "domains": [
+      "music"
+    ],
+    "lenses": [
+      "patterns",
+      "form"
+    ],
+    "claims": [
+      "claim:tam-metre",
+      "claim:tam-beat",
+      "claim:tam-tempo"
+    ],
+    "vocabulary": {
+      "en": [
+        "duple meter",
+        "triple meter",
+        "measure",
+        "meter",
+        "metre"
+      ],
+      "pt-BR": [
+        "compasso binário",
+        "compasso ternário",
+        "métrica musical",
+        "compasso"
+      ]
+    },
+    "levels": [
+      {
+        "id": "idea",
+        "label": {
+          "en": "Make two maps of six beats",
+          "pt-BR": "Organize seis tempos de duas maneiras"
+        },
+        "body": {
+          "en": [
+            "Write the numbers 1 through 6 at equal distances. Begin groups of two at 1, 3 and 5. Now begin groups of three at 1 and 4. Keep the ",
+            {
+              "anchor": "clock",
+              "text": "tempo",
+              "target": "concept:tam-tempo",
+              "level": "idea"
+            },
+            " fixed. Beat 4 ends a pair in the first plan and begins a group in the second."
+          ],
+          "pt-BR": [
+            "Escreva os números de 1 a 6 com espaços iguais. Inicie os grupos de dois em 1, 3 e 5. Depois, faça grupos de três começando em 1 e 4. Mantenha o mesmo ",
+            {
+              "anchor": "clock",
+              "text": "andamento",
+              "target": "concept:tam-tempo",
+              "level": "idea"
+            },
+            ". Na primeira versão, o tempo 4 fecha um par. Na segunda, ele abre um grupo."
+          ]
+        }
+      },
+      {
+        "id": "detail",
+        "label": {
+          "en": "Can two cues settle it?",
+          "pt-BR": "Dois sinais resolvem a questão?"
+        },
+        "body": {
+          "en": [
+            "Suppose a bell is marked only on beats 1 and 4. Both are group starts in the second plan. The same cues fit the first plan if the second bell lands inside a pair. To fix one reading for a production, mark the group starts explicitly. For this exercise, divide each beat into two equal parts in both plans."
+          ],
+          "pt-BR": [
+            "Imagine indicações de sino apenas nos tempos 1 e 4. Ambos abrem grupos na segunda versão. Na primeira, os mesmos sinais cabem se o segundo toque cair dentro de um par. Para adotar uma das leituras na montagem, indique onde cada grupo começa. Nesta atividade, divida cada tempo em duas partes iguais nas duas versões."
+          ]
+        }
+      }
+    ],
+    "editorial": {
+      "revision": 1,
+      "author": "Open Knowledge AI-assisted starter draft",
+      "rights": "tam-writing",
+      "risk": "standard",
+      "state": "draft"
+    }
+  },
+  {
+    "id": "concept:tam-rhythm",
+    "sourceLocale": "en",
+    "label": {
+      "en": "Rhythm",
+      "pt-BR": "Ritmo"
+    },
+    "summary": {
+      "en": "Rhythm includes how long sounds and rests last. A list of start times leaves part of the pattern open.",
+      "pt-BR": "O ritmo inclui a duração dos sons e das pausas. Uma lista só com os instantes de início deixa parte do padrão em aberto."
+    },
+    "domains": [
+      "music"
+    ],
+    "lenses": [
+      "patterns",
+      "change"
+    ],
+    "claims": [
+      "claim:tam-rhythm",
+      "claim:tam-beat"
+    ],
+    "vocabulary": {
+      "en": [
+        "duration",
+        "rest",
+        "rhythmic pattern"
+      ],
+      "pt-BR": [
+        "duração",
+        "pausa",
+        "padrão rítmico"
+      ]
+    },
+    "levels": [
+      {
+        "id": "idea",
+        "label": {
+          "en": "Same starts, different gaps",
+          "pt-BR": "Mesmos inícios, pausas diferentes"
+        },
+        "body": {
+          "en": [
+            "In an invented plan the first sound starts at 0 ms and the next at 1,500 ms. If the first lasts 500 ms, the gap is 1,000 ms. Let it last 1,250 ms instead. The gap shrinks to 250 ms. Both plans have the same starts. A silent diagram or two sentences can show the difference."
+          ],
+          "pt-BR": [
+            "Num plano fictício, o primeiro som começa em 0 ms e o próximo em 1.500 ms. Se o primeiro durar 500 ms, a pausa será de 1.000 ms. Faça o som durar 1.250 ms. A pausa cai para 250 ms. Os dois planos têm os mesmos inícios. Um esquema ou duas frases bastam para mostrar a diferença."
+          ]
+        }
+      },
+      {
+        "id": "detail",
+        "label": {
+          "en": "A cue between beats",
+          "pt-BR": "Um sinal entre dois tempos"
+        },
+        "body": {
+          "en": [
+            "Use a ",
+            {
+              "anchor": "grid",
+              "text": "half-beat grid",
+              "target": "concept:tam-pulse",
+              "level": "detail"
+            },
+            " with two 250 ms slots per beat. Four slots last 1,000 ms. Give one slot to a sound and three to a rest. Swap their order. The duration of the whole stays fixed, but the sound now starts 750 ms later. Which detail would a list of durations without labels lose?"
+          ],
+          "pt-BR": [
+            "Use uma ",
+            {
+              "anchor": "grid",
+              "text": "grade de meios tempos",
+              "target": "concept:tam-pulse",
+              "level": "detail"
+            },
+            " com duas partes de 250 ms por tempo. Quatro partes duram 1.000 ms. Reserve uma para o som e três para a pausa. Inverta a ordem. A duração total se mantém, mas o som começa 750 ms mais tarde. Que informação se perde se as durações não indicarem o que é som e o que é pausa?"
+          ]
+        }
+      }
+    ],
+    "editorial": {
+      "revision": 1,
+      "author": "Open Knowledge AI-assisted starter draft",
+      "rights": "tam-writing",
+      "risk": "standard",
+      "state": "draft"
+    }
+  },
+  {
+    "id": "concept:tam-gain",
+    "sourceLocale": "en",
+    "label": {
+      "en": "Linear audio gain",
+      "pt-BR": "Ganho linear de áudio"
+    },
+    "summary": {
+      "en": "Linear gain scales each audio sample by a factor. A sample is one signed value taken at an instant.",
+      "pt-BR": "O ganho linear multiplica cada amostra de áudio por um fator. A amostra é um valor com sinal, tomado num instante."
+    },
+    "domains": [
+      "music",
+      "technology-engineering"
+    ],
+    "lenses": [
+      "scale",
+      "flows"
+    ],
+    "claims": [
+      "claim:tam-gain",
+      "claim:tam-mix"
+    ],
+    "vocabulary": {
+      "en": [
+        "gain factor",
+        "sample scaling",
+        "gain"
+      ],
+      "pt-BR": [
+        "fator de ganho",
+        "escala da amostra",
+        "ganho"
+      ]
+    },
+    "levels": [
+      {
+        "id": "idea",
+        "label": {
+          "en": "What does half mean?",
+          "pt-BR": "O que significa metade?"
+        },
+        "body": {
+          "en": [
+            "Use invented numbers on the same scale. A gain of 0.5 turns 6 into 3 and −4 into −2. The sign is preserved. A gain of 1 leaves each value alone. These calculations concern samples. They do not tell us that a sound would seem half as loud."
+          ],
+          "pt-BR": [
+            "Use números fictícios na mesma escala. Um ganho de 0,5 transforma 6 em 3 e −4 em −2. O sinal de cada número se mantém. Com ganho 1, os valores ficam como estão. Esses cálculos tratam das amostras. Não dá para concluir que alguém perceberia metade do volume."
+          ]
+        }
+      },
+      {
+        "id": "detail",
+        "label": {
+          "en": "One track or the whole mix?",
+          "pt-BR": "Uma faixa ou a mixagem inteira?"
+        },
+        "body": {
+          "en": [
+            "At one instant the bird track has value 6 and the bell track has value 2. Halve just the bird and ",
+            {
+              "anchor": "combine",
+              "text": "add",
+              "target": "concept:tam-mix",
+              "level": "idea"
+            },
+            " the bell. The result is 3 + 2 = 5. Halve the combined value instead and the result is 4. Explain which operation also changed the bell’s contribution."
+          ],
+          "pt-BR": [
+            "Num dado instante, a faixa do pássaro vale 6 e a do sino vale 2. Reduza só a do pássaro à metade e ",
+            {
+              "anchor": "combine",
+              "text": "some",
+              "target": "concept:tam-mix",
+              "level": "idea"
+            },
+            " a do sino. O resultado é 3 + 2 = 5. Se reduzir à metade a soma das faixas, o resultado será 4. Em qual das operações a contribuição do sino também mudou?"
+          ]
+        }
+      }
+    ],
+    "editorial": {
+      "revision": 1,
+      "author": "Open Knowledge AI-assisted starter draft",
+      "rights": "tam-writing",
+      "risk": "standard",
+      "state": "draft"
+    }
+  },
+  {
+    "id": "concept:tam-mix",
+    "sourceLocale": "pt-BR",
+    "label": {
+      "en": "Mixing by addition",
+      "pt-BR": "Mixagem por soma"
+    },
+    "summary": {
+      "en": "In this simple one-channel mix, add the track values for the same instant after applying their gains.",
+      "pt-BR": "Nesta mixagem simples de um canal, aplique os ganhos e some os valores das faixas que correspondem ao mesmo instante."
+    },
+    "domains": [
+      "music",
+      "technology-engineering"
+    ],
+    "lenses": [
+      "flows",
+      "evidence"
+    ],
+    "claims": [
+      "claim:tam-mix",
+      "claim:tam-gain"
+    ],
+    "vocabulary": {
+      "en": [
+        "mono sum",
+        "cancellation",
+        "audio mixing",
+        "mixing"
+      ],
+      "pt-BR": [
+        "soma em mono",
+        "cancelamento",
+        "mixagem de áudio",
+        "mixagem"
+      ]
+    },
+    "levels": [
+      {
+        "id": "idea",
+        "label": {
+          "en": "How can two values give zero?",
+          "pt-BR": "Como dois valores podem dar zero?"
+        },
+        "body": {
+          "en": [
+            "Take two fictional samples, 3 and −3, at the same instant and on the same scale. With ",
+            {
+              "anchor": "factor",
+              "text": "gain",
+              "target": "concept:tam-gain",
+              "level": "idea"
+            },
+            " 1 on each track, their sum is 0. Adding the sizes alone would give 6 and lose the signs. A zero here says nothing about the next instant."
+          ],
+          "pt-BR": [
+            "Considere duas amostras fictícias, 3 e −3, no mesmo instante e na mesma escala. Com ",
+            {
+              "anchor": "factor",
+              "text": "ganho",
+              "target": "concept:tam-gain",
+              "level": "idea"
+            },
+            " 1 nas duas faixas, a soma é 0. Somar só os valores absolutos daria 6 e descartaria os sinais. Um zero aqui nada diz sobre o instante seguinte."
+          ]
+        }
+      },
+      {
+        "id": "detail",
+        "label": {
+          "en": "What would count as a silent interval?",
+          "pt-BR": "Como verificar um trecho de silêncio?"
+        },
+        "body": {
+          "en": [
+            "In an invented two-sample window, the first track gives 3 then 2 and the second gives −3 then 1. At unity gain the mix is 0 then 3. For the whole digital window to contain only zeros, every pair must sum to zero. Replacing the last 1 with −2 would do it. This is a check of numbers, without a listening test."
+          ],
+          "pt-BR": [
+            "Num trecho fictício de duas amostras, a primeira faixa traz 3 e depois 2. A segunda traz −3 e depois 1. Com ganho unitário, a mistura dá 0 e depois 3. Para o trecho digital ter só zeros, cada par precisa somar zero. Bastaria trocar o último 1 por −2. Estamos conferindo números, sem teste de escuta."
+          ]
+        }
+      }
+    ],
+    "editorial": {
+      "revision": 1,
+      "author": "Open Knowledge AI-assisted starter draft",
+      "rights": "tam-writing",
+      "risk": "standard",
+      "state": "draft"
+    }
+  },
+  {
+    "id": "concept:tam-baseline",
+    "sourceLocale": "pt-BR",
+    "label": {
+      "en": "Bar chart baseline",
+      "pt-BR": "Linha de base do gráfico de barras"
+    },
+    "summary": {
+      "en": "The baseline is where a bar starts. When the length represents a total, start at zero so twice the length means twice the amount.",
+      "pt-BR": "A linha de base é o ponto de partida das barras. Para mostrar totais, comece no zero. Assim, o dobro do comprimento representa o dobro da quantidade."
+    },
+    "domains": [
+      "arts-media"
+    ],
+    "lenses": [
+      "scale",
+      "evidence"
+    ],
+    "claims": [
+      "claim:tam-baseline",
+      "claim:tam-focus"
+    ],
+    "vocabulary": {
+      "en": [
+        "bar chart",
+        "truncated axis",
+        "zero baseline",
+        "baseline"
+      ],
+      "pt-BR": [
+        "gráfico de barras",
+        "eixo truncado",
+        "base zero",
+        "linha de base"
+      ]
+    },
+    "levels": [
+      {
+        "id": "idea",
+        "label": {
+          "en": "What changes when you trim the bars?",
+          "pt-BR": "O que muda quando se corta a base das barras?"
+        },
+        "body": {
+          "en": [
+            "Imagine a fictional box containing 8 paper birds and 6 bells. With one square per prop, bars starting at zero fill 8 and 6 squares. Hide the first 4 squares of each. Only 4 and 2 remain. One visible bar is twice as long as the other. Were there twice as many birds? Count the hidden squares before answering."
+          ],
+          "pt-BR": [
+            "Imagine uma caixa fictícia com 8 pássaros de papel e 6 sinos. Use uma casa por objeto. A partir do zero, as barras ocupam 8 e 6 casas. Cubra as 4 primeiras casas de cada uma. Sobram 4 e 2. Uma barra visível tem o dobro do comprimento da outra. Havia o dobro de pássaros? Conte as casas escondidas antes de responder."
+          ]
+        }
+      },
+      {
+        "id": "detail",
+        "label": {
+          "en": "Subtract before comparing",
+          "pt-BR": "Subtraia antes de comparar"
+        },
+        "body": {
+          "en": [
+            "There are 2 more birds than bells. The ratio of the totals is 8 divided by 6, or four thirds. After the cut it is the excesses above 4 that have a ratio of two. The difference is still 2. If you want to show the totals, restore zero, label both values and give them in text. Explain how the crop shifted the ",
+            {
+              "anchor": "focus",
+              "text": "emphasis",
+              "target": "concept:tam-emphasis",
+              "level": "idea"
+            },
+            "."
+          ],
+          "pt-BR": [
+            "Há 2 pássaros a mais que sinos. A razão entre os totais é 8 dividido por 6, ou quatro terços. Com o corte, o que ficou na proporção de dois para um foram os excedentes acima de 4. A diferença continua igual a 2. Para mostrar os totais, recoloque o zero, indique os valores e informe os dois por escrito. Como o recorte mudou a ",
+            {
+              "anchor": "focus",
+              "text": "ênfase",
+              "target": "concept:tam-emphasis",
+              "level": "idea"
+            },
+            "?"
+          ]
+        }
+      }
+    ],
+    "editorial": {
+      "revision": 1,
+      "author": "Open Knowledge AI-assisted starter draft",
+      "rights": "tam-writing",
+      "risk": "standard",
+      "state": "draft"
+    }
+  },
+  {
+    "id": "claim:tam-codes",
+    "sourceLocale": "en",
+    "label": {
+      "en": "Finite resolution",
+      "pt-BR": "Resolução finita"
+    },
+    "summary": {
+      "en": "An ideal converter with three output bits can distinguish eight codes. A range of analog inputs can share a code.",
+      "pt-BR": "Um conversor ideal com três bits na saída distingue oito códigos. Vários valores de entrada analógica podem receber o mesmo código."
+    },
+    "kind": "definition",
+    "scope": {
+      "en": "Assume equal bins over a stated input range. Rounding down and excluding the upper endpoint are conventions of our paper scale. A code does not give an exact original value.",
+      "pt-BR": "Consideramos faixas de mesma largura na escala de entrada. Arredondar para baixo e excluir o limite superior são escolhas da atividade no papel. O código não revela o valor exato de origem."
+    },
+    "editorial": {
+      "revision": 1,
+      "author": "Open Knowledge AI-assisted starter draft",
+      "rights": "tam-writing",
+      "risk": "safety",
+      "state": "draft"
+    }
+  },
+  {
+    "id": "claim:tam-threshold",
+    "sourceLocale": "en",
+    "label": {
+      "en": "A comparison and a decision",
+      "pt-BR": "Comparar para decidir"
+    },
+    "summary": {
+      "en": "A comparator distinguishes signal levels relative to one another. A numerical test can model a decision about which side of a limit an input occupies.",
+      "pt-BR": "Um comparador distingue um nível de sinal de outro. Um teste numérico pode representar a decisão sobre o lado de um limite em que se encontra uma leitura."
+    },
+    "kind": "definition",
+    "scope": {
+      "en": "The fictional rule explicitly includes equality at the upper limit. No equality behavior, sensitivity or accuracy is asserted for a physical device.",
+      "pt-BR": "A regra fictícia inclui a igualdade no limite superior. A atividade não prevê como um aparelho reage à igualdade nem estima sua sensibilidade ou exatidão."
+    },
+    "editorial": {
+      "revision": 1,
+      "author": "Open Knowledge AI-assisted starter draft",
+      "rights": "tam-writing",
+      "risk": "safety",
+      "state": "draft"
+    }
+  },
+  {
+    "id": "claim:tam-decision",
+    "sourceLocale": "pt-BR",
+    "label": {
+      "en": "First matching branch",
+      "pt-BR": "Primeira condição satisfeita"
+    },
+    "summary": {
+      "en": "In an ordered if chain, the first true condition selects the action. A final alternative, if present, covers the case where every test is false.",
+      "pt-BR": "Numa sequência de condições com se e senão se, a primeira condição verdadeira determina a ação. Um senão final, se houver, trata o caso em que todas são falsas."
+    },
+    "kind": "definition",
+    "scope": {
+      "en": "This describes a single Python conditional and our corresponding rule in words. Separate conditionals can each act.",
+      "pt-BR": "Isso vale para uma única instrução condicional de Python e para nossa regra por extenso. Duas instruções independentes podem executar uma ação cada uma."
+    },
+    "editorial": {
+      "revision": 1,
+      "author": "Open Knowledge AI-assisted starter draft",
+      "rights": "tam-writing",
+      "risk": "standard",
+      "state": "draft"
+    }
+  },
+  {
+    "id": "claim:tam-memory",
+    "sourceLocale": "en",
+    "label": {
+      "en": "Decisions with state",
+      "pt-BR": "Decisões com memória"
+    },
+    "summary": {
+      "en": "In a deterministic finite state machine, the current state and input determine the next state. An action may be attached to the change.",
+      "pt-BR": "Em uma máquina de estados finitos determinística, o estado atual e a entrada determinam o próximo estado. A mudança pode vir acompanhada de uma ação."
+    },
+    "kind": "definition",
+    "scope": {
+      "en": "Our machine starts ready and processes one integer at a time. It stores only the state needed for the next decision. It does not infer intent.",
+      "pt-BR": "A máquina do exemplo começa pronta e processa um número inteiro por vez. Guarda apenas o estado necessário para a decisão seguinte. Não deduz a intenção de ninguém."
+    },
+    "editorial": {
+      "revision": 1,
+      "author": "Open Knowledge AI-assisted starter draft",
+      "rights": "tam-writing",
+      "risk": "standard",
+      "state": "draft"
+    }
+  },
+  {
+    "id": "claim:tam-band",
+    "sourceLocale": "en",
+    "label": {
+      "en": "Different limits on the way back",
+      "pt-BR": "Limites diferentes na volta"
+    },
+    "summary": {
+      "en": "In a two-state rule that switches at 4 or above and switches back at 2 or below, a reading of 3 leaves either state unchanged.",
+      "pt-BR": "Se uma regra muda de estado a partir de 4 e volta ao estado inicial com 2 ou menos, a leitura 3 mantém o estado em que o sistema estiver."
+    },
+    "kind": "inference",
+    "scope": {
+      "en": "This is a deduction from invented integer limits. Small reversals can leave the state unchanged. A sequence that spans both limits can still trigger repeated changes.",
+      "pt-BR": "A conclusão vem de limites inteiros fictícios. Pequenos recuos podem manter o estado. Uma sequência que alcança os dois limites ainda pode provocar mudanças repetidas."
+    },
+    "editorial": {
+      "revision": 1,
+      "author": "Open Knowledge AI-assisted starter draft",
+      "rights": "tam-writing",
+      "risk": "safety",
+      "state": "draft"
+    }
+  },
+  {
+    "id": "claim:tam-boundaries",
+    "sourceLocale": "en",
+    "label": {
+      "en": "Test the boundary and its neighbors",
+      "pt-BR": "Testar o limite e os valores vizinhos"
+    },
+    "summary": {
+      "en": "For a rule on consecutive integers, a useful boundary test checks a limit, the integer just below and the integer just above it.",
+      "pt-BR": "Para uma regra com números inteiros consecutivos, vale testar o limite, o inteiro anterior e o seguinte."
+    },
+    "kind": "definition",
+    "scope": {
+      "en": "Each trial needs its starting conditions and expected result. Three passing examples cannot establish that every sequence works.",
+      "pt-BR": "Cada teste precisa de condições iniciais e de um resultado esperado. Três acertos não garantem que toda sequência funcione."
+    },
+    "editorial": {
+      "revision": 1,
+      "author": "Open Knowledge AI-assisted starter draft",
+      "rights": "tam-writing",
+      "risk": "standard",
+      "state": "draft"
+    }
+  },
+  {
+    "id": "claim:tam-space",
+    "sourceLocale": "pt-BR",
+    "label": {
+      "en": "Space around a subject",
+      "pt-BR": "Espaço em torno da figura"
+    },
+    "summary": {
+      "en": "Once a subject has been chosen, the area it occupies is positive space. The surrounding area is negative space.",
+      "pt-BR": "Escolhida a figura principal, a área que ela ocupa é o espaço positivo. A área ao redor é o espaço negativo."
+    },
+    "kind": "definition",
+    "scope": {
+      "en": "This distinction is a way to analyze a flat composition. What counts as the subject can change with the reading.",
+      "pt-BR": "Essa distinção ajuda a analisar uma composição plana. A escolha da figura principal pode mudar conforme a interpretação."
+    },
+    "editorial": {
+      "revision": 1,
+      "author": "Open Knowledge AI-assisted starter draft",
+      "rights": "tam-writing",
+      "risk": "standard",
+      "state": "draft"
+    }
+  },
+  {
+    "id": "claim:tam-focus",
+    "sourceLocale": "en",
+    "label": {
+      "en": "Difference as an invitation to look",
+      "pt-BR": "Diferenças que convidam a olhar"
+    },
+    "summary": {
+      "en": "A designer can create emphasis by contrasting one area with others through size, texture or shape.",
+      "pt-BR": "Quem cria uma composição pode destacar uma área pelo contraste de tamanho, textura ou forma com as demais."
+    },
+    "kind": "definition",
+    "scope": {
+      "en": "This describes a design strategy. It cannot predict where a particular person will look or how they will interpret a scene.",
+      "pt-BR": "Trata-se de uma estratégia de composição. Ela não permite prever para onde cada pessoa vai olhar nem como vai interpretar a cena."
+    },
+    "editorial": {
+      "revision": 1,
+      "author": "Open Knowledge AI-assisted starter draft",
+      "rights": "tam-writing",
+      "risk": "standard",
+      "state": "draft"
+    }
+  },
+  {
+    "id": "claim:tam-shot",
+    "sourceLocale": "pt-BR",
+    "label": {
+      "en": "What fits in a frame",
+      "pt-BR": "O que cabe no quadro"
+    },
+    "summary": {
+      "en": "Shot size describes the scale of a subject within the frame. A close view can give a detail more room while leaving out its surroundings.",
+      "pt-BR": "O tamanho do plano indica quanto espaço a figura ocupa no quadro. Um plano mais fechado pode dar destaque a um detalhe e deixar parte do ambiente de fora."
+    },
+    "kind": "definition",
+    "scope": {
+      "en": "We compare drawings of a single instant. Cropping an existing view illustrates selection. It does not model a change in camera position or perspective.",
+      "pt-BR": "Comparamos desenhos de um mesmo instante. O recorte ilustra a escolha do que mostrar. Não simula uma mudança na posição da câmera nem na perspectiva."
+    },
+    "editorial": {
+      "revision": 1,
+      "author": "Open Knowledge AI-assisted starter draft",
+      "rights": "tam-writing",
+      "risk": "standard",
+      "state": "draft"
+    }
+  },
+  {
+    "id": "claim:tam-cut",
+    "sourceLocale": "en",
+    "label": {
+      "en": "An action across a cut",
+      "pt-BR": "Uma ação que atravessa o corte"
+    },
+    "summary": {
+      "en": "A match on action connects two shots by continuing in the second a movement begun in the first.",
+      "pt-BR": "Num corte por continuidade de movimento, o segundo plano dá sequência a uma ação iniciada no primeiro."
+    },
+    "kind": "definition",
+    "scope": {
+      "en": "This is one editing convention. A cut may deliberately interrupt a gesture. The edit alone cannot establish that two shots came from a single take.",
+      "pt-BR": "É uma convenção de montagem. Um corte pode interromper um gesto de propósito. Só pela montagem não se pode afirmar que os dois planos vieram de uma tomada única."
+    },
+    "editorial": {
+      "revision": 1,
+      "author": "Open Knowledge AI-assisted starter draft",
+      "rights": "tam-writing",
+      "risk": "standard",
+      "state": "draft"
+    }
+  },
+  {
+    "id": "claim:tam-caption",
+    "sourceLocale": "pt-BR",
+    "label": {
+      "en": "Time and sound in captions",
+      "pt-BR": "Tempo e som nas legendas"
+    },
+    "summary": {
+      "en": "Accessible captions align text with the audio and identify speech and other sounds needed to understand the scene.",
+      "pt-BR": "As legendas acessíveis acompanham o áudio e identificam falas e outros sons necessários para entender a cena."
+    },
+    "kind": "definition",
+    "scope": {
+      "en": "The written example is a plan for a fictional production. Timing, clarity, reading rate and placement still need testing in the final medium.",
+      "pt-BR": "O exemplo escrito é um plano para uma produção fictícia. Ainda seria preciso testar a sincronia, a clareza, a velocidade de leitura e a posição das legendas no meio escolhido."
+    },
+    "editorial": {
+      "revision": 1,
+      "author": "Open Knowledge AI-assisted starter draft",
+      "rights": "tam-writing",
+      "risk": "standard",
+      "state": "draft"
+    }
+  },
+  {
+    "id": "claim:tam-description",
+    "sourceLocale": "en",
+    "label": {
+      "en": "What a descriptive transcript adds",
+      "pt-BR": "O que a transcrição descritiva acrescenta"
+    },
+    "summary": {
+      "en": "A descriptive transcript includes the visual information needed for understanding as well as the relevant words and sounds.",
+      "pt-BR": "A transcrição descritiva inclui as informações visuais necessárias para entender a cena, além das falas e dos sons relevantes."
+    },
+    "kind": "definition",
+    "scope": {
+      "en": "Here it is a text plan that can stand on its own. A future timed production would still need its own access and language reviews.",
+      "pt-BR": "Aqui é um roteiro em texto que se sustenta por si só. Uma produção com duração definida ainda precisaria de revisões de acessibilidade e linguagem."
+    },
+    "editorial": {
+      "revision": 1,
+      "author": "Open Knowledge AI-assisted starter draft",
+      "rights": "tam-writing",
+      "risk": "standard",
+      "state": "draft"
+    }
+  },
+  {
+    "id": "claim:tam-beat",
+    "sourceLocale": "en",
+    "label": {
+      "en": "Beat and equal divisions",
+      "pt-BR": "Pulsação e divisões iguais"
+    },
+    "summary": {
+      "en": "In a simple meter, the beat provides a recurring pulse and each beat can be divided into two equal parts.",
+      "pt-BR": "Num compasso simples, os tempos mantêm uma pulsação regular e cada tempo pode ser dividido em duas partes iguais."
+    },
+    "kind": "definition",
+    "scope": {
+      "en": "The activity uses a steady pulse. This account does not cover every rhythmic practice, performance or sense of time.",
+      "pt-BR": "A atividade usa uma pulsação regular. A descrição não abrange todas as práticas rítmicas, interpretações e maneiras de perceber o tempo."
+    },
+    "editorial": {
+      "revision": 1,
+      "author": "Open Knowledge AI-assisted starter draft",
+      "rights": "tam-writing",
+      "risk": "standard",
+      "state": "draft"
+    }
+  },
+  {
+    "id": "claim:tam-tempo",
+    "sourceLocale": "pt-BR",
+    "label": {
+      "en": "From a rate to a duration",
+      "pt-BR": "Do andamento à duração"
+    },
+    "summary": {
+      "en": "At a constant tempo of B beats per minute, each beat lasts 60 divided by B seconds. At 120 beats per minute that is half a second.",
+      "pt-BR": "Num andamento constante de B batidas por minuto, cada tempo dura 60 dividido por B segundos. A 120 batidas por minuto, dura meio segundo."
+    },
+    "kind": "inference",
+    "scope": {
+      "en": "B is positive. Use the same beat unit throughout. Six equally spaced starts span five intervals from first start to last. The sixth duration extends beyond the last start.",
+      "pt-BR": "B é positivo. A unidade de tempo é a mesma do início ao fim. Entre o primeiro e o sexto início há cinco intervalos iguais. A duração do sexto tempo se estende além desse último início."
+    },
+    "editorial": {
+      "revision": 1,
+      "author": "Open Knowledge AI-assisted starter draft",
+      "rights": "tam-writing",
+      "risk": "standard",
+      "state": "draft"
+    }
+  },
+  {
+    "id": "claim:tam-metre",
+    "sourceLocale": "en",
+    "label": {
+      "en": "Groups of two and three",
+      "pt-BR": "Grupos de dois e de três"
+    },
+    "summary": {
+      "en": "Duple meter groups beats in twos and triple meter in threes. Six steady beats fit three groups of two or two groups of three.",
+      "pt-BR": "O compasso binário reúne dois tempos e o ternário reúne três. Seis tempos regulares formam três grupos de dois ou dois grupos de três."
+    },
+    "kind": "definition",
+    "scope": {
+      "en": "Here each beat divides in two and a group begins at the first mark. These are alternative ways to organize the same marks. Two isolated cues cannot settle the meter.",
+      "pt-BR": "Aqui cada tempo se divide em dois e o primeiro grupo começa na primeira marca. São opções para organizar as mesmas marcas. Dois sinais isolados não bastam para determinar o compasso."
+    },
+    "editorial": {
+      "revision": 1,
+      "author": "Open Knowledge AI-assisted starter draft",
+      "rights": "tam-writing",
+      "risk": "standard",
+      "state": "draft"
+    }
+  },
+  {
+    "id": "claim:tam-rhythm",
+    "sourceLocale": "pt-BR",
+    "label": {
+      "en": "Duration and silence",
+      "pt-BR": "Duração e silêncio"
+    },
+    "summary": {
+      "en": "A rhythmic pattern can distinguish sounds and silences of different durations within the same span.",
+      "pt-BR": "Um padrão rítmico pode combinar sons e pausas de durações diferentes num mesmo intervalo de tempo."
+    },
+    "kind": "definition",
+    "scope": {
+      "en": "The scene uses written durations on a uniform grid. Onset times alone do not give the length of each sound or the silence after it.",
+      "pt-BR": "Na cena, as durações estão escritas numa grade regular. Saber só quando cada som começa não revela quanto ele dura nem a pausa que vem depois."
+    },
+    "editorial": {
+      "revision": 1,
+      "author": "Open Knowledge AI-assisted starter draft",
+      "rights": "tam-writing",
+      "risk": "standard",
+      "state": "draft"
+    }
+  },
+  {
+    "id": "claim:tam-gain",
+    "sourceLocale": "en",
+    "label": {
+      "en": "Linear gain on a sample",
+      "pt-BR": "Ganho linear de uma amostra"
+    },
+    "summary": {
+      "en": "At a given instant, a linear gain stage multiplies each input sample by the current gain factor.",
+      "pt-BR": "Em cada instante, uma etapa de ganho linear multiplica cada amostra de entrada pelo fator de ganho daquele instante."
+    },
+    "kind": "definition",
+    "scope": {
+      "en": "The exercise uses one channel and constant nonnegative factors. These are signed numbers in arbitrary units. This calculation cannot determine perceived loudness.",
+      "pt-BR": "Usamos um canal e fatores constantes, maiores ou iguais a zero. As amostras têm sinal e estão em unidades arbitrárias. O cálculo não determina o volume percebido."
+    },
+    "editorial": {
+      "revision": 1,
+      "author": "Open Knowledge AI-assisted starter draft",
+      "rights": "tam-writing",
+      "risk": "standard",
+      "state": "draft"
+    }
+  },
+  {
+    "id": "claim:tam-mix",
+    "sourceLocale": "en",
+    "label": {
+      "en": "Adding two aligned samples",
+      "pt-BR": "Soma de duas amostras no mesmo instante"
+    },
+    "summary": {
+      "en": "In a linear mono sum, two simultaneous samples with equal magnitude and opposite signs add to zero at that instant.",
+      "pt-BR": "Numa soma linear em um só canal, duas amostras simultâneas de mesmo valor absoluto e sinais opostos se anulam naquele instante."
+    },
+    "kind": "inference",
+    "scope": {
+      "en": "Assume aligned inputs with the same units, after any gain, without processing that changes the sum. One zero sample gives no duration of silence.",
+      "pt-BR": "As entradas estão alinhadas e na mesma unidade, já com o ganho aplicado. Nenhum outro processo modifica a soma. Uma amostra nula não informa a duração de um silêncio."
+    },
+    "editorial": {
+      "revision": 1,
+      "author": "Open Knowledge AI-assisted starter draft",
+      "rights": "tam-writing",
+      "risk": "standard",
+      "state": "draft"
+    }
+  },
+  {
+    "id": "claim:tam-baseline",
+    "sourceLocale": "pt-BR",
+    "label": {
+      "en": "How long is a bar?",
+      "pt-BR": "Quanto mede uma barra?"
+    },
+    "summary": {
+      "en": "For a linear scale with a fixed distance per unit, a bar drawn from a positive starting value represents only the amount above that start. The ratio of the lengths can differ from the ratio of the totals.",
+      "pt-BR": "Numa escala linear com a mesma distância por unidade, uma barra iniciada num valor positivo representa só o que excede esse valor. A razão entre os comprimentos pode diferir da razão entre os totais."
+    },
+    "kind": "inference",
+    "scope": {
+      "en": "Compare two positive values above the chosen start. For totals, draw from zero. A cut version is shown only to examine the distortion. Keep width and spacing equal.",
+      "pt-BR": "Compare dois valores positivos acima do início escolhido. Para representar os totais, comece no zero. O exemplo com corte serve apenas para examinar a distorção. Mantenha a largura e o espaçamento uniformes."
+    },
+    "editorial": {
+      "revision": 1,
+      "author": "Open Knowledge AI-assisted starter draft",
+      "rights": "tam-writing",
+      "risk": "standard",
+      "state": "draft"
+    }
+  },
+  {
+    "id": "source:tam-adc",
+    "sourceLocale": "en",
+    "label": {
+      "en": "Chapter 20. Analog to Digital Conversion",
+      "pt-BR": "Capítulo 20. Conversão de sinais analógicos em digitais"
+    },
+    "summary": {
+      "en": "Section 20.2 separates the moment of a sample from the digital code chosen for it. Read the paragraph on ideal resolution. Our scale is fictional. External text in English. The link needs a connection.",
+      "pt-BR": "A seção 20.2 distingue o instante da leitura do código digital atribuído a ela. Consulte o trecho sobre a resolução de um conversor ideal. A nossa escala é fictícia. Texto externo em inglês. Para abrir o link, é preciso ter acesso à internet."
+    },
+    "publisher": "Analog Devices",
+    "url": "https://wiki.analog.com/university/courses/electronics/text/chapter-20",
+    "checked": "2026-12-28",
+    "locatorRights": "tam-cite-adc",
+    "editorial": {
+      "revision": 1,
+      "author": "Open Knowledge AI-assisted starter draft",
+      "rights": "tam-notes",
+      "risk": "safety",
+      "state": "draft"
+    }
+  },
+  {
+    "id": "source:tam-threshold",
+    "sourceLocale": "en",
+    "label": {
+      "en": "Comparator circuit with and without hysteresis",
+      "pt-BR": "Circuito comparador com e sem histerese"
+    },
+    "summary": {
+      "en": "Read the overview for the role of two thresholds near a noisy input. The stage game uses invented integers. No equipment or download is needed. External text in English. The link needs a connection.",
+      "pt-BR": "Veja no resumo para que servem os dois limiares quando há ruído no sinal de entrada. Usamos números inteiros inventados para a cena. A atividade dispensa equipamentos e arquivos externos. Texto externo em inglês. Para abrir o link, é preciso ter acesso à internet."
+    },
+    "publisher": "Texas Instruments Incorporated",
+    "url": "https://www.ti.com/tool/CIRCUIT060073",
+    "checked": "2026-12-28",
+    "locatorRights": "tam-cite-threshold",
+    "editorial": {
+      "revision": 1,
+      "author": "Open Knowledge AI-assisted starter draft",
+      "rights": "tam-notes",
+      "risk": "safety",
+      "state": "draft"
+    }
+  },
+  {
+    "id": "source:tam-machine",
+    "sourceLocale": "en",
+    "label": {
+      "en": "Finite state machine",
+      "pt-BR": "Máquina de estados finitos"
+    },
+    "summary": {
+      "en": "The definition explains how the current state and an input determine a next state. The note on variants allows an action on a transition. External text in English. The link needs a connection.",
+      "pt-BR": "A definição explica como o estado atual e uma entrada determinam o próximo estado. O trecho sobre variantes admite uma ação na passagem de um estado a outro. Texto externo em inglês. Para abrir o link, é preciso ter acesso à internet."
+    },
+    "publisher": "National Institute of Standards and Technology",
+    "url": "https://xlinux.nist.gov/dads/HTML/finiteStateMachine.html",
+    "checked": "2026-12-28",
+    "locatorRights": "tam-cite-machine",
+    "editorial": {
+      "revision": 1,
+      "author": "Open Knowledge AI-assisted starter draft",
+      "rights": "tam-notes",
+      "risk": "standard",
+      "state": "draft"
+    }
+  },
+  {
+    "id": "source:tam-branch",
+    "sourceLocale": "pt-BR",
+    "label": {
+      "en": "Python 3.14 language reference, §8.1. The if statement",
+      "pt-BR": "Referência da linguagem Python 3.14, seção 8.1. A instrução if"
+    },
+    "summary": {
+      "en": "Read how the first true condition selects a block. Our cue rule is written in words and runs on paper. External text in Brazilian Portuguese. The link needs a connection.",
+      "pt-BR": "Veja como a primeira condição verdadeira determina qual bloco será executado. A regra da cena está escrita por extenso e pode ser testada no papel. Texto externo em português do Brasil. Para abrir o link, é preciso ter acesso à internet."
+    },
+    "publisher": "Python Software Foundation",
+    "url": "https://docs.python.org/pt-br/3.14/reference/compound_stmts.html",
+    "checked": "2026-12-28",
+    "locatorRights": "tam-cite-branch",
+    "editorial": {
+      "revision": 1,
+      "author": "Open Knowledge AI-assisted starter draft",
+      "rights": "tam-notes",
+      "risk": "standard",
+      "state": "draft"
+    }
+  },
+  {
+    "id": "source:tam-testing",
+    "sourceLocale": "en",
+    "label": {
+      "en": "Software Testing. System Testing",
+      "pt-BR": "Testes de software. Testes de sistema"
+    },
+    "summary": {
+      "en": "The section on boundary values compares a limit with its neighbors. Use that strategy to check a rule for a prop. External text in English. The link needs a connection.",
+      "pt-BR": "O trecho sobre valores de fronteira propõe comparar um limite com os valores vizinhos. Experimente essa estratégia com a regra de um objeto de cena. Texto externo em inglês. Para abrir o link, é preciso ter acesso à internet."
+    },
+    "publisher": "North Carolina State University",
+    "url": "https://courses.csc.ncsu.edu/csc116/testing/csc216/system_testing.html",
+    "checked": "2026-12-28",
+    "locatorRights": "tam-cite-testing",
+    "editorial": {
+      "revision": 1,
+      "author": "Open Knowledge AI-assisted starter draft",
+      "rights": "tam-notes",
+      "risk": "standard",
+      "state": "draft"
+    }
+  },
+  {
+    "id": "source:tam-space",
+    "sourceLocale": "en",
+    "label": {
+      "en": "Elements of Art. Space",
+      "pt-BR": "Elementos da arte. Espaço"
+    },
+    "summary": {
+      "en": "Look for the distinction between an object and the area around it. You can use the written explanation alone. External text in English. The link needs a connection.",
+      "pt-BR": "Observe a distinção entre o objeto e a área que o cerca. Basta ler a explicação por escrito. Texto externo em inglês. Para abrir o link, é preciso ter acesso à internet."
+    },
+    "publisher": "J. Paul Getty Museum",
+    "url": "https://www.getty.edu/education/teachers/building_lessons/formal_analysis.html",
+    "checked": "2026-12-28",
+    "locatorRights": "tam-cite-space",
+    "editorial": {
+      "revision": 1,
+      "author": "Open Knowledge AI-assisted starter draft",
+      "rights": "tam-notes",
+      "risk": "standard",
+      "state": "draft"
+    }
+  },
+  {
+    "id": "source:tam-emphasis",
+    "sourceLocale": "en",
+    "label": {
+      "en": "Principles of Design. Emphasis",
+      "pt-BR": "Princípios da composição visual. Ênfase"
+    },
+    "summary": {
+      "en": "The guide names several ways to draw attention to part of a composition. Our scene uses differences in shape and size. External text in English. The link needs a connection.",
+      "pt-BR": "O guia apresenta maneiras de chamar a atenção para uma parte da composição. Na nossa cena, variam a forma e o tamanho. Texto externo em inglês. Para abrir o link, é preciso ter acesso à internet."
+    },
+    "publisher": "J. Paul Getty Museum",
+    "url": "https://www.getty.edu/education/teachers/building_lessons/formal_analysis2.html",
+    "checked": "2026-12-28",
+    "locatorRights": "tam-cite-emphasis",
+    "editorial": {
+      "revision": 1,
+      "author": "Open Knowledge AI-assisted starter draft",
+      "rights": "tam-notes",
+      "risk": "standard",
+      "state": "draft"
+    }
+  },
+  {
+    "id": "source:tam-shots",
+    "sourceLocale": "en",
+    "label": {
+      "en": "Cinematography I. Framing, composing, and types of shots",
+      "pt-BR": "Fotografia no cinema I. Enquadramento, composição e tipos de plano"
+    },
+    "summary": {
+      "en": "The discussion of shot distance compares the space given to a subject and its surroundings. The paragraph and table suffice without film clips. External text in English. The link needs a connection.",
+      "pt-BR": "O trecho sobre a distância da câmera compara o espaço dado à figura e ao ambiente. O parágrafo e a tabela bastam para acompanhar a explicação sem os trechos de filmes. Texto externo em inglês. Para abrir o link, é preciso ter acesso à internet."
+    },
+    "publisher": "The Ohio State University",
+    "url": "https://ohiostate.pressbooks.pub/introfilm/chapter/cinematography-i/",
+    "checked": "2026-12-28",
+    "locatorRights": "tam-cite-shots",
+    "editorial": {
+      "revision": 1,
+      "author": "Open Knowledge AI-assisted starter draft",
+      "rights": "tam-notes",
+      "risk": "standard",
+      "state": "draft"
+    }
+  },
+  {
+    "id": "source:tam-cut",
+    "sourceLocale": "en",
+    "label": {
+      "en": "Close-Ups. Glossary of film terms",
+      "pt-BR": "Close-Ups. Glossário de cinema"
+    },
+    "summary": {
+      "en": "Check how one action can span a cut between two shots. Our paper scene offers a separate example. External text in English. The link needs a connection.",
+      "pt-BR": "Veja como uma ação pode continuar de um plano para outro depois de um corte. A cena de papel traz um exemplo próprio. Texto externo em inglês. Para abrir o link, é preciso ter acesso à internet."
+    },
+    "publisher": "The Ohio State University",
+    "url": "https://ohiostate.pressbooks.pub/introfilm/back-matter/125/",
+    "checked": "2026-12-28",
+    "locatorRights": "tam-cite-cut",
+    "editorial": {
+      "revision": 1,
+      "author": "Open Knowledge AI-assisted starter draft",
+      "rights": "tam-notes",
+      "risk": "standard",
+      "state": "draft"
+    }
+  },
+  {
+    "id": "source:tam-captions",
+    "sourceLocale": "en",
+    "label": {
+      "en": "Captions/Subtitles",
+      "pt-BR": "Legendas para acompanhar o som"
+    },
+    "summary": {
+      "en": "The WAI guide explains which sounds matter for understanding a scene and why caption timing matters. External text in English. The link needs a connection.",
+      "pt-BR": "O guia da Iniciativa de Acessibilidade na Web explica quais sons importam para entender a cena e por que a legenda precisa acompanhar o som. Texto externo em inglês. Para abrir o link, é preciso ter acesso à internet."
+    },
+    "publisher": "World Wide Web Consortium",
+    "url": "https://www.w3.org/WAI/media/av/captions/",
+    "checked": "2026-12-28",
+    "locatorRights": "tam-cite-captions",
+    "editorial": {
+      "revision": 1,
+      "author": "Open Knowledge AI-assisted starter draft",
+      "rights": "tam-notes",
+      "risk": "standard",
+      "state": "draft"
+    }
+  },
+  {
+    "id": "source:tam-transcript",
+    "sourceLocale": "en",
+    "label": {
+      "en": "Transcripts",
+      "pt-BR": "Transcrições"
+    },
+    "summary": {
+      "en": "Compare a transcript of the sound with one that also describes what happens on screen. External text in English. The link needs a connection.",
+      "pt-BR": "Compare a transcrição dos sons com a que também descreve o que acontece na tela. Texto externo em inglês. Para abrir o link, é preciso ter acesso à internet."
+    },
+    "publisher": "World Wide Web Consortium",
+    "url": "https://www.w3.org/WAI/media/av/transcripts/",
+    "checked": "2026-12-28",
+    "locatorRights": "tam-cite-transcript",
+    "editorial": {
+      "revision": 1,
+      "author": "Open Knowledge AI-assisted starter draft",
+      "rights": "tam-notes",
+      "risk": "standard",
+      "state": "draft"
+    }
+  },
+  {
+    "id": "source:tam-guide",
+    "sourceLocale": "pt-BR",
+    "label": {
+      "en": "Guide to accessible audiovisual productions",
+      "pt-BR": "Guia para produções audiovisuais acessíveis"
+    },
+    "summary": {
+      "en": "Section 2.1.3 of the Brazilian guide discusses identifying speakers and relevant sound effects. The ministry page links to the PDF with descriptions of the images. External text in Brazilian Portuguese. The link needs a connection.",
+      "pt-BR": "A seção 2.1.3 explica quando identificar quem fala e quais efeitos sonoros incluir na legenda. A página do Ministério da Cultura traz o PDF com audiodescrição das imagens. Texto externo em português do Brasil. Para abrir o link, é preciso ter acesso à internet."
+    },
+    "publisher": "Ministério da Cultura, Secretaria do Audiovisual",
+    "url": "https://www.gov.br/culturaviva/pt-br/biblioteca-cultura-viva/documentos-e-publicacoes/documentos/minc-guia-para-producoes-audiovisuais-acessiveis-com-audiodescricao-das-imagens-2016.pdf",
+    "checked": "2026-12-28",
+    "locatorRights": "tam-cite-guide",
+    "editorial": {
+      "revision": 1,
+      "author": "Open Knowledge AI-assisted starter draft",
+      "rights": "tam-notes",
+      "risk": "standard",
+      "state": "draft"
+    }
+  },
+  {
+    "id": "source:tam-metre",
+    "sourceLocale": "en",
+    "label": {
+      "en": "Simple Meter and Time Signatures",
+      "pt-BR": "Compassos simples e fórmulas de compasso"
+    },
+    "summary": {
+      "en": "The opening points explain a regular beat, its division in two and groups of two or three beats. Only the definitions are needed. External text in English. The link needs a connection.",
+      "pt-BR": "Os pontos iniciais tratam da pulsação regular, da divisão do tempo em duas partes e dos agrupamentos de dois ou três tempos. Basta consultar as definições. Texto externo em inglês. Para abrir o link, é preciso ter acesso à internet."
+    },
+    "publisher": "Open Music Theory, VIVA Pressbooks",
+    "url": "https://viva.pressbooks.pub/openmusictheory/chapter/simple-meter-and-time-signatures/",
+    "checked": "2026-12-28",
+    "locatorRights": "tam-cite-metre",
+    "editorial": {
+      "revision": 1,
+      "author": "Open Knowledge AI-assisted starter draft",
+      "rights": "tam-notes",
+      "risk": "standard",
+      "state": "draft"
+    }
+  },
+  {
+    "id": "source:tam-glossary",
+    "sourceLocale": "en",
+    "label": {
+      "en": "Open Music Theory. Glossary",
+      "pt-BR": "Open Music Theory. Glossário de teoria musical"
+    },
+    "summary": {
+      "en": "Compare the entries for beats per minute and rhythm. We use a silent time chart with invented events. External text in English. The link needs a connection.",
+      "pt-BR": "Compare os verbetes sobre batidas por minuto e ritmo. Usamos uma tabela de tempos com acontecimentos inventados que podem ser analisados sem áudio. Texto externo em inglês. Para abrir o link, é preciso ter acesso à internet."
+    },
+    "publisher": "Open Music Theory, VIVA Pressbooks",
+    "url": "https://viva.pressbooks.pub/openmusictheory/back-matter/glossary/",
+    "checked": "2026-12-28",
+    "locatorRights": "tam-cite-glossary",
+    "editorial": {
+      "revision": 1,
+      "author": "Open Knowledge AI-assisted starter draft",
+      "rights": "tam-notes",
+      "risk": "standard",
+      "state": "draft"
+    }
+  },
+  {
+    "id": "source:tam-audio",
+    "sourceLocale": "en",
+    "label": {
+      "en": "Web Audio API. Gain and channel mixing",
+      "pt-BR": "Web Audio API. Ganho e mixagem de canais"
+    },
+    "summary": {
+      "en": "Section 1.20 gives the multiplication rule for one sample. Section 4 explains how corresponding channels are combined. The examples here use only arithmetic. External text in English. The link needs a connection.",
+      "pt-BR": "A seção 1.20 explica a multiplicação aplicada a cada amostra. A seção 4 trata da combinação dos canais correspondentes. Os exemplos aqui usam apenas operações aritméticas. Texto externo em inglês. Para abrir o link, é preciso ter acesso à internet."
+    },
+    "publisher": "World Wide Web Consortium",
+    "url": "https://www.w3.org/TR/2021/REC-webaudio-20210617/",
+    "issued": "2021-06-17",
+    "checked": "2026-12-28",
+    "locatorRights": "tam-cite-audio",
+    "editorial": {
+      "revision": 1,
+      "author": "Open Knowledge AI-assisted starter draft",
+      "rights": "tam-notes",
+      "risk": "standard",
+      "state": "draft"
+    }
+  },
+  {
+    "id": "source:tam-bars",
+    "sourceLocale": "en",
+    "label": {
+      "en": "Bar charts. Start bars at zero",
+      "pt-BR": "Gráficos de barras. Comece as barras no zero"
+    },
+    "summary": {
+      "en": "This guidance explains how a cut axis can change the apparent comparison of totals. Our examples use original drawings and fictional numbers. External text in English. The link needs a connection.",
+      "pt-BR": "A orientação explica como cortar o eixo pode mudar a comparação visual entre totais. Os desenhos são próprios e os números, fictícios. Texto externo em inglês. Para abrir o link, é preciso ter acesso à internet."
+    },
+    "publisher": "UK Government Analysis Function",
+    "url": "https://analysisfunction.civilservice.gov.uk/support/communicating-analysis/introduction-to-data-visualisation-e-learning/module-5-bar-charts/",
+    "checked": "2026-12-28",
+    "locatorRights": "tam-cite-bars",
+    "editorial": {
+      "revision": 1,
+      "author": "Open Knowledge AI-assisted starter draft",
+      "rights": "tam-notes",
+      "risk": "standard",
+      "state": "draft"
+    }
+  },
+  {
+    "id": "source:tam-ibge",
+    "sourceLocale": "pt-BR",
+    "label": {
+      "en": "Main types of charts for basic education",
+      "pt-BR": "Principais tipos de gráficos para a educação básica"
+    },
+    "summary": {
+      "en": "In the section on horizontal bars, compare the role of each axis and look for the advice about width and spacing. External text in Brazilian Portuguese. The link needs a connection.",
+      "pt-BR": "Na seção sobre o gráfico de barras, compare as funções dos eixos e procure a orientação sobre a largura das barras e a distância entre elas. Texto externo em português do Brasil. Para abrir o link, é preciso ter acesso à internet."
+    },
+    "publisher": "Instituto Brasileiro de Geografia e Estatística",
+    "url": "https://educa.ibge.gov.br/professores/educa-recursos/20773-tipos-de-graficos-no-ensino.html",
+    "checked": "2026-12-28",
+    "locatorRights": "tam-cite-ibge",
+    "editorial": {
+      "revision": 1,
+      "author": "Open Knowledge AI-assisted starter draft",
+      "rights": "tam-notes",
+      "risk": "standard",
+      "state": "draft"
+    }
+  }
+]

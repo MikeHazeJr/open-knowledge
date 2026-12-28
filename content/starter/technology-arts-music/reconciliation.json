@@ -1,0 +1,270 @@
+{
+  "base": "e7b21ac5adec1538c974065f585e9b661c554bfa",
+  "pilotRevision": 5,
+  "starterRevision": 1,
+  "inventoryRevision": 2,
+  "pilotLinks": [
+    {
+      "from": "concept:tam-quantization",
+      "type": "association",
+      "to": "concept:sampling-interval",
+      "why": {
+        "en": "Change the width of each code range or the time between readings. Which change would let you distinguish two readings within one range?",
+        "pt-BR": "Mude a largura de cada faixa de valores ou o tempo entre leituras. Que mudança permitiria distinguir duas leituras da mesma faixa?"
+      }
+    },
+    {
+      "from": "concept:tam-threshold",
+      "type": "association",
+      "to": "concept:electrical-signal",
+      "why": {
+        "en": "Follow a signal from a string, then ask what information a decision with only two outcomes could retain.",
+        "pt-BR": "Acompanhe o sinal de uma corda e pergunte que informação uma decisão com apenas dois resultados poderia conservar."
+      }
+    },
+    {
+      "from": "question:tam-echo",
+      "type": "association",
+      "to": "question:in-between",
+      "why": {
+        "en": "A log can contain an extra cue, and regular pictures can miss a whole motion. Ask what each recording rule leaves out.",
+        "pt-BR": "Um registro pode ter um sinal a mais, e imagens feitas a intervalos regulares podem deixar de mostrar um movimento inteiro. O que cada regra de registro deixa de fora?"
+      }
+    },
+    {
+      "from": "concept:tam-boundary",
+      "type": "association",
+      "to": "concept:comparison-control",
+      "why": {
+        "en": "Reset the starting state before comparing two neighboring inputs. What else must be held fixed?",
+        "pt-BR": "Restaure o estado inicial antes de comparar duas entradas vizinhas. O que mais deve ficar igual?"
+      }
+    },
+    {
+      "from": "concept:tam-baseline",
+      "type": "association",
+      "to": "learning-object:stage-data",
+      "why": {
+        "en": "Compare the fictional seedlings’ day 9 dry masses with bars starting at zero, then at 30 mg. Do the lengths give the same impression? Use separate observations to order the first leaves.",
+        "pt-BR": "Compare as massas secas das plântulas fictícias no dia 9 com barras que começam no zero e depois em 30 mg. Os comprimentos dão a mesma impressão? Para saber qual folha surgiu primeiro, consulte as observações de cada planta."
+      }
+    },
+    {
+      "from": "concept:tam-frame",
+      "type": "association",
+      "to": "project:flight-strip",
+      "why": {
+        "en": "Keep the flight positions fixed and crop the view. Which apparent disappearances can the crop explain?",
+        "pt-BR": "Mantenha as posições do voo e recorte a imagem. Que desaparecimentos aparentes o recorte explica?"
+      }
+    },
+    {
+      "from": "concept:tam-cut",
+      "type": "association",
+      "to": "concept:frame-sequence",
+      "why": {
+        "en": "Label the last instant before the cut and the first after it. What motion connects those views?",
+        "pt-BR": "Marque o último instante antes do corte e o primeiro depois dele. Que movimento liga os dois planos?"
+      }
+    },
+    {
+      "from": "concept:tam-tempo",
+      "type": "association",
+      "to": "concept:time-interval",
+      "why": {
+        "en": "Compare beat numbers with the number of complete intervals since the first beat began.",
+        "pt-BR": "Compare o número de cada tempo com a quantidade de intervalos completos desde o início do primeiro tempo."
+      }
+    },
+    {
+      "from": "concept:tam-pulse",
+      "type": "association",
+      "to": "concept:frequency",
+      "why": {
+        "en": "Count two beats per second and compare that rate with the cycles per second of a vibrating string. Say what repeats in each case.",
+        "pt-BR": "Conte duas batidas por segundo e compare essa taxa com a quantidade de ciclos por segundo de uma corda em vibração. Diga o que se repete em cada caso."
+      }
+    },
+    {
+      "from": "concept:tam-gain",
+      "type": "association",
+      "to": "concept:amplitude",
+      "why": {
+        "en": "Compare a signed value at one instant with the maximum distance from rest over a cycle. Which one can be negative?",
+        "pt-BR": "Compare um valor com sinal em um instante com a distância máxima à posição de repouso durante um ciclo. Qual dos dois pode ser negativo?"
+      }
+    },
+    {
+      "from": "question:tam-silence",
+      "type": "association",
+      "to": "concept:envelope",
+      "why": {
+        "en": "A single zero can occur within a longer sound. What does an outline over time add to one reading?",
+        "pt-BR": "Um único zero pode ocorrer durante um som mais longo. O que o contorno ao longo do tempo acrescenta a uma leitura isolada?"
+      }
+    },
+    {
+      "from": "project:tam-timing",
+      "type": "association",
+      "to": "project:tone-portrait",
+      "why": {
+        "en": "Describe a sound’s beginning on a silent instrument card and mark where it would enter the scene.",
+        "pt-BR": "Descreva o início de um som numa ficha de instrumento sem áudio e marque onde ele entraria na cena."
+      }
+    }
+  ],
+  "passages": [
+    {
+      "cluster": "circuits",
+      "proposal": "te01-a",
+      "target": "concept:tam-threshold/detail",
+      "depth": "explanation"
+    },
+    {
+      "cluster": "signals",
+      "proposal": "te01-b",
+      "target": "concept:tam-quantization/idea",
+      "depth": "orientation"
+    },
+    {
+      "cluster": "programs",
+      "proposal": "te02-a",
+      "target": "pathway:tam-control/map",
+      "depth": "orientation"
+    },
+    {
+      "cluster": "programs",
+      "proposal": "te02-a",
+      "target": "concept:tam-branch/detail",
+      "depth": "explanation"
+    },
+    {
+      "cluster": "programs",
+      "proposal": "te02-a",
+      "target": "project:tam-control/make",
+      "depth": "explanation"
+    },
+    {
+      "cluster": "software-engineering",
+      "proposal": "te02-b",
+      "target": "concept:tam-boundary/idea",
+      "depth": "orientation"
+    },
+    {
+      "cluster": "software-engineering",
+      "proposal": "te02-b",
+      "target": "project:tam-control/revise",
+      "depth": "explanation"
+    },
+    {
+      "cluster": "film",
+      "proposal": "ar01-b",
+      "target": "question:tam-hidden/scene",
+      "depth": "orientation"
+    },
+    {
+      "cluster": "film",
+      "proposal": "ar01-b",
+      "target": "concept:tam-cut/idea",
+      "depth": "explanation"
+    },
+    {
+      "cluster": "design",
+      "proposal": "ar02-a",
+      "target": "pathway:tam-scene/map",
+      "depth": "orientation"
+    },
+    {
+      "cluster": "design",
+      "proposal": "ar02-a",
+      "target": "concept:tam-space/detail",
+      "depth": "explanation"
+    },
+    {
+      "cluster": "performance",
+      "proposal": "ar02-b",
+      "target": "project:tam-stage/make",
+      "depth": "explanation"
+    },
+    {
+      "cluster": "musical-forms",
+      "proposal": "mu01-a",
+      "target": "pathway:tam-music/map",
+      "depth": "orientation"
+    },
+    {
+      "cluster": "musical-forms",
+      "proposal": "mu01-a",
+      "target": "concept:tam-meter/idea",
+      "depth": "explanation"
+    },
+    {
+      "cluster": "recording",
+      "proposal": "mu02-b",
+      "target": "question:tam-silence/scene",
+      "depth": "orientation"
+    },
+    {
+      "cluster": "recording",
+      "proposal": "mu02-b",
+      "target": "learning-object:tam-mix-notes/compare",
+      "depth": "explanation"
+    }
+  ],
+  "futureConnections": [
+    {
+      "from": "concept:tam-baseline/detail",
+      "cluster": "plotting",
+      "proposal": "ma04-b",
+      "why": {
+        "en": "Compare a truncated scale with a zero baseline in the fictional table.",
+        "pt-BR": "Compare uma escala cortada com outra que começa no zero na tabela fictícia."
+      }
+    },
+    {
+      "from": "question:tam-echo/test",
+      "cluster": "number-patterns",
+      "proposal": "ma03-b",
+      "why": {
+        "en": "Use a counterexample to separate two rules that fit the first three readings.",
+        "pt-BR": "Use um contraexemplo para distinguir duas regras que servem para as três primeiras leituras."
+      }
+    },
+    {
+      "from": "skill:tam-align/example",
+      "cluster": "time-window",
+      "proposal": "ma01-b",
+      "why": {
+        "en": "Separate the start of a beat from its duration.",
+        "pt-BR": "Diferencie o início de um tempo da duração desse tempo."
+      }
+    },
+    {
+      "from": "concept:tam-gain/detail",
+      "cluster": "numbers",
+      "proposal": "ma01-a",
+      "why": {
+        "en": "Compare halving one contribution with halving the sum.",
+        "pt-BR": "Compare reduzir uma contribuição à metade com reduzir a soma à metade."
+      }
+    },
+    {
+      "from": "project:tam-stage/revise",
+      "cluster": "stories",
+      "proposal": "pe02-b",
+      "why": {
+        "en": "Change the ending and separate observable details from a possible interpretation.",
+        "pt-BR": "Mude o final e separe detalhes observáveis de uma interpretação possível."
+      }
+    },
+    {
+      "from": "concept:tam-rhythm/detail",
+      "cluster": "verse",
+      "proposal": "pe02-d",
+      "why": {
+        "en": "Describe where a reader might pause in an original line. Discuss how a pause changes timing.",
+        "pt-BR": "Indique onde alguém poderia fazer uma pausa ao ler um verso de criação própria. Discuta como essa pausa muda o ritmo."
+      }
+    }
+  ]
+}

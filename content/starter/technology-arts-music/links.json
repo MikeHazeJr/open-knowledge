@@ -1,0 +1,948 @@
+[
+  {
+    "from": "pathway:tam-control",
+    "type": "association",
+    "to": "question:tam-echo",
+    "why": {
+      "en": "Begin with a surprising mark or follow the path from sensor to decision.",
+      "pt-BR": "Comece pela marca inesperada ou siga o caminho do sensor à decisão."
+    }
+  },
+  {
+    "from": "pathway:tam-scene",
+    "type": "association",
+    "to": "question:tam-hidden",
+    "why": {
+      "en": "A missing prop gives framing choices a purpose.",
+      "pt-BR": "O desaparecimento de um objeto dá sentido à escolha do enquadramento."
+    }
+  },
+  {
+    "from": "pathway:tam-music",
+    "type": "association",
+    "to": "question:tam-count",
+    "why": {
+      "en": "Try two ways of counting the same bows without any sound.",
+      "pt-BR": "Experimente contar as mesmas reverências de duas formas, sem precisar de som."
+    }
+  },
+  {
+    "from": "pathway:tam-music",
+    "type": "association",
+    "to": "question:tam-silence",
+    "why": {
+      "en": "The timing plan locates a cue. A sample table shows what was added at an instant.",
+      "pt-BR": "O plano de tempos situa o aviso. A tabela de amostras mostra o que foi somado em cada instante."
+    }
+  },
+  {
+    "from": "pathway:tam-control",
+    "type": "association",
+    "to": "pathway:tam-music",
+    "why": {
+      "en": "Check whether the times of two accepted cues match the chosen beats.",
+      "pt-BR": "Confira se os instantes dos dois sinais aceitos coincidem com os tempos escolhidos."
+    }
+  },
+  {
+    "from": "pathway:tam-music",
+    "type": "association",
+    "to": "pathway:tam-scene",
+    "why": {
+      "en": "Carry two timed bows into a shot list and write an equivalent description.",
+      "pt-BR": "Leve duas reverências marcadas no tempo para uma lista de planos e escreva uma descrição equivalente."
+    }
+  },
+  {
+    "from": "pathway:tam-scene",
+    "type": "association",
+    "to": "pathway:tam-control",
+    "why": {
+      "en": "A gesture in a script can become a condition in a paper controller.",
+      "pt-BR": "Um gesto do roteiro pode virar uma condição no controle de papel."
+    }
+  },
+  {
+    "from": "question:tam-transfer",
+    "type": "association",
+    "to": "question:tam-echo",
+    "why": {
+      "en": "A plan for two cues helps locate an extra mark in the log.",
+      "pt-BR": "Um plano com dois sinais ajuda a localizar uma marca extra no registro."
+    }
+  },
+  {
+    "from": "question:tam-transfer",
+    "type": "association",
+    "to": "question:tam-hidden",
+    "why": {
+      "en": "A planned cue gives no guarantee about which props appear in the picture.",
+      "pt-BR": "Um sinal planejado não garante quais objetos vão aparecer na imagem."
+    }
+  },
+  {
+    "from": "question:tam-transfer",
+    "type": "association",
+    "to": "question:tam-count",
+    "why": {
+      "en": "Two times can fit different groupings of a pulse.",
+      "pt-BR": "Dois instantes admitem diferentes agrupamentos da pulsação."
+    }
+  },
+  {
+    "from": "question:tam-transfer",
+    "type": "association",
+    "to": "question:tam-silence",
+    "why": {
+      "en": "Compare a planned bell with an actual pair of fictional sample values.",
+      "pt-BR": "Compare o toque previsto com um par de amostras fictícias."
+    }
+  },
+  {
+    "from": "question:tam-echo",
+    "type": "association",
+    "to": "learning-object:tam-call-log",
+    "why": {
+      "en": "Read the whole log to separate explanations that agree on the first three readings.",
+      "pt-BR": "Consulte o registro inteiro para separar explicações que coincidem nas três primeiras leituras."
+    }
+  },
+  {
+    "from": "concept:tam-quantization",
+    "type": "association",
+    "to": "concept:tam-threshold",
+    "why": {
+      "en": "Check which readings share the first accepted code.",
+      "pt-BR": "Confira quais leituras recebem o primeiro código aceito."
+    }
+  },
+  {
+    "from": "concept:tam-threshold",
+    "type": "association",
+    "to": "concept:tam-branch",
+    "why": {
+      "en": "Turn a comparison into a choice between actions.",
+      "pt-BR": "Transforme uma comparação em uma escolha entre ações."
+    }
+  },
+  {
+    "from": "concept:tam-branch",
+    "type": "association",
+    "to": "concept:tam-state",
+    "why": {
+      "en": "A condition can test the current state as well as the input.",
+      "pt-BR": "Uma condição pode testar o estado atual e também a entrada."
+    }
+  },
+  {
+    "from": "concept:tam-state",
+    "type": "association",
+    "to": "concept:tam-hysteresis",
+    "why": {
+      "en": "At a reading between limits, inspect the side of the card that was left showing.",
+      "pt-BR": "Quando a leitura cair entre os limites, confira qual lado do cartão ficou visível."
+    }
+  },
+  {
+    "from": "concept:tam-threshold",
+    "type": "association",
+    "to": "concept:tam-boundary",
+    "why": {
+      "en": "Changing whether a limit counts suggests a test at exactly that value.",
+      "pt-BR": "Incluir ou excluir o limite sugere um teste no valor exato."
+    }
+  },
+  {
+    "from": "concept:tam-branch",
+    "type": "association",
+    "to": "concept:tam-boundary",
+    "why": {
+      "en": "A test at 6 can reveal which of two overlapping choices comes first.",
+      "pt-BR": "Um teste com 6 pode revelar qual das duas condições sobrepostas vem primeiro."
+    }
+  },
+  {
+    "from": "learning-object:tam-call-sheet",
+    "type": "association",
+    "to": "learning-object:tam-call-log",
+    "why": {
+      "en": "The sentences and rows give the same seven readings and recorded cues.",
+      "pt-BR": "As frases e as linhas trazem as mesmas sete leituras e os mesmos sinais anotados."
+    }
+  },
+  {
+    "from": "learning-object:tam-call-log",
+    "type": "association",
+    "to": "learning-object:tam-pulse-chart",
+    "why": {
+      "en": "Compare the intended cues with the two bows. Only two of the recorded cues match a bow.",
+      "pt-BR": "Compare os sinais previstos com as duas reverências. Só dois dos sinais registrados coincidem com um gesto."
+    }
+  },
+  {
+    "from": "project:tam-control",
+    "type": "association",
+    "to": "project:tam-stage",
+    "why": {
+      "en": "Test the card against a second ending that needs a different number of gestures.",
+      "pt-BR": "Confira se o cartão serve para outro final com uma quantidade diferente de gestos."
+    }
+  },
+  {
+    "from": "question:tam-echo",
+    "type": "soft-foundation",
+    "to": "concept:tam-hysteresis",
+    "advisory": true,
+    "why": {
+      "en": "Try the return threshold alone before tracing the whole log.",
+      "pt-BR": "Se quiser, experimente o limite de retorno antes de percorrer o registro."
+    }
+  },
+  {
+    "from": "question:tam-echo",
+    "type": "soft-foundation",
+    "to": "concept:tam-state",
+    "advisory": true,
+    "why": {
+      "en": "A two-sided card can make a remembered decision visible.",
+      "pt-BR": "Um cartão de dois lados ajuda a visualizar uma decisão guardada."
+    }
+  },
+  {
+    "from": "question:tam-transfer",
+    "type": "soft-foundation",
+    "to": "concept:tam-frame",
+    "advisory": true,
+    "why": {
+      "en": "List what remains outside a close view.",
+      "pt-BR": "Liste o que fica fora do plano fechado."
+    }
+  },
+  {
+    "from": "question:tam-hidden",
+    "type": "soft-foundation",
+    "to": "concept:tam-cut",
+    "advisory": true,
+    "why": {
+      "en": "One action across two views can place a missing prop in context.",
+      "pt-BR": "Uma ação em dois planos pode dar contexto ao objeto que saiu de vista."
+    }
+  },
+  {
+    "from": "question:tam-hidden",
+    "type": "soft-foundation",
+    "to": "concept:tam-frame",
+    "advisory": true,
+    "why": {
+      "en": "A list of squares gives a precise description of each crop.",
+      "pt-BR": "Uma lista de casas descreve cada recorte com precisão."
+    }
+  },
+  {
+    "from": "question:tam-count",
+    "type": "soft-foundation",
+    "to": "concept:tam-pulse",
+    "advisory": true,
+    "why": {
+      "en": "An even series of marks makes it possible to try different groupings.",
+      "pt-BR": "Com marcas regulares, dá para experimentar agrupamentos diferentes."
+    }
+  },
+  {
+    "from": "question:tam-count",
+    "type": "soft-foundation",
+    "to": "concept:tam-tempo",
+    "advisory": true,
+    "why": {
+      "en": "Count the intervals from the first beat to find the second cue.",
+      "pt-BR": "Conte os intervalos a partir da primeira batida para localizar o segundo sinal."
+    }
+  },
+  {
+    "from": "question:tam-silence",
+    "type": "soft-foundation",
+    "to": "concept:tam-mix",
+    "advisory": true,
+    "why": {
+      "en": "Keep the signs to distinguish cancellation from two empty inputs.",
+      "pt-BR": "Preserve os sinais para distinguir o cancelamento de duas entradas nulas."
+    }
+  },
+  {
+    "from": "question:tam-silence",
+    "type": "soft-foundation",
+    "to": "concept:tam-gain",
+    "advisory": true,
+    "why": {
+      "en": "Check how much each track contributes before adding.",
+      "pt-BR": "Confira a contribuição de cada faixa antes da soma."
+    }
+  },
+  {
+    "from": "concept:tam-state",
+    "type": "application",
+    "to": "skill:tam-trace",
+    "why": {
+      "en": "Follow the state before and after each reading.",
+      "pt-BR": "Acompanhe o estado antes e depois de cada leitura."
+    }
+  },
+  {
+    "from": "concept:tam-hysteresis",
+    "type": "application",
+    "to": "learning-object:tam-call-sheet",
+    "why": {
+      "en": "Read each number aloud or silently and apply the limit for the current state.",
+      "pt-BR": "Leia cada número em voz alta ou em silêncio e aplique o limite do estado atual."
+    }
+  },
+  {
+    "from": "concept:tam-boundary",
+    "type": "application",
+    "to": "project:tam-control",
+    "why": {
+      "en": "Test both sides of the proposed return point for the director.",
+      "pt-BR": "Para conferir o pedido da direção, teste os dois lados do ponto de retorno."
+    }
+  },
+  {
+    "from": "concept:tam-branch",
+    "type": "application",
+    "to": "project:tam-control",
+    "why": {
+      "en": "Write an order for the conditions on the cue card.",
+      "pt-BR": "Defina a ordem das condições no cartão de sinais."
+    }
+  },
+  {
+    "from": "skill:tam-trace",
+    "type": "application",
+    "to": "learning-object:tam-call-log",
+    "why": {
+      "en": "Find the earliest row where the recorded action differs from your prediction.",
+      "pt-BR": "Localize a primeira linha em que a ação registrada difere da previsão."
+    }
+  },
+  {
+    "from": "skill:tam-trace",
+    "type": "application",
+    "to": "learning-object:tam-call-sheet",
+    "why": {
+      "en": "Trace exactly the same decisions from words alone.",
+      "pt-BR": "Acompanhe as mesmas decisões só pelo texto."
+    }
+  },
+  {
+    "from": "skill:tam-trace",
+    "type": "application",
+    "to": "project:tam-control",
+    "why": {
+      "en": "Show how a changed requirement changes the expected actions.",
+      "pt-BR": "Mostre como as ações previstas mudam quando o pedido muda."
+    }
+  },
+  {
+    "from": "question:tam-hidden",
+    "type": "association",
+    "to": "learning-object:tam-view-chart",
+    "why": {
+      "en": "Locate the frame that keeps a bell and just one square of the bird.",
+      "pt-BR": "Localize o quadro em que aparecem o sino e uma única casa do pássaro."
+    }
+  },
+  {
+    "from": "concept:tam-space",
+    "type": "association",
+    "to": "concept:tam-emphasis",
+    "why": {
+      "en": "Move one gap and compare the new point of emphasis with the old.",
+      "pt-BR": "Mude um vão de lugar e compare o destaque antes e depois da mudança."
+    }
+  },
+  {
+    "from": "concept:tam-emphasis",
+    "type": "association",
+    "to": "concept:tam-baseline",
+    "why": {
+      "en": "A visual contrast can be persuasive even when the lengths misrepresent the totals.",
+      "pt-BR": "Um contraste visual pode convencer mesmo quando os comprimentos distorcem os totais."
+    }
+  },
+  {
+    "from": "concept:tam-baseline",
+    "type": "association",
+    "to": "concept:tam-frame",
+    "why": {
+      "en": "Cropping a story can withhold a clue. Cutting a scale can distort a ratio.",
+      "pt-BR": "Um recorte na história pode esconder uma pista. Um corte na escala pode distorcer uma razão."
+    }
+  },
+  {
+    "from": "concept:tam-space",
+    "type": "association",
+    "to": "concept:tam-frame",
+    "why": {
+      "en": "The gap can fill an entire crop while both subjects are outside it.",
+      "pt-BR": "O vão pode preencher todo o recorte e deixar as duas figuras de fora."
+    }
+  },
+  {
+    "from": "concept:tam-frame",
+    "type": "association",
+    "to": "concept:tam-cut",
+    "why": {
+      "en": "A change in shot size can still carry the same gesture across an edit.",
+      "pt-BR": "O gesto pode ter continuidade no corte mesmo quando muda o tamanho do plano."
+    }
+  },
+  {
+    "from": "concept:tam-cut",
+    "type": "association",
+    "to": "concept:tam-captions",
+    "why": {
+      "en": "Describe the movement across the cut and keep the caption with the sound it identifies.",
+      "pt-BR": "Descreva o movimento que atravessa o corte e mantenha a legenda junto ao som que ela identifica."
+    }
+  },
+  {
+    "from": "learning-object:tam-view-chart",
+    "type": "association",
+    "to": "learning-object:tam-view-notes",
+    "why": {
+      "en": "The written views and the table have matching boundaries, including both ends.",
+      "pt-BR": "Os planos descritos no texto e na tabela têm os mesmos limites, com as duas pontas incluídas."
+    }
+  },
+  {
+    "from": "project:tam-stage",
+    "type": "association",
+    "to": "project:tam-timing",
+    "why": {
+      "en": "Use the same timed gesture in two different endings.",
+      "pt-BR": "Use o gesto no mesmo instante em dois finais diferentes."
+    }
+  },
+  {
+    "from": "concept:tam-captions",
+    "type": "association",
+    "to": "concept:tam-rhythm",
+    "why": {
+      "en": "A description can say whether the bell stops before the bird finishes bowing.",
+      "pt-BR": "A descrição pode informar se o sino para de tocar antes de terminar a reverência."
+    }
+  },
+  {
+    "from": "question:tam-count",
+    "type": "association",
+    "to": "learning-object:tam-pulse-notes",
+    "why": {
+      "en": "Follow six starts in words and locate the end of the last beat.",
+      "pt-BR": "Acompanhe seis inícios por extenso e localize o fim do último tempo."
+    }
+  },
+  {
+    "from": "concept:tam-pulse",
+    "type": "association",
+    "to": "concept:tam-tempo",
+    "why": {
+      "en": "One value names the rate at which the chosen pulse repeats.",
+      "pt-BR": "Um número indica a velocidade de repetição da pulsação escolhida."
+    }
+  },
+  {
+    "from": "concept:tam-pulse",
+    "type": "association",
+    "to": "concept:tam-meter",
+    "why": {
+      "en": "Keep the pulse and change where each group starts.",
+      "pt-BR": "Mantenha a pulsação e mude o início de cada grupo."
+    }
+  },
+  {
+    "from": "concept:tam-pulse",
+    "type": "association",
+    "to": "concept:tam-rhythm",
+    "why": {
+      "en": "Count a beat even where the sound has stopped.",
+      "pt-BR": "Conte um tempo mesmo no trecho em que o som já parou."
+    }
+  },
+  {
+    "from": "concept:tam-rhythm",
+    "type": "association",
+    "to": "concept:tam-tempo",
+    "why": {
+      "en": "Use a beat duration to express a rest in milliseconds.",
+      "pt-BR": "Use a duração de um tempo para expressar uma pausa em milissegundos."
+    }
+  },
+  {
+    "from": "learning-object:tam-pulse-notes",
+    "type": "association",
+    "to": "learning-object:tam-pulse-chart",
+    "why": {
+      "en": "Compare the same six starts by reading sentences or rows.",
+      "pt-BR": "Compare os mesmos seis inícios lendo frases ou linhas da tabela."
+    }
+  },
+  {
+    "from": "question:tam-silence",
+    "type": "association",
+    "to": "learning-object:tam-mix-chart",
+    "why": {
+      "en": "A third row lets you look for cancellation with the signs switched.",
+      "pt-BR": "A terceira linha deixa você procurar o cancelamento com os sinais invertidos."
+    }
+  },
+  {
+    "from": "concept:tam-gain",
+    "type": "association",
+    "to": "concept:tam-mix",
+    "why": {
+      "en": "Change one multiplier and check the sum again.",
+      "pt-BR": "Mude um dos fatores e confira a soma outra vez."
+    }
+  },
+  {
+    "from": "learning-object:tam-mix-chart",
+    "type": "association",
+    "to": "learning-object:tam-mix-notes",
+    "why": {
+      "en": "Follow the same three signed pairs in either representation.",
+      "pt-BR": "Acompanhe os mesmos três pares de valores com sinal nas duas versões."
+    }
+  },
+  {
+    "from": "learning-object:tam-mix-notes",
+    "type": "association",
+    "to": "learning-object:tam-pulse-notes",
+    "why": {
+      "en": "Distinguish a track value at one instant from a duration between beat starts.",
+      "pt-BR": "Diferencie o valor de uma faixa num instante da duração entre duas batidas."
+    }
+  },
+  {
+    "from": "concept:tam-space",
+    "type": "application",
+    "to": "learning-object:tam-view-notes",
+    "why": {
+      "en": "Identify the free squares without a picture.",
+      "pt-BR": "Identifique as casas livres sem precisar de uma figura."
+    }
+  },
+  {
+    "from": "concept:tam-emphasis",
+    "type": "application",
+    "to": "project:tam-stage",
+    "why": {
+      "en": "Try changing the empty area around the bell while keeping its size.",
+      "pt-BR": "Experimente mudar a área livre em volta do sino sem alterar o tamanho dele."
+    }
+  },
+  {
+    "from": "concept:tam-frame",
+    "type": "application",
+    "to": "skill:tam-compose",
+    "why": {
+      "en": "Distinguish a hidden object from a partly visible one.",
+      "pt-BR": "Diferencie um objeto escondido de outro que só aparece em parte."
+    }
+  },
+  {
+    "from": "concept:tam-cut",
+    "type": "application",
+    "to": "project:tam-stage",
+    "why": {
+      "en": "Let the beak complete the same bow in another view.",
+      "pt-BR": "Deixe o bico terminar a mesma reverência em outro plano."
+    }
+  },
+  {
+    "from": "concept:tam-captions",
+    "type": "application",
+    "to": "project:tam-stage",
+    "why": {
+      "en": "Add one sound cue and a separate description of the gesture.",
+      "pt-BR": "Acrescente uma indicação de som e descreva o gesto separadamente."
+    }
+  },
+  {
+    "from": "skill:tam-compose",
+    "type": "application",
+    "to": "learning-object:tam-view-notes",
+    "why": {
+      "en": "A reader can reconstruct the crop from the numbered positions.",
+      "pt-BR": "Dá para reconstruir o enquadramento pelas posições numeradas."
+    }
+  },
+  {
+    "from": "skill:tam-compose",
+    "type": "application",
+    "to": "learning-object:tam-view-chart",
+    "why": {
+      "en": "Compare the two edges of the view with the ends of each shape.",
+      "pt-BR": "Compare os dois limites do quadro com as extremidades de cada figura."
+    }
+  },
+  {
+    "from": "skill:tam-compose",
+    "type": "application",
+    "to": "project:tam-stage",
+    "why": {
+      "en": "Offer two endings that reveal different amounts of the same scene.",
+      "pt-BR": "Proponha dois finais que revelem partes diferentes da mesma cena."
+    }
+  },
+  {
+    "from": "concept:tam-tempo",
+    "type": "application",
+    "to": "skill:tam-align",
+    "why": {
+      "en": "Convert a rate into a time between successive starts.",
+      "pt-BR": "Converta uma taxa em um intervalo entre inícios consecutivos."
+    }
+  },
+  {
+    "from": "concept:tam-meter",
+    "type": "application",
+    "to": "learning-object:tam-pulse-chart",
+    "why": {
+      "en": "Test whether both bows open a group.",
+      "pt-BR": "Teste se as duas reverências abrem um grupo."
+    }
+  },
+  {
+    "from": "concept:tam-rhythm",
+    "type": "application",
+    "to": "project:tam-timing",
+    "why": {
+      "en": "Adjust the silence between gestures without moving the starts.",
+      "pt-BR": "Ajuste a pausa entre gestos sem mudar os instantes de início."
+    }
+  },
+  {
+    "from": "skill:tam-align",
+    "type": "application",
+    "to": "learning-object:tam-pulse-chart",
+    "why": {
+      "en": "Use the first column to check how many time intervals have elapsed.",
+      "pt-BR": "Use a primeira coluna para conferir quantos intervalos se passaram."
+    }
+  },
+  {
+    "from": "skill:tam-align",
+    "type": "application",
+    "to": "learning-object:tam-pulse-notes",
+    "why": {
+      "en": "Find the last beat in a written list of times.",
+      "pt-BR": "Encontre o último tempo numa lista de instantes por extenso."
+    }
+  },
+  {
+    "from": "skill:tam-align",
+    "type": "application",
+    "to": "project:tam-timing",
+    "why": {
+      "en": "Choose whether the duration or the beat count survives a tempo change.",
+      "pt-BR": "Ao mudar o andamento, escolha entre preservar a duração ou a quantidade de tempos."
+    }
+  },
+  {
+    "from": "concept:tam-gain",
+    "type": "application",
+    "to": "skill:tam-balance",
+    "why": {
+      "en": "Separate a change to one track from a change to the whole sum.",
+      "pt-BR": "Distinga um ajuste em uma faixa de um ajuste na soma inteira."
+    }
+  },
+  {
+    "from": "concept:tam-mix",
+    "type": "application",
+    "to": "skill:tam-balance",
+    "why": {
+      "en": "Keep the sample order fixed when checking which instants cancel.",
+      "pt-BR": "Preserve a ordem das amostras para localizar os instantes de cancelamento."
+    }
+  },
+  {
+    "from": "skill:tam-balance",
+    "type": "application",
+    "to": "learning-object:tam-mix-chart",
+    "why": {
+      "en": "Compare the totals at two settings of wing gain.",
+      "pt-BR": "Compare os totais com dois valores de ganho na faixa das asas."
+    }
+  },
+  {
+    "from": "skill:tam-balance",
+    "type": "application",
+    "to": "learning-object:tam-mix-notes",
+    "why": {
+      "en": "Check each contribution by following pairs in words.",
+      "pt-BR": "Confira cada contribuição seguindo os pares por extenso."
+    }
+  },
+  {
+    "from": "skill:tam-balance",
+    "type": "application",
+    "to": "project:tam-timing",
+    "why": {
+      "en": "Propose different sample pairs for a single zero in the mix.",
+      "pt-BR": "Proponha pares de amostras diferentes para um mesmo zero na mixagem."
+    }
+  },
+  {
+    "from": "claim:tam-codes",
+    "type": "evidence",
+    "to": "source:tam-adc",
+    "stance": "supports",
+    "locator": "§20.2, Basic Operation, paragraphs on quantization and the ideal converter before the specifications table.",
+    "why": {
+      "en": "The chapter gives two raised to the number of bits as the code count and describes equal steps in the ideal case.",
+      "pt-BR": "O capítulo calcula a quantidade de códigos elevando dois ao número de bits e descreve passos iguais no caso ideal."
+    }
+  },
+  {
+    "from": "claim:tam-threshold",
+    "type": "evidence",
+    "to": "source:tam-threshold",
+    "stance": "supports",
+    "locator": "CIRCUIT060073, Overview, first sentence.",
+    "why": {
+      "en": "The overview describes a comparison of levels. The integer limit belongs to our example.",
+      "pt-BR": "O resumo descreve a comparação de níveis. O limite inteiro faz parte do nosso exemplo."
+    }
+  },
+  {
+    "from": "claim:tam-decision",
+    "type": "evidence",
+    "to": "source:tam-branch",
+    "stance": "supports",
+    "locator": "§8.1, A instrução if, primeiro parágrafo depois da definição da sintaxe.",
+    "why": {
+      "en": "The language reference specifies the order and what happens when all conditions fail.",
+      "pt-BR": "A referência da linguagem especifica a ordem e descreve o que acontece quando nenhuma condição é satisfeita."
+    }
+  },
+  {
+    "from": "claim:tam-memory",
+    "type": "evidence",
+    "to": "source:tam-machine",
+    "stance": "supports",
+    "locator": "Definition, opening paragraph and the following paragraph on actions associated with transitions.",
+    "why": {
+      "en": "The definition identifies a start state and a transition rule. The variants explain actions on transitions.",
+      "pt-BR": "A definição identifica o estado inicial e a regra de transição. As variantes explicam as ações ligadas às transições."
+    }
+  },
+  {
+    "from": "claim:tam-band",
+    "type": "evidence",
+    "to": "source:tam-threshold",
+    "stance": "supports",
+    "locator": "CIRCUIT060073, Overview, sentences on repeated transitions and upper and lower thresholds.",
+    "why": {
+      "en": "The overview motivates two thresholds. The numerical gap, inclusions and event count follow from the paper rule.",
+      "pt-BR": "O resumo justifica o uso de dois limiares. A distância entre eles, a inclusão dos limites e a contagem de sinais decorrem da regra no papel."
+    }
+  },
+  {
+    "from": "claim:tam-band",
+    "type": "evidence",
+    "to": "source:tam-machine",
+    "stance": "supports",
+    "locator": "Definition, transition function and variants with actions on transitions.",
+    "why": {
+      "en": "The old state matters even when two inputs are equal.",
+      "pt-BR": "Mesmo com duas leituras iguais, o estado anterior importa."
+    }
+  },
+  {
+    "from": "claim:tam-boundaries",
+    "type": "evidence",
+    "to": "source:tam-testing",
+    "stance": "supports",
+    "locator": "System Testing, Test Boundary Values, opening paragraph. See also the test plan columns in the introduction.",
+    "why": {
+      "en": "The lesson recommends checking each limit and adjacent values against expectations.",
+      "pt-BR": "A aula recomenda conferir cada limite e os valores vizinhos com base nos resultados esperados."
+    }
+  },
+  {
+    "from": "claim:tam-space",
+    "type": "evidence",
+    "to": "source:tam-space",
+    "stance": "supports",
+    "locator": "Elements of Art, Space, paragraph immediately before the examples of positive and negative space.",
+    "why": {
+      "en": "The guide relates each area to the chosen objects. It does not assign a fixed emotion to an empty gap.",
+      "pt-BR": "O guia define as áreas em relação aos objetos escolhidos. Não atribui uma emoção fixa ao espaço livre."
+    }
+  },
+  {
+    "from": "claim:tam-focus",
+    "type": "evidence",
+    "to": "source:tam-emphasis",
+    "stance": "supports",
+    "locator": "Principles of Design, Emphasis, opening paragraph.",
+    "why": {
+      "en": "The museum names several types of contrast that can draw attention.",
+      "pt-BR": "O museu apresenta formas de contraste que podem chamar a atenção."
+    }
+  },
+  {
+    "from": "claim:tam-shot",
+    "type": "evidence",
+    "to": "source:tam-shots",
+    "stance": "supports",
+    "locator": "Chapter 8, Shot Distance, paragraph on the subject in relation to the frame and the table from extreme long shot to extreme close-up.",
+    "why": {
+      "en": "The text compares the space given to the setting and the subject across shot sizes.",
+      "pt-BR": "O texto compara o espaço que o cenário e a figura ocupam em planos de tamanhos diferentes."
+    }
+  },
+  {
+    "from": "claim:tam-cut",
+    "type": "evidence",
+    "to": "source:tam-cut",
+    "stance": "supports",
+    "locator": "Glossary, entry “match-on-action”.",
+    "why": {
+      "en": "The entry locates the beginning and completion of one action in different shots.",
+      "pt-BR": "O verbete situa o início e a conclusão da mesma ação em planos diferentes."
+    }
+  },
+  {
+    "from": "claim:tam-caption",
+    "type": "evidence",
+    "to": "source:tam-captions",
+    "stance": "supports",
+    "locator": "Captions/Subtitles, summary and What section.",
+    "why": {
+      "en": "WAI explains synchrony and the inclusion of meaningful sounds beyond speech.",
+      "pt-BR": "A iniciativa do W3C explica a sincronia e a inclusão de sons relevantes além das falas."
+    }
+  },
+  {
+    "from": "claim:tam-caption",
+    "type": "evidence",
+    "to": "source:tam-guide",
+    "stance": "supports",
+    "locator": "PDF de 2016 com audiodescrição das imagens, §2.1.3, Legendagem para surdos e ensurdecidos (LSE), página 10 do PDF.",
+    "why": {
+      "en": "The Brazilian guide calls for identification of speakers and sound effects when necessary.",
+      "pt-BR": "O guia brasileiro prevê a identificação de personagens e de efeitos sonoros quando necessário."
+    }
+  },
+  {
+    "from": "claim:tam-description",
+    "type": "evidence",
+    "to": "source:tam-transcript",
+    "stance": "supports",
+    "locator": "Transcripts, opening summary and explanation of descriptive transcripts.",
+    "why": {
+      "en": "The distinction explains why a caption for a bell does not describe a silent bow.",
+      "pt-BR": "A distinção ajuda a entender por que a legenda do sino não descreve uma reverência silenciosa."
+    }
+  },
+  {
+    "from": "claim:tam-beat",
+    "type": "evidence",
+    "to": "source:tam-metre",
+    "stance": "supports",
+    "locator": "Key Takeaways, first two points. See also the explanations of simple duple and simple triple meter.",
+    "why": {
+      "en": "The definitions distinguish a beat from its two equal divisions.",
+      "pt-BR": "As definições distinguem o tempo de suas duas partes iguais."
+    }
+  },
+  {
+    "from": "claim:tam-tempo",
+    "type": "evidence",
+    "to": "source:tam-glossary",
+    "stance": "supports",
+    "locator": "Glossary, “bpm” and “metronome marking”.",
+    "why": {
+      "en": "The entries specify the rate unit. Dividing the minute into equal parts gives the duration used here.",
+      "pt-BR": "Os verbetes especificam a unidade de andamento. A divisão do minuto em partes iguais dá a duração usada aqui."
+    }
+  },
+  {
+    "from": "claim:tam-tempo",
+    "type": "evidence",
+    "to": "source:tam-metre",
+    "stance": "supports",
+    "locator": "Key Takeaways, beat and measure.",
+    "why": {
+      "en": "The steady beat is the unit counted. It is distinct from a whole group.",
+      "pt-BR": "Contamos os tempos regulares e distinguimos cada tempo de um grupo inteiro."
+    }
+  },
+  {
+    "from": "claim:tam-metre",
+    "type": "evidence",
+    "to": "source:tam-metre",
+    "stance": "supports",
+    "locator": "Key Takeaways, points on duple and triple meters and measures.",
+    "why": {
+      "en": "The chapter gives the group sizes. Counting groups on the six-place chart is a new example.",
+      "pt-BR": "O capítulo indica o tamanho dos grupos. A contagem das seis posições da tabela é um exemplo criado para esta atividade."
+    }
+  },
+  {
+    "from": "claim:tam-rhythm",
+    "type": "evidence",
+    "to": "source:tam-glossary",
+    "stance": "supports",
+    "locator": "Glossary, entry “rhythm”.",
+    "why": {
+      "en": "The entry includes the duration of rests as well as sounds.",
+      "pt-BR": "O verbete inclui a duração das pausas e a dos sons."
+    }
+  },
+  {
+    "from": "claim:tam-gain",
+    "type": "evidence",
+    "to": "source:tam-audio",
+    "stance": "supports",
+    "locator": "W3C Recommendation, 17 June 2021, §1.20, The GainNode Interface, sample multiplication rule.",
+    "why": {
+      "en": "The specified operation applies to each sample in each channel.",
+      "pt-BR": "A operação especificada se aplica a cada amostra de cada canal."
+    }
+  },
+  {
+    "from": "claim:tam-mix",
+    "type": "evidence",
+    "to": "source:tam-audio",
+    "stance": "supports",
+    "locator": "§4, Channel Up-Mixing and Down-Mixing, rules for each input, step 2.2 on corresponding channels.",
+    "why": {
+      "en": "With one channel per input the rule reduces to adding the signed values. The cancellation is arithmetic.",
+      "pt-BR": "Com um canal em cada entrada, basta somar os valores com seus sinais. A anulação decorre da aritmética."
+    }
+  },
+  {
+    "from": "claim:tam-baseline",
+    "type": "evidence",
+    "to": "source:tam-bars",
+    "stance": "supports",
+    "locator": "Module 5, Start bars at zero, recommendation and explanation under the paired example.",
+    "why": {
+      "en": "The guidance recommends a zero start for comparing totals. Subtraction explains the effect in our invented example.",
+      "pt-BR": "A orientação recomenda começar no zero para comparar totais. A subtração explica o efeito no exemplo fictício."
+    }
+  },
+  {
+    "from": "claim:tam-baseline",
+    "type": "evidence",
+    "to": "source:tam-ibge",
+    "stance": "supports",
+    "locator": "Gráfico de barras, parágrafos sobre os eixos, a largura das barras e o espaçamento.",
+    "why": {
+      "en": "IBGE describes the horizontal numerical axis and recommends uniform widths and gaps. The calculation of the ratio is separate.",
+      "pt-BR": "O IBGE descreve o eixo numérico horizontal e recomenda larguras e intervalos regulares. A razão entre as medidas é calculada à parte."
+    }
+  }
+]

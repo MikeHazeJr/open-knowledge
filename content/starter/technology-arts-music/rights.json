@@ -1,0 +1,161 @@
+[
+  {
+    "id": "tam-package",
+    "use": "original",
+    "license": "pending",
+    "credit": "Open Knowledge starter and pilot contributors",
+    "basis": "AI-assisted selection and original link explanations. The relevant bilingual v1 taxonomy entries are unchanged from the Open Knowledge pilot revision 5. Their draft rights and new compilation rights remain pending."
+  },
+  {
+    "id": "tam-writing",
+    "use": "original",
+    "license": "pending",
+    "credit": "Open Knowledge starter contributors",
+    "basis": "AI-assisted writing in English and Brazilian Portuguese, original fictional paper theatre, exercises, diagrams in words and invented numerical tables. Independent review and distribution rights pending."
+  },
+  {
+    "id": "tam-notes",
+    "use": "original",
+    "license": "pending",
+    "credit": "Open Knowledge starter contributors",
+    "basis": "AI-assisted original descriptions and localized reference titles for citation. The linked works remain external. Rights review pending."
+  },
+  {
+    "id": "tam-translation",
+    "use": "original",
+    "license": "pending",
+    "credit": "Open Knowledge machine translation draft",
+    "basis": "Machine translations of the starter texts, links, teaching aids and bibliographic descriptions. Retains the draft pilot translation of shared taxonomy labels. Separate language and rights review pending."
+  },
+  {
+    "id": "tam-cite-adc",
+    "use": "reference",
+    "license": "citation-only",
+    "credit": "Analog Devices, University Program, Electronics textbook, chapter 20, page revised 20 January 2021.",
+    "basis": "Link only. No specific reuse grant established for this teaching page. Do not infer one from software terms. Exclude all text excerpts, diagrams and code."
+  },
+  {
+    "id": "tam-cite-threshold",
+    "use": "reference",
+    "license": "citation-only",
+    "credit": "Texas Instruments Incorporated, CIRCUIT060073, web overview.",
+    "basis": "Link only. The online terms, especially sections 4 and 8, distinguish text links from reuse. Retain the plain institutional credit. No logos, diagrams, models or specifications reproduced. Review link presentation before release.",
+    "terms": "https://www.ti.com/legal/terms-of-use.html"
+  },
+  {
+    "id": "tam-cite-machine",
+    "use": "reference",
+    "license": "citation-only",
+    "credit": "Paul E. Black, Dictionary of Algorithms and Data Structures, NIST, entry modified 3 April 2024.",
+    "basis": "Link only. The entry identifies prior CRC Press material with 1999 and 2000 copyright notices. Federal hosting alone confers no rights over that material. No text or diagrams imported."
+  },
+  {
+    "id": "tam-cite-branch",
+    "use": "reference",
+    "license": "citation-only",
+    "credit": "Python Software Foundation and documentation contributors, Brazilian Portuguese edition of the Python 3.14 language reference, chapter 8.",
+    "basis": "Link only. Footer identifies PSF License Version 2 and the additional Zero Clause BSD license for example code. Recheck translation credits and notices before reuse. No source code or translated excerpts included.",
+    "terms": "https://docs.python.org/pt-br/3.14/license.html"
+  },
+  {
+    "id": "tam-cite-testing",
+    "use": "reference",
+    "license": "citation-only",
+    "credit": "North Carolina State University, Department of Computer Science, Software Testing, System Testing lesson.",
+    "basis": "Link only. No item-specific permission established on the course page. Its examples, images and tables are excluded. Only original fictional test cases are used."
+  },
+  {
+    "id": "tam-cite-space",
+    "use": "reference",
+    "license": "citation-only",
+    "credit": "J. Paul Getty Museum, Understanding Formal Analysis, Elements of Art, section on space.",
+    "basis": "Link only. Getty permits text links under Linking to Us. The guide has no specific open license identified here. No artwork, site text, logos or reproductions included.",
+    "terms": "https://www.getty.edu/legal/terms-of-use/"
+  },
+  {
+    "id": "tam-cite-emphasis",
+    "use": "reference",
+    "license": "citation-only",
+    "credit": "J. Paul Getty Museum, Understanding Formal Analysis, Principles of Design, section on emphasis.",
+    "basis": "Link only. Getty permits text links under Linking to Us. The guide has no specific open license identified here. No artwork, site text, logos or reproductions included.",
+    "terms": "https://www.getty.edu/legal/terms-of-use/"
+  },
+  {
+    "id": "tam-cite-shots",
+    "use": "reference",
+    "license": "citation-only",
+    "credit": "Jared Gardner and The Ohio State University, Close-Ups. An Introduction to Film, chapter 8, 2026.",
+    "basis": "Link only. The chapter footer says CC BY-NC 4.0 with exceptions. Do not infer reuse rights for films, stills, illustrations or other third-party material. No extracts or media included.",
+    "terms": "https://creativecommons.org/licenses/by-nc/4.0/"
+  },
+  {
+    "id": "tam-cite-cut",
+    "use": "reference",
+    "license": "citation-only",
+    "credit": "Jared Gardner and The Ohio State University, Close-Ups. An Introduction to Film, glossary, 2026.",
+    "basis": "Link only. The glossary footer says CC BY-NC 4.0 with exceptions. Do not infer reuse rights for films, stills, illustrations or other third-party material. No extracts or media included.",
+    "terms": "https://creativecommons.org/licenses/by-nc/4.0/"
+  },
+  {
+    "id": "tam-cite-captions",
+    "use": "reference",
+    "license": "citation-only",
+    "credit": "W3C Web Accessibility Initiative, Captions/Subtitles, updated 17 September 2024.",
+    "basis": "Link only. The footer links the W3C Software and Document License, 2023 version, subject to exceptions. Preserve applicable notices and mark modifications for any future reuse. No examples or media included.",
+    "terms": "https://www.w3.org/copyright/software-license-2023/"
+  },
+  {
+    "id": "tam-cite-transcript",
+    "use": "reference",
+    "license": "citation-only",
+    "credit": "W3C Web Accessibility Initiative, Transcripts, updated 17 September 2024.",
+    "basis": "Link only. The footer links the W3C Software and Document License, 2023 version, subject to exceptions. Preserve applicable notices and mark modifications for any future reuse. No examples or media included.",
+    "terms": "https://www.w3.org/copyright/software-license-2023/"
+  },
+  {
+    "id": "tam-cite-guide",
+    "use": "reference",
+    "license": "citation-only",
+    "credit": "Ministério da Cultura, Secretaria do Audiovisual, Brasil. Organização de Sylvia Bahiense Naves e equipe. Versão com audiodescrição das imagens, 2016, Biblioteca Cultura Viva.",
+    "basis": "Link only. The 2016 guide and the ministry’s 2022 catalog page are different items. No blanket republication right established for the guide, translations, film examples or images. No excerpts or copies retained."
+  },
+  {
+    "id": "tam-cite-metre",
+    "use": "reference",
+    "license": "citation-only",
+    "credit": "Mark Gotham, Chelsey Hamm and Kris Shaffer, Open Music Theory, version 2, Fundamentals, Simple Meter and Time Signatures. Book copyright notice dated 2023.",
+    "basis": "Link only. Footer lists CC BY-SA 4.0 with exceptions. A future adaptation requires attribution, changes and compatible share-alike terms. No scores, recordings, exercises, lyrics, music or textbook text copied.",
+    "terms": "https://creativecommons.org/licenses/by-sa/4.0/"
+  },
+  {
+    "id": "tam-cite-glossary",
+    "use": "reference",
+    "license": "citation-only",
+    "credit": "Mark Gotham and coauthors, Open Music Theory, version 2, glossary. Book copyright notice dated 2023.",
+    "basis": "Link only. Footer lists CC BY-SA 4.0 with exceptions. A future adaptation requires attribution, changes and compatible share-alike terms. No scores, recordings, exercises, lyrics, music or textbook text copied.",
+    "terms": "https://creativecommons.org/licenses/by-sa/4.0/"
+  },
+  {
+    "id": "tam-cite-audio",
+    "use": "reference",
+    "license": "citation-only",
+    "credit": "W3C Web Audio Working Group, Web Audio API, W3C Recommendation, 17 June 2021.",
+    "basis": "Link only. The dated recommendation links the 2015 W3C Software and Document License. Retain required notices and identify changes for any future reuse. No code or figures included.",
+    "terms": "https://www.w3.org/copyright/software-license-2015/"
+  },
+  {
+    "id": "tam-cite-bars",
+    "use": "reference",
+    "license": "citation-only",
+    "credit": "UK Government Analysis Function, Introduction to Data Visualisation, module 5, Bar charts.",
+    "basis": "Link only. Terms of use §6 identifies Crown copyright and the Open Government Licence. The site expressly excludes image use outside its intended context. No screenshots, chart images or example data from this page are used.",
+    "terms": "https://analysisfunction.civilservice.gov.uk/terms-of-use/"
+  },
+  {
+    "id": "tam-cite-ibge",
+    "use": "reference",
+    "license": "citation-only",
+    "credit": "IBGE Educa, Professores, Educa recursos, Principais tipos de gráficos para a educação básica.",
+    "basis": "Link only. No work-specific reuse permission established for this page or its embedded graphics. The illustrations and data on that site are excluded."
+  }
+]
