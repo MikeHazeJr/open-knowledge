@@ -1,0 +1,386 @@
+[
+  {
+    "target": "catalog",
+    "locale": "es",
+    "sourceLocale": "en",
+    "sourceRevision": 3,
+    "method": "machine",
+    "editorial": {"revision": 1, "author": "Open Knowledge AI translation example", "rights": "original", "risk": "standard", "state": "draft"}
+  },
+  {
+    "target": "catalog",
+    "locale": "pt-BR",
+    "sourceLocale": "en",
+    "sourceRevision": 3,
+    "method": "machine",
+    "editorial": {"revision": 1, "author": "Open Knowledge AI translation example", "rights": "original", "risk": "standard", "state": "draft"}
+  },
+  {
+    "target": "catalog",
+    "locale": "ar",
+    "sourceLocale": "en",
+    "sourceRevision": 3,
+    "method": "machine",
+    "editorial": {"revision": 1, "author": "Open Knowledge AI translation example", "rights": "original", "risk": "standard", "state": "draft"}
+  },
+  {
+    "target": "question:first-leaves",
+    "locale": "es",
+    "sourceLocale": "en",
+    "sourceRevision": 1,
+    "method": "machine",
+    "editorial": {"revision": 1, "author": "Open Knowledge AI translation example", "rights": "original", "risk": "standard", "state": "draft"}
+  },
+  {
+    "target": "question:first-leaves",
+    "locale": "pt-BR",
+    "sourceLocale": "en",
+    "sourceRevision": 1,
+    "method": "machine",
+    "editorial": {"revision": 1, "author": "Open Knowledge AI translation example", "rights": "original", "risk": "standard", "state": "draft"}
+  },
+  {
+    "target": "question:first-leaves",
+    "locale": "ar",
+    "sourceLocale": "en",
+    "sourceRevision": 1,
+    "method": "machine",
+    "editorial": {"revision": 1, "author": "Open Knowledge AI translation example", "rights": "original", "risk": "standard", "state": "draft"}
+  },
+  {
+    "target": "concept:cotyledon",
+    "locale": "es",
+    "sourceLocale": "en",
+    "sourceRevision": 1,
+    "method": "machine",
+    "editorial": {"revision": 1, "author": "Open Knowledge AI translation example", "rights": "original", "risk": "standard", "state": "draft"}
+  },
+  {
+    "target": "concept:cotyledon",
+    "locale": "pt-BR",
+    "sourceLocale": "en",
+    "sourceRevision": 1,
+    "method": "machine",
+    "editorial": {"revision": 1, "author": "Open Knowledge AI translation example", "rights": "original", "risk": "standard", "state": "draft"}
+  },
+  {
+    "target": "concept:cotyledon",
+    "locale": "ar",
+    "sourceLocale": "en",
+    "sourceRevision": 1,
+    "method": "machine",
+    "editorial": {"revision": 1, "author": "Open Knowledge AI translation example", "rights": "original", "risk": "standard", "state": "draft"}
+  },
+  {
+    "target": "concept:true-leaf",
+    "locale": "es",
+    "sourceLocale": "en",
+    "sourceRevision": 1,
+    "method": "machine",
+    "editorial": {"revision": 1, "author": "Open Knowledge AI translation example", "rights": "original", "risk": "standard", "state": "draft"}
+  },
+  {
+    "target": "concept:true-leaf",
+    "locale": "pt-BR",
+    "sourceLocale": "en",
+    "sourceRevision": 1,
+    "method": "machine",
+    "editorial": {"revision": 1, "author": "Open Knowledge AI translation example", "rights": "original", "risk": "standard", "state": "draft"}
+  },
+  {
+    "target": "concept:true-leaf",
+    "locale": "ar",
+    "sourceLocale": "en",
+    "sourceRevision": 1,
+    "method": "machine",
+    "editorial": {"revision": 1, "author": "Open Knowledge AI translation example", "rights": "original", "risk": "standard", "state": "draft"}
+  },
+  {
+    "target": "concept:imbibition",
+    "locale": "es",
+    "sourceLocale": "en",
+    "sourceRevision": 1,
+    "method": "machine",
+    "editorial": {"revision": 1, "author": "Open Knowledge AI translation example", "rights": "original", "risk": "standard", "state": "draft"}
+  },
+  {
+    "target": "concept:seed-swelling",
+    "locale": "es",
+    "sourceLocale": "en",
+    "sourceRevision": 1,
+    "method": "machine",
+    "editorial": {"revision": 1, "author": "Open Knowledge AI translation example", "rights": "original", "risk": "standard", "state": "draft"}
+  },
+  {
+    "target": "question:seed-outline",
+    "locale": "es",
+    "sourceLocale": "pt-BR",
+    "sourceRevision": 1,
+    "method": "machine",
+    "editorial": {"revision": 1, "author": "Open Knowledge AI translation example", "rights": "original", "risk": "standard", "state": "draft"}
+  },
+  {
+    "target": "concept:time-interval",
+    "locale": "es",
+    "sourceLocale": "en",
+    "sourceRevision": 1,
+    "method": "machine",
+    "editorial": {"revision": 1, "author": "Open Knowledge AI translation example", "rights": "original", "risk": "standard", "state": "draft"}
+  },
+  {
+    "target": "skill:bound-an-event",
+    "locale": "es",
+    "sourceLocale": "en",
+    "sourceRevision": 1,
+    "method": "machine",
+    "editorial": {"revision": 1, "author": "Open Knowledge AI translation example", "rights": "original", "risk": "standard", "state": "draft"}
+  },
+  {
+    "target": "learning-object:two-notes",
+    "locale": "es",
+    "sourceLocale": "en",
+    "sourceRevision": 1,
+    "method": "machine",
+    "editorial": {"revision": 1, "author": "Open Knowledge AI translation example", "rights": "original", "risk": "standard", "state": "draft"}
+  },
+  {
+    "target": "learning-object:two-checks",
+    "locale": "es",
+    "sourceLocale": "en",
+    "sourceRevision": 1,
+    "method": "machine",
+    "editorial": {"revision": 1, "author": "Open Knowledge AI translation example", "rights": "original", "risk": "standard", "state": "draft"}
+  },
+  {
+    "target": "learning-object:two-checks",
+    "locale": "pt-BR",
+    "sourceLocale": "en",
+    "sourceRevision": 1,
+    "method": "machine",
+    "editorial": {"revision": 1, "author": "Open Knowledge AI translation example", "rights": "original", "risk": "standard", "state": "draft"}
+  },
+  {
+    "target": "learning-object:two-checks",
+    "locale": "ar",
+    "sourceLocale": "en",
+    "sourceRevision": 1,
+    "method": "machine",
+    "editorial": {"revision": 1, "author": "Open Knowledge AI translation example", "rights": "original", "risk": "standard", "state": "draft"}
+  },
+  {
+    "target": "project:leaf-story",
+    "locale": "es",
+    "sourceLocale": "en",
+    "sourceRevision": 1,
+    "method": "machine",
+    "editorial": {"revision": 1, "author": "Open Knowledge AI translation example", "rights": "original", "risk": "standard", "state": "draft"}
+  },
+  {
+    "target": "pathway:looking-for-leaves",
+    "locale": "es",
+    "sourceLocale": "en",
+    "sourceRevision": 1,
+    "method": "machine",
+    "editorial": {"revision": 1, "author": "Open Knowledge AI translation example", "rights": "original", "risk": "standard", "state": "draft"}
+  },
+  {
+    "target": "question:which-root",
+    "locale": "es",
+    "sourceLocale": "en",
+    "sourceRevision": 1,
+    "method": "machine",
+    "editorial": {"revision": 1, "author": "Open Knowledge AI translation example", "rights": "original", "risk": "standard", "state": "draft"}
+  },
+  {
+    "target": "question:which-root",
+    "locale": "pt-BR",
+    "sourceLocale": "en",
+    "sourceRevision": 1,
+    "method": "machine",
+    "editorial": {"revision": 1, "author": "Open Knowledge AI translation example", "rights": "original", "risk": "standard", "state": "draft"}
+  },
+  {
+    "target": "question:which-root",
+    "locale": "ar",
+    "sourceLocale": "en",
+    "sourceRevision": 1,
+    "method": "machine",
+    "editorial": {"revision": 1, "author": "Open Knowledge AI translation example", "rights": "original", "risk": "standard", "state": "draft"}
+  },
+  {
+    "target": "concept:plant-root",
+    "locale": "es",
+    "sourceLocale": "en",
+    "sourceRevision": 1,
+    "method": "machine",
+    "editorial": {"revision": 1, "author": "Open Knowledge AI translation example", "rights": "original", "risk": "standard", "state": "draft"}
+  },
+  {
+    "target": "concept:plant-root",
+    "locale": "pt-BR",
+    "sourceLocale": "en",
+    "sourceRevision": 1,
+    "method": "machine",
+    "editorial": {"revision": 1, "author": "Open Knowledge AI translation example", "rights": "original", "risk": "standard", "state": "draft"}
+  },
+  {
+    "target": "concept:plant-root",
+    "locale": "ar",
+    "sourceLocale": "en",
+    "sourceRevision": 1,
+    "method": "machine",
+    "editorial": {"revision": 1, "author": "Open Knowledge AI translation example", "rights": "original", "risk": "standard", "state": "draft"}
+  },
+  {
+    "target": "concept:polynomial-root",
+    "locale": "es",
+    "sourceLocale": "en",
+    "sourceRevision": 1,
+    "method": "machine",
+    "editorial": {"revision": 1, "author": "Open Knowledge AI translation example", "rights": "original", "risk": "standard", "state": "draft"}
+  },
+  {
+    "target": "concept:polynomial-root",
+    "locale": "pt-BR",
+    "sourceLocale": "en",
+    "sourceRevision": 1,
+    "method": "machine",
+    "editorial": {"revision": 1, "author": "Open Knowledge AI translation example", "rights": "original", "risk": "standard", "state": "draft"}
+  },
+  {
+    "target": "concept:polynomial-root",
+    "locale": "ar",
+    "sourceLocale": "en",
+    "sourceRevision": 1,
+    "method": "machine",
+    "editorial": {"revision": 1, "author": "Open Knowledge AI translation example", "rights": "original", "risk": "standard", "state": "draft"}
+  },
+  {
+    "target": "claim:root-functions",
+    "locale": "es",
+    "sourceLocale": "en",
+    "sourceRevision": 1,
+    "method": "machine",
+    "editorial": {"revision": 1, "author": "Open Knowledge AI translation example", "rights": "original", "risk": "standard", "state": "draft"}
+  },
+  {
+    "target": "claim:polynomial-zero",
+    "locale": "es",
+    "sourceLocale": "en",
+    "sourceRevision": 1,
+    "method": "machine",
+    "editorial": {"revision": 1, "author": "Open Knowledge AI translation example", "rights": "original", "risk": "standard", "state": "draft"}
+  },
+  {
+    "target": "claim:water-swelling",
+    "locale": "es",
+    "sourceLocale": "en",
+    "sourceRevision": 1,
+    "method": "machine",
+    "editorial": {"revision": 1, "author": "Open Knowledge AI translation example", "rights": "original", "risk": "standard", "state": "draft"}
+  },
+  {
+    "target": "claim:seed-leaves",
+    "locale": "es",
+    "sourceLocale": "en",
+    "sourceRevision": 1,
+    "method": "machine",
+    "editorial": {"revision": 1, "author": "Open Knowledge AI translation example", "rights": "original", "risk": "standard", "state": "draft"}
+  },
+  {
+    "target": "claim:leaf-stages",
+    "locale": "es",
+    "sourceLocale": "en",
+    "sourceRevision": 1,
+    "method": "machine",
+    "editorial": {"revision": 1, "author": "Open Knowledge AI translation example", "rights": "original", "risk": "standard", "state": "draft"}
+  },
+  {
+    "target": "claim:interval",
+    "locale": "es",
+    "sourceLocale": "en",
+    "sourceRevision": 1,
+    "method": "machine",
+    "editorial": {"revision": 1, "author": "Open Knowledge AI translation example", "rights": "original", "risk": "standard", "state": "draft"}
+  },
+  {
+    "target": "source:oregon",
+    "locale": "es",
+    "sourceLocale": "en",
+    "sourceRevision": 1,
+    "method": "machine",
+    "editorial": {"revision": 1, "author": "Open Knowledge AI translation example", "rights": "original", "risk": "standard", "state": "draft"}
+  },
+  {
+    "target": "source:utah-roots",
+    "locale": "es",
+    "sourceLocale": "en",
+    "sourceRevision": 1,
+    "method": "machine",
+    "editorial": {"revision": 1, "author": "Open Knowledge AI translation example", "rights": "original", "risk": "standard", "state": "draft"}
+  },
+  {
+    "target": "source:seed-anatomy",
+    "locale": "es",
+    "sourceLocale": "en",
+    "sourceRevision": 1,
+    "method": "machine",
+    "editorial": {"revision": 1, "author": "Open Knowledge AI translation example", "rights": "original", "risk": "standard", "state": "draft"}
+  },
+  {
+    "target": "source:missouri",
+    "locale": "es",
+    "sourceLocale": "en",
+    "sourceRevision": 1,
+    "method": "machine",
+    "editorial": {"revision": 1, "author": "Open Knowledge AI translation example", "rights": "original", "risk": "standard", "state": "draft"}
+  },
+  {
+    "target": "source:penn-state",
+    "locale": "es",
+    "sourceLocale": "en",
+    "sourceRevision": 1,
+    "method": "machine",
+    "editorial": {"revision": 1, "author": "Open Knowledge AI translation example", "rights": "original", "risk": "standard", "state": "draft"}
+  },
+  {
+    "target": "source:wisconsin",
+    "locale": "es",
+    "sourceLocale": "en",
+    "sourceRevision": 1,
+    "method": "machine",
+    "editorial": {"revision": 1, "author": "Open Knowledge AI translation example", "rights": "original", "risk": "standard", "state": "draft"}
+  },
+  {
+    "target": "source:nist",
+    "locale": "es",
+    "sourceLocale": "en",
+    "sourceRevision": 1,
+    "method": "machine",
+    "editorial": {"revision": 1, "author": "Open Knowledge AI translation example", "rights": "original", "risk": "standard", "state": "draft"}
+  },
+  {
+    "target": "learning-object:seedling-stages",
+    "locale": "es",
+    "sourceLocale": "pt-BR",
+    "sourceRevision": 1,
+    "method": "machine",
+    "editorial": {"revision": 1, "author": "Open Knowledge AI translation example", "rights": "original", "risk": "standard", "state": "draft"}
+  },
+  {
+    "target": "claim:seedling-milestones",
+    "locale": "es",
+    "sourceLocale": "pt-BR",
+    "sourceRevision": 1,
+    "method": "machine",
+    "editorial": {"revision": 1, "author": "Open Knowledge AI translation example", "rights": "original", "risk": "standard", "state": "draft"}
+  },
+  {
+    "target": "source:embrapa-hortalicas",
+    "locale": "es",
+    "sourceLocale": "pt-BR",
+    "sourceRevision": 1,
+    "method": "machine",
+    "editorial": {"revision": 1, "author": "Open Knowledge AI translation example", "rights": "original", "risk": "standard", "state": "draft"}
+  }
+]

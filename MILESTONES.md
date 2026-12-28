@@ -2,11 +2,23 @@
 
 **Vision:** Free, accessible education for anyone who wants it, organized around curiosity, evidence, interdisciplinary connections, and creative exploration. The product is an open knowledge atlas plus a creative learning workspace, not a mandatory linear school system.
 
-Status: proposed initial roadmap, 2026-12-27. Research and roadmap preparation have been completed; implementation has not begun. The first stable build is a functioning, reviewed foundation with useful coverage across all initial domains, not the completion of all human knowledge.
+Initial roadmap dated 2026-12-27. Track current status, evidence, audits and earned points in the [goal index](docs/goals/INDEX.md). The first stable build is a functioning, reviewed foundation with useful coverage across all initial domains.
+
+**Free access at every depth.** Everyone can open every published item, explanation depth, example and pathway step directly at any time. No account, payment, previous track, prerequisite, test, grade, credential or progress record can unlock or restrict reading. Even a hard prerequisite describes suggested background only. Editorial checks happen before publication. Give vocabulary and concepts stable links, inline meanings, optional deeper explanations and a way back to the same passage, including by keyboard and screen reader.
+
+**International from the start.** Anyone can author in their language. Keep IDs independent of wording, script and region. Track source revisions, translation provenance and human review separately. Disclose missing translations and the actual language shown. Preserve the same place and full access through language changes. Support Unicode, locale-sensitive search and formatting, right-to-left text and mixed scripts.
+
+English is the default development view. Preserve deliberate language changes. Prefer the configured English fallback when a requested field is missing, then the actual original. Label every fallback.
+
+**[Living curriculum inventory](docs/curriculum.md).** Track proposed knowledge separately from available materials and private visits. Give subdomains and cross-subject clusters durable IDs under the ten existing families. Describe desired depth, representations and languages. Keep planned, draft, reviewed and published evidence distinct, with links to the exact record revisions, sources, reviews and rights. Include entry points through advanced study for people of any educational background. This inventory can grow before and after the first stable release. A planned item confers no coverage or progress credit.
+
+**Launch languages.** Treat Brazilian Portuguese (`pt-BR`) and English as first-class launch languages. Commission original writing or careful localization for each. Require complete core flows, vocabulary, search, activities, formatting and pilot content in both. Competent Brazilian Portuguese speakers must review the Brazilian edition. European Portuguese, machine output and fallback alone cannot satisfy that requirement. Keep the model open to other languages.
+
+**Portable public access.** Plan a standards-based site on a project-controlled domain, with replaceable hosting and storage, static mirrors and offline copies. A reader needs no platform account or proprietary runtime. Retain attribution and provenance. Hosting, domain, licensing and launch decisions remain open.
 
 ## Work-point baseline
 
-Work points (WP) express relative scope and complexity, not hours, money, token consumption, or guaranteed duration. Estimates include research, implementation, content development and qualification; review a milestone's acceptance goals before crediting points. The initial 220 WP estimate is provisional (rough range 170–300), to be re-estimated after M1 and M3. Report earned points separately from merely in-progress points. Changes to scope should be documented rather than silently changing denominators. All goals below are currently planned, with zero implementation points earned.
+Work points (WP) express relative scope and complexity. Estimates include research, implementation, content development and qualification. Review a milestone's acceptance goals before crediting points. The initial 220 WP estimate is provisional (rough range 170–300), to be re-estimated after M1 and M3. Report earned points separately from merely in-progress points. Document changes to scope before changing denominators.
 
 | Milestone | Scope | WP | Depends on |
 | --- | --- | ---: | --- |
@@ -24,20 +36,32 @@ Work points (WP) express relative scope and complexity, not hours, money, token 
 No fixed dates or release scheme are assumed. Proposed: publish verifiable numbered development checkpoints and reserve v1.0.0 for the qualified public foundation; decide release/channel mechanics before publishing. A project milestone is accepted only after its criteria and evidence are documented.
 
 ## M1 — Knowledge architecture and editorial foundation (18 WP)
-- [ ] M1.1 Define a durable architecture: version-controlled human-readable concept, skill, question, learning object, source/claim, project and optional pathway records. Stable IDs, localized labels, typed relationships and separate private learner state. (5)
-- [ ] M1.2 Define initial domain taxonomy and interdisciplinary lenses; hard prerequisite, soft foundation, application, relationship and evidence links. Validate dangling links, duplicate IDs and hard prerequisite cycles. (4)
+- [ ] M1.1 Define durable, version-controlled, human-readable concept, skill, question, learning object, source, claim, project and optional pathway records. Provide stable IDs and aliases, localized labels, typed relationships, inline definitions, deep links and return context. Every published depth is open independently of separate, optional private learner state. (5)
+- [ ] M1.2 Define ten initial domain families and interdisciplinary lenses, with causal, hard prerequisite, soft foundation, application, association and evidence links. Validate dangling links, duplicate IDs and hard prerequisite cycles. Both kinds of prerequisite are advisory only. (4)
 - [ ] M1.3 Establish source/claim provenance, review tiers, correction policy, original-content licensing rules, rights ledger, high-stakes review requirements and contribution safeguards. Keep public release and license selections explicit. (5)
 - [ ] M1.4 Establish test fixtures, repository layout, schema validation, reproducible exports, documentation, and ownership boundaries enabling parallel tracks. (4)
 
-**Acceptance:** A small sample concept cluster with sources, two domains, multiple formats and a project validates, exports and round-trips without data loss. No unresolved schema conflicts or hidden dependencies.
+**Across M1.1–M1.4**
+
+- Author and resolve localized titles, definitions, vocabulary and lesson passages using language-independent IDs, Unicode text, regional language tags and declared direction. Include an original without English, Brazilian Portuguese and Arabic. Expose the actual language and missing-translation fallback.
+- Localize domain, lens and relationship labels and link reasons. Resolve homonyms by ID and domain across languages without duplicating graph identities.
+- Track translator, method, source language and revision, rights and review per translation. Reject stale or insufficiently reviewed translations in a published bundle, including machine output. Keep a source readable when a translation is absent.
+- Build portable multilingual static files and a lossless multilingual export locally. Exercise language switching by keyboard, bidirectional markup and transparent fallback without any hosted runtime, account, private data or network.
+
+- Start development previews in English. Resolve the requested language, then a suitable parent, then the configured fallback where available, then the original. Show the actual language. Include a Portuguese-authored seedling lesson without an English body and test the same section after adding English.
+- Track stable subdomain and cluster IDs across the ten families in an evolving curriculum inventory. Include the requested subject areas, multiple depths and representations, English and Brazilian Portuguese, plus typed, localized one-hop connections for later network exploration.
+- Keep proposed coverage separate from actual material. Check the language, exact record revision, evidence, review and rights behind advanced coverage states. No grades, prerequisite gates or implied readiness.
+- Validate a separate, portable inventory and report planned, draft, reviewed and published coverage. Exercise accentless germinacao lookup, both decimal conventions for a fictional measurement and keyboard return after two nested term visits.
+
+**Acceptance:** A small sample concept cluster with sources, two domains, multiple formats and a project validates, exports and round-trips without data loss. No unresolved schema conflicts or hidden dependencies. Exercise all records and depths from cold links without an account or progress. Prove that a vocabulary link supplies an inline meaning, leads to a deeper explanation and returns to the same passage. Test keyboard access and accessible names. Clearing private history leaves all access intact. Follow a stable link across language changes, including an RTL view and a visible fallback, using the exported example. Demonstrate locale-aware lookup and formatting. Keep every depth open on the standalone local path. Demonstrate the pt-BR contract with a Brazilian Portuguese original, accent-aware discovery, localized text, a learning activity and keyboard language switching. No launch readiness claim. Exercise the evolving inventory against actual catalog records. Keep coverage, review and language independent of learner history. Demonstrate an English-default preview, Brazilian originals and retraceable guest navigation.
 
 ## M2 — Atlas reader, search and exploration (26 WP)
-- [ ] M2.1 Implement responsive, guest-first browsing, subject navigation, question-led entrance, and keyword/alias search over reviewed content. (7)
-- [ ] M2.2 Concept detail: quick answer, progressively deeper explanations, terminology, examples, references, misconceptions and clear recommendations. (7)
-- [ ] M2.3 Nearby concept graph with a meaningful explanation for each typed edge and equivalent accessible list; breadcrumbs, backtracking, and optional prerequisite detours rather than locks. (7)
+- [ ] M2.1 Implement responsive, guest-first browsing, subject navigation, question-led entrance, and locale-aware Unicode keyword and alias search over reviewed content. Show domain, language and translation status, including when matches share a name. (7)
+- [ ] M2.2 Offer quick answers and direct links to every deeper explanation, examples, references, misconceptions and recommendations. Link terms by stable ID and aliases. Provide inline meanings, deeper dives and return to the same passage and focus, including keyboard and screen-reader equivalents. Include a language switcher that keeps concept, depth, passage and focus. (7)
+- [ ] M2.3 Offer the interactive concept network alongside search and reading. Start at a selected concept with a manageable neighborhood. Support pan, zoom, expand, localized labels, explained typed edges, cross-domain bridges, stable deep links and resources. Provide an equivalent linear keyboard and screen-reader view, breadcrumbs, history and backtracking. All prerequisite detours are optional. (7)
 - [ ] M2.4 Create and qualify optional structured pathways assembled from the same shared knowledge objects; avoid duplicate topic copies or enforced grade-based sequences. Test on mobile and desktop. (5)
 
-**Acceptance:** A visitor can ask a question, read an answer without an account, follow a relevant link across domains and return to the starting point. Search returns real reviewed records; navigation and links work without a graphics-capable device.
+**Acceptance:** A visitor can ask a question, read an answer without an account, follow a relevant link across domains and return to the starting point. Search returns real reviewed records. Navigation and links work without a graphics-capable device. With no history or progress, open any published depth or pathway step first. Test term lookup, drill-down and focus restoration with a keyboard and screen reader. No prerequisite or assessment may gate a result. Switch between languages and regional variants, identify missing translations visibly and audibly, and search mixed-script terms by domain. Verify locale formatting and RTL reflow on a static mirror without sign-in or a vendor runtime. Check English and pt-BR controls, accent-aware search, homonyms and same-passage switching, including explicit missing-language notices. Check network and linear routes against the same record IDs. Drill down, return twice with visible focus and preserve language on Back. For an illustrative string-instrument route, distinguish physical vibration and frequency from applications in acoustics, mathematics, electronic sensing and music. Have reviewers verify each edge and source before use.
 
 ## M3 — Evidence-based cross-subject pilot (30 WP)
 - [ ] M3.1 Research and author the core plant-development pilot: what causes a dry seed to germinate, open seed leaves and develop true leaves? Link anatomy, respiration, light, hormones, genetics, measurements, controls and uncertainty. (10)
@@ -45,7 +69,7 @@ No fixed dates or release scheme are assumed. Proposed: publish verifiable numbe
 - [ ] M3.3 Produce introductory through advanced explanations and meaningful objectives, misconception checks, examples, exercises and original low-cost investigations with data/text alternatives. Rough target 30–50 linked concepts and 8–12 questions across pilot paths. (8)
 - [ ] M3.4 Review evidence and rights; test comprehension and transfer on unfamiliar questions; record evidence, feedback and revisions. (4)
 
-**Acceptance:** At least three genuinely connected journeys, all core claims sourced and reviewed, meaningful original exercises and a documented real learner pilot plan. Explain why greater biomass is not necessarily earlier developmental timing. Demonstrate transfer across domains; do not claim outcomes until evaluated.
+**Acceptance:** At least three genuinely connected journeys, all core claims sourced and reviewed, meaningful original exercises and a documented real learner pilot plan. Explain why greater biomass is not necessarily earlier developmental timing. Demonstrate transfer across domains; do not claim outcomes until evaluated. Prepare the core journeys in English and Brazilian Portuguese, with locally natural vocabulary and language-specific evidence review.
 
 ## M4 — Multimedia learning and interactive activities (28 WP)
 - [ ] M4.1 Implement structured reusable media/lesson runtime with text, accessible diagrams, original illustrations, chaptered animation/video, captioned narration and transcripts. (7)
@@ -53,31 +77,31 @@ No fixed dates or release scheme are assumed. Proposed: publish verifiable numbe
 - [ ] M4.3 Implement worked examples, gradual hints, recall, prediction, explain and compare exercises with actionable feedback; allow multiple equivalent representations and demonstrations. (7)
 - [ ] M4.4 Media quality/rights checks, mobile performance and accessible alternatives; do not require rich media for core learning. (5)
 
-**Acceptance:** Every pilot learning objective is reachable via an accessible route. Simulations yield consistent outputs and expose assumptions; exercises assess the objective rather than format preference. No unsupported media licensing.
+**Acceptance:** Every pilot learning objective is reachable via an accessible route. Simulations yield consistent outputs and expose assumptions; exercises assess the objective rather than format preference. No unsupported media licensing. Provide instructions, labels, feedback, captions and text alternatives for core activities in English and pt-BR.
 
 ## M5 — Creative studio and personalized journeys (24 WP)
 - [ ] M5.1 Create a private learning journal and collections with an optional browsable/searchable history of explored concepts, lessons and paths, resume points, bookmarks, personal questions, sketches/artifact references, sources, hypotheses and reflection; allow deletion and export/import without proprietary lock-in. Provide local history without requiring an account. (7)
 - [ ] M5.2 Provide open-ended project templates, scaffolded starter challenges, optional hints and extensions; track investigation stages and artifacts without forcing uniform answers. (7)
 - [ ] M5.3 Add optional personal learning progress based on observed explanations, applications and creations, distinguishing exposure (visited/read), self-reported understanding and demonstrated understanding; suggest meaningful next paths and spaced review without grades, degrees, credential requirements, compulsory streaks or intrusive profiling. (6)
-- [ ] M5.4 Validate multiple learner-directed routes and privacy controls. Public sharing is optional; no open public posting until moderation and child safety are available. (4)
+- [ ] M5.4 Validate multiple learner-directed routes and privacy controls. Keep every published level, term link and pathway step equally accessible when history is off, empty, cleared or incomplete. Public sharing is optional. No open public posting until moderation and child safety are available. (4)
 
-**Acceptance:** Learner can explore different subject paths, find and resume previously visited content, create a personal project, show evidence, export it and keep it private. They can clear history without losing access. Core browsing remains account-free; progress is personal, not a credential or degree.
+**Acceptance:** Learners can explore different subject paths, find and resume previously visited content, create a personal project, show evidence, export it and keep it private. Before and after disabling or clearing history, verify the same direct access to every published depth, optional detour and return link. All browsing remains free and account-free. Personal progress confers no credential or access privilege. Check English and pt-BR controls, dates and local search, including return to the same saved passage across editions.
 
 ## M6 — Accessibility, localization and offline delivery (22 WP)
 - [ ] M6.1 WCAG 2.2 AA target with real keyboard/screen-reader tests, accessible graph and simulation alternatives, captions, contrast, typography, reduced motion, zoom and mobile layout. (8)
-- [ ] M6.2 Language and locale system with separate editable translation records, glossary consistency, units, text direction and reviewed pilot translations; demonstrate English plus one additional language as proposed initial proof, not a limitation. (5)
+- [ ] M6.2 Qualify multilingual originals and separately reviewed translations. Check glossary consistency, locale-aware units, numbers, dates and search, regional fallback, RTL layout and bidirectional text. Include representative English, Brazilian Portuguese and Arabic paths. (5)
 - [ ] M6.3 Downloadable/printable low-bandwidth modules and offline access with local persistence; verify no account or cloud service required to read core content. (6)
 - [ ] M6.4 Test with different access needs, devices and connection conditions; fix blockers and document unresolved limitations. (3)
 
-**Acceptance:** core pilot content works in accessible text and offline, on phone and desktop, and representative translated paths are usable; no essential interaction depends exclusively on a mouse, audio or visual graph.
+**Acceptance:** core pilot content works in accessible text and offline, on phone and desktop, and representative translated paths are usable; no essential interaction depends exclusively on a mouse, audio or visual graph. With fluent participants and assistive technology, verify switching, reflow, pronunciation, mixed scripts and announced fallback in downloaded editions. Compare offline and online depth, attribution, language and translation revision. Identify unavailable translations before download. Require competent Brazilian Portuguese speakers to review core paths and controls on their devices. Check Brazilian number, date and unit conventions.
 
 ## M7 — Content authoring, governance and integrity (22 WP)
-- [ ] M7.1 Build a structured editor/importer for concepts, sources, learning objects, associations, translations and assets; support editing and version comparisons. (7)
+- [ ] M7.1 Build a structured editor/importer for concepts, sources, learning objects, associations, translations and assets; support editing and version comparisons. Allow originals in any language. Queue stale translations for independent review without blocking the original. (7)
 - [ ] M7.2 Review and publication workflow: draft, review, revise, publish, correct; source provenance, claim-level evidence, qualifications and license metadata. No unchecked automatic fact publication. (6)
 - [ ] M7.3 Author/reviewer roles with optional contribution and private state; design moderation, age safeguards, reporting, privacy and permission model before community features are enabled. (5)
 - [ ] M7.4 Validate editorial export, link checking, duplicate detection, revision/rollback of content, and a documented reviewer process. (4)
 
-**Acceptance:** A reviewer can inspect a new concept and its citations, correct it, approve a version, and restore an earlier version. Unreviewed material stays distinct. Public access remains free, with rights and provenance traceable.
+**Acceptance:** A reviewer can inspect a new concept and its citations, correct it, approve a version, and restore an earlier version. Unreviewed material stays distinct. Public access remains free, with rights and provenance traceable. Trace each translation to its source revision, method and qualified review. Unreviewed machine text cannot publish. Record the qualified Brazilian Portuguese reviewer and revisions for both original and translated launch material.
 
 ## M8 — Reviewed starter coverage across domains (30 WP)
 After the pilot demonstrates the content model, expand the reviewed catalog using the editorial pipeline. Each domain receives an honest, accessible starter map and a usable question-led path; the later depth and breadth of each domain are ongoing work, not silently marked complete.
@@ -87,7 +111,7 @@ After the pilot demonstrates the content model, expand the reviewed catalog usin
 - [ ] M8.4 Human society, culture, history, philosophy, language and practical skills: perspectives, source evaluation, meaningful everyday application. (5)
 - [ ] M8.5 Review domain coverage and crosscutting links; identify gaps, verify content rights and reviewer status, and publish an honest expansion backlog. (4)
 
-**Acceptance:** each of the ten domain families defined in M1 has an accessible orientation and at least one meaningful path, with shared cross-domain links and traceable evidence. A proposed 100–150 concepts total is a planning target, not a quality substitute or exhaustive curriculum. Do not mark the health path released without appropriate specialist review.
+**Acceptance:** each of the ten domain families defined in M1 has an accessible orientation and at least one meaningful path, with shared cross-domain links and traceable evidence. A proposed 100–150 concepts total is a planning target, not a quality substitute or exhaustive curriculum. Do not mark the health path released without appropriate specialist review. Check reviewed English and Brazilian Portuguese starter maps and vocabulary across the ten domains. Compare the evolving subdomain inventory by depth, representation and locale with actual reviewed and published records. Keep gaps visible without claiming complete educational coverage.
 
 ## M9 — Combined qualification and public stable foundation (20 WP)
 - [ ] M9.1 End-to-end combined qualification: browse/search/explore, rich learning, private studio, author/reviewer workflow, localization/offline and data export. (6)
@@ -95,7 +119,7 @@ After the pilot demonstrates the content model, expand the reviewed catalog usin
 - [ ] M9.3 Validate production readiness, performance, privacy/security, backups, content/source licenses, moderation policy, incident/correction process and operational cost model. (5)
 - [ ] M9.4 Prepare reproducible release package, documented deployment, public-access verification, user review and approval before publication; separate public content from credentials or private learner records. (4)
 
-**Acceptance:** a real, usable, free public foundation is ready for explicit launch approval, with results, known limitations and ongoing editorial ownership. Public launch is a separate authorized action.
+**Acceptance:** a real, usable, free public foundation is ready for explicit launch approval, with results, known limitations and ongoing editorial ownership. Public launch is a separate authorized action. Require documented English and Brazilian Portuguese coverage and fluent-speaker sign-off for the complete core experience, with no hidden fallback counted as coverage.
 
 ## Parallelization and integration
 

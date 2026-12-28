@@ -1,0 +1,3 @@
+-r requirements.txt
+# Browser contract checks use a separately installed Chromium.
+playwright==1.62.0

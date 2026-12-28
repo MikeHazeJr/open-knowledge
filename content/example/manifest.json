@@ -1,0 +1,14 @@
+{
+  "format": "open-knowledge.catalog/1",
+  "mode": "example",
+  "access": "free-unconditional",
+  "defaultLocale": "en",
+  "editorial": {"revision": 3, "author": "Open Knowledge example author", "rights": "original", "risk": "standard", "state": "draft"},
+  "sourceLocale": "en",
+  "locales": {
+    "en": {"name": "English", "dir": "ltr"},
+    "es": {"name": "Español", "dir": "ltr"},
+    "pt-BR": {"name": "Português do Brasil", "dir": "ltr"},
+    "ar": {"name": "العربية", "dir": "rtl"}
+  }
+}

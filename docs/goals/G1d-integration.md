@@ -1,0 +1,49 @@
+# G1d — Reproducibility and ownership
+
+Status: active
+Depends on: G0
+Started: 2026-12-28
+
+## Objective
+
+Give future owners one documented contract they can exercise locally.
+
+## Acceptance criteria
+
+- [x] M1.4 Establish test fixtures, repository layout, schema validation, reproducible exports, documentation, and ownership boundaries enabling parallel tracks. (4) **Evidence** — See README.md, docs/integration.md, Makefile, content/example and tests/test_bundle.py.
+- [x] Validate editable fixtures, export deterministically, restore without data loss, and reject malformed input through the documented entry point. Leave the checkout clean. **Evidence** — BundleTests compares exports byte-for-byte, verifies the six restored values in full and rejects bad inputs and overwrites. OfflineBrowserTests runs actual CLI output.
+- [x] Document commands, versioning, offline behavior and testable integration boundaries, including M2, M3, M4, M6 and M7. Identify open decisions and ownership. **Evidence** — The contract and integration guide identify exact APIs, extension rules, owner paths, next checks and open decisions for each proposed lane.
+- [x] Build portable multilingual static files and a lossless multilingual export locally. Exercise language switching by keyboard, bidirectional markup and transparent fallback without any hosted runtime, account, private data or network. **Evidence** — BundleTests checks all language fragments and relative switches plus the complete machine-readable catalog. OfflineBrowserTests traverses those links from an in-memory nested mirror without scripts or a network.
+- [x] Include a pt-BR inspection edition with Brazilian controls, stable switch links and an example of Brazilian number and date formatting. **Evidence** — The keyboard test checks Portuguese controls, dates and table headers. The optional browser adapter exercises Brazilian number and date conventions in a separate offline JavaScript context.
+- [x] Validate a separate, portable inventory and report planned, draft, reviewed and published coverage. Exercise accentless germinacao lookup, both decimal conventions for a fictional measurement and keyboard return after two nested term visits. **Evidence** — InventoryTests covers all four states through real and synthetic metadata. The adapter finds germinação and formats 2.5 cm in both locales. Two browser Back actions restore the expected URL and visible focus in linked editions with the local enhancement. Explicit returns restore both terms with scripts off.
+
+## Verification
+
+Run `make verify`. Check entry-point exit codes, byte-for-byte exports from independent processes, import to a fresh directory, structural comparison and the offline proof. Compare git status before and after. Read the handoff against the commands and actual files.
+
+Compare the language editions of the local proof through the CLI. Test keyboard switching and language, direction and fallback annotations with script execution and networking off.
+
+Also run the language, inventory, network and browser checks through the same verify command. Review language provenance and the distinction between planned and available material.
+
+## Plan
+
+Check local documentation and goal records. Test packaging, navigation and invalid cases, then document consumer contracts and integration order.
+
+## Decisions
+
+- 2026-12-28, project decision. Use editable UTF-8 JSON and Draft 2020-12 schemas. Keep the translation ledger separate in the six-file input and include it in the single-file interchange.
+- 2026-12-28, project decision. Build static inspection editions with relative links. The browser test uses the exact CLI files in memory, with scripts and network disabled. The optional locale adapter has its own offline script-enabled test.
+- 2026-12-28, project decision. Add a portable coverage report, Brazilian formatting and search examples, and keyboard checks after two browser Back actions. A build-local numeric query triggers a document navigation. Permanent links remain fragments.
+- 2026-12-28, project decision. Provide bounded public-repository verification using standard runners only. Keep CI independent of any private source. Treat automatic releases, deployments, credentials and hosted services as out of scope.
+- 2026-12-28, browser verification. Native history traversal sometimes left focus on the body in two Chromium versions. Keep explicit returns and a highlighted target without scripts. Include one optional focus-only script in linked editions. Test both paths without a network.
+- 2026-12-28, integration. Rebuild from the original main for the public repository. Retain the M1 criteria and estimates. Keep personal details and internal process material outside the public tree. No release.
+
+## Evidence log
+
+2026-12-28. Ran the CLI, browser and bundle tests. In disposable copies omitting the last exported record or removing a language switch broke the corresponding round-trip or edition check. Tested a fresh restore and byte comparison. The initial snapshot comparison exposed order-dependent label traversal. Sorting relation keys fixed that false difference and the CLI regression passed.
+
+2026-12-28. Ran `python3 -m unittest tests.test_browser` on Chromium 156 and the history, return and edition regressions on Chrome 151. Tested the documented commands, exports, Python API examples and locale adapter in a clean source archive. The two exports matched byte for byte. Ajv in strict Draft 2020-12 mode independently compiled and checked all three schemas. In disposable copies the project checker rejected a missing file, a broken anchor, inconsistent status, a bad goal ID and unearned roadmap progress.
+
+## Audit
+
+## Summary

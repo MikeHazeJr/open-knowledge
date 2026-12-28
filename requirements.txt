@@ -1,0 +1,2 @@
+# Offline validation and implementation of the catalog and learner formats.
+jsonschema==4.26.0

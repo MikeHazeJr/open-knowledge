@@ -1,0 +1,937 @@
+{
+  "format": "open-knowledge.inventory/1",
+  "use": "planning-only",
+  "revision": 2,
+  "labels": {
+    "author": "Open Knowledge AI-assisted planning draft",
+    "sourceLocale": "en",
+    "translationMethod": "machine",
+    "state": "draft",
+    "rights": "pending"
+  },
+  "locales": ["en", "pt-BR"],
+  "depths": [
+    {"id": "orientation", "label": {"en": "First look", "pt-BR": "Primeiro contato"}},
+    {"id": "explanation", "label": {"en": "Explore and explain", "pt-BR": "Explorar e explicar"}},
+    {"id": "advanced", "label": {"en": "Advanced inquiry", "pt-BR": "Investigação avançada"}}
+  ],
+  "representations": [
+    {"id": "text", "label": {"en": "Text", "pt-BR": "Texto"}},
+    {"id": "table", "label": {"en": "Data table", "pt-BR": "Tabela de dados"}},
+    {
+      "id": "diagram",
+      "label": {"en": "Diagram with an equivalent description", "pt-BR": "Diagrama com descrição equivalente"}
+    },
+    {"id": "audio", "label": {"en": "Audio with transcript", "pt-BR": "Áudio com transcrição"}},
+    {
+      "id": "video",
+      "label": {"en": "Captioned video with text alternative", "pt-BR": "Vídeo com legendas e alternativa em texto"}
+    },
+    {"id": "simulation", "label": {"en": "Accessible simulation", "pt-BR": "Simulação acessível"}},
+    {"id": "project", "label": {"en": "Open project", "pt-BR": "Projeto aberto"}}
+  ],
+  "subdomains": [
+    {"id": "mathematics", "label": {"en": "Mathematics", "pt-BR": "Matemática"}, "domains": ["math-reasoning"]},
+    {
+      "id": "statistics",
+      "label": {"en": "Statistics and probability", "pt-BR": "Estatística e probabilidade"},
+      "domains": ["math-reasoning"]
+    },
+    {
+      "id": "data-visualization",
+      "label": {"en": "Interpreting and visualizing data", "pt-BR": "Interpretação e visualização de dados"},
+      "domains": ["math-reasoning", "arts-media"]
+    },
+    {"id": "physics", "label": {"en": "Physics", "pt-BR": "Física"}, "domains": ["physical-science"]},
+    {"id": "chemistry", "label": {"en": "Chemistry", "pt-BR": "Química"}, "domains": ["physical-science"]},
+    {
+      "id": "earth-science",
+      "label": {"en": "Earth and climate sciences", "pt-BR": "Ciências da Terra e do clima"},
+      "domains": ["physical-science"]
+    },
+    {
+      "id": "astronomy",
+      "label": {"en": "Astronomy and cosmology", "pt-BR": "Astronomia e cosmologia"},
+      "domains": ["physical-science", "theoretical-science"]
+    },
+    {
+      "id": "theory",
+      "label": {"en": "Mathematical models and theory", "pt-BR": "Modelos matemáticos e teoria"},
+      "domains": ["theoretical-science", "math-reasoning"]
+    },
+    {
+      "id": "biology",
+      "label": {"en": "Biology and evolution", "pt-BR": "Biologia e evolução"},
+      "domains": ["life-science"]
+    },
+    {"id": "genetics", "label": {"en": "DNA and genetics", "pt-BR": "DNA e genética"}, "domains": ["life-science"]},
+    {"id": "microbiology", "label": {"en": "Microbiology", "pt-BR": "Microbiologia"}, "domains": ["life-science"]},
+    {
+      "id": "ecology",
+      "label": {"en": "Ecology and biodiversity", "pt-BR": "Ecologia e biodiversidade"},
+      "domains": ["life-science"]
+    },
+    {
+      "id": "oceanography",
+      "label": {"en": "Oceanography", "pt-BR": "Oceanografia"},
+      "domains": ["physical-science", "life-science"]
+    },
+    {"id": "botany", "label": {"en": "Botany", "pt-BR": "Botânica"}, "domains": ["plants", "life-science"]},
+    {
+      "id": "gardening",
+      "label": {"en": "Gardening and horticulture", "pt-BR": "Jardinagem e horticultura"},
+      "domains": ["plants"]
+    },
+    {
+      "id": "human-physiology",
+      "label": {"en": "Human physiology", "pt-BR": "Fisiologia humana"},
+      "domains": ["medicine-health", "life-science"]
+    },
+    {
+      "id": "health",
+      "label": {"en": "Medicine and public health", "pt-BR": "Medicina e saúde pública"},
+      "domains": ["medicine-health"]
+    },
+    {
+      "id": "veterinary-medicine",
+      "label": {"en": "Veterinary medicine", "pt-BR": "Medicina veterinária"},
+      "domains": ["medicine-health", "life-science"]
+    },
+    {
+      "id": "psychology",
+      "label": {"en": "Psychology", "pt-BR": "Psicologia"},
+      "domains": ["people", "life-science"]
+    },
+    {
+      "id": "lab-equipment",
+      "label": {"en": "Laboratory equipment and measurement", "pt-BR": "Equipamentos de laboratório e medição"},
+      "domains": ["technology-engineering", "physical-science"]
+    },
+    {
+      "id": "scientific-imaging",
+      "label": {"en": "Scientific imaging", "pt-BR": "Imagens científicas"},
+      "domains": ["technology-engineering", "arts-media"]
+    },
+    {
+      "id": "engineering",
+      "label": {"en": "Engineering design", "pt-BR": "Projetos de engenharia"},
+      "domains": ["technology-engineering"]
+    },
+    {
+      "id": "electronics",
+      "label": {"en": "Electronics and circuit design", "pt-BR": "Eletrônica e projetos de circuitos"},
+      "domains": ["technology-engineering", "physical-science"]
+    },
+    {
+      "id": "software",
+      "label": {"en": "Software development principles", "pt-BR": "Princípios do desenvolvimento de software"},
+      "domains": ["technology-engineering"]
+    },
+    {
+      "id": "woodworking",
+      "label": {"en": "Woodworking", "pt-BR": "Marcenaria"},
+      "domains": ["technology-engineering", "arts-media"]
+    },
+    {
+      "id": "metalworking",
+      "label": {"en": "Metalworking", "pt-BR": "Trabalho com metais"},
+      "domains": ["technology-engineering", "arts-media"]
+    },
+    {
+      "id": "visual-arts",
+      "label": {"en": "Visual arts and design", "pt-BR": "Artes visuais e design"},
+      "domains": ["arts-media"]
+    },
+    {
+      "id": "entertainment",
+      "label": {"en": "Film, games and entertainment", "pt-BR": "Cinema, jogos e entretenimento"},
+      "domains": ["arts-media"]
+    },
+    {"id": "music-theory", "label": {"en": "Music theory", "pt-BR": "Teoria musical"}, "domains": ["music"]},
+    {
+      "id": "orchestration",
+      "label": {"en": "Orchestration and arrangement", "pt-BR": "Orquestração e arranjo"},
+      "domains": ["music", "arts-media"]
+    },
+    {
+      "id": "mixing",
+      "label": {"en": "Recording and mixing", "pt-BR": "Gravação e mixagem"},
+      "domains": ["music", "technology-engineering"]
+    },
+    {"id": "acoustics", "label": {"en": "Acoustics", "pt-BR": "Acústica"}, "domains": ["music", "physical-science"]},
+    {
+      "id": "english",
+      "label": {"en": "English language arts", "pt-BR": "Língua e literatura inglesas"},
+      "domains": ["people"]
+    },
+    {
+      "id": "reading",
+      "label": {"en": "Reading and critical evaluation", "pt-BR": "Leitura e avaliação crítica"},
+      "domains": ["people"]
+    },
+    {
+      "id": "writing",
+      "label": {"en": "Storytelling, prose and narrative forms", "pt-BR": "Contos, prosa e formas narrativas"},
+      "domains": ["people", "arts-media"]
+    },
+    {
+      "id": "poetry",
+      "label": {"en": "Poetry and poetic forms", "pt-BR": "Poesia e formas poéticas"},
+      "domains": ["people", "arts-media"]
+    },
+    {"id": "world-history", "label": {"en": "World history", "pt-BR": "História mundial"}, "domains": ["people"]},
+    {
+      "id": "political-history",
+      "label": {"en": "Political systems and changes of regime", "pt-BR": "Sistemas políticos e mudanças de regime"},
+      "domains": ["people"]
+    },
+    {
+      "id": "religious-history",
+      "label": {"en": "History of religions", "pt-BR": "História das religiões"},
+      "domains": ["people"]
+    },
+    {
+      "id": "philosophy",
+      "label": {"en": "Philosophy and schools of thought", "pt-BR": "Filosofia e correntes de pensamento"},
+      "domains": ["people"]
+    },
+    {"id": "theology", "label": {"en": "Theology", "pt-BR": "Teologia"}, "domains": ["people"]},
+    {
+      "id": "media-literacy",
+      "label": {"en": "Media literacy and bias", "pt-BR": "Educação midiática e vieses"},
+      "domains": ["people", "arts-media"]
+    },
+    {
+      "id": "debate",
+      "label": {"en": "Opposing viewpoints and debate", "pt-BR": "Pontos de vista divergentes e debate"},
+      "domains": ["people"]
+    },
+    {
+      "id": "personal-safety",
+      "label": {"en": "Personal safety and self-defense", "pt-BR": "Segurança pessoal e defesa pessoal"},
+      "domains": ["people"]
+    },
+    {
+      "id": "brazilian-portuguese",
+      "label": {"en": "Brazilian Portuguese and translation", "pt-BR": "Português brasileiro e tradução"},
+      "domains": ["people"]
+    },
+    {"id": "civics", "label": {"en": "Civics and society", "pt-BR": "Cidadania e sociedade"}, "domains": ["people"]},
+    {
+      "id": "economics",
+      "label": {"en": "Economics and everyday numeracy", "pt-BR": "Economia e matemática do dia a dia"},
+      "domains": ["people"]
+    }
+  ],
+  "clusters": [
+    {
+      "id": "numbers",
+      "label": {"en": "Number sense", "pt-BR": "Noção de número"},
+      "subdomains": ["mathematics"],
+      "depths": ["orientation", "explanation", "advanced"],
+      "representations": ["text", "diagram"],
+      "risk": "standard",
+      "proposal": "ma01-a"
+    },
+    {
+      "id": "time-window",
+      "label": {"en": "What two observations can tell us", "pt-BR": "O que duas observações podem revelar"},
+      "subdomains": ["botany", "mathematics", "statistics", "data-visualization"],
+      "depths": ["orientation", "explanation", "advanced"],
+      "representations": ["text", "table", "project"],
+      "risk": "standard",
+      "proposal": "ma01-b"
+    },
+    {
+      "id": "root-meanings",
+      "label": {"en": "One word in a garden and an equation", "pt-BR": "A mesma palavra no jardim e na equação"},
+      "subdomains": ["botany", "mathematics", "reading"],
+      "depths": ["orientation", "explanation", "advanced"],
+      "representations": ["text", "diagram"],
+      "risk": "standard",
+      "proposal": "ma02-a"
+    },
+    {
+      "id": "geometry",
+      "label": {"en": "Geometry and linear algebra", "pt-BR": "Geometria e álgebra linear"},
+      "subdomains": ["mathematics"],
+      "depths": ["orientation", "explanation", "advanced"],
+      "representations": ["text", "diagram"],
+      "risk": "standard",
+      "proposal": "ma02-b"
+    },
+    {
+      "id": "calculus",
+      "label": {"en": "Calculus", "pt-BR": "Cálculo"},
+      "subdomains": ["mathematics", "physics"],
+      "depths": ["orientation", "explanation", "advanced"],
+      "representations": ["text", "diagram"],
+      "risk": "standard",
+      "proposal": "ma03-a"
+    },
+    {
+      "id": "number-patterns",
+      "label": {"en": "From number patterns to proof", "pt-BR": "Dos padrões numéricos à demonstração"},
+      "subdomains": ["mathematics", "theory"],
+      "depths": ["orientation", "explanation", "advanced"],
+      "representations": ["text", "diagram"],
+      "risk": "standard",
+      "proposal": "ma03-b"
+    },
+    {
+      "id": "chance",
+      "label": {"en": "How certain is an estimate?", "pt-BR": "Qual é a incerteza de uma estimativa?"},
+      "subdomains": ["statistics", "mathematics", "data-visualization"],
+      "depths": ["orientation", "explanation", "advanced"],
+      "representations": ["text", "simulation"],
+      "risk": "standard",
+      "proposal": "ma04-a"
+    },
+    {
+      "id": "plotting",
+      "label": {"en": "Data interpretation and visualization", "pt-BR": "Interpretação e visualização de dados"},
+      "subdomains": ["data-visualization", "statistics"],
+      "depths": ["orientation", "explanation", "advanced"],
+      "representations": ["text", "table"],
+      "risk": "standard",
+      "proposal": "ma04-b"
+    },
+    {
+      "id": "motion",
+      "label": {"en": "Motion and gravity", "pt-BR": "Movimento e gravidade"},
+      "subdomains": ["physics", "astronomy"],
+      "depths": ["orientation", "explanation", "advanced"],
+      "representations": ["text", "simulation"],
+      "risk": "standard",
+      "proposal": "ph01-a"
+    },
+    {
+      "id": "strings-and-waves",
+      "label": {
+        "en": "A vibrating guitar string across subjects",
+        "pt-BR": "A vibração de uma corda de violão em várias áreas"
+      },
+      "subdomains": ["music-theory", "acoustics", "physics", "mathematics", "electronics"],
+      "depths": ["orientation", "explanation", "advanced"],
+      "representations": ["text", "audio", "diagram"],
+      "risk": "standard",
+      "proposal": "ph01-b"
+    },
+    {
+      "id": "electromagnetism",
+      "label": {"en": "Electricity and magnetism", "pt-BR": "Eletricidade e magnetismo"},
+      "subdomains": ["physics", "electronics"],
+      "depths": ["orientation", "explanation", "advanced"],
+      "representations": ["text", "diagram"],
+      "risk": "standard",
+      "proposal": "ph01-c"
+    },
+    {
+      "id": "optics",
+      "label": {"en": "Light and optics", "pt-BR": "Luz e óptica"},
+      "subdomains": ["physics", "scientific-imaging"],
+      "depths": ["orientation", "explanation", "advanced"],
+      "representations": ["text", "diagram"],
+      "risk": "standard",
+      "proposal": "ph01-d"
+    },
+    {
+      "id": "heat",
+      "label": {"en": "Heat and energy", "pt-BR": "Calor e energia"},
+      "subdomains": ["physics", "chemistry"],
+      "depths": ["orientation", "explanation", "advanced"],
+      "representations": ["text", "table"],
+      "risk": "standard",
+      "proposal": "ph01-e"
+    },
+    {
+      "id": "matter",
+      "label": {"en": "Matter, energy and change", "pt-BR": "Matéria, energia e transformação"},
+      "subdomains": ["chemistry", "physics"],
+      "depths": ["orientation", "explanation", "advanced"],
+      "representations": ["text", "diagram"],
+      "risk": "standard",
+      "proposal": "ph02-a"
+    },
+    {
+      "id": "earth",
+      "label": {"en": "Geology and climate", "pt-BR": "Geologia e clima"},
+      "subdomains": ["earth-science", "ecology"],
+      "depths": ["orientation", "explanation", "advanced"],
+      "representations": ["text", "table"],
+      "risk": "standard",
+      "proposal": "ph03-a"
+    },
+    {
+      "id": "oceans",
+      "label": {
+        "en": "Ocean circulation and living communities",
+        "pt-BR": "Circulação oceânica e comunidades de seres vivos"
+      },
+      "subdomains": ["oceanography", "ecology", "earth-science"],
+      "depths": ["orientation", "explanation", "advanced"],
+      "representations": ["text", "table", "diagram"],
+      "risk": "standard",
+      "proposal": "ph03-b"
+    },
+    {
+      "id": "space",
+      "label": {"en": "Astronomy", "pt-BR": "Astronomia"},
+      "subdomains": ["astronomy", "physics"],
+      "depths": ["orientation", "explanation", "advanced"],
+      "representations": ["text", "simulation"],
+      "risk": "standard",
+      "proposal": "ph03-c"
+    },
+    {
+      "id": "models",
+      "label": {"en": "What would disprove a model?", "pt-BR": "O que poderia refutar um modelo?"},
+      "subdomains": ["theory", "physics", "astronomy"],
+      "depths": ["orientation", "explanation", "advanced"],
+      "representations": ["text", "simulation"],
+      "risk": "standard",
+      "proposal": "ts01-a"
+    },
+    {
+      "id": "relativity",
+      "label": {"en": "Relativity", "pt-BR": "Relatividade"},
+      "subdomains": ["theory", "physics", "astronomy"],
+      "depths": ["orientation", "explanation", "advanced"],
+      "representations": ["text", "diagram"],
+      "risk": "standard",
+      "proposal": "ts01-b"
+    },
+    {
+      "id": "quantum",
+      "label": {"en": "Quantum theory", "pt-BR": "Teoria quântica"},
+      "subdomains": ["theory", "physics", "statistics"],
+      "depths": ["orientation", "explanation", "advanced"],
+      "representations": ["text", "simulation"],
+      "risk": "standard",
+      "proposal": "ts01-c"
+    },
+    {
+      "id": "living-systems",
+      "label": {"en": "Cells, inheritance and evolution", "pt-BR": "Células, hereditariedade e evolução"},
+      "subdomains": ["biology", "genetics", "microbiology"],
+      "depths": ["orientation", "explanation", "advanced"],
+      "representations": ["text", "diagram"],
+      "risk": "standard",
+      "proposal": "ls01-a"
+    },
+    {
+      "id": "micro-worlds",
+      "label": {"en": "Microorganisms in ecosystems", "pt-BR": "Microrganismos nos ecossistemas"},
+      "subdomains": ["microbiology", "ecology"],
+      "depths": ["orientation", "explanation", "advanced"],
+      "representations": ["text", "diagram"],
+      "risk": "standard",
+      "proposal": "ls01-b"
+    },
+    {
+      "id": "evolution",
+      "label": {"en": "Evolution and diversity", "pt-BR": "Evolução e diversidade"},
+      "subdomains": ["biology", "ecology"],
+      "depths": ["orientation", "explanation", "advanced"],
+      "representations": ["text", "diagram"],
+      "risk": "standard",
+      "proposal": "ls01-c"
+    },
+    {
+      "id": "inheritance",
+      "label": {"en": "Genetics and development", "pt-BR": "Genética e desenvolvimento"},
+      "subdomains": ["genetics", "biology", "botany"],
+      "depths": ["orientation", "explanation", "advanced"],
+      "representations": ["text", "table"],
+      "risk": "standard",
+      "proposal": "ls02-a"
+    },
+    {
+      "id": "populations",
+      "label": {"en": "Ecology", "pt-BR": "Ecologia"},
+      "subdomains": ["ecology", "biology"],
+      "depths": ["orientation", "explanation", "advanced"],
+      "representations": ["text", "diagram"],
+      "risk": "standard",
+      "proposal": "ls02-b"
+    },
+    {
+      "id": "seed-growth",
+      "label": {"en": "From a seed to true leaves", "pt-BR": "Da semente às folhas verdadeiras"},
+      "subdomains": ["botany", "biology", "gardening"],
+      "depths": ["orientation", "explanation", "advanced"],
+      "representations": ["text", "diagram"],
+      "risk": "standard",
+      "proposal": "pl01-a"
+    },
+    {
+      "id": "plant-roots",
+      "label": {"en": "Roots and plant physiology", "pt-BR": "Raízes e fisiologia vegetal"},
+      "subdomains": ["botany", "biology"],
+      "depths": ["orientation", "explanation", "advanced"],
+      "representations": ["text", "diagram"],
+      "risk": "standard",
+      "proposal": "pl01-b"
+    },
+    {
+      "id": "gardens",
+      "label": {"en": "A garden through the seasons", "pt-BR": "Um jardim ao longo das estações"},
+      "subdomains": ["gardening", "ecology", "botany"],
+      "depths": ["orientation", "explanation", "advanced"],
+      "representations": ["text", "project"],
+      "risk": "standard",
+      "proposal": "pl02-a"
+    },
+    {
+      "id": "body",
+      "label": {"en": "Body systems and health evidence", "pt-BR": "Sistemas do corpo e evidências em saúde"},
+      "subdomains": ["human-physiology", "health"],
+      "depths": ["orientation", "explanation", "advanced"],
+      "representations": ["text", "diagram"],
+      "risk": "medical",
+      "proposal": "mh01-a"
+    },
+    {
+      "id": "health-evidence",
+      "label": {"en": "Health literacy and public health", "pt-BR": "Informação em saúde e saúde pública"},
+      "subdomains": ["health", "statistics"],
+      "depths": ["orientation", "explanation", "advanced"],
+      "representations": ["text", "table"],
+      "risk": "medical",
+      "proposal": "mh01-b"
+    },
+    {
+      "id": "animals",
+      "label": {"en": "Animal biology and well-being", "pt-BR": "Biologia e bem-estar animal"},
+      "subdomains": ["veterinary-medicine", "biology"],
+      "depths": ["orientation", "explanation", "advanced"],
+      "representations": ["text", "diagram"],
+      "risk": "medical",
+      "proposal": "mh02-a"
+    },
+    {
+      "id": "circuits",
+      "label": {"en": "Reading an electronic design", "pt-BR": "Leitura de um projeto eletrônico"},
+      "subdomains": ["electronics", "engineering", "physics"],
+      "depths": ["orientation", "explanation", "advanced"],
+      "representations": ["text", "simulation"],
+      "risk": "safety",
+      "proposal": "te01-a"
+    },
+    {
+      "id": "signals",
+      "label": {"en": "Sensing and signals", "pt-BR": "Sensores e sinais"},
+      "subdomains": ["electronics", "physics", "acoustics"],
+      "depths": ["orientation", "explanation", "advanced"],
+      "representations": ["text", "simulation"],
+      "risk": "safety",
+      "proposal": "te01-b"
+    },
+    {
+      "id": "programs",
+      "label": {"en": "From a specification to a tested program", "pt-BR": "Da especificação ao programa testado"},
+      "subdomains": ["software", "engineering"],
+      "depths": ["orientation", "explanation", "advanced"],
+      "representations": ["text", "project"],
+      "risk": "standard",
+      "proposal": "te02-a"
+    },
+    {
+      "id": "software-engineering",
+      "label": {"en": "Software engineering", "pt-BR": "Engenharia de software"},
+      "subdomains": ["software", "engineering"],
+      "depths": ["orientation", "explanation", "advanced"],
+      "representations": ["text", "project"],
+      "risk": "standard",
+      "proposal": "te02-b"
+    },
+    {
+      "id": "spacecraft",
+      "label": {"en": "Modeling a spacecraft for a story", "pt-BR": "Modelagem de uma nave para uma história"},
+      "subdomains": ["software", "engineering", "visual-arts", "entertainment"],
+      "depths": ["orientation", "explanation", "advanced"],
+      "representations": ["text", "simulation"],
+      "risk": "standard",
+      "proposal": "te03-a"
+    },
+    {
+      "id": "materials",
+      "label": {"en": "Design choices in wood and metal", "pt-BR": "Escolhas de projeto em madeira e metal"},
+      "subdomains": ["woodworking", "metalworking", "engineering"],
+      "depths": ["orientation", "explanation", "advanced"],
+      "representations": ["text", "diagram"],
+      "risk": "safety",
+      "proposal": "te04-a"
+    },
+    {
+      "id": "metals",
+      "label": {"en": "Metalworking", "pt-BR": "Trabalho com metais"},
+      "subdomains": ["metalworking", "engineering"],
+      "depths": ["orientation", "explanation", "advanced"],
+      "representations": ["text", "diagram"],
+      "risk": "safety",
+      "proposal": "te04-b"
+    },
+    {
+      "id": "measurements",
+      "label": {"en": "What does an instrument measure?", "pt-BR": "O que um instrumento mede?"},
+      "subdomains": ["lab-equipment", "statistics"],
+      "depths": ["orientation", "explanation", "advanced"],
+      "representations": ["text", "diagram"],
+      "risk": "safety",
+      "proposal": "te05-a"
+    },
+    {
+      "id": "images",
+      "label": {"en": "How images encode measurements", "pt-BR": "Como as imagens representam medições"},
+      "subdomains": ["scientific-imaging", "data-visualization", "visual-arts"],
+      "depths": ["orientation", "explanation", "advanced"],
+      "representations": ["text", "diagram"],
+      "risk": "standard",
+      "proposal": "te05-b"
+    },
+    {
+      "id": "observation-stories",
+      "label": {"en": "Stories from observations", "pt-BR": "Histórias a partir de observações"},
+      "subdomains": ["visual-arts", "writing", "botany"],
+      "depths": ["orientation", "explanation", "advanced"],
+      "representations": ["text", "project"],
+      "risk": "standard",
+      "proposal": "ar01-a"
+    },
+    {
+      "id": "film",
+      "label": {"en": "Animation and film", "pt-BR": "Animação e cinema"},
+      "subdomains": ["entertainment", "visual-arts", "software"],
+      "depths": ["orientation", "explanation", "advanced"],
+      "representations": ["text", "video"],
+      "risk": "standard",
+      "proposal": "ar01-b"
+    },
+    {
+      "id": "design",
+      "label": {"en": "Visual arts and design", "pt-BR": "Artes visuais e design"},
+      "subdomains": ["visual-arts", "data-visualization"],
+      "depths": ["orientation", "explanation", "advanced"],
+      "representations": ["text", "project"],
+      "risk": "standard",
+      "proposal": "ar02-a"
+    },
+    {
+      "id": "performance",
+      "label": {"en": "Performance and entertainment", "pt-BR": "Artes cênicas e entretenimento"},
+      "subdomains": ["entertainment", "writing"],
+      "depths": ["orientation", "explanation", "advanced"],
+      "representations": ["text", "project"],
+      "risk": "standard",
+      "proposal": "ar02-b"
+    },
+    {
+      "id": "musical-forms",
+      "label": {"en": "Music theory", "pt-BR": "Teoria musical"},
+      "subdomains": ["music-theory"],
+      "depths": ["orientation", "explanation", "advanced"],
+      "representations": ["text", "audio"],
+      "risk": "standard",
+      "proposal": "mu01-a"
+    },
+    {
+      "id": "timbre",
+      "label": {"en": "Instrument timbre", "pt-BR": "Timbre dos instrumentos"},
+      "subdomains": ["acoustics", "music-theory"],
+      "depths": ["orientation", "explanation", "advanced"],
+      "representations": ["text", "audio"],
+      "risk": "standard",
+      "proposal": "mu01-b"
+    },
+    {
+      "id": "ensemble",
+      "label": {"en": "How instruments combine", "pt-BR": "Como os instrumentos se combinam"},
+      "subdomains": ["orchestration", "music-theory", "acoustics"],
+      "depths": ["orientation", "explanation", "advanced"],
+      "representations": ["text", "audio"],
+      "risk": "standard",
+      "proposal": "mu02-a"
+    },
+    {
+      "id": "recording",
+      "label": {"en": "What changes in a mix?", "pt-BR": "O que muda em uma mixagem?"},
+      "subdomains": ["mixing", "acoustics", "electronics"],
+      "depths": ["orientation", "explanation", "advanced"],
+      "representations": ["text", "audio"],
+      "risk": "standard",
+      "proposal": "mu02-b"
+    },
+    {
+      "id": "attention",
+      "label": {"en": "Attention, memory and evidence", "pt-BR": "Atenção, memória e evidências"},
+      "subdomains": ["psychology", "reading"],
+      "depths": ["orientation", "explanation", "advanced"],
+      "representations": ["text", "table"],
+      "risk": "standard",
+      "proposal": "pe01-a"
+    },
+    {
+      "id": "close-reading",
+      "label": {"en": "Reading closely and evaluating a text", "pt-BR": "Leitura atenta e avaliação de um texto"},
+      "subdomains": ["english", "reading"],
+      "depths": ["orientation", "explanation", "advanced"],
+      "representations": ["text", "audio"],
+      "risk": "standard",
+      "proposal": "pe02-a"
+    },
+    {
+      "id": "stories",
+      "label": {"en": "Story structure, prose and formats", "pt-BR": "Estrutura narrativa, prosa e formatos"},
+      "subdomains": ["writing", "english", "entertainment"],
+      "depths": ["orientation", "explanation", "advanced"],
+      "representations": ["text", "project"],
+      "risk": "standard",
+      "proposal": "pe02-b"
+    },
+    {
+      "id": "prose",
+      "label": {"en": "Prose and nonfiction", "pt-BR": "Prosa e não ficção"},
+      "subdomains": ["writing", "reading"],
+      "depths": ["orientation", "explanation", "advanced"],
+      "representations": ["text", "project"],
+      "risk": "standard",
+      "proposal": "pe02-c"
+    },
+    {
+      "id": "verse",
+      "label": {"en": "Poetic form and rhythm", "pt-BR": "Forma poética e ritmo"},
+      "subdomains": ["poetry", "writing"],
+      "depths": ["orientation", "explanation", "advanced"],
+      "representations": ["text", "audio", "project"],
+      "risk": "standard",
+      "proposal": "pe02-d"
+    },
+    {
+      "id": "translation",
+      "label": {"en": "Brazilian Portuguese and translation", "pt-BR": "Português brasileiro e tradução"},
+      "subdomains": ["brazilian-portuguese", "writing", "reading"],
+      "depths": ["orientation", "explanation", "advanced"],
+      "representations": ["text", "project"],
+      "risk": "standard",
+      "proposal": "pe02-e"
+    },
+    {
+      "id": "societies",
+      "label": {"en": "Comparing the rise and fall of regimes", "pt-BR": "Comparação da ascensão e queda de regimes"},
+      "subdomains": ["world-history", "political-history"],
+      "depths": ["orientation", "explanation", "advanced"],
+      "representations": ["text", "diagram"],
+      "risk": "standard",
+      "proposal": "pe03-a"
+    },
+    {
+      "id": "traditions",
+      "label": {"en": "How religious traditions emerge and change", "pt-BR": "Como as tradições religiosas surgem e mudam"},
+      "subdomains": ["world-history", "religious-history", "theology"],
+      "depths": ["orientation", "explanation", "advanced"],
+      "representations": ["text", "diagram"],
+      "risk": "standard",
+      "proposal": "pe03-b"
+    },
+    {
+      "id": "theology",
+      "label": {"en": "Comparative theology", "pt-BR": "Teologia comparada"},
+      "subdomains": ["theology", "religious-history"],
+      "depths": ["orientation", "explanation", "advanced"],
+      "representations": ["text", "project"],
+      "risk": "standard",
+      "proposal": "pe03-c"
+    },
+    {
+      "id": "ideas",
+      "label": {"en": "Comparing schools of thought", "pt-BR": "Comparação de correntes de pensamento"},
+      "subdomains": ["philosophy", "theology", "religious-history"],
+      "depths": ["orientation", "explanation", "advanced"],
+      "representations": ["text", "project"],
+      "risk": "standard",
+      "proposal": "pe03-d"
+    },
+    {
+      "id": "news",
+      "label": {
+        "en": "How framing and evidence shape a report",
+        "pt-BR": "Como o enquadramento e as evidências moldam uma reportagem"
+      },
+      "subdomains": ["media-literacy", "reading", "data-visualization"],
+      "depths": ["orientation", "explanation", "advanced"],
+      "representations": ["text", "table"],
+      "risk": "standard",
+      "proposal": "pe04-a"
+    },
+    {
+      "id": "disagreement",
+      "label": {
+        "en": "Fair disagreement and recognizing bad-faith tactics",
+        "pt-BR": "Discordância respeitosa e reconhecimento de táticas de má-fé"
+      },
+      "subdomains": ["debate", "media-literacy", "philosophy"],
+      "depths": ["orientation", "explanation", "advanced"],
+      "representations": ["text", "video"],
+      "risk": "standard",
+      "proposal": "pe04-b"
+    },
+    {
+      "id": "safety",
+      "label": {
+        "en": "Personal boundaries, de-escalation and seeking help",
+        "pt-BR": "Limites pessoais, redução de conflitos e busca de ajuda"
+      },
+      "subdomains": ["personal-safety", "debate"],
+      "depths": ["orientation", "explanation", "advanced"],
+      "representations": ["text", "video"],
+      "risk": "safety",
+      "proposal": "pe05-a"
+    },
+    {
+      "id": "citizenship",
+      "label": {"en": "Civics and society", "pt-BR": "Cidadania e sociedade"},
+      "subdomains": ["civics", "world-history"],
+      "depths": ["orientation", "explanation", "advanced"],
+      "representations": ["text", "project"],
+      "risk": "standard",
+      "proposal": "pe05-b"
+    },
+    {
+      "id": "budgets",
+      "label": {"en": "Economics and everyday numeracy", "pt-BR": "Economia e matemática do dia a dia"},
+      "subdomains": ["economics", "mathematics"],
+      "depths": ["orientation", "explanation", "advanced"],
+      "representations": ["text", "table"],
+      "risk": "standard",
+      "proposal": "pe05-c"
+    }
+  ],
+  "evidence": [
+    {
+      "cluster": "seed-growth",
+      "depth": "orientation",
+      "representation": "text",
+      "locale": "en",
+      "target": "question:first-leaves/compare",
+      "revision": 1
+    },
+    {
+      "cluster": "time-window",
+      "depth": "explanation",
+      "representation": "table",
+      "locale": "en",
+      "target": "learning-object:two-checks/predict",
+      "revision": 1
+    },
+    {
+      "cluster": "root-meanings",
+      "depth": "orientation",
+      "representation": "text",
+      "locale": "en",
+      "target": "question:which-root/context",
+      "revision": 1
+    },
+    {
+      "cluster": "seed-growth",
+      "depth": "orientation",
+      "representation": "text",
+      "locale": "pt-BR",
+      "target": "question:first-leaves/compare",
+      "revision": 1,
+      "translationRevision": 1
+    },
+    {
+      "cluster": "time-window",
+      "depth": "explanation",
+      "representation": "table",
+      "locale": "pt-BR",
+      "target": "learning-object:two-checks/predict",
+      "revision": 1,
+      "translationRevision": 1
+    },
+    {
+      "cluster": "root-meanings",
+      "depth": "orientation",
+      "representation": "text",
+      "locale": "pt-BR",
+      "target": "question:which-root/context",
+      "revision": 1,
+      "translationRevision": 1
+    },
+    {
+      "cluster": "seed-growth",
+      "depth": "explanation",
+      "representation": "text",
+      "locale": "en",
+      "target": "concept:true-leaf/distinguish",
+      "revision": 1
+    },
+    {
+      "cluster": "seed-growth",
+      "depth": "explanation",
+      "representation": "text",
+      "locale": "pt-BR",
+      "target": "learning-object:seedling-stages/compare",
+      "revision": 1
+    },
+    {
+      "cluster": "time-window",
+      "depth": "orientation",
+      "representation": "text",
+      "locale": "en",
+      "target": "concept:time-interval/bounds",
+      "revision": 1
+    },
+    {
+      "cluster": "time-window",
+      "depth": "explanation",
+      "representation": "text",
+      "locale": "en",
+      "target": "learning-object:two-notes/reason",
+      "revision": 1
+    },
+    {
+      "cluster": "observation-stories",
+      "depth": "explanation",
+      "representation": "project",
+      "locale": "en",
+      "target": "project:leaf-story/make",
+      "revision": 1
+    },
+    {
+      "cluster": "plant-roots",
+      "depth": "orientation",
+      "representation": "text",
+      "locale": "en",
+      "target": "concept:plant-root/functions",
+      "revision": 1
+    },
+    {
+      "cluster": "root-meanings",
+      "depth": "explanation",
+      "representation": "text",
+      "locale": "en",
+      "target": "concept:polynomial-root/substitute",
+      "revision": 1
+    },
+    {
+      "cluster": "plant-roots",
+      "depth": "orientation",
+      "representation": "text",
+      "locale": "pt-BR",
+      "target": "concept:plant-root/functions",
+      "revision": 1,
+      "translationRevision": 1
+    },
+    {
+      "cluster": "root-meanings",
+      "depth": "explanation",
+      "representation": "text",
+      "locale": "pt-BR",
+      "target": "concept:polynomial-root/substitute",
+      "revision": 1,
+      "translationRevision": 1
+    }
+  ]
+}

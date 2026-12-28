@@ -1,0 +1,44 @@
+{
+  "title": {"en":"Catalog proof", "es":"Prueba del catálogo", "pt-BR":"Prévia do catálogo", "ar":"معاينة الفهرس"},
+  "preview": {
+    "en":"Editorial preview · not published. Do not rely on unreviewed machine translations.",
+    "es":"Vista editorial sin publicar. No te fíes de traducciones automáticas sin revisar.",
+    "pt-BR":"Prévia editorial sem publicação. Não confie em traduções automáticas sem revisão.",
+    "ar":"معاينة تحريرية غير منشورة. لا تعتمد على ترجمات آلية لم تُراجَع."
+  },
+  "bundle": {
+    "en":"Catalog, sources, credits and review records (JSON)",
+    "es":"Catálogo, fuentes, créditos y revisiones (JSON)",
+    "pt-BR":"Catálogo, fontes, créditos e registros de revisão (JSON)",
+    "ar":"الفهرس والمصادر ونسب الأعمال وسجلات المراجعة (JSON)"
+  },
+  "draft": {"en":"Unreviewed machine translation", "es":"Traducción automática sin revisar", "pt-BR":"Tradução automática sem revisão", "ar":"ترجمة آلية لم تُراجَع"},
+  "start": {
+    "en":"Start anywhere. Open an underlined term for a definition and a deeper link.",
+    "es":"Empieza donde quieras. Abre un término subrayado para ver su definición y explorar el concepto.",
+    "pt-BR":"Comece onde quiser. Abra um termo sublinhado para ver a definição e explorar o conceito.",
+    "ar":"ابدأ من أي موضع. افتح المصطلح الذي تحته خط لقراءة تعريفه والتعمق في معناه."
+  },
+  "contents": {"en":"Contents", "es":"Índice", "pt-BR":"Índice", "ar":"المحتويات"},
+  "language": {"en":"Language", "es":"Idioma", "pt-BR":"Idioma", "ar":"اللغة"},
+  "fallback": {"en":"Translation unavailable. Showing", "es":"Sin traducción. Se muestra en", "pt-BR":"Tradução indisponível. Texto em", "ar":"الترجمة غير متاحة. النص بلغة"},
+  "definition": {"en":"definition", "es":"definición", "pt-BR":"definição", "ar":"تعريف"},
+  "explore": {"en":"Explore", "es":"Explorar", "pt-BR":"Explorar", "ar":"استكشف"},
+  "occurrence": {"en":"Occurrence {number} of {total}", "es":"Aparición {number} de {total}", "pt-BR":"Ocorrência {number} de {total}", "ar":"الموضع {number} من {total}"},
+  "return": {"en":"Return to", "es":"Volver a", "pt-BR":"Voltar a", "ar":"العودة إلى"},
+  "in": {"en":"in", "es":"en", "pt-BR":"em", "ar":"في"},
+  "scope": {"en":"Scope", "es":"Alcance", "pt-BR":"Escopo", "ar":"النطاق"},
+  "criterion": {"en":"Criterion", "es":"Criterio", "pt-BR":"Critério", "ar":"المعيار"},
+  "source": {"en":"Source at", "es":"Fuente de", "pt-BR":"Fonte de", "ar":"المصدر"},
+  "checked": {"en":"checked", "es":"consulta", "pt-BR":"consulta", "ar":"تاريخ الاطلاع"},
+  "hint": {"en":"Optional hint", "es":"Pista opcional", "pt-BR":"Dica opcional", "ar":"تلميح اختياري"},
+  "steps": {"en":"Optional path", "es":"Recorrido opcional", "pt-BR":"Percurso opcional", "ar":"مسار اختياري"},
+  "about": {"en":"Concepts", "es":"Conceptos", "pt-BR":"Conceitos", "ar":"المفاهيم"},
+  "uses": {"en":"Materials", "es":"Materiales", "pt-BR":"Materiais", "ar":"المواد"},
+  "objective": {"en":"Skill", "es":"Habilidad", "pt-BR":"Habilidade", "ar":"المهارة"},
+  "claims": {"en":"Claims", "es":"Afirmaciones", "pt-BR":"Afirmações", "ar":"الفرضيات والأقوال"},
+  "advice": {"en":"advice only", "es":"solo sugerencia", "pt-BR":"apenas sugestão", "ar":"اقتراح فقط"},
+  "supports": {"en":"supports", "es":"apoya", "pt-BR":"apoia", "ar":"يدعم"},
+  "qualifies": {"en":"qualifies", "es":"matiza", "pt-BR":"faz ressalvas", "ar":"يقيّد"},
+  "contradicts": {"en":"contradicts", "es":"contradice", "pt-BR":"contradiz", "ar":"يناقض"}
+}

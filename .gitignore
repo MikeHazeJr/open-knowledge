@@ -1,0 +1,19 @@
+# Generated builds and local tooling
+dist/
+node_modules/
+__pycache__/
+*.py[cod]
+.venv/
+*.log
+.DS_Store
+.claude/
+.codex/
+/docs/releases/drafts/
+
+# Local-only data. Never commit real progress, drafts from contributors or keys.
+.env
+.env.*
+/saves/
+/private/
+/playtests/runs/
+*.learner.json

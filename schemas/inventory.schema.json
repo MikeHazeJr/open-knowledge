@@ -1,0 +1,93 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:open-knowledge:inventory:1",
+  "title": "Open Knowledge curriculum inventory v1",
+  "description": "An editorial plan, separate from guest catalogs and personal progress. Status is derived from linked evidence.",
+  "type": "object", "additionalProperties": false,
+  "required": ["format", "revision", "use", "labels", "locales", "depths", "representations", "subdomains", "clusters", "evidence"],
+  "properties": {
+    "format": {"const": "open-knowledge.inventory/1"},
+    "use": {"const": "planning-only"},
+    "revision": {"$ref": "#/$defs/revision"},
+    "labels": {
+      "type": "object", "additionalProperties": false,
+      "required": ["author", "sourceLocale", "translationMethod", "state", "rights"],
+      "properties": {
+        "author": {"$ref": "#/$defs/text"},
+        "sourceLocale": {"$ref": "#/$defs/locale"},
+        "translationMethod": {"enum": ["human", "machine-assisted", "machine"]},
+        "state": {"const": "draft"},
+        "rights": {"const": "pending"}
+      }
+    },
+    "locales": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"$ref": "#/$defs/locale"}},
+    "depths": {"$ref": "#/$defs/terms"},
+    "representations": {"$ref": "#/$defs/terms"},
+    "subdomains": {
+      "type": "array", "minItems": 1,
+      "items": {
+        "type": "object", "additionalProperties": false,
+        "required": ["id", "domains", "label"],
+        "properties": {
+          "id": {"$ref": "#/$defs/slug"},
+          "domains": {"$ref": "#/$defs/keys"},
+          "label": {"$ref": "#/$defs/label"}
+        }
+      }
+    },
+    "clusters": {
+      "type": "array", "minItems": 1,
+      "items": {
+        "type": "object", "additionalProperties": false,
+        "required": ["id", "subdomains", "label", "depths", "representations", "risk"],
+        "properties": {
+          "id": {"$ref": "#/$defs/slug"},
+          "subdomains": {"$ref": "#/$defs/keys"},
+          "proposal": {"$ref": "#/$defs/slug"},
+          "risk": {"enum": ["standard", "safety", "medical"]},
+          "label": {"$ref": "#/$defs/label"},
+          "depths": {"$ref": "#/$defs/keys"},
+          "representations": {"$ref": "#/$defs/keys"}
+        }
+      }
+    },
+    "evidence": {
+      "type": "array",
+      "items": {
+        "type": "object", "additionalProperties": false,
+        "required": ["cluster", "depth", "representation", "locale", "target", "revision"],
+        "properties": {
+          "cluster": {"$ref": "#/$defs/slug"},
+          "depth": {"$ref": "#/$defs/slug"},
+          "representation": {"$ref": "#/$defs/slug"},
+          "locale": {"$ref": "#/$defs/locale"},
+          "target": {"type": "string", "pattern": "^(concept|skill|question|learning-object|project|pathway):[a-z][a-z0-9]*(-[a-z0-9]+)*/[a-z][a-z0-9]*(-[a-z0-9]+)*$"},
+          "revision": {"$ref": "#/$defs/revision"},
+          "translationRevision": {"$ref": "#/$defs/revision"}
+        }
+      }
+    }
+  },
+  "$defs": {
+    "text": {"type": "string", "pattern": "\\S"},
+    "revision": {"type": "integer", "minimum": 1, "maximum": 9007199254740991},
+    "locale": {"type": "string", "maxLength": 128, "pattern": "^[a-z]{2,3}(-[A-Z][a-z]{3})?(-([A-Z]{2}|[0-9]{3}))?(-([a-z0-9]{5,8}|[0-9][a-z0-9]{3}))*$"},
+    "slug": {"type": "string", "pattern": "^[a-z][a-z0-9]*(-[a-z0-9]+)*$"},
+    "keys": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"$ref": "#/$defs/slug"}},
+    "label": {
+      "type": "object", "minProperties": 1,
+      "propertyNames": {"$ref": "#/$defs/locale"},
+      "additionalProperties": {"$ref": "#/$defs/text"}
+    },
+    "terms": {
+      "type": "array", "minItems": 1,
+      "items": {
+        "type": "object", "additionalProperties": false, "required": ["id", "label"],
+        "properties": {
+          "id": {"$ref": "#/$defs/slug"},
+          "label": {"$ref": "#/$defs/label"}
+        }
+      }
+    }
+  }
+}
