@@ -60,6 +60,29 @@ remains citation-only. No third-party figure, data, procedure or article
 text was added. Recheck the resource, locator and applicable terms before
 any publication decision.
 
+## Tests at the implementation revision
+
+The clean checkout at `3174335571e2e89b76f30e12b66058c9b9a8ff6d`
+used Python 3.12.14, Node 24.22.3, Playwright 1.62.0 and Chromium
+156.0.8078.79 on Linux. The [pilot commands](README.md#inspect-a-local-copy)
+run the first two rows. The remaining commands use the same repository root.
+
+| Check | Observed result |
+| --- | --- |
+| Pilot Python suite | 23 passed, including five offline browser tests. Both 320 CSS pixel editions showed the revised text, captions, headers and values. Keyboard returns, switching at a term, touch navigation, the source locator and draft refusal passed. |
+| Pilot and workshop Node tests | 11 passed. The new tests matched the English and Brazilian Portuguese examples to the actual settings and table. The workshop suite covered all 320 string settings. |
+| `python3 -m unittest -v accessibility.test_publication authoring.tests.test_native` | 17 passed. Pilot tests restored the seven letters in memory. Another test inserted a word and a unit. Both tools flagged the expected cells in both languages. |
+| `python3 -m reader "$work/reader" --catalog content/pilot` and `python3 -m offline plan --catalog content/pilot` | Both rejected the unpublished input. The reader produced no output directory. The editorial inspection path worked with explicit preview. |
+
+To repeat the keyboard comparison, run `python3 -m activities.preview "$work/workshop"`.
+Open the local `index.html#string` and `pt-BR.html#string` in text mode.
+Check the selected table row and status at the initial length, press Home
+on length, reset, press End on length and reset. Select mode 2 with Down
+Arrow and reset again. Offline Chromium matched all seven readings in each
+language with motion reduced and storage refused. The 1 m string has
+wavelength 2 m in mode 1. All three resets restored the initial reading.
+The workshop and draft lesson are separate inspection copies.
+
 ## Checks for the integration owner
 
 From the repository root, follow [the pilot instructions](README.md) and
