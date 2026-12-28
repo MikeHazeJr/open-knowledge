@@ -5,56 +5,40 @@ import re
 import sys
 import unittest
 from pathlib import Path
-from urllib.parse import urlsplit
 
 from reader.__main__ import MODULES, SUPPORTED
-from reader.tests.browser import Browser, LANE, ROOT, DOCUMENT, MIRROR, build_files, expect
+from reader.tests.browser import LocalMirror, LANE, ROOT, DOCUMENT, build_files, expect
 
 
-class WithActivity(Browser):
+def activity_files(html, directory):
+    """Offline module harness only. The standalone build loads no extra scripts."""
+    data = re.findall('<script type="application/json".*?</script>', html, re.S)
+    if len(data) != 3:
+        raise AssertionError("Expected exactly the catalog, messages and language list")
+    files = {
+        'index.html': ('<!doctype html><meta charset="utf-8">'
+                       '<meta name="viewport" content="width=device-width,initial-scale=1">'
+                       '<link rel="icon" href="data:,">'
+                       '<link rel="stylesheet" href="style.css">'
+                       '<link rel="stylesheet" href="activities/activities.css">'
+                       '<div id="app"></div><div id="announce" class="sr" role="status"></div>'
+                       + ''.join(data) + '<script type="module" src="host.mjs"></script>').encode(),
+        'style.css': (LANE / 'style.css').read_bytes(),
+        'host.mjs': ("import { mountActivity } from './activities/index.mjs';\n"
+                     + '\n'.join((LANE / (name + '.mjs')).read_text() for name in MODULES)
+                     + '\nlaunchAtlas({mountActivity});').encode(),
+    }
+    for name in ['activities.css', 'index.mjs', 'html.mjs', 'objects.mjs', 'strings.mjs', 'interval.mjs']:
+        files['activities/' + name] = (directory / name).read_bytes()
+    return files
+
+
+class WithActivity(LocalMirror):
     directory = ROOT / 'activities'
 
     def test_resolved_host_prompt_table_localization_project_and_return(self):
-        # A dedicated offline module harness. The distribution build never
-        # loads modules from this path or enables extra scripts.
-        html = build_files()['index.html'].decode()
-        data = re.findall('<script type="application/json".*?</script>', html, re.S)
-        self.assertEqual(len(data), 3)
-        files = {
-            'index.html': ('<!doctype html><meta charset="utf-8">'
-                           '<meta name="viewport" content="width=device-width,initial-scale=1">'
-                           '<link rel="icon" href="data:,">'
-                           '<link rel="stylesheet" href="style.css">'
-                           '<link rel="stylesheet" href="activities/activities.css">'
-                           '<div id="app"></div><div id="announce" class="sr" role="status"></div>'
-                           + ''.join(data) + '<script type="module" src="host.mjs"></script>').encode(),
-            'style.css': (LANE / 'style.css').read_bytes(),
-            'host.mjs': ("import { mountActivity } from './activities/index.mjs';\n"
-                         + '\n'.join((LANE / (name + '.mjs')).read_text() for name in MODULES)
-                         + '\nlaunchAtlas({mountActivity});').encode(),
-        }
-        for name in ['activities.css', 'index.mjs', 'html.mjs', 'objects.mjs', 'strings.mjs', 'interval.mjs']:
-            files['activities/' + name] = (self.directory / name).read_bytes()
-        unexpected = []
-        errors = []
-
-        def serve(route):
-            url = route.request.url
-            path = urlsplit(url).path.removeprefix('/portable/edition/')
-            if not url.startswith(MIRROR) or path not in files:
-                unexpected.append(url)
-                route.abort()
-                return
-            content = {'.html': 'text/html', '.css': 'text/css', '.mjs': 'text/javascript'}[Path(path).suffix]
-            route.fulfill(body=files[path], content_type=content + ';charset=utf-8')
-
-        context = self.browser.new_context(offline=True, viewport={'width': 390, 'height': 844},
-                                           is_mobile=True, has_touch=True, service_workers='block')
-        self.addCleanup(context.close)
-        p = self.new_page(context)
-        p.route('**/*', serve)
-        p.on('pageerror', lambda error: errors.append(error.message))
-        p.goto(DOCUMENT + '#learning-object:two-checks/predict')
+        files = activity_files(build_files()['index.html'].decode(), self.directory)
+        p = self.open('learning-object:two-checks/predict', mobile=True, files=files)
         self.assertEqual(p.evaluate("JSON.parse(document.getElementById('languages').textContent)"),
                          list(SUPPORTED))
         p.locator('#activity-panel').tap()
@@ -86,8 +70,7 @@ class WithActivity(Browser):
         expect(p.locator('#activity .ok-note').first).to_be_visible()
         self.layout(p)
         self.assertEqual(p.evaluate('localStorage.length + sessionStorage.length'), 0)
-        self.assertEqual(unexpected, [])
-        self.assertEqual(errors, [])
+        self.assertEqual(len(self.requests), len(files))
 
 
 if __name__ == '__main__':

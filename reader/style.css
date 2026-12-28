@@ -198,7 +198,7 @@ footer { border-block-start: 1px solid var(--line); background: #f4f6ef; margin-
   display: flex; justify-content: space-between; align-items: center; gap: 1rem; text-decoration: none;
   line-height: 1.4; padding: .85rem .55rem; border-radius: .45rem;
 }
-.suggestions a small { color: var(--muted) }
+.suggestions a small { flex-shrink: 0; max-inline-size: 45%; color: var(--muted) }
 .suggestions a:hover, .suggestions a:focus { background: var(--soft) }
 .suggestions .context { color: var(--muted); font-size: .85rem }
 .discover {
@@ -344,11 +344,21 @@ footer { border-block-start: 1px solid var(--line); background: #f4f6ef; margin-
 }
 .passage-tools .quiet { font-size: .87rem }
 .representation { margin-block: 1.7rem }
-.table-wrap { overflow-x: auto }
-table { width: 100%; border-spacing: 0; border-collapse: collapse; color: var(--ink); table-layout: fixed }
-th, td { padding: .7rem; border: 1px solid #a9bdb2; text-align: start }
-th { background: #e9f3ea }
-caption { font-weight: 600; padding-block: .6rem; text-align: start }
+.table-wrap { overflow-x: auto; container-type: inline-size }
+.table-wrap table { width: 100%; border-spacing: 0; border-collapse: collapse; color: var(--ink) }
+.table-wrap :is(th, td) { padding: .7rem; border: 1px solid #a9bdb2; text-align: start; overflow-wrap: normal }
+.table-wrap th { background: #e9f3ea }
+.table-wrap caption {
+  position: sticky; inset-inline-start: 0; max-inline-size: 100cqi;
+  font-weight: 600; padding-block: .6rem; text-align: start;
+}
+.table-rows { padding-inline-start: 1.65rem }
+.table-rows li { margin-block-end: 1rem }
+.table-rows dl > div {
+  display: flex; flex-wrap: wrap; justify-content: space-between; gap: .25rem .75rem;
+  border-block-end: 1px solid var(--line); padding-block: .4rem;
+}
+.table-rows dd { font-weight: 650 }
 .scope { background: #fcf3df; padding: 1rem; border-radius: .65rem; margin-block: .8rem }
 .scope strong { color: #75431b }
 .sidebar { align-self: start; border-inline-start: 1px solid var(--line); padding-inline-start: 1.7rem }
@@ -551,7 +561,7 @@ summary { padding-block: .85rem; font-weight: 650; min-block-size: 2.75rem }
   .search-box { gap: .55rem }
   .search-box > .icon { margin-inline-start: .35rem; inline-size: 1.22rem }
   .search-box .primary { padding-inline: .8rem }
-  th, td { padding: .45rem }
+  .table-wrap :is(th, td) { padding: .45rem .3rem }
   .bottom { padding-block: 1rem }
   .bottom .quiet { margin-inline-start: 0 }
   footer { margin-block-start: 2.5rem }
@@ -605,6 +615,12 @@ summary { padding-block: .85rem; font-weight: 650; min-block-size: 2.75rem }
   .definition { padding-inline-start: .8rem }
 }
 /* Text enlargement can change rem sizing without changing the CSS viewport. */
+@container page (max-width: 33rem) {
+  .suggestions a { flex-direction: column; align-items: start; gap: .18rem }
+  .suggestions a small { max-inline-size: 100% }
+  .source-info dl { grid-template-columns: minmax(0, 1fr); gap: .15rem }
+  .source-info dd + dt { margin-block-start: .65rem }
+}
 @container page (max-width: 19rem) {
   .shell { inline-size: calc(100% - min(2rem, 10vw)) }
   .masthead { grid-template-columns: minmax(0, 1fr); gap: .4rem }
@@ -612,7 +628,7 @@ summary { padding-block: .85rem; font-weight: 650; min-block-size: 2.75rem }
   .masthead .main-menu { grid-row: 3; gap: 0 .8rem; justify-content: start }
   .masthead .tools { justify-content: end; flex-wrap: wrap }
   .search-box { display: grid; grid-template-columns: minmax(0,1fr) }
-  .search-box input { width: 100% }
+  .search-box input { width: 100%; border: 1px solid var(--control); border-radius: .45rem }
   .hero h1, .article h1, .collection h1 { font-size: 1.65rem }
   .entrance, .steps li a, .depth-links a, .subject-card, .question-card, .return-link {
     padding: .6rem; gap: .35rem;

@@ -390,6 +390,39 @@ class Journeys(Guest):
                 self.layout(p)
                 self.assertEqual(p.evaluate('storageAccess'), [])
 
+    def test_wide_table_by_keyboard_and_rows_survive_language_change(self):
+        path = 'learning-object:two-checks/predict'
+        p = self.open(path, width=320, storage='refused', reduced=True)
+        p.evaluate("document.documentElement.style.fontSize='200%'")
+        wrap = p.locator('.table-wrap')
+        self.assertTrue(wrap.evaluate('el => el.scrollWidth > el.clientWidth'))
+        self.tab_to(p, 'read-rows')
+        p.keyboard.press('Shift+Tab')
+        expect(wrap).to_be_focused()
+        p.keyboard.press('ArrowRight')
+        expect(wrap).not_to_have_js_property('scrollLeft', 0)
+        self.assertTrue(wrap.evaluate("""el => {
+          const caption = el.querySelector('caption').getBoundingClientRect();
+          const region = el.getBoundingClientRect();
+          return caption.left >= region.left - 1 && caption.right <= region.right + 1;
+        }"""))
+        p.keyboard.press('Tab')
+        self.focused(p, 'read-rows')
+        p.keyboard.press('Space')
+        expect(p.locator('.table-rows li')).to_have_count(2)
+        expect(p.locator('#read-rows')).to_have_text('Read each row as text')
+        p.locator('#language').select_option('pt-BR')
+        self.focused(p, 'read-rows')
+        expect(p.locator('#read-rows')).to_have_text('Ler cada linha em texto')
+        expect(p.locator('.table-rows li').last).to_be_visible()
+        self.assertEqual(p.locator('.table-rows dt').all_inner_texts(),
+                         ['Dia', 'Cotilédones visíveis', 'Folhas verdadeiras visíveis'] * 2)
+        self.assertEqual(p.locator('.table-rows dd').all_inner_texts(), ['4', '2', '0', '6', '2', '1'])
+        self.assertEqual(p.evaluate('location.hash'), '#' + path)
+        self.layout(p)
+        self.assertEqual(p.evaluate('storageAccess'), [])
+        self.assertEqual(len(self.requests), 1)
+
     def test_portuguese_hint_fits_after_resizing_without_losing_the_query(self):
         p = self.open(locale='pt-BR', width=1366, storage='refused')
         search = p.locator('#search')
@@ -442,6 +475,10 @@ class Journeys(Guest):
 
     def test_cold_source_notice_follows_the_browser_and_keeps_connection_advice(self):
         p = self.open('source:embrapa-hortalicas', storage='refused', offline=True)
+        titles = record(self.package, 'source:embrapa-hortalicas')['label']
+        expect(p.locator('.article h1')).to_have_text(titles['en'])
+        expect(p.locator('.source-info .original-title bdi')).to_have_text(titles['pt-BR'])
+        expect(p.locator('.source-info .original-title bdi')).to_have_attribute('lang', 'pt-BR')
         note = p.locator('.source-info .offline')
         advice = 'External links require a connection.'
         expect(p.locator('.source-info')).to_contain_text(advice)
@@ -449,8 +486,7 @@ class Journeys(Guest):
         self.assertEqual(note.inner_text(), '' if p.evaluate('navigator.onLine') else
                          'You’re offline. Follow the external link when you reconnect.')
         for offline in (False, True):
-            p.context.set_offline(offline)
-            p.wait_for_function('offline => navigator.onLine === !offline', arg=offline)
+            self.set_offline(p, offline)
             if offline:
                 expect(note).to_contain_text('You’re offline')
             else:
@@ -458,7 +494,9 @@ class Journeys(Guest):
             expect(p.locator('.source-info')).to_contain_text(advice)
         p.locator('#language').select_option('pt-BR')
         expect(note).to_contain_text('sem conexão')
-        p.context.set_offline(False)
+        expect(p.locator('.article h1')).to_have_text(titles['pt-BR'])
+        expect(p.locator('.source-info .original-title')).to_have_count(0)
+        self.set_offline(p, False)
         expect(note).to_be_empty()
         expect(p.locator('.source-info')).to_contain_text('Os links externos exigem conexão.')
         self.assertEqual(p.evaluate('storageAccess'), [])
@@ -469,8 +507,7 @@ class Journeys(Guest):
         # offline context. Establish a real transition before the first
         # source render. All requests remain confined to the in-memory mirror.
         p = self.open('~references', mobile=True, locale='pt-BR', offline=False)
-        p.context.set_offline(True)
-        p.wait_for_function('navigator.onLine === false')
+        self.set_offline(p, True)
         p.locator('#filter-format').select_option('pdf')
         p.locator('#filter-language').select_option('pt-BR')
         p.locator('#filter-subject').select_option('plants')
@@ -490,8 +527,7 @@ class Journeys(Guest):
         p.locator('#credits').tap()
         expect(p.locator('.credit').last).to_contain_text('Apenas referência')
         self.layout(p)
-        p.context.set_offline(False)
-        p.wait_for_function('navigator.onLine === true')
+        self.set_offline(p, False)
         expect(p.locator('.source-info .offline')).to_be_empty()
         expect(p.locator('.source-info')).to_contain_text('Os links externos exigem conexão.')
         p.go_back()

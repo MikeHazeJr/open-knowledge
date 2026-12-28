@@ -95,12 +95,25 @@ function representation(u, page) {
   if (!rep) return null;
   const block = el('div', {class: 'representation'});
   if (rep.kind === 'table') {
+    const rows = el('ol', {class: 'table-rows'});
+    const linear = disclosure(u, 'read-rows', t('tableText'), rows);
+    // Keep the table intact for column comparisons. The text alternative
+    // repeats each column name beside its value and needs no side scrolling.
+    function readRows() {
+      if (!linear.open || rows.childElementCount) return;
+      for (const row of rep.rows) {
+        rows.append(el('li', {}, el('dl', {}, row.map((cell, i) =>
+          el('div', {}, el('dt', {}, field(rep.columns[i])), el('dd', {dir: 'auto'}, cell))))));
+      }
+    }
+    linear.addEventListener('toggle', readRows);
+    readRows();
     block.append(el('div', {class: 'table-wrap', tabindex: 0, role: 'region',
       'aria-labelledby': 'table-title'}, el('table', {},
       el('caption', {id: 'table-title'}, field(rep.caption)),
       el('thead', {}, el('tr', {}, rep.columns.map(col => el('th', {scope: 'col'}, field(col))))),
       el('tbody', {}, rep.rows.map(row => el('tr', {},
-        row.map(cell => el('td', {dir: 'auto'}, cell))))))));
+        row.map(cell => el('td', {dir: 'auto'}, cell))))))), linear);
   }
   if (mountActivity) {
     const container = el('div', {id: 'activity'});
@@ -182,9 +195,10 @@ function evidenceSection(u, item) {
 }
 
 function sourceInfo(u, item) {
-  const {el, t, raw, external, date, defer} = u;
+  const {el, t, raw, external, date, defer, catalog} = u;
   const details = item.details;
   if (!details.url) return null;
+  const original = catalog.rows.get(item.id).label[details.sourceLocale];
   const note = el('p', {class: 'offline', role: 'status'});
   defer(() => {
     const update = () => { note.textContent = navigator.onLine ? '' : t('offline'); };
@@ -201,6 +215,10 @@ function sourceInfo(u, item) {
   }
   return el('section', {class: 'source-info', 'aria-label': t('kind.source')},
     el('dl', {},
+      item.label.lang !== details.sourceLocale && [
+        el('dt', {}, t('originalTitle')),
+        el('dd', {class: 'original-title'}, raw(original, details.sourceLocale)),
+      ],
       el('dt', {}, t('publisher')), el('dd', {}, raw(details.publisher, details.sourceLocale)),
       details.issued && [el('dt', {}, t('issued')), el('dd', {}, day(details.issued))],
       el('dt', {}, t('checked')), el('dd', {}, day(details.checked))),
