@@ -38,23 +38,19 @@ searchable and exportable. Show the missing ID and a local check for
 installed editions. The owner chooses any switch explicitly. Never send
 a private list to a service for resolution or silently resume somewhere else.
 M2 owns native Back, exact term focus, network/list camera and scroll
-context. A language change preserves the
-selected target, query, filters and requested edition in this tab. A
-bookmark opens in the current edition. Learner v1 carries no per-visit
-language or persistent view state.
+context. A language change preserves the selected target, query, filters
+and requested edition in this tab. A bookmark opens in the current edition.
+Learner v1 carries no per-visit language or persistent view state.
 
 ## Activity boundary for M4
 
-The public callback in the activity proposal at
-`19a45aab3d49e4119c03c1cdff21134f521de440` takes a project target and an
-exact source passage. The following is host pseudocode for integration
-review. The studio does not import the activity implementation.
+The [activity callback](../activities/INTEGRATION.md) takes a project target
+and an exact source passage. A host can omit it for ordinary reading or
+pass back the studio's decision. M4 requests the guest route on refusal.
 
 ```js
 function onProject(target, { returnTo }) {
-  if (!studio?.onProject(target, { returnTo })) {
-    openGuestProject(target, { returnTo })
-  }
+  return studio?.onProject(target, { returnTo }) ?? false
 }
 ```
 
@@ -75,6 +71,24 @@ creation, an explicit criterion and visible learner-supplied evidence.
 Evidence is self-supplied and unverified. Quality and understanding cannot
 be inferred from text being present. Neither a visit nor a reflection
 creates a demonstration. No action unlocks or restricts content.
+
+## Combined inspection
+
+The [temporary host](tests/combined.mjs) resolves the same example with
+M2's `atlasCatalog`. A deliberate open uses `view.read`, then M2's
+`attachActivity` for a learning object, with M4's `mountActivity` and
+the studio's `onProject`. Only after that does the host notify the studio
+of the canonical visit. It never passes a session to either component.
+
+The [browser test](tests/test_combined.py) builds the unchanged Atlas and
+separately saves, verifies and restores the [M6 edition](../offline/package.py).
+Both open the exact passage in separate tabs without an opener. The test
+compares their catalog bytes with the studio example and checks that a
+fictional project title stays in the notebook. All three builds stay local.
+The combined host exists only during tests. The regular Atlas has no
+automatic visit hook, and the standalone studio still links directly to
+the M1 inspection copy. Shared UI and post-navigation hooks remain open
+integration decisions.
 
 ## Private files and recovery
 
@@ -143,6 +157,12 @@ input when no exact-spelling match exists. Newest means recorded last,
 including after a clock change. The resume action uses the newest matching
 visit regardless of list order. Twelve entries render at a time after
 filtering the full set. Dates use the browser's time zone.
+
+Clearing history, forgetting the last passage or deleting the final visit
+also clears the hidden search, subject, sort and page position. The next
+recorded visit appears with Resume. Cancelling a deletion or leaving any
+visits in the history preserves visible filters. Clearing does not change
+the recording preference or create a visit.
 
 An on-demand review prompt uses the latest reflection or demonstration
 per passage and a chosen interval of 1, 7 or 30 days. There are no timers,

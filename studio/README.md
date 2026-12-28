@@ -24,8 +24,9 @@ export npm_config_cache="$PWD/studio/dist/npm-cache"
 before the npm commands. Installation uses the locked development packages.
 After setup the build and tests work offline. The lane test command builds
 the actual entry point, runs Node tests and checks the same files with Python
-and headless Chromium. The shared verification command is unchanged and
-runs separately.
+and headless Chromium. It also runs the [combined browser test](tests/test_combined.py)
+with the reader, activity and offline modules from the same checkout.
+The shared verification command is unchanged and runs separately.
 
 For the preview alone, run `npm --prefix studio run build` and open
 `studio/dist/preview/index.html` in a browser that permits local files.
@@ -43,9 +44,13 @@ All generated files stay under ignored `studio/dist/`.
    start at any stage. Keep a question, a hypothesis, sources and a
    description of a sketch. Group selected passages into an ordered
    collection. Try filtering and editing the result.
-3. Turn on **Record visits** to try history. Open two different passages,
-   pause history, search for a passage and resume it. Clearing visits
-   leaves bookmarks, notes, reflections and evidence in place.
+3. Switch to English and turn on **Record visits**. Choose the algebra
+   meaning of root at `question:which-root/context/algebra`. In
+   **History**, search for `algebra` and clear history. Stay in this section.
+   Open `learning-object:two-checks/predict`. Its visit and **Resume** should
+   appear together.
+   Pause history, choose a different passage and resume the table. Clearing
+   visits leaves bookmarks, notes, reflections and evidence in place.
 4. Choose the fictional table or the corresponding text activity. Open
    the linked project or use the activity criterion to start a draft.
    An explanation, application or creation needs your own evidence.

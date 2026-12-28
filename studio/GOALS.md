@@ -1,14 +1,15 @@
 # M5 studio goals
 
-**Status** · Active local proposal. No M5 acceptance or work points claimed.
+**Status** · History correction for independent review. No M5 acceptance or
+work points claimed.
 
-**Base** · `1422ee06655041d7c6c023522f31c4341f6bd27b` on `main`. The
-accepted G1 revision `d9068ff312063fd0b01be09f1cfd72c2164c68c0` is its
-ancestor. Only two goal records changed between them. The later shared
-ownership and navigation guidance at
-`6afe5c5e1614d8519e10d9e140feff2eff729e93` was read separately.
+**Base** · Integrated `main` revision `3e9ac2e5549fc0544bdc1b75c2d01d14fa8f07b4`.
+The held proposal `d7d2f3155cc121113faddbc35fbeb34debce25fe` comes from
+the common M1 base `1422ee06655041d7c6c023522f31c4341f6bd27b`.
+The review branch brings those parents together at
+`b70ea874026a627ac63121dbdf684a884127bd3f`, with the held studio unchanged.
 
-**Scope** · `studio/` on `m5/studio-local` only. Keep the
+**Scope** · `studio/` on `m5/studio-history-recovery` only. Keep the
 [roadmap](../MILESTONES.md), [shared contracts](../docs/contract.md),
 example, inventory, shared goals, build, CI and other lanes unchanged.
 See the [entry point](README.md) and [interface proposal](design.md).
@@ -18,9 +19,94 @@ See the [entry point](README.md) and [interface proposal](design.md).
 | Roadmap goal | Local behavior to verify | Evidence | Still needed |
 | --- | --- | --- | --- |
 | M5.1 · 7 planned WP | Private questions, hypotheses, notes, sources and artifact references. Ordered collections, bookmarks, opt-in history, local dates, chronological and subject filters, optional resume, deletion, recovery and portable files | [Session tests](tests/session.test.mjs), [wire checks](tests/test_snapshot.py), [browser checks](tests/test_browser.py) | Agreed M2 routes and installed-edition lookup. Check shared-device behavior and storage limits on supported browsers |
-| M5.2 · 7 planned WP | Free project, timeline and two-meaning prompts, optional hints and extensions, reversible stage choices and explicit artifact references. Opening an activity project draft makes no save | [Editors](editors.mjs), [passage checks](tests/passages.test.mjs), [project journeys](tests/test_browser.py) | Actual M4 project action and M2 return route on the combined build. Review project copy and alternatives |
+| M5.2 · 7 planned WP | Free project, timeline and two-meaning prompts, optional hints and extensions, reversible stage choices and explicit artifact references. Opening an activity project draft makes no save | [Editors](editors.mjs), [passage checks](tests/passages.test.mjs), [combined project journeys](tests/test_combined.py) | Shared UI and M2 return route with the optional studio attached. Review project copy and alternatives |
 | M5.3 · 6 planned WP | Distinct visits, self-reports and unverified demonstrations. Require a criterion, activity and evidence. Offer explained connections and user-chosen review intervals without grades or access consequences | [Private transitions](learner.mjs), [search and review](find.mjs), [negative cases](tests/test_snapshot.py) | Recheck against reviewed activities. Any judgment of learning or transfer requires separate evidence |
 | M5.4 · 4 planned WP | Compare all example destinations, term meanings, returns and pathway references with storage absent, refused, malformed, saved or erased. Verify independent reader access and English and pt-BR controls | [Example checks](tests/test_fixture.py), [access matrix](tests/passages.test.mjs), [offline browser journeys](tests/test_browser.py) | Repeat on reviewed content in M2, M4 and M6, with real devices, assistive technology and qualified language review |
+
+## History correction
+
+The [integration record](../docs/goals/INDEX.md) held the original candidate
+because clearing history left a hidden filter. In a fresh browser with
+storage denied, record two visits, filter by `algebra` and the mathematics
+subject, then clear. Without switching sections, open a different passage.
+At `b70ea87` both English and pt-BR showed zero entries instead of one.
+
+[The fix](studio.mjs) resets the view when the last visit disappears.
+It leaves the learner data model, opt-in, guest routes and other records
+unchanged. The [regressions](tests/test_browser.py) cover cancellation,
+partial and final removals, empty results, a paused history and a saved
+copy. In both languages the first new visit and Resume point at the same
+passage. With recording paused for a detour, Resume returns to it and
+the exported learner file contains just that visit. No browser storage
+access is needed.
+
+## Combined verification
+
+2026-12-28 · Implementation `76bb412ee28dc2ae3139da391dd8766f3e7808d5`.
+Run in a clean checkout with the locked studio packages, Node 24.22.3,
+Python 3.12.14, Playwright 1.62.0 and headless Chromium 156.0.8078.79.
+
+```sh
+npm --prefix studio ci --offline --ignore-scripts --no-audit --no-fund
+npm --prefix studio test
+make verify
+python3 -m reader.tests.check_activity activities
+python3 -m activities.tests.studio studio
+python3 -m reader.tests.check_editions
+python3 -m accessibility.check_activity activities
+python3 -m accessibility.check_reader --preview
+python3 -m activities.tests.inclusion
+python3 -m unittest accessibility.test_offline -v
+python3 -m unittest -v \
+ reader.tests.test_guest.Journeys.test_each_cold_link_and_alias_and_step_without_storage \
+ reader.tests.test_guest.Journeys.test_navigation_survives_history_api_denial_and_no_storage \
+ reader.tests.test_guest.Journeys.test_optional_pathway_last_step_first_and_reusable_activity \
+ reader.tests.test_guest.Journeys.test_nested_detours_language_back_forward_and_explicit_returns \
+ activities.tests.test_workshop.Workshop.test_mounted_pages_navigation_and_deliberate_project_handoff \
+ activities.tests.test_workshop.Workshop.test_studio_failure_does_not_take_away_the_readable_project
+git status --porcelain
+```
+
+- **Studio** · 19 Node tests and 23 Python tests passed, including 16
+  browser tests. The [combined test](tests/test_combined.py) exercises
+  the table and text activities in English and pt-BR. After clearing a
+  filtered history, each new visit survives a paused detour and Resume.
+  M2 resolves the object and passes it to M4. Cancelling a project returns
+  focus to the link. Saving explicitly places the title and both source
+  references in the notebook. The learner export contains one visit and
+  no reflection or demonstration. Both Atlas and the restored edition
+  open at the exact heading without the notebook title in the document,
+  URL or browser history state.
+- **Shared verification** · 83 tests, six goal records, 279 local links, 31
+  example records and 14 relationships passed. `git status --porcelain` remained
+  empty after each command.
+- **Interfaces** · The reader and activity check and the three rendered
+  edition checks passed. The M4 and M5 check opened and cancelled each
+  project in both languages. A later refusal fell back to the guest route
+  in all four cases. The activity check mapped ten common controls and
+  checked 77 labels per language. Seven offline package tests passed,
+  including verification before restore and preservation of prior data.
+- **Guest access** · Six focused reader and activity tests passed.
+  The reader's isolated bilingual test fixture checked 196 direct
+  entries and aliases with storage refused. It also exercised nested
+  returns, denied browser history and opening the final pathway step
+  first. The activity checks covered project handoff and guest recovery
+  after both a thrown exception and a rejected promise. The fixture
+  establishes behavior only and confers no approval.
+- **Offline** · Two local CLI packages were byte-identical at 91,972 bytes
+  each. Verification and restore checked 12 files and 2,328 local links.
+  Eight direct reads of the restored catalog kept their requested language
+  and passage. The 50,924-byte example catalog matched across the studio,
+  Atlas and offline edition. No fictional notebook marker or studio storage
+  key appeared in the 18 Atlas and offline files. Of the 11 studio preview
+  files, only `studio.js` changed from the held build.
+- **Limits** · These are isolated example journeys. The offline check
+  opened 19 depths per language and flagged four in English and 19 in
+  pt-BR. The Brazilian table's objective still falls back to English.
+  These results grant no language coverage, rights, publication or
+  learning credit. The [test host](tests/combined.mjs) stays out of
+  the guest builds. Physical devices, screen readers, direct local file
+  handling and human review remain open.
 
 ## Pending combined checks
 
@@ -28,9 +114,9 @@ See the [entry point](README.md) and [interface proposal](design.md).
   Repeat two detours from search with the same selected term, visible
   focus, query, scroll, network or list state and language. Test direct
   entry and the final pathway step with the studio absent.
-- M4 offers the project and exact source passage only. Exercise both
-  activity formats, reject a mismatched source, cancel back to the
-  activity and save a project independently of evidence.
+- Repeat the tested activity cancellation, fallback and explicit project
+  save in the eventual shared UI with reviewed content. Preserve the
+  selected source and keep any answers or evidence separate.
 - M6 checks shared UI wording, actual fallback announcements, touch,
   keyboard, screen readers, zoom, slow connections and offline updates.
   The automatic checks cannot establish usability or translation quality.
@@ -38,7 +124,7 @@ See the [entry point](README.md) and [interface proposal](design.md).
   independent review. No human trials, rights clearance, distribution,
   moderation, synchronization or public posting are part of this proposal.
 
-## Verification receipt
+## Earlier standalone verification
 
 2026-12-28 · Implementation `d6d350a58d34c929106a009485eebd99c14d1845`.
 A fresh detached checkout used Python 3.12.14, jsonschema 4.26.0,
