@@ -16,22 +16,30 @@ a cobertura não altera o inventário comum nem concede aprovação.
 
 - All 92 new canonical IDs use `kind:mpt-…`. All 16 aliases, the original
   rights entry and the 20 separate citation entries start with `mpt-`.
-  The package is revision 1. Five records and their translations have
-  revision 2. The race and comparison tables changed for narrow screens.
+  The package and its Brazilian Portuguese translation are at revision 2.
+  The translation refers to source revision 2. Three link explanations
+  now distinguish speed from energy, give the full kinetic energy rule
+  and ask the reader to add columns to the time and speed table.
+  Five records and their translations remain at revision 2.
+  The race and comparison tables changed for narrow screens.
   The acceleration definition, the next-slide question and the two-draw
-  claim have more explicit language about units and selection. Other
-  records and translations remain at revision 1. Aliases resolve with
-  applicable level and vocabulary suffixes.
+  claim have more explicit language about units and selection.
+  The Brazilian Portuguese translation of `concept:mpt-model` is now
+  revision 2 against English source revision 1. Its `/idea/slowing`
+  anchor still leads to `concept:mpt-acceleration/idea`. All remaining
+  item revisions are 1. Aliases resolve with applicable level and
+  vocabulary suffixes.
 - Locales, default, access policy and taxonomy match the pilot. Reuse the
   existing domain, lens and relationship IDs unchanged. Common names like
   `catalog` and `catalog@pt-BR` refer to the assembly. Keep one copy of each.
-  In a trial the combined catalog is revision 6 and its Brazilian Portuguese
-  entry is revision 4, bound to revision 6. These trial numbers require a
-  new comparison against any subsequent integration candidate.
+  The revised trial advances the combined catalog from revision 6 to 7
+  and its Brazilian Portuguese entry from revision 4 to 5, bound to
+  revision 7. These numbers apply only to the disposable trial. Compare
+  against the actual previous edition when integrating a new selection.
 - The pilot's exact canonical export has SHA-256
   `b1f2351a2be0e8ad55236528f392180aea099648291967dde10f7d40855aa7b0`.
   The starter export has SHA-256
-  `56caf1f72df6ebc1c2a5eac2228ebbbbe0288ec4954fefe1631f3f8105db7a88`.
+  `f349a3e6511ea7f32e14f322b673dfb1c8bacbf3f0017aed76ca075b63b69db8`.
   [The helper](checks/reconcile.py) refuses changes on either side,
   including item-only revisions and any review decisions.
   It preserves pilot records, links, rights and
@@ -40,7 +48,7 @@ a cobertura não altera o inventário comum nem concede aprovação.
 - The temporary trial export includes 254 records, 332 links and 255
   translations. Its 126 learning records have 270 passages. The other
   records are sources or claims. Its canonical SHA-256 is
-  `d5202d75821e60936468005e139a9a7adbe527b39c1b0c2f2903aa885d61e9bc`.
+  `8b6176bb78b7c4c003ea6800b61eb4eb94466f9430d0de9e57a8df78cf9a3645`.
   These counts describe only the two catalogs in this comparison.
 - A source title, locator or rights change needs editorial review. Preserve
   item-specific rights and distinct source languages. Repeat identity, URL,
@@ -103,6 +111,10 @@ that a cluster is complete.
 | `plotting` · ma04-b | `question:mpt-bars/look` | `question:mpt-bars/compare` | Explanation table `learning-object:mpt-cards-table/try` |
 | `heat` · ph01-e | `question:mpt-stop/look` | `concept:mpt-conservation/idea` | Explanation table `learning-object:mpt-energy-table/try` |
 | `models` · ts01-a | `question:mpt-middle/look` | `question:mpt-middle/compare` | Advanced text `concept:mpt-model/deeper` |
+
+The `models` selection at `concept:mpt-model/deeper` keeps source
+revision 1. Its Portuguese evidence now points to translation revision
+2 because the translation covers both passages of the concept.
 
 The pilot already supplies the three text depths for `motion` (ph01-a).
 Leave them selected. The disk exercises offer alternate examples.

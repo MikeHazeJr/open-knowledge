@@ -4393,14 +4393,14 @@
             " from 2 m/s to rest puts it at 150 cm. Both rules pass through the two pictures. Where would a third picture help?"
           ],
           "pt-BR": [
-            "Imagine duas fotos com 2 s de intervalo. Um disco vai de 0 a 200 cm. No instante de 1 s, um movimento uniforme o coloca em 100 cm. Um movimento com ",
+            "Imagine duas fotos com 2 s de intervalo. Um disco vai de 0 a 200 cm. No instante de 1 s, um movimento uniforme o coloca em 100 cm. No outro modelo, a rapidez inicial do disco é de 2 m/s. Com ",
             {
               "anchor": "slowing",
               "text": "aceleração constante",
               "target": "concept:mpt-acceleration",
               "level": "idea"
             },
-            " de 2 m/s até o repouso o coloca em 150 cm. As duas regras servem para as duas fotos. Quando uma terceira foto ajudaria?"
+            ", ele passa pela marca de 150 cm na metade do tempo e para no instante da segunda foto. As duas regras servem para as duas fotos. Quando uma terceira foto ajudaria?"
           ]
         }
       },

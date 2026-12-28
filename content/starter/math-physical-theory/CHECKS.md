@@ -147,9 +147,63 @@ dois idiomas ou uma experiência autorizada com participantes.
 
 ## Technical evidence · Evidências técnicas
 
-The exact content and test revision is
+### Corrected draft · Rascunho corrigido
+
+The canonical starter export is 242,157 bytes. Its SHA-256 is
+`f349a3e6511ea7f32e14f322b673dfb1c8bacbf3f0017aed76ca075b63b69db8`.
+Compare it with `b0757edd1a3a5e8b705b128726af49679f386219`.
+The starter and the [temporary pilot combination](RECONCILIATION.md)
+each report exactly three changes in `knowledge compare`. They affect
+`catalog`, `catalog@pt-BR` and `concept:mpt-model@pt-BR`.
+
+- For each interval, multiply half the mass by the difference between
+  the squares of the initial and final speeds to find the kinetic
+  energy lost. The same 1 m/s drop gives a loss of 3 J from 2 to 1 m/s
+  and 1 J from 1 to 0 m/s for this 2 kg disk.
+- The supplied columns are time and speed. Add the kinetic energy
+  and the increase in thermal energy since the start as two new
+  columns. The pairs in joules are (4, 0), (1, 3) and (0, 4).
+- At `concept:mpt-model/idea/slowing`, 2 m/s is the initial speed.
+  The Portuguese draft places it before the term for constant
+  acceleration. The definition opens `concept:mpt-acceleration/idea`
+  and returns to the same anchor in both languages.
+
+**Em português** · A rapidez cai 1 m/s em cada intervalo, mas a perda
+de energia cinética é de 3 J no primeiro e de 1 J no segundo. Acrescente
+à tabela uma coluna para a energia cinética e outra para o aumento de
+energia térmica desde o início. Na comparação dos modelos, 2 m/s é a
+rapidez inicial do disco.
+
+To reproduce the revision comparison from the repository root, extract
+only the previous starter into a temporary directory.
+
+~~~sh
+d=content/starter/math-physical-theory
+previous=$(mktemp -d)
+git archive b0757edd1a3a5e8b705b128726af49679f386219 "$d" | tar -x -C "$previous"
+python3 -m knowledge compare "$previous/$d" "$d"
+~~~
+
+All 31 starter tests passed in two groups with Python 3.12.14,
+Playwright 1.62.0 and Chrome Headless Shell 151.0.7922.34. The 24
+catalog, worked example and reconciliation tests include the new checks
+for equal speed drops, the two supplied table headers, the acceleration
+link and the Portuguese evidence revision. The seven browser tests
+cover both activity editions, keyboard and touch detours, language
+switching, layout and the guest boundary. The earlier device and layout
+measurements below apply only to the earlier files.
+
+The two review gates still report 93 unreviewed targets per language.
+All 584 required fields are present in each edition. The guest reader
+and the offline planner both reject this draft without explicit preview.
+The original rights hold `mpt-original` remains in force.
+
+### Earlier checks · Verificações anteriores
+
+These measurements describe the earlier version only. The exact
+content and test revision was
 `950ea779dae37f6c7e88b0cb32eb8e6aaf32b3cd`.
-The canonical starter export is 241,709 bytes, SHA-256
+Its canonical starter export was 241,709 bytes, SHA-256
 `56caf1f72df6ebc1c2a5eac2228ebbbbe0288ec4954fefe1631f3f8105db7a88`.
 All checks concern technical behavior of a draft. This work leaves the
 shared catalog, plan, schemas, tests and project goal records untouched.
@@ -227,7 +281,7 @@ shared catalog, plan, schemas, tests and project goal records untouched.
   retained the original permission hold with zero decisions. No private
   material belongs to the six inputs.
 - **Revisions.** Comparing the first local draft `a465dd62e6`
-  with the current one finds five changed originals, their five translations
+  with `950ea779dae` finds five changed originals, their five translations
   and 59 dependent review targets. Comparing the pilot to the temporary
   join gives 186 changed targets, all new starter items or translations
   plus the two assembly entries. No existing pilot record or item

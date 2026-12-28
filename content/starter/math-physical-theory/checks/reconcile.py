@@ -14,7 +14,12 @@ HERE = Path(__file__).resolve().parent
 STARTER = HERE.parent
 PILOT = ROOT / "content/pilot"
 PILOT_DIGEST = "b1f2351a2be0e8ad55236528f392180aea099648291967dde10f7d40855aa7b0"
-STARTER_DIGEST = "56caf1f72df6ebc1c2a5eac2228ebbbbe0288ec4954fefe1631f3f8105db7a88"
+STARTER_DIGEST = "f349a3e6511ea7f32e14f322b673dfb1c8bacbf3f0017aed76ca075b63b69db8"
+
+# The first trial used 6 and 4. The revised link explanations change both
+# assemblies even though the pilot itself is unchanged.
+TRIAL_REVISION = 7
+TRIAL_PT_REVISION = 5
 
 # Select a few representative cells. Preserve M3's choices, including motion.
 # The plan has no table slots for models or chance. Count only actual formats.
@@ -70,11 +75,10 @@ def combine(pilot, starter):
     trial["links"].extend(bridges)
     # Only the assembly and its translated link reasons get trial revisions.
     # No inherited record or translation changes. The starter rights stay pending.
-    trial["editorial"] = dict(starter["editorial"], revision=pilot["editorial"]["revision"] + 1)
+    trial["editorial"] = dict(starter["editorial"], revision=TRIAL_REVISION)
     translation = next(t for t in trial["translations"] if t["target"] == "catalog")
     translated = next(t for t in starter["translations"] if t["target"] == "catalog")
-    translation["editorial"] = dict(translated["editorial"],
-                                     revision=translation["editorial"]["revision"] + 1)
+    translation["editorial"] = dict(translated["editorial"], revision=TRIAL_PT_REVISION)
     translation["sourceRevision"] = trial["editorial"]["revision"]
     trial["translations"].extend(deepcopy(t) for t in starter["translations"] if t["target"] != "catalog")
     # Also checks all aliases, rights, sources, revisions and relationship directions.

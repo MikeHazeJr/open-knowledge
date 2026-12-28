@@ -3,7 +3,7 @@
 import re
 from collections import Counter
 from fractions import Fraction
-from itertools import permutations, product
+from itertools import pairwise, permutations, product
 from pathlib import Path
 from unittest import TestCase
 
@@ -28,7 +28,9 @@ def numbers(text, locale):
 class WorkedExamples(TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.rows = {r["id"]: r for r in bundle.load(STARTER)["records"]}
+        package = bundle.load(STARTER)
+        cls.rows = {r["id"]: r for r in package["records"]}
+        cls.reasons = {(e["from"], e["to"]): e["why"] for e in package["links"]}
 
     def table(self, key):
         card = self.rows["learning-object:mpt-" + key + "-table"]
@@ -106,6 +108,34 @@ class WorkedExamples(TestCase):
         for lang in LANGUAGES:
             values = numbers(self.passage("learning-object:mpt-energy-table", "feedback", lang), lang)
             self.assertEqual(values[:6], [str(v) for pair in pairs for v in pair])
+
+    def test_energy_links_use_both_speeds_and_request_new_columns(self):
+        table = self.rows["learning-object:mpt-energy-table"]["representation"]
+        speeds = [v for _, v in self.table("energy")]
+        mass = 2
+        # Equal changes in speed produce unequal losses of kinetic energy.
+        steps = [(start - end, Fraction(mass * (start**2 - end**2), 2))
+                 for start, end in pairwise(speeds)]
+        self.assertEqual(steps, [(1, 3), (1, 1)])
+        losses = self.reasons["question:mpt-stop", "concept:mpt-kinetic"]
+        formula = self.reasons["concept:mpt-kinetic", "skill:mpt-energy"]
+        task = self.reasons["concept:mpt-conservation", "learning-object:mpt-energy-table"]
+        for lang in LANGUAGES:
+            with self.subTest(lang=lang):
+                en = lang == "en"
+                self.assertEqual([c[lang] for c in table["columns"]],
+                                 ["Time (s)", "Speed (m/s)"] if en else ["Tempo (s)", "Rapidez (m/s)"])
+                self.assertIn("initial and final speeds" if en else "rapidez inicial e a final", losses[lang])
+                self.assertIn(f"{mass} kg", losses[lang])
+                self.assertEqual(re.findall(r"(\d+) J", losses[lang]), [str(loss) for _, loss in steps])
+                for start, end in pairwise(speeds):
+                    self.assertIn(f"{start} {'to' if en else 'para'} {end} m/s", losses[lang])
+                self.assertIn("half the disk’s mass" if en else "metade da massa do disco", formula[lang])
+                self.assertIn("square of its speed" if en else "quadrado da rapidez", formula[lang])
+                self.assertIn("Add two columns" if en else "Acrescente duas colunas", task[lang])
+                self.assertIn("kinetic energy" if en else "energia cinética", task[lang])
+                self.assertIn("increase in thermal energy" if en else "aumento da energia térmica", task[lang])
+                self.assertIn(f"{sum(loss for _, loss in steps)} J", task[lang])
 
     def test_models_distinguish_limits_from_exact_agreement(self):
         samples = self.table("compare")

@@ -659,8 +659,8 @@
     "to": "concept:mpt-kinetic",
     "type": "association",
     "why": {
-      "en": "The change in speed fixes the energy difference for the specified mass.",
-      "pt-BR": "Com a massa informada, os dois valores de rapidez determinam a diferença de energia."
+      "en": "Use the initial and final speeds for each interval. The 2 kg disk loses 3 J of kinetic energy from 2 to 1 m/s and 1 J from 1 to 0 m/s.",
+      "pt-BR": "Use a rapidez inicial e a final de cada intervalo. O disco de 2 kg perde 3 J de energia cinética ao passar de 2 para 1 m/s e 1 J ao passar de 1 para 0 m/s."
     }
   },
   {
@@ -931,8 +931,8 @@
     "to": "skill:mpt-energy",
     "type": "application",
     "why": {
-      "en": "Square the three speeds to find the amount still in motion.",
-      "pt-BR": "Eleve os três valores de rapidez ao quadrado para descobrir a energia que resta no movimento."
+      "en": "To find the kinetic energy at each instant, multiply half the disk’s mass by the square of its speed.",
+      "pt-BR": "Para calcular a energia cinética em cada instante, multiplique a metade da massa do disco pelo quadrado da rapidez."
     }
   },
   {
@@ -949,8 +949,8 @@
     "to": "learning-object:mpt-energy-table",
     "type": "application",
     "why": {
-      "en": "Look for two energy columns whose sum stays constant in every row.",
-      "pt-BR": "Procure duas colunas de energia cuja soma permaneça constante em todas as linhas."
+      "en": "Add two columns beside time and speed. Record kinetic energy and the increase in thermal energy since the start. Do they add up to 4 J in each row?",
+      "pt-BR": "Acrescente duas colunas ao lado do tempo e da rapidez. Registre a energia cinética e o aumento da energia térmica desde o início. A soma dá 4 J em cada linha?"
     }
   },
   {

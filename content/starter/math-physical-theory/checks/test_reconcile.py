@@ -38,6 +38,10 @@ class Reconciliation(TestCase):
 
     def test_existing_records_and_rights_survive_intact(self):
         self.assertEqual(self.trial["mode"], "draft")
+        assembly = next(t for t in self.trial["translations"] if t["target"] == "catalog")
+        self.assertEqual(self.trial["editorial"]["revision"], 7)
+        self.assertEqual((assembly["locale"], assembly["sourceRevision"],
+                          assembly["editorial"]["revision"]), ("pt-BR", 7, 5))
         for part in ("records", "rights", "links"):
             count = len(self.base[part])
             self.assertEqual(self.trial[part][:count], self.base[part])
@@ -80,6 +84,9 @@ class Reconciliation(TestCase):
         previous = propose(shared, self.base)
         plan = reconcile.proposed_plan(self.base, self.slice)
         self.assertEqual(plan["evidence"][:len(previous["evidence"])], previous["evidence"])
+        model = [e for e in plan["evidence"] if e["target"] == "concept:mpt-model/deeper"]
+        self.assertCountEqual([(e["locale"], e["revision"], e.get("translationRevision")) for e in model],
+                              [("en", 1, None), ("pt-BR", 1, 2)])
         self.assertEqual(shared, inventory.load())
         trial = inventory.report(plan, self.trial)
         added = [slot for c in trial["clusters"] for slot in c["slots"]

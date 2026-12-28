@@ -3,10 +3,10 @@
     "target": "catalog",
     "locale": "pt-BR",
     "sourceLocale": "en",
-    "sourceRevision": 1,
+    "sourceRevision": 2,
     "method": "machine",
     "editorial": {
-      "revision": 1,
+      "revision": 2,
       "author": "Open Knowledge machine translation draft",
       "rights": "mpt-original",
       "risk": "standard",
@@ -608,7 +608,7 @@
     "sourceRevision": 1,
     "method": "machine",
     "editorial": {
-      "revision": 1,
+      "revision": 2,
       "author": "Open Knowledge machine translation draft",
       "rights": "mpt-original",
       "risk": "standard",

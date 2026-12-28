@@ -58,6 +58,10 @@ class Starter(TestCase):
                 self.assertEqual(entry["state"], "draft")
                 self.assertNotIn("approval", entry)
                 self.assertEqual(entry["rights"], "mpt-original")
+        versions = {t["target"]: (t["locale"], t["sourceRevision"], t["editorial"]["revision"])
+                    for t in book["translations"]}
+        self.assertEqual(versions["catalog"], ("pt-BR", 2, 2))
+        self.assertEqual(versions["concept:mpt-model"], ("pt-BR", 1, 2))
         self.assertEqual(set(book["locales"]), set(LANGUAGES))
         with self.assertRaisesRegex(Invalid, "unpublished"):
             Reader(book)
@@ -138,6 +142,19 @@ class Starter(TestCase):
                                       [(p["returnTo"], p["target"]) for p in back["body"] if isinstance(p, dict)])
                         targets.add(deep["id"])
         self.assertEqual(targets, {key for key in self.records if key.startswith("concept:")})
+
+    def test_initial_speed_is_separate_from_the_acceleration_link(self):
+        route = "concept:mpt-model/idea/slowing"
+        level = self.reader.read(route, "pt-BR")["levels"][0]
+        before, term, after = level["body"]
+        self.assertEqual(level["lang"], "pt-BR")
+        self.assertIn("rapidez inicial do disco é de 2 m/s", before)
+        self.assertEqual(term["text"], "aceleração constante")
+        self.assertIn("150 cm", after)
+        self.assertIn("para no instante da segunda foto", after)
+        for lang in LANGUAGES:
+            term = self.reader.read(route, lang)["levels"][0]["body"][1]
+            self.assertEqual((term["target"], term["returnTo"]), ("concept:mpt-acceleration/idea", route))
 
     def test_search_including_accentless_brazilian_spelling(self):
         for lang, term, slug in (("pt-BR", "aceleracao", "acceleration"),
