@@ -463,11 +463,11 @@ summary { padding-block: .85rem; font-weight: 650; min-block-size: 2.75rem }
 .diagram.vertical .arms { gap: .2rem; justify-items: center }
 .diagram.vertical .wire-label {
   margin: .85rem 0; display: flex; flex-wrap: wrap; justify-content: center; gap: .15rem .55rem;
-  inline-size: 12.6rem; padding: .55rem .65rem; text-align: center;
+  inline-size: min(12.6rem, 100cqi); padding: .55rem .65rem; text-align: center;
 }
 .diagram.vertical .wire-arrow { transform: rotate(90deg) }
 .more-connections { font-size: .9rem; margin-block: .65rem }
-.diagram .more-connections { max-inline-size: 14rem; justify-self: center }
+.diagram .more-connections { max-inline-size: min(14rem, 100cqi); justify-self: center }
 .camera-controls {
   /* Keep the controls above the transformed branches at the clip edge. */
   position: relative; z-index: 1;
