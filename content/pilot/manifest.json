@@ -1,0 +1,24 @@
+{
+  "format": "open-knowledge.catalog/1",
+  "mode": "draft",
+  "access": "free-unconditional",
+  "defaultLocale": "en",
+  "editorial": {
+    "revision": 4,
+    "author": "Open Knowledge AI-assisted pilot draft",
+    "rights": "original",
+    "risk": "standard",
+    "state": "draft"
+  },
+  "sourceLocale": "en",
+  "locales": {
+    "en": {
+      "name": "English",
+      "dir": "ltr"
+    },
+    "pt-BR": {
+      "name": "Português do Brasil",
+      "dir": "ltr"
+    }
+  }
+}
