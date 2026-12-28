@@ -42,12 +42,15 @@ class LocalFiles:
         self.context.route("**/*", self._respond)
         self.page.on("pageerror", lambda error: self.errors.append(str(error)))
 
+    def _allows_query(self, key, query):
+        return re.fullmatch(r"view=[1-9][0-9]*", query)
+
     def _respond(self, route):
         url = urlsplit(route.request.url)
         key = url.path.removeprefix(PREFIX)
         if (route.request.method != "GET" or f"{url.scheme}://{url.netloc}" != ORIGIN
                 or not url.path.startswith(PREFIX) or key not in self.files
-                or url.query and not re.fullmatch(r"view=[1-9][0-9]*", url.query)):
+                or url.query and not self._allows_query(key, url.query)):
             self.errors.append(f"unexpected {route.request.resource_type} request")
             route.abort()
             return
@@ -62,8 +65,13 @@ class LocalFiles:
     def open(self, name, fragment=""):
         if self.offline_after_load:
             self.context.set_offline(False)
+        url = ORIGIN + PREFIX + name + ("#" + fragment if fragment else "")
+        return self.navigate(lambda: self.page.goto(url))
+
+    def navigate(self, action):
+        """Confirm offline status for a new document, including a native link activation."""
         try:
-            self.page.goto(ORIGIN + PREFIX + name + ("#" + fragment if fragment else ""))
+            action()
             online = self.page.evaluate("navigator.onLine")
             # Chromium 151 can report online in a new document even when
             # transport is offline. Repeating set_offline(True) has no effect.
