@@ -25,6 +25,8 @@ const labels = {
   seedling: ['Height and timing', 'Altura e tempo'],
   within: ['Explore this page', 'Explore esta página'],
   language: ['Language', 'Idioma'],
+  currentLanguage: ['Current language', 'Idioma atual'],
+  testEdition: ['Test edition', 'Edição de teste'],
   pageTitle: ['Field notes & sound', 'Caderno de campo e som'],
   lab: ['Activity workshop', 'Oficina de atividades'],
   preview: ['Local example · Unreviewed', 'Exemplo local · Sem revisão'],

@@ -54,9 +54,12 @@ function languages({ requested, lang, ui }, target = '', data = false) {
 }
 
 function top(strings, data = false) {
+  const [, name, dir] = editions[strings.requested]
   return html`<a class="ok-skip" href="#activities">${strings.ui.jump}</a>
     <header class="ok-top" id="top" tabindex="-1">
       <div class="ok-brand" lang="en" dir="ltr">Open Knowledge</div>
+      <p data-current-language>${strings.ui.currentLanguage} · <bdi lang="${strings.requested}" dir="${dir}">${name}</bdi>
+        ${strings.requested === 'ar' && html` · ${strings.ui.testEdition}`}</p>
       ${languages(strings, '', data)}
       ${controlNotice(strings)}
     </header>`

@@ -76,6 +76,11 @@ all 329 settings in both languages compares the selected browser rows with
 their offline counterparts and checks the plotted bounds, nodes, frequencies
 and descriptions. Numerical tests independently check the equations.
 
+The [integration notes](INTEGRATION.md) explain how to check the two lessons
+and the underlying catalog records against the M6 language and accessibility
+tools. Those optional checks need the named M6 checkout. All standard checks
+above run on this branch alone.
+
 For a separate [timing check](tests/measure.py), run
 `python3 -m activities.tests.measure`. It briefly serves exactly two compressed
 pages on a loopback-only socket, uses fresh mobile Chromium contexts and

@@ -108,7 +108,7 @@
 .ok-activity .ok-term > summary {
   text-decoration: underline dotted .13em;
   text-underline-offset: .2em;
-  padding: 0;
+  padding: .1em 0;
 }
 .ok-activity .ok-term > div { padding: 1em; margin-block: .6em; background: var(--wash) }
 .ok-activity .ok-term > div a { display: block; margin-block-start: .65em }

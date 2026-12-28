@@ -183,7 +183,7 @@ export function labCard({ model, locale, example }, { dataLink } = {}) {
   const copy = lesson(model, lang)
   return html`<article class="ok-activity ok-lab" lang="${lang}" dir="ltr" data-lab="${model}">
     ${requested.toLowerCase() !== lang.toLowerCase()
-      && html`<small class="ok-note">${fill(ui.lessonFallback, strings)}</small>`}
+      && html`<small class="ok-note" data-fallback="true">${fill(ui.lessonFallback, strings)}</small>`}
     <header>
       <span class="ok-kicker">${ui.draft} · ${model === 'interval' ? ui.timeline : ui.string}</span>
       <h2>${copy.title}</h2>

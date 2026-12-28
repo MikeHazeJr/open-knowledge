@@ -4,7 +4,7 @@ import { fill, languageFor } from './strings.mjs'
 
 export function controlNotice({ requested, lang, ui }) {
   return requested.toLowerCase() !== lang.toLowerCase()
-    && html`<small class="ok-note" lang="${lang}" dir="ltr">${fill(ui.controls, { requested, lang })}</small>`
+    && html`<small class="ok-note" data-fallback="true" lang="${lang}" dir="ltr">${fill(ui.controls, { requested, lang })}</small>`
 }
 
 function machineDraft(field) {
@@ -13,7 +13,8 @@ function machineDraft(field) {
 
 function notice(field, { ui, lang, disclosed }) {
   const machine = machineDraft(field) && !disclosed?.has(field)
-  return (field.fallback || machine) && html` <small class="ok-note" lang="${lang}" dir="ltr">${[
+  return (field.fallback || machine) && html` <small class="ok-note" lang="${lang}" dir="ltr"
+    ${field.fallback && html`data-fallback="true"`}>${[
     field.fallback && fill(ui.fallback, field), machine && ui.machine,
   ].filter(Boolean).join(' · ')}</small>`
 }

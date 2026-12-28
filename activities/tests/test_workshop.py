@@ -311,6 +311,7 @@ class Workshop(unittest.TestCase):
         link.focus()
         page.keyboard.press("Enter")
         page.wait_for_url(ORIGIN + "pt-BR.html#" + TERM)
+        expect(page.locator("[data-current-language]")).to_contain_text("Idioma atual · Português do Brasil")
         term = page.locator(".ok-term summary")
         expect(term).to_be_focused()
         page.keyboard.press("Space")
@@ -355,6 +356,8 @@ class Workshop(unittest.TestCase):
     def test_static_language_navigation_and_arabic_table_direction(self):
         page = self.open("ar.html#" + CHECKS, scripts=False)
         expect(page.locator("html")).to_have_attribute("dir", "rtl")
+        expect(page.locator("[data-current-language]")).to_contain_text("Test edition")
+        expect(page.locator("[data-lab] [data-fallback=true]")).to_have_count(2)
         expect(page.locator(".ok-data")).to_have_attribute("dir", "rtl")
         expect(page.locator(".ok-data")).to_have_attribute("lang", "ar")
         expect(page.locator(".ok-data th[scope=col]").first).to_have_text("اليوم")

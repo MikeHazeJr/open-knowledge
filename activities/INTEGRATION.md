@@ -65,16 +65,34 @@ project opens via `onNavigate` or its fragment. Successful project callbacks
 need no return value. M5 owns any follow-up discussion of saving, resuming
 or deleting a project. The control never passes learner answers.
 
-The M6 proposal at `fe3c7e121ec85b33422b08377fbee431e605f518` offers ten
+The M6 proposal at `85c27dc4d4c234f7242056d9f81d872518c5750c` offers ten
 overlapping controls. The `activityKeys` export maps its `activity.*` keys
 to local keys in `activityStrings[lang]`. The mapped suffixes are `reset`,
 `hint`, `feedback`, `data`, `caption`, `captions`, `transcript`, `description`,
 `pause` and `resume`. Descriptions use the local key `long`. Keep M6 in
 charge of the eventual shared wording. The shared caption, pause and resume
 actions have matching wording in both launch languages. Keep the longer
-reset and description labels specific to these models. From a trusted
-checkout of that M6 revision, run `python3 -m accessibility.check_activity`
-with the absolute path of this branch's `activities` folder as its argument.
+reset and description labels specific to these models. The inspection pages
+show the current language in words and flag the Arabic test edition.
+When the language changes, the inspection host preserves the linked passage.
+It does not transfer model settings or practice responses to another file.
+
+From this checkout, with `M6` set to a trusted local checkout of that revision,
+run these optional checks. They read the other lane without writing its sources.
+
+```sh
+PYTHONPATH="$M6" python3 -m activities.tests.inclusion
+PYTHONPATH="$M6" python3 -m accessibility.check_activity activities
+PYTHONPATH="$M6" python3 -m accessibility.check_activity activities --require-native
+```
+
+The [first check](tests/inclusion.py) inventories visible parts on each of
+four chapters of both example lessons in both launch languages. It uses
+M6's `required_parts`, `visible_parts` and `check_rendered`. The other two
+inspect the actual catalog table in the generic component. Expect the
+last command to exit 1 on the M1 fixture. Its pt-BR table still references
+the English skill label and criterion. This is an outstanding content gap.
+Retest against exact reviewed translations in the integrated browser.
 
 Use [the language report](language_review.py) for the rendered v1 fields in
 this example. M6's catalog-wide language coverage remains separate. For each

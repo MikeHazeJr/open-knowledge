@@ -13,6 +13,8 @@ body { margin: 0 }
 .ok-top, .ok-nav { justify-content: space-between; padding-block: 1rem }
 .ok-top { border-block-end: 1px solid var(--line); margin-block-end: 1.8rem }
 .ok-brand { font: 700 1.55rem/1.2 Georgia, serif; letter-spacing: -.035em; color: var(--pine) }
+.ok-top [data-current-language] { font-size: .93rem; color: var(--muted) }
+.ok-top [data-current-language] bdi { color: var(--ink); font-weight: 650 }
 .ok-brand::before { content: ""; display: inline-block; width: .73em; height: .73em; margin-inline-end: .38em; background: var(--pine); border-radius: .8em 0 .8em 0 }
 .ok-languages a { padding-block: .38em; font-size: .92rem }
 .ok-languages a[aria-current="page"] { text-decoration: none; color: var(--ink); font-weight: 800 }
