@@ -53,17 +53,24 @@ export function stringModes(changes = {}) {
   return { length, density, tension, speed, rows, ...rows[mode - 1] }
 }
 
-// Sample one standing mode at fixed x positions. The second curve in a still
-// shows the opposite extreme of the same vibration.
-export function stringPath(mode, phase = 0) {
+// A metre always spans 344 drawing units. Centre each string and exaggerate
+// vertical displacement. The model does not predict an amplitude.
+function dimensions(length) {
+  if (!controls.string[0].values.includes(length)) throw new RangeError('Expected a model length')
+  const span = 344 * length
+  return { left: 200 - span / 2, right: 200 + span / 2, span }
+}
+
+export function stringPath(mode, phase = 0, length = 1) {
   if (!controls.string[3].values.includes(mode) || !Number.isFinite(phase)) {
     throw new RangeError('Expected one of the four modes and a finite phase')
   }
+  const { left, span } = dimensions(length)
   const points = []
   for (let step = 0; step <= 96; step++) {
     const u = step / 96
     const y = 84 - 44 * Math.sin(mode * Math.PI * u) * Math.cos(phase)
-    points.push(`${step ? 'L' : 'M'}${+(28 + 344 * u).toFixed(2)},${+y.toFixed(2)}`)
+    points.push(`${step ? 'L' : 'M'}${+(left + span * u).toFixed(2)},${+y.toFixed(2)}`)
   }
   return points.join(' ')
 }
@@ -77,11 +84,16 @@ function intervalPlot({ day, lower, upper }) {
   }
 }
 
-function stringPlot({ mode }) {
-  const plot = { current: { d: stringPath(mode) }, opposite: { d: stringPath(mode, Math.PI) } }
+function stringPlot({ mode, length }) {
+  const { left, right, span } = dimensions(length)
+  const plot = {
+    left: { x: left - 16 }, right: { x: right }, baseline: { x1: left, x2: right },
+    ruler: { d: `M${left} 134v12 M${left} 140H${right} M${right} 134v12` },
+    current: { d: stringPath(mode, 0, length) }, opposite: { d: stringPath(mode, Math.PI, length) },
+  }
   for (let i = 0; i <= 4; i++) {
-    plot['node' + i] = i <= mode ? { cx: 28 + 344 * i / mode, visibility: 'visible' }
-      : { cx: 28, visibility: 'hidden' }
+    plot['node' + i] = i <= mode ? { cx: left + span * i / mode, visibility: 'visible' }
+      : { cx: left, visibility: 'hidden' }
   }
   return plot
 }
@@ -125,7 +137,32 @@ function intervalView(changes, lang) {
   }
 }
 
-function stringView(changes, lang) {
+// Compare one adjustment against the immediately preceding state. Reset
+// and initial render have no prior state. This text is never stored.
+function effect(data, previous, lang) {
+  if (!previous) return ''
+  const before = stringModes(previous)
+  const changed = controls.string.map(field => field.key).filter(key => before[key] !== data[key])
+  if (changed.length !== 1) return ''
+  const br = lang === 'pt-BR'
+  const from = numberText(before.frequency, lang) + ' Hz'
+  const rise = data.frequency > before.frequency
+  const direction = br ? (rise ? 'Subiu de ' : 'Caiu de ') : (rise ? 'Up from ' : 'Down from ')
+  const explanations = br ? {
+    length: ['A corda mais curta reduz o comprimento de onda.', 'A corda mais longa aumenta o comprimento de onda.'],
+    mode: ['Com mais nós, o comprimento de onda diminui.', 'Com menos nós, o comprimento de onda aumenta.'],
+    tension: ['A tensão maior aumenta a velocidade da onda.', 'A tensão menor diminui a velocidade da onda.'],
+    density: ['Com menos massa por metro, a onda viaja mais rápido.', 'Com mais massa por metro, a onda viaja mais devagar.'],
+  } : {
+    length: ['A shorter string fits a shorter wavelength.', 'A longer string fits a longer wavelength.'],
+    mode: ['More nodes mean a shorter wavelength.', 'Fewer nodes mean a longer wavelength.'],
+    tension: ['Higher tension makes the wave travel faster.', 'Lower tension makes the wave travel more slowly.'],
+    density: ['Less mass per metre makes the wave travel faster.', 'More mass per metre makes the wave travel more slowly.'],
+  }
+  return direction + from + '. ' + explanations[changed[0]][rise ? 0 : 1]
+}
+
+function stringView(changes, lang, previous) {
   const data = stringModes(changes)
   const number = n => numberText(n, lang)
   const [length, speed, frequency, wavelength, period] = [
@@ -136,13 +173,14 @@ function stringView(changes, lang) {
   return {
     values: {
       settings: length + ' m · ' + number(data.tension) + ' N · ' + number(data.density) + ' g/m',
-      length: length + ' m', frequency: frequency + ' Hz', mode, ratio: data.frequency / 100,
+      length: length + ' m', metres: data.length, frequency: frequency + ' Hz', mode, ratio: data.frequency / 100,
       bounds: br
-        ? `Modo ${mode}. Frequência de ${frequency} Hz e período de ${period} ms.`
-        : `Mode ${mode}. Frequency ${frequency} Hz and period ${period} ms.`,
+        ? `Modo ${mode} · ${frequency} Hz · ${period} ms por ciclo`
+        : `Mode ${mode} · ${frequency} Hz · ${period} ms per cycle`,
+      effect: effect(data, previous, lang),
       reason: br
-        ? `Velocidade da onda de ${speed} m/s. Comprimento de onda de ${wavelength} m.`
-        : `Wave speed ${speed} m/s. Wavelength ${wavelength} m.`,
+        ? `Velocidade da onda ${speed} m/s · Comprimento de onda ${wavelength} m`
+        : `Wave speed ${speed} m/s · Wavelength ${wavelength} m`,
       description: br
         ? `Uma corda de ${length} m vibra no modo ${mode}. Há ${nodes} nós igualmente espaçados, contando as duas pontas fixas. Entre dois nós consecutivos cabe meia onda. A linha contínua e a tracejada mostram os extremos opostos do movimento. A altura do desenho é exagerada.`
         : `A ${length} m string vibrates in mode ${mode}. There are ${nodes} equally spaced nodes including both fixed ends. Each gap between nodes fits half a wavelength. Solid and dashed curves show opposite extremes of motion. The vertical scale is exaggerated.`,
@@ -153,9 +191,9 @@ function stringView(changes, lang) {
   }
 }
 
-export function simulationView(model, changes, lang) {
+export function simulationView(model, changes, lang, previous) {
   if (model === 'interval') return intervalView(changes, lang)
-  if (model === 'string') return stringView(changes, lang)
+  if (model === 'string') return stringView(changes, lang, previous)
   throw new RangeError('Unknown model')
 }
 
@@ -246,6 +284,7 @@ export function connectSimulation(root) {
     return element
   })
   const reset = root.querySelector('[data-reset]')
+  let previous
   function update(restoring) {
     const state = {}
     fields.forEach(({ key, values, initial }, index) => {
@@ -258,7 +297,8 @@ export function connectSimulation(root) {
         state[key] = values.find(v => String(v) === input.value)
       }
     })
-    const view = simulationView(model, state, root.lang)
+    const view = simulationView(model, state, root.lang, restoring ? undefined : previous)
+    previous = state
     task?.update(state, restoring)
     for (const element of root.querySelectorAll('[data-value]')) {
       element.textContent = view.values[element.dataset.value]

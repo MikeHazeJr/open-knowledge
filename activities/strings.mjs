@@ -35,6 +35,10 @@ const labels = {
   catalog: ['Read the full example catalog', 'Ler o catálogo de exemplos completo'],
   depth: ['Open this example in the catalog', 'Abrir este exemplo no catálogo'],
   examples: ['Observation records', 'Registros de observação'],
+  partial: [
+    'Original catalog drafts follow. Some passages are only available in the source language.',
+    'A seguir estão os rascunhos originais do catálogo. Alguns trechos só estão disponíveis no idioma de origem.',
+  ],
   labIndex: ['Choose a model', 'Escolha um modelo'],
   noScript: ['All combinations are listed in the data edition.', 'A versão em dados traz todas as combinações.'],
   allData: ['All settings and results', 'Todos os ajustes e resultados'],

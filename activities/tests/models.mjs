@@ -49,8 +49,16 @@ test('all 320 string settings conserve wave speed and period identities, includi
       const { rows, selected, plot } = simulationView('string', input, 'en')
       assert.ok(Math.abs(Number(rows[selected][2].replaceAll(',', '')) - result.frequency) <= 0.00051)
       assert.equal(Object.values(plot).filter(node => node.visibility === 'visible').length, mode + 1)
-      assert.equal(plot.node0.cx, 28)
-      assert.equal(plot['node' + mode].cx, 372)
+      const { x1, x2 } = plot.baseline
+      close(x2 - x1, length * 344)
+      close(x1 + x2, 400)
+      close(plot.left.x + 16, x1)
+      close(plot.right.x, x2)
+      for (let i = 0; i <= mode; i++) close(plot['node' + i].cx, x1 + i * 344 * length / mode)
+      for (const path of [plot.current, plot.opposite]) {
+        assert.ok(path.d.startsWith('M' + x1 + ',84 '))
+        assert.ok(path.d.endsWith('L' + x2 + ',84'))
+      }
       count++
     }
   }
@@ -62,19 +70,40 @@ test('all 320 string settings conserve wave speed and period identities, includi
   }
 })
 
-test('standing modes have all expected stationary nodes and opposite extrema', () => {
-  for (let mode = 1; mode <= 4; mode++) {
-    const points = phase => stringPath(mode, phase).slice(1).split('L').map(p => p.split(',').map(Number))
+test('standing modes have all expected stationary nodes and opposite extrema at every length', () => {
+  for (const length of controls.string[0].values) for (let mode = 1; mode <= 4; mode++) {
+    const points = phase => stringPath(mode, phase, length).slice(1).split('L').map(p => p.split(',').map(Number))
     const a = points(0)
     const b = points(Math.PI)
     const rest = points(Math.PI / 2)
     assert.equal(a.length, 97)
+    close(a.at(-1)[0] - a[0][0], 344 * length)
     for (let i = 0; i <= 96; i++) {
       close(rest[i][1], 84)
       close(a[i][1] + b[i][1], 168)
       assert.equal(a[i][1] === 84, (i * mode) % 96 === 0)
     }
   }
+})
+
+test('each single adjustment explains both directions in the requested language', () => {
+  for (const { key, values } of controls.string) {
+    for (const before of values) for (const after of values) {
+      const change = lang => simulationView('string', { [key]: after }, lang, { [key]: before }).values.effect
+      const lower = ['length', 'density'].includes(key) ? after > before : after < before
+      if (before === after) {
+        assert.equal(change('en'), '')
+        assert.equal(change('pt-BR'), '')
+      } else {
+        assert.match(change('en'), lower ? /^Down from .* Hz\./ : /^Up from .* Hz\./)
+        assert.match(change('pt-BR'), lower ? /^Caiu de .* Hz\./ : /^Subiu de .* Hz\./)
+        assert.match(change('en'), ['mode', 'length'].includes(key) ? /wavelength/ : /travel/)
+        assert.match(change('pt-BR'), ['mode', 'length'].includes(key) ? /comprimento de onda/ : /viaja|velocidade/)
+      }
+    }
+  }
+  assert.equal(simulationView('string', {}, 'en').values.effect, '')
+  assert.equal(simulationView('string', { mode: 2, length: 0.25 }, 'en', {}).values.effect, '')
 })
 
 test('Brazilian results retain decimal comma and numeric precision is independent of UI', () => {
@@ -97,6 +126,7 @@ test('reject out-of-range values, unknown keys and units hidden inside strings',
   }
   assert.throws(() => simulationView('other', {}, 'en'), RangeError)
   assert.throws(() => stringPath(0), RangeError)
+  assert.throws(() => stringPath(1, 0, -1), RangeError)
 })
 
 test('all 900 time pairs use the current check and distinct plausible instants', () => {

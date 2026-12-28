@@ -85,7 +85,7 @@ export function settingText(value, unit, copy, lang) {
 }
 
 export function resultTable(caption, copy, rows) {
-  const compact = copy.columnShort || ['', 'λ (m)', 'f (Hz)', 'P (ms)']
+  const compact = copy.columnShort || [copy.columns[0], 'λ (m)', 'f (Hz)', 'P (ms)']
   const columns = copy.columns.map((text, i) => {
     if (!copy.columnKey || !i) return text
     return html`<span class="ok-wide-label">${text}</span><span class="ok-short" aria-hidden="true">${compact[i]}</span>`
@@ -112,29 +112,36 @@ function input({ key, initial, unit, values }, copy, lang) {
 
 function simulation(model, copy, { lang, ui, prefix }, dataLink) {
   const initial = simulationView(model, {}, lang)
+  const fields = controls[model]
+  const main = model === 'string' ? [fields[0], fields[3]] : fields
   const value = name => html`<span data-value="${name}">${initial.values[name]}</span>`
   const caption = html`<span class="ok-sr">${ui.data}. </span>${copy.table}${model === 'interval' && html` ${value('day')}`}`
   return html`<section class="ok-model" lang="${lang}" data-simulation="${model}" aria-label="${copy.title}">
-    <h3 ${anchor(prefix, 'model')}>${ui.model}</h3>
-    <p>${copy.instructions}</p>
-    <p><strong>${ui.assumptions}.</strong> ${copy.assumptions}</p>
+    <h3 ${anchor(prefix, 'model')}>${ui.model} · ${model === 'interval' ? ui.timeline : ui.string}</h3>
+    <p>${copy.try}</p>
     <div class="ok-lab-grid">
       <fieldset data-live-controls hidden>
         <legend>${ui.parameters}</legend>
-        ${controls[model].map(field => input(field, copy, lang))}
+        ${main.map(field => input(field, copy, lang))}
+        ${model === 'string' && html`<details class="ok-adjust">
+          <summary>${copy.more}</summary>
+          ${fields.slice(1, 3).map(field => input(field, copy, lang))}
+        </details>`}
         <button type="button" data-reset>${ui.reset}</button>
       </fieldset>
       <div>
         <div class="ok-result" role="status" aria-label="${ui.result}" aria-atomic="true">
           <span data-restored hidden>${ui.restored} </span>
           <span class="ok-setting">${value('settings')}</span>
-          <strong>${value('bounds')}</strong> ${value('reason')}
+          <strong>${value('bounds')}</strong>
+          ${model === 'string' && value('effect')}
+          ${value('reason')}
         </div>
         <figure>
           ${modelFigure(model, copy.diagram, initial)}
           <figcaption>${copy.legend}</figcaption>
         </figure>
-        <details>
+        <details data-description>
           <summary>${ui.long}</summary>
           <p>${value('description')}</p>
         </details>
@@ -142,7 +149,12 @@ function simulation(model, copy, { lang, ui, prefix }, dataLink) {
     </div>
     ${copy.columnKey && html`<p class="ok-small-key">${copy.columnKey}</p>`}
     ${resultTable(caption, copy, initial.rows)}
-    <p>${copy.manual}</p>
+    <details data-assumptions>
+      <summary>${ui.assumptions}</summary>
+      <p>${copy.assumptions}</p>
+      <p>${copy.instructions}</p>
+      <p>${copy.manual}</p>
+    </details>
     ${copy.practice && html`<fieldset class="ok-practice" data-practice hidden>
       <legend>${copy.practice.title}</legend>
       <p>${copy.practice.instruction}</p>
@@ -162,7 +174,7 @@ function simulation(model, copy, { lang, ui, prefix }, dataLink) {
 }
 
 export function labCard({ model, locale, example }, { dataLink } = {}) {
-  if (model === 'interval') windowExample(example)
+  const pair = model === 'interval' && windowExample(example)
   if (dataLink && !/^data-(?:en|pt-BR|ar)\.html$/.test(dataLink)) throw new TypeError('Expected local data')
   const prefix = dataLink ? model : null
   const strings = { ...languageFor(locale ?? example?.table?.label?.requested), prefix }
@@ -175,19 +187,25 @@ export function labCard({ model, locale, example }, { dataLink } = {}) {
       <span class="ok-kicker">${ui.draft} · ${model === 'interval' ? ui.timeline : ui.string}</span>
       <h2>${copy.title}</h2>
       <p class="ok-lead">${copy.lead}</p>
+      ${pair && html`<details data-notebook>
+        <summary>${copy.observations.title}</summary>
+        <p>${copy.observations.notes}</p>
+        ${table(copy.observations.caption, copy.observations.columns, pair[1].representation.rows)}
+        <p>${copy.observations.prompt}</p>
+      </details>`}
       <p><strong>${ui.objective}.</strong> ${copy.goal}</p>
       <label class="ok-text"><input type="checkbox" data-text autocomplete="off"> ${ui.textRoute}</label>
     </header>
     ${prefix && html`<nav class="ok-index" aria-label="${copy.title}">
-      ${['chapters', 'predict', 'model', 'worked', 'explain'].map(key =>
+      ${['model', 'chapters', 'predict', 'worked', 'explain'].map(key =>
         html`<a href="#${prefix}-${key}">${ui[key]}</a>`)}
     </nav>`}
+    ${simulation(model, copy, strings, dataLink)}
     ${player(model, copy, strings)}
     <div class="ok-pair">
       ${exercise('recall', copy, strings)}
       ${exercise('predict', copy, strings)}
     </div>
-    ${simulation(model, copy, strings, dataLink)}
     <div class="ok-pair">
       <section>
         <h3 ${anchor(prefix, 'worked')}>${ui.worked}</h3>
@@ -200,6 +218,12 @@ export function labCard({ model, locale, example }, { dataLink } = {}) {
       <h3 ${anchor(prefix, 'explain')}>${ui.explain}</h3>
       <p>${copy.explain}</p>
       <details><summary>${ui.check}</summary><p>${copy.rubric}</p></details>
+      ${[copy.project, copy.size].filter(Boolean).map(task => html`<details data-variant>
+        <summary>${task.title}</summary>
+        <p>${task.prompt}</p>
+        ${task.hints && hints(task.hints, strings)}
+        <details><summary>${ui.check}</summary><p>${task.feedback}</p></details>
+      </details>`)}
       <h3>${ui.transfer}</h3>
       <p>${copy.transfer}</p>
       <details><summary>${ui.check}</summary><p>${copy.transferAnswer}</p></details>

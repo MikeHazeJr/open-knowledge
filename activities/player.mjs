@@ -59,7 +59,7 @@ export function connectPlayer(root, stringPath) {
       // One cycle in 3.2 s at 100 Hz and 1.6 s at 200 Hz. This is a
       // constant slow-down, not a real-time rendering at audio frequency.
       const phase = still ? 0 : time / 3200 * 2 * Math.PI * Number(wave.dataset.ratio)
-      wave.setAttribute('d', stringPath(Number(wave.dataset.wave), phase))
+      wave.setAttribute('d', stringPath(Number(wave.dataset.wave), phase, Number(wave.dataset.length)))
     }
     for (const stroke of frame.querySelectorAll('[data-trace]')) {
       const length = stroke.getTotalLength()

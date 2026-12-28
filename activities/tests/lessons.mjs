@@ -9,13 +9,16 @@ import { controls, stringModes } from '../simulations.mjs'
 test('both lesson languages cover the same actions, reasoning and chapters', () => {
   function compare(en, br) {
     if (typeof en === 'string') {
-      assert.ok(typeof br === 'string' && br.trim())
+      assert.ok(en.trim() && typeof br === 'string' && br.trim())
+      const tokens = text => (text.match(/\{\w+\}/g) ?? []).sort()
+      assert.deepEqual(tokens(br), tokens(en), en)
       return
     }
     if (typeof en !== 'object') return assert.equal(en, br)
     assert.deepEqual(Object.keys(en), Object.keys(br))
     for (const key of Object.keys(en)) compare(en[key], br[key])
   }
+  compare(activityStrings.en, activityStrings['pt-BR'])
   for (const model of ['interval', 'string']) {
     const en = lesson(model, 'en')
     const br = lesson(model, 'pt-BR')
@@ -38,6 +41,16 @@ test('both lesson languages cover the same actions, reasoning and chapters', () 
     for (let i = 0; i < en.chapters.length; i++) {
       assert.deepEqual(en.chapters[i].settings, br.chapters[i].settings)
       assert.notEqual(en.chapters[i].caption, br.chapters[i].caption)
+      assert.notEqual(en.chapters[i].visual, br.chapters[i].visual)
+      assert.notEqual(en.chapters[i].title, br.chapters[i].title)
+    }
+    assert.notEqual(en.diagram, br.diagram)
+    for (const kind of ['recall', 'predict', 'compare']) {
+      assert.notEqual(en[kind].question, br[kind].question)
+      for (const [i, [label, response]] of en[kind].answers.entries()) {
+        assert.notEqual(label, br[kind].answers[i][0])
+        assert.notEqual(response, br[kind].answers[i][1])
+      }
     }
   }
   for (const ui of Object.values(activityStrings)) {

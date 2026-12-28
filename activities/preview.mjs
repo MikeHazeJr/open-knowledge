@@ -99,8 +99,17 @@ function workshop(locale, { example, catalogFile, sources }) {
         <a href="#${stages.target}">${ui.seedling}</a><a href="#${project.id}">${ui.project}</a>
         <a href="${dataLink}">${ui.allData}</a><a href="#sources">${ui.sources}</a>
       </nav>
+      <section class="ok-book" id="interval" tabindex="-1">
+        ${labCard({ model: 'interval', locale, example }, { dataLink })}
+        ${navigation(strings, 'interval')}
+      </section>
+      <section class="ok-book" id="string" tabindex="-1">
+        ${labCard({ model: 'string', locale }, { dataLink })}
+        ${navigation(strings, 'string')}
+      </section>
       <section class="ok-records">
         <h2>${ui.examples}</h2>
+        <p>${ui.partial}</p>
         <div class="ok-record-pair">
           ${[notes, checks, stages].map(page => html`<div class="ok-record">
             ${objectCard({ page, skill, locale }, { anchors: true, catalogFile })}
@@ -109,17 +118,9 @@ function workshop(locale, { example, catalogFile, sources }) {
           </div>`)}
         </div>
       </section>
-      <section class="ok-book" id="interval" tabindex="-1">
-        ${labCard({ model: 'interval', locale, example }, { dataLink })}
-        ${navigation(strings, 'interval')}
-      </section>
       <section class="ok-record">
         ${projectCard(project, checks.target, strings, true)}
         ${navigation(strings, project.id)}
-      </section>
-      <section class="ok-book" id="string" tabindex="-1">
-        ${labCard({ model: 'string', locale }, { dataLink })}
-        ${navigation(strings, 'string')}
       </section>
     </main>
     <footer id="sources" tabindex="-1">

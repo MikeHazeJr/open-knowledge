@@ -77,27 +77,28 @@ export function timeline(alt, view, animated = false) {
 }
 
 export function stringFigure(alt, view, animated = false) {
-  const { mode, length, frequency } = view.values
+  const { plot, values } = view
+  const { mode, length, metres, frequency } = values
   return html`<svg class="ok-graphic" viewBox="0 0 400 176" role="img" aria-label="${alt}"
       data-asset="string-modes" data-origin="original" data-rights="pending" data-revision="1"
       xmlns="http://www.w3.org/2000/svg" dir="ltr">
     <desc data-value="description">${view.values.description}</desc>
-    <rect x="12" y="37" width="16" height="94" rx="5" fill="#886040"/>
-    <rect x="372" y="37" width="16" height="94" rx="5" fill="#886040"/>
-    <path d="M28 84H372" stroke="#648573" stroke-width="2"/>
+    <rect data-plot="left" x="${plot.left.x}" y="37" width="16" height="94" rx="5" fill="#886040"/>
+    <rect data-plot="right" x="${plot.right.x}" y="37" width="16" height="94" rx="5" fill="#886040"/>
+    <line data-plot="baseline" x1="${plot.baseline.x1}" x2="${plot.baseline.x2}" y1="84" y2="84" stroke="#486559" stroke-width="2"/>
     <path fill="none" data-plot="opposite" d="${view.plot.opposite.d}"
       stroke="#9b451f" stroke-width="2.8" stroke-dasharray="6 5"/>
-    <path fill="none" data-plot="current" ${animated && html`data-wave="${mode}" data-ratio="${view.values.ratio}"`}
+    <path fill="none" data-plot="current" ${animated && html`data-wave="${mode}" data-ratio="${values.ratio}" data-length="${metres}"`}
       d="${view.plot.current.d}" stroke="#07574b" stroke-width="4"/>
     ${[0, 1, 2, 3, 4].map(i => {
       const node = view.plot['node' + i]
       return html`<circle data-plot="node${i}" visibility="${node.visibility}" cx="${node.cx}" cy="84"
         r="6" stroke="#143e36" stroke-width="3" fill="#fffefa"/>`
     })}
-    <path d="M28 140v12 M28 146H145 M255 146H372 M372 140v12" stroke="#42665e" fill="none" stroke-width="2"/>
+    <path data-plot="ruler" d="${plot.ruler.d}" stroke="#42665e" fill="none" stroke-width="2"/>
     <g font-weight="650" font-size="21" text-anchor="middle" fill="#143e36">
       <text x="200" y="24" data-value="frequency">${frequency}</text>
-      <text x="200" y="153" data-value="length">${length}</text>
+      <text x="200" y="165" data-value="length">${length}</text>
     </g>
   </svg>`
 }
