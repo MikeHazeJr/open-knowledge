@@ -1,17 +1,132 @@
-// Static inspection host only. Keep native links, including when scripts
-// are off. Preserve a known fragment on a language switch and on Back.
-for (const root of document.querySelectorAll('[data-simulation]')) connectSimulation(root)
-for (const root of document.querySelectorAll('[data-player]')) connectPlayer(root, stringPath)
+// Keep the visible workshop and its other launch edition in this document.
+// The static language links still work without scripts and in new tabs.
+let workshop = document.querySelector('.ok-shell')
+const companion = document.querySelector('template[data-edition]')
+const editions = new Map()
+if (companion) editions.set(workshop.lang, workshop.cloneNode(true))
+const lessons = new Map([...workshop.querySelectorAll('[data-lab]')].map(root =>
+  [root.dataset.lab, connectLesson(root, connectPlayer)]))
 
-function syncPassage() {
-  const target = document.getElementById(location.hash.slice(1))
-  for (const link of document.querySelectorAll('[data-switch]')) {
-    link.hash = target ? target.id : ''
+async function prepareEdition(template) {
+  if (!globalThis.DecompressionStream) return false
+  const bytes = Uint8Array.from(atob(template.content.textContent), c => c.charCodeAt(0))
+  const stream = new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'))
+  // Only the builder's second static workshop goes here. It has no script,
+  // style or learner data. Never read markup from navigation or history.
+  template.innerHTML = await new Response(stream).text()
+  const copy = template.content.firstElementChild
+  if (!copy?.matches('.ok-shell') || copy.lang !== template.dataset.edition) return false
+  editions.set(copy.lang, copy)
+  return true
+}
+
+function linkPassage(target) {
+  function point(link, id) {
+    const file = link.getAttribute('href').split('#')[0]
+    link.setAttribute('href', file + (id ? '#' + id : ''))
   }
+  for (const link of workshop.querySelectorAll('[data-switch]')) {
+    point(link, target?.id)
+  }
+  for (const nav of workshop.querySelectorAll('.ok-languages[data-section]')) {
+    const id = nav.dataset.section
+    const section = document.getElementById(id)
+    const inside = target?.id.startsWith(id + '/') || section?.contains(target)
+    for (const link of nav.querySelectorAll('a')) point(link, inside ? target.id : id)
+    const alternate = section?.querySelector('.ok-index a[hreflang]')
+    if (alternate) point(alternate, inside ? target.id : id + '-model')
+  }
+}
+
+function syncPassage(hash = location.hash) {
+  const target = document.getElementById(hash.slice(1))
+  linkPassage(target)
   if (!target) return
   target.focus({ preventScroll: true })
   target.scrollIntoView({ block: 'start' })
 }
 
-addEventListener('hashchange', syncPassage)
-addEventListener('pageshow', syncPassage)
+function showEdition(lang, hash) {
+  if (lang !== workshop.lang && editions.has(lang)) {
+    const next = editions.get(lang).cloneNode(true)
+    const terms = workshop.querySelectorAll('.ok-term[open] > summary[id]')
+    retainDetails(workshop, next, '.ok-record .ok-data details, .ok-record .ok-project > details')
+    workshop.replaceWith(next)
+    workshop = next
+    document.documentElement.lang = lang
+    document.querySelector('title').lang = lang
+    document.title = 'Open Knowledge · ' + next.querySelector('h1').textContent
+    for (const term of terms) {
+      const summary = document.getElementById(term.id)
+      if (summary?.matches('.ok-term > summary')) summary.parentElement.open = true
+    }
+    for (const root of next.querySelectorAll('[data-lab]')) {
+      lessons.get(root.dataset.lab).translate(root)
+    }
+  }
+  syncPassage(hash)
+  if (!hash) document.getElementById('top').focus()
+}
+
+if (companion) {
+  const ready = prepareEdition(companion).catch(() => false)
+  ready.then(available => {
+    if (available) return
+    document.getElementById('fresh-copy').hidden = false
+    for (const link of workshop.querySelectorAll('a[hreflang]:not([aria-current])')) {
+      link.setAttribute('aria-describedby', 'fresh-copy')
+    }
+  })
+  let writable = true
+  // Back should reveal the translated passage. Restoring the old scroll
+  // offset can leave the focused heading offscreen at the language menu.
+  try { history.scrollRestoration = 'manual' } catch { /* Optional. */ }
+  function remember(edition, hash) {
+    try { history.replaceState({ edition }, '', hash || location.href) }
+    catch { /* A working history is optional. */ }
+  }
+  // Follow a direct interaction even without a fragment. Simply tabbing
+  // through other chapters and prompts to reach a link keeps the passage.
+  function usedPassage(event) {
+    const heading = event.target.closest('[data-passage][id]')
+      || event.target.closest('[data-lab] section')?.querySelector(':scope > h3[id]')
+      || event.target.closest('[data-lab] header')?.closest('.ok-book')
+      || event.target.closest('.ok-record details')?.closest('.ok-record').querySelector('h3[id]')
+    if (heading) linkPassage(heading)
+  }
+  document.addEventListener('change', usedPassage)
+  document.addEventListener('click', usedPassage)
+  document.addEventListener('click', async event => {
+    const link = event.target.closest('a[hreflang]')
+    if (!link || event.defaultPrevented || event.button !== 0 || event.ctrlKey || event.metaKey
+        || event.shiftKey || event.altKey || !['en', 'pt-BR'].includes(link.hreflang)) return
+    event.preventDefault()
+    if (!await ready) return location.assign(link.href)
+    const { hreflang: lang, hash, href } = link
+    if (writable && (lang !== workshop.lang || hash !== location.hash)) {
+      // History receives only the public language and passage. Local files
+      // may forbid even a sibling filename, or all History API writes.
+      const state = { edition: lang }
+      remember(workshop.lang, hash)
+      try { history.pushState(state, '', href) }
+      catch {
+        try { history.pushState(state, '', hash || '#top') }
+        catch { writable = false }
+      }
+    }
+    showEdition(lang, hash)
+    // Reapply the fragment so :target names the new heading. Firefox can
+    // clear the navigation entry's language during this step.
+    if (hash) {
+      location.replace(hash)
+      if (writable) remember(lang, hash)
+    }
+  })
+  addEventListener('popstate', event => {
+    const lang = event.state?.edition
+    if (writable && editions.has(lang) && lang !== workshop.lang) showEdition(lang, location.hash)
+  })
+}
+
+addEventListener('hashchange', () => syncPassage())
+addEventListener('pageshow', () => syncPassage())

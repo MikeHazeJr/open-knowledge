@@ -79,6 +79,11 @@ export function timeline(alt, view, animated = false) {
 export function stringFigure(alt, view, animated = false) {
   const { plot, values } = view
   const { mode, length, metres, frequency } = values
+  // Keep every node and extremum in the static drawing. At least 24
+  // segments per half-wave bound the interpolation error to 0.1 drawing
+  // units, including rounding. Interactive paths retain all 96 segments.
+  const stride = Math.floor(4 / mode)
+  const still = path => path.d.split(' ').filter((_, i) => i % stride === 0).join(' ')
   return html`<svg class="ok-graphic" viewBox="0 0 400 176" role="img" aria-label="${alt}"
       data-asset="string-modes" data-origin="original" data-rights="pending" data-revision="1"
       xmlns="http://www.w3.org/2000/svg" dir="ltr">
@@ -86,10 +91,10 @@ export function stringFigure(alt, view, animated = false) {
     <rect data-plot="left" x="${plot.left.x}" y="37" width="16" height="94" rx="5" fill="#886040"/>
     <rect data-plot="right" x="${plot.right.x}" y="37" width="16" height="94" rx="5" fill="#886040"/>
     <line data-plot="baseline" x1="${plot.baseline.x1}" x2="${plot.baseline.x2}" y1="84" y2="84" stroke="#486559" stroke-width="2"/>
-    <path fill="none" data-plot="opposite" d="${view.plot.opposite.d}"
+    <path fill="none" data-plot="opposite" d="${still(plot.opposite)}"
       stroke="#9b451f" stroke-width="2.8" stroke-dasharray="6 5"/>
     <path fill="none" data-plot="current" ${animated && html`data-wave="${mode}" data-ratio="${values.ratio}" data-length="${metres}"`}
-      d="${view.plot.current.d}" stroke="#07574b" stroke-width="4"/>
+      d="${still(plot.current)}" stroke="#07574b" stroke-width="4"/>
     ${[0, 1, 2, 3, 4].map(i => {
       const node = view.plot['node' + i]
       return html`<circle data-plot="node${i}" visibility="${node.visibility}" cx="${node.cx}" cy="84"

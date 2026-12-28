@@ -51,7 +51,7 @@ for (const name of ['localStorage','sessionStorage','indexedDB']) {
 """
 
 
-class Workshop(unittest.TestCase):
+class WorkshopCase(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         tmp = tempfile.TemporaryDirectory()
@@ -81,10 +81,11 @@ class Workshop(unittest.TestCase):
         cls.addClassCleanup(cls.browser.close)
         expect.set_options(timeout=6000)
 
-    def open(self, path, *, scripts=True, init=None, reduced=False, width=320, clock=False):
+    def open(self, path, *, scripts=True, init=None, reduced=False, width=320, clock=False, touch=False):
         context = self.browser.new_context(
             offline=True, java_script_enabled=scripts, viewport={"width": width, "height": 720},
-            reduced_motion="reduce" if reduced else "no-preference",
+            reduced_motion="reduce" if reduced else "no-preference", has_touch=touch,
+            is_mobile=touch,
         )
         self.addCleanup(context.close)
         page = context.new_page()
@@ -112,6 +113,8 @@ class Workshop(unittest.TestCase):
         page.goto(ORIGIN + path)
         return page
 
+
+class Workshop(WorkshopCase):
     def test_cold_link_and_interval_keyboard_with_refused_storage(self):
         page = self.open("index.html#interval", init=NO_STATE)
         expect(page.locator(":focus")).to_have_id("interval")
