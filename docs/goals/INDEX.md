@@ -300,14 +300,43 @@ The [plan validator](../../qualification/README.md) checked 36 case definitions
 and separate touch and VoiceOver instructions. All cases remain open.
 These technical and planning checkpoints earn no additional WP.
 
+### Local archive recovery
+
+M6 [a87e74f](https://github.com/MikeHazeJr/open-knowledge/commit/a87e74f47ee9a63098b6684c87c58eeb2f98f89b)
+landed in [7520d4e](https://github.com/MikeHazeJr/open-knowledge/commit/7520d4e0f8e2c23c14037756f93f3a731dded72d).
+[CI](https://github.com/MikeHazeJr/open-knowledge/actions/runs/52376824671)
+passed 83 shared tests. Twelve [offline and recovery checks](../../offline/edition-checks.md)
+passed. The pilot and synthetic update each retained 620 addresses and
+6,872 local links. A truncated ZIP, wrong revision, mixed copy and simulated
+full disk left the prior edition intact. The separate fictional exports
+stayed unchanged. `verify-copy` checked the generated files after a move.
+Chromium saved an in-memory ZIP by keyboard. The guest reader and offline
+builder refused both drafts.
+
+### Studio with the string workshop
+
+M5 [a33f1ff](https://github.com/MikeHazeJr/open-knowledge/commit/a33f1ffa1d5923162645b488cfa1331f263b47da)
+landed in [f5b0a75](https://github.com/MikeHazeJr/open-knowledge/commit/f5b0a75541297282357e60595f4bf03b98290671).
+[CI](https://github.com/MikeHazeJr/open-knowledge/actions/runs/52377654098)
+passed 83 shared tests. The [private seven-file build](../../reader/WORKSHOP.md)
+passed four combined tests in Chromium 151 and eight enlargement checks
+across Chromium 151 and WebKit 26.5. WebKit used its headless WPE runner
+and went offline after loading. Both languages kept the 50 Hz trial
+through language changes, Studio and passage returns. Reload restored
+100 Hz. Recording started off. After opt-in, Resume found the concept and
+clearing history preserved the term bookmark. Trial settings stayed out
+of the export. These draft inspections earn no additional WP.
+
 ### Remaining integration checks
 
 - Check cold WebKit startup and linked offline returns. Verify direct files
   where authorized. Repeat live enlargement on physical Safari with system
   text settings and VoiceOver.
-- Test Studio and the paired lesson together on one frozen reader build.
-  Compare download size, edition coverage, update and recovery behavior
-  against an authorized package before distribution.
+- Verify a hosted URL download on a device with limited storage. Compare
+  size, edition coverage, update and recovery with an authorized package.
+  Test both exports through Studio import after an update. Recovery so far
+  used the learner contract for a fictional snapshot and checked notebook
+  bytes separately.
 - Keep technical checks separate from qualified language, subject and safety
   review, item permissions, real-device and assistive-technology checks and
   a consented learner study. M8 drafts remain outside this integration.

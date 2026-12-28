@@ -94,7 +94,7 @@ python3 -m knowledge read --catalog "$work/recovered/catalog.json" --preview --l
 
 **Se a cópia falhar**, continue usando a edição anterior. Confira o arquivo
 ZIP e o espaço disponível. Restaure a edição em uma pasta nova e verifique
-os arquivos com `verify-copy`. Guarde as duas exportações do Estúdio em
+os arquivos com `verify-copy`. Guarde as duas exportações do Ateliê em
 outro local privado.
 
 ### Rehearse the pilot revision change
