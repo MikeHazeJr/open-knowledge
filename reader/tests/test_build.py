@@ -157,7 +157,8 @@ class Build(unittest.TestCase):
             bundle.export(package)
         package = fixture()
         package['links'].append({'from': 'concept:true-leaf', 'to': 'source:wisconsin',
-                                 'type': 'further-reading', 'why': {'en': 'Proposed relationship.'}})
+                                 'type': 'further-reading',
+                                 'why': {'en': 'Proposed relationship.', 'pt-BR': 'Relação proposta.'}})
         with self.assertRaises(Invalid):
             bundle.export(package)
 

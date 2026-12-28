@@ -102,7 +102,7 @@ They supply no rights or approval.
   "type": "further-reading",
   "from": "concept:true-leaf",
   "to": "source:wisconsin",
-  "why": {"en": "Proposed relationship."}
+  "why": {"en": "Proposed relationship.", "pt-BR": "Relação proposta."}
 }
 ```
 

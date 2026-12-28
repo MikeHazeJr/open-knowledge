@@ -109,6 +109,18 @@ port and turns the browser offline after the first response. No persistent
 service or public URL is created. Temporary synthetic publication and language
 decisions are confined to tests and confer no approval.
 
+For a shorter offline walk across engines, run each available Playwright
+browser from the same checkout. The Firefox check uses a narrow viewport.
+WebKit and Chromium also enable mobile emulation. These tests need their
+own compatible browser builds and system libraries. The default suite
+requires only the project's Chromium setup.
+
+```sh
+python3 -m reader.tests.check_browsers chromium
+python3 -m reader.tests.check_browsers firefox
+python3 -m reader.tests.check_browsers webkit
+```
+
 See [goals and evidence](GOALS.md) for observed results and remaining human
 checks. See [integration notes](INTEGRATION.md) for the optional checks
 against the activity and inclusion modules.

@@ -21,13 +21,17 @@ LANE = ROOT / 'reader'
 
 
 class Browser(unittest.TestCase):
+    engine = 'chromium'
+
     @classmethod
     def setUpClass(cls):
         super().setUpClass()
         playwright = sync_playwright().start()
         cls.addClassCleanup(playwright.stop)
-        executable = os.environ.get('CHROMIUM_PATH', shutil.which('chromium')) or None
-        cls.browser = playwright.chromium.launch(executable_path=executable, headless=True, timeout=120000)
+        default = shutil.which('chromium') if cls.engine == 'chromium' else None
+        executable = os.environ.get(cls.engine.upper() + '_PATH', default) or None
+        browser_type = getattr(playwright, cls.engine)
+        cls.browser = browser_type.launch(executable_path=executable, headless=True, timeout=120000)
         cls.addClassCleanup(cls.browser.close)
 
     def focused(self, page, key):
