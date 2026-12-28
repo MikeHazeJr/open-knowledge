@@ -15,6 +15,35 @@ Only the integration owner updates shared contracts, milestones and goals.
 | M6.3 | [Offline checks](test_offline.py) cover pre-save gaps, pending rights, refusal of guest access to unpublished data, complete catalog equality, local link tests, revision checks, tamper detection and separate directories. | Approved catalog and asset rights, integrated pre-download UI, distribution and correction policies. Direct local-file and print tests on target devices. |
 | M6.4 | [Scenarios](reader-checks.md) and [walkthrough](../offline/edition-checks.md) specify replay paths and limitations. Local Chromium measures delayed loads without a server. | Consenting people using assistive technology, slow connections, phones and desktops. Fix and retest blockers. |
 
+## M6.3 update and recovery on 2026-12-28
+
+From [ebdc7b8](https://github.com/MikeHazeJr/open-knowledge/commit/ebdc7b8487d4541367eb389bd2141be98a8957be),
+the [rehearsal](check_offline_recovery.py) starts at pilot revision 5 and
+changes one heading in both languages for **synthetic revision 6**. Both
+drafts retain 620 addresses including aliases, 6,872 local links, and
+1,001 fields per language with no fallback. Both ordinary builders refuse
+them. The synthetic revision cannot reuse the original workshop pairing.
+
+| Text ZIP | Archive bytes | Extracted bytes | SHA-256 |
+| --- | ---: | ---: | --- |
+| Pilot 5 | 384,086 | 2,920,276 | `c412c716fd4bdd34d3c70e9e718d378f9bc46bdfa1ab4c07e152c019c11ccbdd` |
+| Local test 6 | 384,190 | 2,920,429 | `c3276059fd6896c640b86ce3ace0e5c2f166a95e15b8d845b15ca957cd23dad8` |
+
+The [recovery steps](../offline/edition-checks.md#check-an-update-and-recover-from-an-interruption)
+work on the local Linux filesystem. A stopped transfer, a mixed copy and
+a [simulated full disk](test_offline_recovery.py) leave the previous copy
+available. Recovery uses a new folder. A fictional Learner v1 export
+resumes the same term in both languages. The separate Markdown file stays
+byte-identical. No Studio import is claimed.
+
+Headless Chromium 151 and 156 saved a locally generated Blob by keyboard
+with storage refused and offline emulation. An initial URL-based download
+experiment in offline Chromium 151 was canceled before the intercepted
+request reached the test handler. Hosted downloads remain unverified.
+The earlier managed direct-file block and WebKit cold-start failure below
+remain open. No policy retry, physical device or assistive technology test
+was part of this checkpoint.
+
 ## Moved pilot inspection on 2026-12-28
 
 Starting at [e74f3af](https://github.com/MikeHazeJr/open-knowledge/commit/e74f3af0f78ab02c42b02f9924526d4e405afe95),

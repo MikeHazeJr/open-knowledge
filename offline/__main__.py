@@ -20,12 +20,15 @@ def main():
         ("inspect", "write a standalone coverage report in a declared edition language"),
         ("pack", "create a new local ZIP from a validated catalog"),
         ("verify", "check an archive against a trusted catalog and this build"),
+        ("verify-copy", "check the generated files in a restored or moved directory"),
         ("restore", "verify and write the complete edition to a new directory"),
     ):
         sub = commands.add_parser(command, help=help_text)
         if command == "inspect":
             sub.add_argument("output", type=Path)
             sub.add_argument("--locale", help="report language, default from the catalog")
+        elif command == "verify-copy":
+            sub.add_argument("directory", type=Path)
         elif command != "plan":
             sub.add_argument("archive", type=Path)
         if command == "restore":
@@ -55,6 +58,8 @@ def main():
             edition.save(args.archive)
         elif args.command == "verify":
             edition.verify(args.archive)
+        elif args.command == "verify-copy":
+            edition.verify_copy(args.directory)
         else:
             edition.restore(args.archive, args.destination)
         print(f'OK · {edition.report["mode"]} · {len(edition.files)} files · '
