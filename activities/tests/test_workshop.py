@@ -179,6 +179,34 @@ class Workshop(WorkshopCase):
         expect(second).to_have_value("")
         self.assertEqual(page.evaluate("stateAccess"), 0)
 
+    def test_text_mode_hides_the_model_legend_and_keeps_chapter_captions(self):
+        for name in ("index.html", "pt-BR.html"):
+            with self.subTest(name=name):
+                page = self.open(name + "#interval", reduced=True, init=NO_STATE)
+                for book in page.locator("[data-lab]").all():
+                    toggle = book.locator("[data-text]")
+                    model = book.locator("[data-simulation]")
+                    legend = model.locator("figcaption")
+                    label = legend.inner_text()
+                    self.assertTrue(label.strip())
+                    expect(model.get_by_role("figure")).to_have_accessible_name(label)
+                    toggle.press("Space")
+                    expect(toggle).to_be_focused()
+                    expect(legend).to_be_hidden()
+                    expect(model.get_by_role("figure")).to_have_count(0)
+                    expect(page.locator(".ok-model figcaption:visible")).to_have_count(1)
+                    expect(book.locator("[data-frame]:visible [data-caption]")).to_be_visible()
+                    expect(model.get_by_role("table")).to_be_visible()
+                    expect(model.locator("tr[aria-current=true]")).to_be_visible()
+                    description = model.locator("[data-description] p")
+                    expect(description).to_be_visible()
+                    expect(description).to_have_text(model.locator("svg desc").text_content())
+                    toggle.press("Space")
+                    expect(legend).to_be_visible()
+                    expect(model.get_by_role("figure")).to_have_accessible_name(label)
+                    expect(model.get_by_role("img")).to_be_visible()
+                self.assertEqual(page.evaluate("stateAccess"), 0)
+
     def test_predict_change_and_reset_both_models_in_text_mode_in_both_editions(self):
         for name, shorter, start, narrow, decimal, direction in [
             ("index.html", "0.25 m", "After the day 4", "0.5 days", "5.5", "Down from 100 Hz"),
@@ -200,6 +228,8 @@ class Workshop(WorkshopCase):
                 page.keyboard.press("Tab")
                 page.keyboard.press("ArrowDown")
                 expect(result).to_contain_text(narrow)
+                expect(model.locator("figcaption")).to_be_hidden()
+                expect(model.locator("[data-description] p")).to_contain_text(decimal)
                 expect(model.locator("[aria-current=true] td bdi")).to_have_text([decimal, "6", narrow.split()[0]])
                 model.locator("[data-reset]").press("Enter")
                 expect(model.locator("[aria-current=true] td bdi")).to_have_text(["4", "6", "2"])
@@ -216,6 +246,8 @@ class Workshop(WorkshopCase):
                 expect(result).to_contain_text("50 Hz")
                 expect(result).to_contain_text("20 ms")
                 expect(result).to_contain_text(direction)
+                expect(model.locator("figcaption")).to_be_hidden()
+                expect(model.locator("[data-description] p")).to_contain_text("1 m")
                 expect(model.locator("[aria-current=true] bdi")).to_have_text(["1", "2", "50", "20"])
                 expect(model.locator("[data-input=tension]")).to_have_value("40")
                 expect(model.locator("[data-input=density]")).to_have_value("4")
@@ -331,6 +363,9 @@ class Workshop(WorkshopCase):
                     book.locator("[data-text]").press("Space")
                     expect(book.locator("svg:visible")).to_have_count(0)
                     expect(book.locator("[data-caption]:visible")).to_have_count(4)
+                    expect(book.locator(".ok-model figure")).to_be_hidden()
+                    book.locator("[data-description] summary").press("Space")
+                    expect(book.locator("[data-description] p")).to_be_visible()
                     book.locator("[data-transcript] summary").press("Enter")
                     expect(book.locator("[data-transcript] li:visible")).to_have_count(4)
                     book.locator("[data-assumptions] summary").press("Enter")

@@ -47,6 +47,7 @@ body { margin: 0 }
 .ok-shell .ok-book, .ok-shell footer { padding-block: 2rem; border-block-start: 2px solid var(--pine); margin-block-start: 2rem }
 .ok-book .ok-nav, .ok-shell footer .ok-nav { margin-block-start: 1.5rem }
 .ok-book > table { margin-block: 1.7rem }
+.ok-lab:has([data-text]:checked) .ok-model figure { display: none }
 .ok-shell .ok-object .ok-note { font-size: .84rem }
 @container (min-width: 53rem) {
   .ok-intro { grid-template-columns: minmax(0, 11fr) minmax(0, 10fr); gap: 3rem }
