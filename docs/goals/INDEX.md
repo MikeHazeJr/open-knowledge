@@ -106,8 +106,8 @@ fallback, Arabic and Spanish. The pilot and shared inventory are unchanged.
 - Both strict publication commands refused the draft. Each language still
   has 32 targets awaiting qualified review. The eight citation-only sources
   need individual rights evidence, and permission to distribute the original
-  work is pending. The inventory stays at 15 draft entries and 765 planned,
-  with none reviewed or published. Earned WP remain 18 of 220.
+  work is pending. At that checkpoint, revision 2 had 15 draft entries and
+  765 planned, with none reviewed or published. Earned WP were 18 of 220.
 
 ### Studio in the Atlas example
 
@@ -410,6 +410,35 @@ Live citation checks, independent language and accessibility review, and
 rights decisions for each proposed use in the US and Brazil remain open.
 Other territories are unassessed. Distribution remains blocked.
 M7 earns no points. The total remains 18 of 220 provisional WP.
+
+### Curriculum inventory revision 3
+
+[11756ef](https://github.com/MikeHazeJr/open-knowledge/commit/11756ef4023d5f81fce3246ad1a6b8512134bcb5)
+landed in [34acc6a](https://github.com/MikeHazeJr/open-knowledge/commit/34acc6acefc0d8ae6c51078b595f4cd3e1fa2c29)
+after independent technical review. The [map](../curriculum.md) keeps all
+ten subject families. Subdomains grew from 47 to 69, topic groups from
+28 to 34 and clusters from 63 to 91. All 63 original pairs of links
+remain, with 81 new pairs. The [quantum paths](../curriculum.md#quantum-paths)
+are optional. Stellar fusion and hypothetical civil power generation have
+separate safety reviews pending. Neither proposal includes operating procedures.
+
+The [inventory](../coverage.md) preserved all 780 prior slots and their
+15 draft evidence entries. Each language gained 255 planned slots,
+85 at each depth. The two reports below use different catalogs.
+The separate compiler comparison contributes no credit to the default report.
+
+| Coverage report | Planned before | Planned now | Drafts unchanged | Reviewed | Published |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Default example | 765 | 1,275 | 15 | 0 | 0 |
+| Independent check of unmerged drafts | 616 | 1,126 | 164 | 0 | 0 |
+
+[Hosted verification](https://github.com/MikeHazeJr/open-knowledge/actions/runs/52408478880)
+passed 84 shared tests. A focused run passed nine of those inventory tests
+and three checks for the example, pilot and authoring tool. The inspection
+plans resolved 15 example and 58 pilot entries without fallback. The guest
+reader and offline builder refused both unpublished catalogs. The new
+bilingual planning labels still require qualified review. No M8 material
+entered the catalog. Earned credit remains 18 of 220 provisional WP.
 
 ### Remaining integration checks
 
