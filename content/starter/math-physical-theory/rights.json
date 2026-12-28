@@ -1,0 +1,149 @@
+[
+  {
+    "id": "mpt-original",
+    "use": "original",
+    "license": "pending",
+    "credit": "Open Knowledge · math, physical science and theory draft",
+    "basis": "Machine-authored explanations in English and Brazilian Portuguese, machine translations, fictional data, local calculations and original editorial notes. The shared draft taxonomy follows the project pilot. All require independent review and permission before distribution. Rascunhos sem autorização de distribuição."
+  },
+  {
+    "id": "mpt-cite-si",
+    "use": "reference",
+    "license": "citation-only",
+    "credit": "Inmetro and IPQ, Sistema Internacional de Unidades (SI), 2nd edition of the joint translation, Brazilian version, 2025. ISBN 978-85-86920-30-1.",
+    "basis": "PDF pages 3 and 4 identify CC BY 3.0 IGO for the brochure and a credit condition for the translation. Verify both notices and the exact edition before any reuse. Link only. Somente referência, sem cópia do material."
+  },
+  {
+    "id": "mpt-cite-count",
+    "use": "reference",
+    "license": "citation-only",
+    "credit": "F. S. Benevides, Portal da OBMEP, Módulo Introdução à Probabilidade, O Que É Probabilidade? Parte 1, p. 4.",
+    "basis": "No clear reuse grant or issue date identified in the seven-page handout. Check IMPA permissions separately. Link only. Somente referência, sem cópia do material."
+  },
+  {
+    "id": "mpt-cite-inmetro",
+    "use": "reference",
+    "license": "citation-only",
+    "credit": "Inmetro, Dicionário de Linguagem Simples, Incerteza de medição, 2023.",
+    "basis": "The portal footer cites CC BY-ND 3.0. It does not establish permission to adapt the entry or its components. Link only. Somente referência, sem cópia do material."
+  },
+  {
+    "id": "mpt-cite-display",
+    "use": "reference",
+    "license": "citation-only",
+    "credit": "JCGM, International vocabulary of metrology (VIM), 3rd edition, annotated online entry 4.15, BIPM.",
+    "basis": "BIPM general terms refer to CC BY 4.0 with exceptions for other material. No item-specific reuse decision for this JCGM entry or its annotations. Link only. Somente referência, sem cópia do material."
+  },
+  {
+    "id": "mpt-cite-uncertainty",
+    "use": "reference",
+    "license": "citation-only",
+    "credit": "JCGM, International vocabulary of metrology (VIM), 3rd edition, annotated online entry 2.26, BIPM.",
+    "basis": "BIPM general terms refer to CC BY 4.0 with exceptions for other material. No item-specific reuse decision for this JCGM entry or its annotations. Link only. Somente referência, sem cópia do material."
+  },
+  {
+    "id": "mpt-cite-free",
+    "use": "reference",
+    "license": "citation-only",
+    "credit": "C. A. F. Leite and E. V. Costa, Fundação Cecierj, Pré-Vestibular Social, Física, Módulo 1, 6ª edição revisada, 2015.",
+    "basis": "The notice on PDF page 2 reserves reproduction rights to Fundação Cecierj, copyright 2014. No reproduction or exercise adaptation. Link only. Somente referência, sem cópia do material."
+  },
+  {
+    "id": "mpt-cite-lunar",
+    "use": "reference",
+    "license": "citation-only",
+    "credit": "NASA Science, The Apollo 15 Hammer-Feather Drop, 2018. Includes the account credited to J. Allen, NASA SP-289, p. 2-11.",
+    "basis": "NASA credits this resource to NASA. Media guidelines cover acknowledgment, protected identifiers, endorsement and third-party exceptions. No image, video or report extract is included. Link only. Somente referência, sem cópia do material."
+  },
+  {
+    "id": "mpt-cite-orbit",
+    "use": "reference",
+    "license": "citation-only",
+    "credit": "P. Touboul et al., MICROSCOPE mission: final results of the test of the Equivalence Principle, arXiv:2209.15487v1, 2022.",
+    "basis": "The item points to the arXiv perpetual non-exclusive distribution license for the repository. It grants no project redistribution rights. The journal edition is a separate work to check. Link only. Somente referência, sem cópia do material."
+  },
+  {
+    "id": "mpt-cite-ratio",
+    "use": "reference",
+    "license": "citation-only",
+    "credit": "L. Marecek, M. Anthony-Smith and A. H. Mathis, Prealgebra 2e, 5.6 Ratios and Rate, OpenStax, 2020.",
+    "basis": "The edition notice lists CC BY-NC-SA 4.0 for OpenStax text, separate asset and trademark conditions and restrictions on AI ingestion. No book text, files, figures or exercises included or licensed here. Link only. Somente referência, sem cópia do material."
+  },
+  {
+    "id": "mpt-cite-sample",
+    "use": "reference",
+    "license": "citation-only",
+    "credit": "B. Illowsky and S. Dean, Introductory Statistics 2e, 1.2 Data, Sampling, and Variation in Data and Sampling, OpenStax, 2023.",
+    "basis": "The edition notice lists CC BY-NC-SA 4.0 for OpenStax text, separate asset and trademark conditions and restrictions on AI ingestion. No book text, files, figures or exercises included or licensed here. Link only. Somente referência, sem cópia do material."
+  },
+  {
+    "id": "mpt-cite-frequency",
+    "use": "reference",
+    "license": "citation-only",
+    "credit": "B. Illowsky and S. Dean, Introductory Statistics 2e, 1.3 Frequency, Frequency Tables, and Levels of Measurement, OpenStax, 2023.",
+    "basis": "The edition notice lists CC BY-NC-SA 4.0 for OpenStax text, separate asset and trademark conditions and restrictions on AI ingestion. No book text, files, figures or exercises included or licensed here. Link only. Somente referência, sem cópia do material."
+  },
+  {
+    "id": "mpt-cite-draw",
+    "use": "reference",
+    "license": "citation-only",
+    "credit": "B. Illowsky and S. Dean, Introductory Statistics 2e, Chapter 3 Review, OpenStax, 2023.",
+    "basis": "The edition notice lists CC BY-NC-SA 4.0 for OpenStax text, separate asset and trademark conditions and restrictions on AI ingestion. No book text, files, figures or exercises included or licensed here. Link only. Somente referência, sem cópia do material."
+  },
+  {
+    "id": "mpt-cite-residual",
+    "use": "reference",
+    "license": "citation-only",
+    "credit": "B. Illowsky and S. Dean, Introductory Statistics 2e, 12.3 The Regression Equation, OpenStax, 2023.",
+    "basis": "The edition notice lists CC BY-NC-SA 4.0 for OpenStax text, separate asset and trademark conditions and restrictions on AI ingestion. No book text, files, figures or exercises included or licensed here. Link only. Somente referência, sem cópia do material."
+  },
+  {
+    "id": "mpt-cite-physics",
+    "use": "reference",
+    "license": "citation-only",
+    "credit": "P. P. Urone and R. Hinrichs, College Physics 2e, 1.1 Physics: An Introduction, OpenStax, 2022.",
+    "basis": "The edition notice lists CC BY-NC-SA 4.0 for OpenStax text, separate asset and trademark conditions and restrictions on AI ingestion. No book text, files, figures or exercises included or licensed here. Link only. Somente referência, sem cópia do material."
+  },
+  {
+    "id": "mpt-cite-motion",
+    "use": "reference",
+    "license": "citation-only",
+    "credit": "P. P. Urone and R. Hinrichs, College Physics 2e, Chapter 2 Section Summary, OpenStax, 2022.",
+    "basis": "The edition notice lists CC BY-NC-SA 4.0 for OpenStax text, separate asset and trademark conditions and restrictions on AI ingestion. No book text, files, figures or exercises included or licensed here. Link only. Somente referência, sem cópia do material."
+  },
+  {
+    "id": "mpt-cite-force",
+    "use": "reference",
+    "license": "citation-only",
+    "credit": "P. P. Urone and R. Hinrichs, College Physics 2e, Chapter 4 Section Summary, OpenStax, 2022.",
+    "basis": "The edition notice lists CC BY-NC-SA 4.0 for OpenStax text, separate asset and trademark conditions and restrictions on AI ingestion. No book text, files, figures or exercises included or licensed here. Link only. Somente referência, sem cópia do material."
+  },
+  {
+    "id": "mpt-cite-sliding",
+    "use": "reference",
+    "license": "citation-only",
+    "credit": "P. P. Urone and R. Hinrichs, College Physics 2e, Chapter 5 Section Summary, OpenStax, 2022.",
+    "basis": "The edition notice lists CC BY-NC-SA 4.0 for OpenStax text, separate asset and trademark conditions and restrictions on AI ingestion. No book text, files, figures or exercises included or licensed here. Link only. Somente referência, sem cópia do material."
+  },
+  {
+    "id": "mpt-cite-energy",
+    "use": "reference",
+    "license": "citation-only",
+    "credit": "P. P. Urone and R. Hinrichs, College Physics 2e, Chapter 7 Section Summary, OpenStax, 2022.",
+    "basis": "The edition notice lists CC BY-NC-SA 4.0 for OpenStax text, separate asset and trademark conditions and restrictions on AI ingestion. No book text, files, figures or exercises included or licensed here. Link only. Somente referência, sem cópia do material."
+  },
+  {
+    "id": "mpt-cite-bars",
+    "use": "reference",
+    "license": "citation-only",
+    "credit": "Office for National Statistics, Data visualisation service manual, Simple comparisons: Bar chart, Axis.",
+    "basis": "The page footer identifies the Open Government Licence v3.0 with exceptions. No chart, design asset or component is reused. Link only. Somente referência, sem cópia do material."
+  },
+  {
+    "id": "mpt-cite-ibge",
+    "use": "reference",
+    "license": "citation-only",
+    "credit": "IBGE Educa, Professores, Principais tipos de gráficos para a educação básica, recurso 20773.",
+    "basis": "The page and general IBGE portal terms did not establish item-specific reuse rights for the charts or wording. No visual content is included. Link only. Somente referência, sem cópia do material."
+  }
+]

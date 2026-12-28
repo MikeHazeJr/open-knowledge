@@ -1,0 +1,128 @@
+[
+  {
+    "from": "question:mpt-bars",
+    "to": "learning-object:stage-data",
+    "type": "association",
+    "why": {
+      "en": "Check the two fictional day 9 masses in the original plant table. Compare the full bars with just the portions above 30 mg.",
+      "pt-BR": "Confira as duas massas fictícias do dia 9 na tabela original das plantas. Compare as barras inteiras com os trechos acima de 30 mg."
+    }
+  },
+  {
+    "from": "question:mpt-bars",
+    "to": "question:more-mass",
+    "type": "association",
+    "why": {
+      "en": "Return to the leaf question. The day 9 mass comparison cannot supply an appearance date. With reliable same-hour checks from the same view and a leaf that stays visible, compare the observation windows.",
+      "pt-BR": "Volte à pergunta sobre a folha. Comparar as massas do dia 9 não informa a data de aparecimento. Com observações confiáveis no mesmo horário e ângulo e uma folha que continua visível, compare os intervalos de aparecimento."
+    }
+  },
+  {
+    "from": "question:mpt-bars",
+    "to": "concept:biomass",
+    "type": "association",
+    "why": {
+      "en": "The length of a bar here encodes dry mass for the whole seedling. Which quantity and unit does the axis name?",
+      "pt-BR": "O comprimento da barra representa a massa seca da plântula inteira. Que grandeza e unidade aparecem no eixo?"
+    }
+  },
+  {
+    "from": "concept:mpt-speed",
+    "to": "concept:velocity",
+    "type": "association",
+    "why": {
+      "en": "Compare path length with displacement on a round trip. Their averages answer different questions.",
+      "pt-BR": "Compare a distância percorrida e o deslocamento numa ida e volta. As médias respondem a perguntas diferentes."
+    }
+  },
+  {
+    "from": "concept:mpt-acceleration",
+    "to": "concept:reference-frame",
+    "type": "association",
+    "why": {
+      "en": "Choose the frame and the positive direction before interpreting a signed change in velocity.",
+      "pt-BR": "Escolha o referencial e o sentido positivo antes de interpretar o sinal da variação de velocidade."
+    }
+  },
+  {
+    "from": "concept:mpt-free-fall",
+    "to": "concept:gravity",
+    "type": "association",
+    "why": {
+      "en": "The uniform field used for a short fall and the attraction toward Earth’s center in an orbit serve different ranges.",
+      "pt-BR": "O campo uniforme usado em uma queda curta e a atração para o centro da Terra em uma órbita descrevem situações de escalas diferentes."
+    }
+  },
+  {
+    "from": "concept:mpt-model",
+    "to": "concept:model-assumption",
+    "type": "association",
+    "why": {
+      "en": "Name which features of the slide a rule keeps constant and how you would check that choice.",
+      "pt-BR": "Diga o que a regra do movimento mantém constante e como você verificaria essa escolha."
+    }
+  },
+  {
+    "from": "question:mpt-middle",
+    "to": "question:in-between",
+    "type": "association",
+    "why": {
+      "en": "Both cases ask what can happen between two observations. A moving disk can change speed even when the endpoints match a simple rule.",
+      "pt-BR": "Nos dois casos, investigue o que pode acontecer entre duas observações. O disco pode mudar de rapidez mesmo quando uma regra simples acerta os extremos."
+    }
+  },
+  {
+    "from": "project:mpt-compare",
+    "to": "concept:interpolation",
+    "type": "association",
+    "why": {
+      "en": "Fill the same endpoints in two ways and compare an intermediate position in each animation.",
+      "pt-BR": "Ligue os mesmos pontos de duas maneiras e compare a posição intermediária em cada animação."
+    }
+  },
+  {
+    "from": "concept:mpt-hypothesis",
+    "to": "concept:comparison-control",
+    "type": "association",
+    "why": {
+      "en": "Compare two surfaces at the same starting speed. Name the condition used as the reference.",
+      "pt-BR": "Compare duas superfícies com a mesma rapidez inicial. Identifique a condição usada como referência."
+    }
+  },
+  {
+    "from": "concept:mpt-selection",
+    "to": "concept:confounding",
+    "type": "association",
+    "why": {
+      "en": "Selecting only early trials and changing the board halfway through a series pose distinct problems for interpretation.",
+      "pt-BR": "Selecionar só as primeiras jogadas e trocar a prancha no meio da série são dois problemas distintos para a interpretação."
+    }
+  },
+  {
+    "from": "concept:mpt-relative-frequency",
+    "to": "concept:frequency",
+    "type": "association",
+    "why": {
+      "en": "Compare two meanings of frequency. A fraction of trials has no time unit. A repeated vibration has a count of cycles per second.",
+      "pt-BR": "Compare dois sentidos de frequência. A fração de tentativas não tem unidade de tempo. Uma vibração periódica permite contar ciclos por segundo."
+    }
+  },
+  {
+    "from": "concept:mpt-ratio",
+    "to": "question:higher-note",
+    "type": "association",
+    "why": {
+      "en": "Compare a rate in cycles per second with a distance per second. Identify what was counted before comparing the numbers.",
+      "pt-BR": "Compare uma taxa em ciclos por segundo com uma distância por segundo. Identifique o que foi contado antes de comparar os números."
+    }
+  },
+  {
+    "from": "project:mpt-race",
+    "to": "learning-object:flight-data",
+    "type": "association",
+    "why": {
+      "en": "Use a position table to tell two stories that share their endpoints. Decide which entries are fixed and which are invented.",
+      "pt-BR": "Use uma tabela de posições para contar duas histórias com os mesmos extremos. Decida quais valores são dados e quais foram inventados."
+    }
+  }
+]

@@ -1,0 +1,24 @@
+{
+  "format": "open-knowledge.catalog/1",
+  "mode": "draft",
+  "access": "free-unconditional",
+  "defaultLocale": "en",
+  "sourceLocale": "en",
+  "locales": {
+    "en": {
+      "name": "English",
+      "dir": "ltr"
+    },
+    "pt-BR": {
+      "name": "Português do Brasil",
+      "dir": "ltr"
+    }
+  },
+  "editorial": {
+    "revision": 1,
+    "author": "Open Knowledge machine-authored starter draft",
+    "rights": "mpt-original",
+    "risk": "standard",
+    "state": "draft"
+  }
+}

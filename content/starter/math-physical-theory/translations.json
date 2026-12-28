@@ -1,0 +1,1304 @@
+[
+  {
+    "target": "catalog",
+    "locale": "pt-BR",
+    "sourceLocale": "en",
+    "sourceRevision": 1,
+    "method": "machine",
+    "editorial": {
+      "revision": 1,
+      "author": "Open Knowledge machine translation draft",
+      "rights": "mpt-original",
+      "risk": "standard",
+      "state": "draft"
+    }
+  },
+  {
+    "target": "question:mpt-farther",
+    "locale": "en",
+    "sourceLocale": "pt-BR",
+    "sourceRevision": 1,
+    "method": "machine",
+    "editorial": {
+      "revision": 1,
+      "author": "Open Knowledge machine translation draft",
+      "rights": "mpt-original",
+      "risk": "standard",
+      "state": "draft"
+    }
+  },
+  {
+    "target": "question:mpt-stop",
+    "locale": "pt-BR",
+    "sourceLocale": "en",
+    "sourceRevision": 1,
+    "method": "machine",
+    "editorial": {
+      "revision": 1,
+      "author": "Open Knowledge machine translation draft",
+      "rights": "mpt-original",
+      "risk": "standard",
+      "state": "draft"
+    }
+  },
+  {
+    "target": "question:mpt-middle",
+    "locale": "en",
+    "sourceLocale": "pt-BR",
+    "sourceRevision": 1,
+    "method": "machine",
+    "editorial": {
+      "revision": 1,
+      "author": "Open Knowledge machine translation draft",
+      "rights": "mpt-original",
+      "risk": "standard",
+      "state": "draft"
+    }
+  },
+  {
+    "target": "question:mpt-next",
+    "locale": "en",
+    "sourceLocale": "pt-BR",
+    "sourceRevision": 1,
+    "method": "machine",
+    "editorial": {
+      "revision": 1,
+      "author": "Open Knowledge machine translation draft",
+      "rights": "mpt-original",
+      "risk": "standard",
+      "state": "draft"
+    }
+  },
+  {
+    "target": "question:mpt-moon",
+    "locale": "pt-BR",
+    "sourceLocale": "en",
+    "sourceRevision": 1,
+    "method": "machine",
+    "editorial": {
+      "revision": 1,
+      "author": "Open Knowledge machine translation draft",
+      "rights": "mpt-original",
+      "risk": "standard",
+      "state": "draft"
+    }
+  },
+  {
+    "target": "question:mpt-bars",
+    "locale": "en",
+    "sourceLocale": "pt-BR",
+    "sourceRevision": 1,
+    "method": "machine",
+    "editorial": {
+      "revision": 1,
+      "author": "Open Knowledge machine translation draft",
+      "rights": "mpt-original",
+      "risk": "standard",
+      "state": "draft"
+    }
+  },
+  {
+    "target": "pathway:mpt-measure",
+    "locale": "en",
+    "sourceLocale": "pt-BR",
+    "sourceRevision": 1,
+    "method": "machine",
+    "editorial": {
+      "revision": 1,
+      "author": "Open Knowledge machine translation draft",
+      "rights": "mpt-original",
+      "risk": "standard",
+      "state": "draft"
+    }
+  },
+  {
+    "target": "pathway:mpt-motion",
+    "locale": "pt-BR",
+    "sourceLocale": "en",
+    "sourceRevision": 1,
+    "method": "machine",
+    "editorial": {
+      "revision": 1,
+      "author": "Open Knowledge machine translation draft",
+      "rights": "mpt-original",
+      "risk": "standard",
+      "state": "draft"
+    }
+  },
+  {
+    "target": "pathway:mpt-evidence",
+    "locale": "en",
+    "sourceLocale": "pt-BR",
+    "sourceRevision": 1,
+    "method": "machine",
+    "editorial": {
+      "revision": 1,
+      "author": "Open Knowledge machine translation draft",
+      "rights": "mpt-original",
+      "risk": "standard",
+      "state": "draft"
+    }
+  },
+  {
+    "target": "pathway:mpt-chance",
+    "locale": "en",
+    "sourceLocale": "pt-BR",
+    "sourceRevision": 1,
+    "method": "machine",
+    "editorial": {
+      "revision": 1,
+      "author": "Open Knowledge machine translation draft",
+      "rights": "mpt-original",
+      "risk": "standard",
+      "state": "draft"
+    }
+  },
+  {
+    "target": "project:mpt-race",
+    "locale": "en",
+    "sourceLocale": "pt-BR",
+    "sourceRevision": 1,
+    "method": "machine",
+    "editorial": {
+      "revision": 1,
+      "author": "Open Knowledge machine translation draft",
+      "rights": "mpt-original",
+      "risk": "standard",
+      "state": "draft"
+    }
+  },
+  {
+    "target": "project:mpt-energy",
+    "locale": "pt-BR",
+    "sourceLocale": "en",
+    "sourceRevision": 1,
+    "method": "machine",
+    "editorial": {
+      "revision": 1,
+      "author": "Open Knowledge machine translation draft",
+      "rights": "mpt-original",
+      "risk": "standard",
+      "state": "draft"
+    }
+  },
+  {
+    "target": "project:mpt-compare",
+    "locale": "en",
+    "sourceLocale": "pt-BR",
+    "sourceRevision": 1,
+    "method": "machine",
+    "editorial": {
+      "revision": 1,
+      "author": "Open Knowledge machine translation draft",
+      "rights": "mpt-original",
+      "risk": "standard",
+      "state": "draft"
+    }
+  },
+  {
+    "target": "project:mpt-cards",
+    "locale": "pt-BR",
+    "sourceLocale": "en",
+    "sourceRevision": 1,
+    "method": "machine",
+    "editorial": {
+      "revision": 1,
+      "author": "Open Knowledge machine translation draft",
+      "rights": "mpt-original",
+      "risk": "standard",
+      "state": "draft"
+    }
+  },
+  {
+    "target": "learning-object:mpt-race-notes",
+    "locale": "en",
+    "sourceLocale": "pt-BR",
+    "sourceRevision": 1,
+    "method": "machine",
+    "editorial": {
+      "revision": 1,
+      "author": "Open Knowledge machine translation draft",
+      "rights": "mpt-original",
+      "risk": "standard",
+      "state": "draft"
+    }
+  },
+  {
+    "target": "learning-object:mpt-race-table",
+    "locale": "pt-BR",
+    "sourceLocale": "en",
+    "sourceRevision": 1,
+    "method": "machine",
+    "editorial": {
+      "revision": 1,
+      "author": "Open Knowledge machine translation draft",
+      "rights": "mpt-original",
+      "risk": "standard",
+      "state": "draft"
+    }
+  },
+  {
+    "target": "learning-object:mpt-energy-notes",
+    "locale": "pt-BR",
+    "sourceLocale": "en",
+    "sourceRevision": 1,
+    "method": "machine",
+    "editorial": {
+      "revision": 1,
+      "author": "Open Knowledge machine translation draft",
+      "rights": "mpt-original",
+      "risk": "standard",
+      "state": "draft"
+    }
+  },
+  {
+    "target": "learning-object:mpt-energy-table",
+    "locale": "en",
+    "sourceLocale": "pt-BR",
+    "sourceRevision": 1,
+    "method": "machine",
+    "editorial": {
+      "revision": 1,
+      "author": "Open Knowledge machine translation draft",
+      "rights": "mpt-original",
+      "risk": "standard",
+      "state": "draft"
+    }
+  },
+  {
+    "target": "learning-object:mpt-compare-notes",
+    "locale": "en",
+    "sourceLocale": "pt-BR",
+    "sourceRevision": 1,
+    "method": "machine",
+    "editorial": {
+      "revision": 1,
+      "author": "Open Knowledge machine translation draft",
+      "rights": "mpt-original",
+      "risk": "standard",
+      "state": "draft"
+    }
+  },
+  {
+    "target": "learning-object:mpt-compare-table",
+    "locale": "pt-BR",
+    "sourceLocale": "en",
+    "sourceRevision": 1,
+    "method": "machine",
+    "editorial": {
+      "revision": 1,
+      "author": "Open Knowledge machine translation draft",
+      "rights": "mpt-original",
+      "risk": "standard",
+      "state": "draft"
+    }
+  },
+  {
+    "target": "learning-object:mpt-cards-notes",
+    "locale": "pt-BR",
+    "sourceLocale": "en",
+    "sourceRevision": 1,
+    "method": "machine",
+    "editorial": {
+      "revision": 1,
+      "author": "Open Knowledge machine translation draft",
+      "rights": "mpt-original",
+      "risk": "standard",
+      "state": "draft"
+    }
+  },
+  {
+    "target": "learning-object:mpt-cards-table",
+    "locale": "en",
+    "sourceLocale": "pt-BR",
+    "sourceRevision": 1,
+    "method": "machine",
+    "editorial": {
+      "revision": 1,
+      "author": "Open Knowledge machine translation draft",
+      "rights": "mpt-original",
+      "risk": "standard",
+      "state": "draft"
+    }
+  },
+  {
+    "target": "skill:mpt-race",
+    "locale": "en",
+    "sourceLocale": "pt-BR",
+    "sourceRevision": 1,
+    "method": "machine",
+    "editorial": {
+      "revision": 1,
+      "author": "Open Knowledge machine translation draft",
+      "rights": "mpt-original",
+      "risk": "standard",
+      "state": "draft"
+    }
+  },
+  {
+    "target": "skill:mpt-energy",
+    "locale": "pt-BR",
+    "sourceLocale": "en",
+    "sourceRevision": 1,
+    "method": "machine",
+    "editorial": {
+      "revision": 1,
+      "author": "Open Knowledge machine translation draft",
+      "rights": "mpt-original",
+      "risk": "standard",
+      "state": "draft"
+    }
+  },
+  {
+    "target": "skill:mpt-compare",
+    "locale": "en",
+    "sourceLocale": "pt-BR",
+    "sourceRevision": 1,
+    "method": "machine",
+    "editorial": {
+      "revision": 1,
+      "author": "Open Knowledge machine translation draft",
+      "rights": "mpt-original",
+      "risk": "standard",
+      "state": "draft"
+    }
+  },
+  {
+    "target": "skill:mpt-cards",
+    "locale": "pt-BR",
+    "sourceLocale": "en",
+    "sourceRevision": 1,
+    "method": "machine",
+    "editorial": {
+      "revision": 1,
+      "author": "Open Knowledge machine translation draft",
+      "rights": "mpt-original",
+      "risk": "standard",
+      "state": "draft"
+    }
+  },
+  {
+    "target": "concept:mpt-unit",
+    "locale": "en",
+    "sourceLocale": "pt-BR",
+    "sourceRevision": 1,
+    "method": "machine",
+    "editorial": {
+      "revision": 1,
+      "author": "Open Knowledge machine translation draft",
+      "rights": "mpt-original",
+      "risk": "standard",
+      "state": "draft"
+    }
+  },
+  {
+    "target": "concept:mpt-ratio",
+    "locale": "en",
+    "sourceLocale": "pt-BR",
+    "sourceRevision": 1,
+    "method": "machine",
+    "editorial": {
+      "revision": 1,
+      "author": "Open Knowledge machine translation draft",
+      "rights": "mpt-original",
+      "risk": "standard",
+      "state": "draft"
+    }
+  },
+  {
+    "target": "concept:mpt-display",
+    "locale": "pt-BR",
+    "sourceLocale": "en",
+    "sourceRevision": 1,
+    "method": "machine",
+    "editorial": {
+      "revision": 1,
+      "author": "Open Knowledge machine translation draft",
+      "rights": "mpt-original",
+      "risk": "standard",
+      "state": "draft"
+    }
+  },
+  {
+    "target": "concept:mpt-uncertainty",
+    "locale": "en",
+    "sourceLocale": "pt-BR",
+    "sourceRevision": 1,
+    "method": "machine",
+    "editorial": {
+      "revision": 1,
+      "author": "Open Knowledge machine translation draft",
+      "rights": "mpt-original",
+      "risk": "standard",
+      "state": "draft"
+    }
+  },
+  {
+    "target": "concept:mpt-relative-frequency",
+    "locale": "en",
+    "sourceLocale": "pt-BR",
+    "sourceRevision": 1,
+    "method": "machine",
+    "editorial": {
+      "revision": 1,
+      "author": "Open Knowledge machine translation draft",
+      "rights": "mpt-original",
+      "risk": "standard",
+      "state": "draft"
+    }
+  },
+  {
+    "target": "concept:mpt-probability",
+    "locale": "en",
+    "sourceLocale": "pt-BR",
+    "sourceRevision": 1,
+    "method": "machine",
+    "editorial": {
+      "revision": 1,
+      "author": "Open Knowledge machine translation draft",
+      "rights": "mpt-original",
+      "risk": "standard",
+      "state": "draft"
+    }
+  },
+  {
+    "target": "concept:mpt-selection",
+    "locale": "pt-BR",
+    "sourceLocale": "en",
+    "sourceRevision": 1,
+    "method": "machine",
+    "editorial": {
+      "revision": 1,
+      "author": "Open Knowledge machine translation draft",
+      "rights": "mpt-original",
+      "risk": "standard",
+      "state": "draft"
+    }
+  },
+  {
+    "target": "concept:mpt-speed",
+    "locale": "en",
+    "sourceLocale": "pt-BR",
+    "sourceRevision": 1,
+    "method": "machine",
+    "editorial": {
+      "revision": 1,
+      "author": "Open Knowledge machine translation draft",
+      "rights": "mpt-original",
+      "risk": "standard",
+      "state": "draft"
+    }
+  },
+  {
+    "target": "concept:mpt-acceleration",
+    "locale": "pt-BR",
+    "sourceLocale": "en",
+    "sourceRevision": 1,
+    "method": "machine",
+    "editorial": {
+      "revision": 1,
+      "author": "Open Knowledge machine translation draft",
+      "rights": "mpt-original",
+      "risk": "standard",
+      "state": "draft"
+    }
+  },
+  {
+    "target": "concept:mpt-net-force",
+    "locale": "en",
+    "sourceLocale": "pt-BR",
+    "sourceRevision": 1,
+    "method": "machine",
+    "editorial": {
+      "revision": 1,
+      "author": "Open Knowledge machine translation draft",
+      "rights": "mpt-original",
+      "risk": "standard",
+      "state": "draft"
+    }
+  },
+  {
+    "target": "concept:mpt-friction",
+    "locale": "en",
+    "sourceLocale": "pt-BR",
+    "sourceRevision": 1,
+    "method": "machine",
+    "editorial": {
+      "revision": 1,
+      "author": "Open Knowledge machine translation draft",
+      "rights": "mpt-original",
+      "risk": "standard",
+      "state": "draft"
+    }
+  },
+  {
+    "target": "concept:mpt-kinetic",
+    "locale": "en",
+    "sourceLocale": "pt-BR",
+    "sourceRevision": 1,
+    "method": "machine",
+    "editorial": {
+      "revision": 1,
+      "author": "Open Knowledge machine translation draft",
+      "rights": "mpt-original",
+      "risk": "standard",
+      "state": "draft"
+    }
+  },
+  {
+    "target": "concept:mpt-work",
+    "locale": "pt-BR",
+    "sourceLocale": "en",
+    "sourceRevision": 1,
+    "method": "machine",
+    "editorial": {
+      "revision": 1,
+      "author": "Open Knowledge machine translation draft",
+      "rights": "mpt-original",
+      "risk": "standard",
+      "state": "draft"
+    }
+  },
+  {
+    "target": "concept:mpt-potential",
+    "locale": "en",
+    "sourceLocale": "pt-BR",
+    "sourceRevision": 1,
+    "method": "machine",
+    "editorial": {
+      "revision": 1,
+      "author": "Open Knowledge machine translation draft",
+      "rights": "mpt-original",
+      "risk": "standard",
+      "state": "draft"
+    }
+  },
+  {
+    "target": "concept:mpt-conservation",
+    "locale": "pt-BR",
+    "sourceLocale": "en",
+    "sourceRevision": 1,
+    "method": "machine",
+    "editorial": {
+      "revision": 1,
+      "author": "Open Knowledge machine translation draft",
+      "rights": "mpt-original",
+      "risk": "standard",
+      "state": "draft"
+    }
+  },
+  {
+    "target": "concept:mpt-free-fall",
+    "locale": "en",
+    "sourceLocale": "pt-BR",
+    "sourceRevision": 1,
+    "method": "machine",
+    "editorial": {
+      "revision": 1,
+      "author": "Open Knowledge machine translation draft",
+      "rights": "mpt-original",
+      "risk": "standard",
+      "state": "draft"
+    }
+  },
+  {
+    "target": "concept:mpt-model",
+    "locale": "pt-BR",
+    "sourceLocale": "en",
+    "sourceRevision": 1,
+    "method": "machine",
+    "editorial": {
+      "revision": 1,
+      "author": "Open Knowledge machine translation draft",
+      "rights": "mpt-original",
+      "risk": "standard",
+      "state": "draft"
+    }
+  },
+  {
+    "target": "concept:mpt-residual",
+    "locale": "en",
+    "sourceLocale": "pt-BR",
+    "sourceRevision": 1,
+    "method": "machine",
+    "editorial": {
+      "revision": 1,
+      "author": "Open Knowledge machine translation draft",
+      "rights": "mpt-original",
+      "risk": "standard",
+      "state": "draft"
+    }
+  },
+  {
+    "target": "concept:mpt-theory",
+    "locale": "pt-BR",
+    "sourceLocale": "en",
+    "sourceRevision": 1,
+    "method": "machine",
+    "editorial": {
+      "revision": 1,
+      "author": "Open Knowledge machine translation draft",
+      "rights": "mpt-original",
+      "risk": "standard",
+      "state": "draft"
+    }
+  },
+  {
+    "target": "concept:mpt-hypothesis",
+    "locale": "en",
+    "sourceLocale": "pt-BR",
+    "sourceRevision": 1,
+    "method": "machine",
+    "editorial": {
+      "revision": 1,
+      "author": "Open Knowledge machine translation draft",
+      "rights": "mpt-original",
+      "risk": "standard",
+      "state": "draft"
+    }
+  },
+  {
+    "target": "claim:mpt-scale",
+    "locale": "en",
+    "sourceLocale": "pt-BR",
+    "sourceRevision": 1,
+    "method": "machine",
+    "editorial": {
+      "revision": 1,
+      "author": "Open Knowledge machine translation draft",
+      "rights": "mpt-original",
+      "risk": "standard",
+      "state": "draft"
+    }
+  },
+  {
+    "target": "claim:mpt-rate",
+    "locale": "pt-BR",
+    "sourceLocale": "en",
+    "sourceRevision": 1,
+    "method": "machine",
+    "editorial": {
+      "revision": 1,
+      "author": "Open Knowledge machine translation draft",
+      "rights": "mpt-original",
+      "risk": "standard",
+      "state": "draft"
+    }
+  },
+  {
+    "target": "claim:mpt-digits",
+    "locale": "pt-BR",
+    "sourceLocale": "en",
+    "sourceRevision": 1,
+    "method": "machine",
+    "editorial": {
+      "revision": 1,
+      "author": "Open Knowledge machine translation draft",
+      "rights": "mpt-original",
+      "risk": "standard",
+      "state": "draft"
+    }
+  },
+  {
+    "target": "claim:mpt-spread",
+    "locale": "en",
+    "sourceLocale": "pt-BR",
+    "sourceRevision": 1,
+    "method": "machine",
+    "editorial": {
+      "revision": 1,
+      "author": "Open Knowledge machine translation draft",
+      "rights": "mpt-original",
+      "risk": "standard",
+      "state": "draft"
+    }
+  },
+  {
+    "target": "claim:mpt-share",
+    "locale": "pt-BR",
+    "sourceLocale": "en",
+    "sourceRevision": 1,
+    "method": "machine",
+    "editorial": {
+      "revision": 1,
+      "author": "Open Knowledge machine translation draft",
+      "rights": "mpt-original",
+      "risk": "standard",
+      "state": "draft"
+    }
+  },
+  {
+    "target": "claim:mpt-uniform",
+    "locale": "en",
+    "sourceLocale": "pt-BR",
+    "sourceRevision": 1,
+    "method": "machine",
+    "editorial": {
+      "revision": 1,
+      "author": "Open Knowledge machine translation draft",
+      "rights": "mpt-original",
+      "risk": "standard",
+      "state": "draft"
+    }
+  },
+  {
+    "target": "claim:mpt-draws",
+    "locale": "en",
+    "sourceLocale": "pt-BR",
+    "sourceRevision": 1,
+    "method": "machine",
+    "editorial": {
+      "revision": 1,
+      "author": "Open Knowledge machine translation draft",
+      "rights": "mpt-original",
+      "risk": "standard",
+      "state": "draft"
+    }
+  },
+  {
+    "target": "claim:mpt-selection",
+    "locale": "pt-BR",
+    "sourceLocale": "en",
+    "sourceRevision": 1,
+    "method": "machine",
+    "editorial": {
+      "revision": 1,
+      "author": "Open Knowledge machine translation draft",
+      "rights": "mpt-original",
+      "risk": "standard",
+      "state": "draft"
+    }
+  },
+  {
+    "target": "claim:mpt-pace",
+    "locale": "en",
+    "sourceLocale": "pt-BR",
+    "sourceRevision": 1,
+    "method": "machine",
+    "editorial": {
+      "revision": 1,
+      "author": "Open Knowledge machine translation draft",
+      "rights": "mpt-original",
+      "risk": "standard",
+      "state": "draft"
+    }
+  },
+  {
+    "target": "claim:mpt-change",
+    "locale": "pt-BR",
+    "sourceLocale": "en",
+    "sourceRevision": 1,
+    "method": "machine",
+    "editorial": {
+      "revision": 1,
+      "author": "Open Knowledge machine translation draft",
+      "rights": "mpt-original",
+      "risk": "standard",
+      "state": "draft"
+    }
+  },
+  {
+    "target": "claim:mpt-kinematics",
+    "locale": "pt-BR",
+    "sourceLocale": "en",
+    "sourceRevision": 1,
+    "method": "machine",
+    "editorial": {
+      "revision": 1,
+      "author": "Open Knowledge machine translation draft",
+      "rights": "mpt-original",
+      "risk": "standard",
+      "state": "draft"
+    }
+  },
+  {
+    "target": "claim:mpt-push",
+    "locale": "pt-BR",
+    "sourceLocale": "en",
+    "sourceRevision": 1,
+    "method": "machine",
+    "editorial": {
+      "revision": 1,
+      "author": "Open Knowledge machine translation draft",
+      "rights": "mpt-original",
+      "risk": "standard",
+      "state": "draft"
+    }
+  },
+  {
+    "target": "claim:mpt-slip",
+    "locale": "en",
+    "sourceLocale": "pt-BR",
+    "sourceRevision": 1,
+    "method": "machine",
+    "editorial": {
+      "revision": 1,
+      "author": "Open Knowledge machine translation draft",
+      "rights": "mpt-original",
+      "risk": "standard",
+      "state": "draft"
+    }
+  },
+  {
+    "target": "claim:mpt-energy",
+    "locale": "en",
+    "sourceLocale": "pt-BR",
+    "sourceRevision": 1,
+    "method": "machine",
+    "editorial": {
+      "revision": 1,
+      "author": "Open Knowledge machine translation draft",
+      "rights": "mpt-original",
+      "risk": "standard",
+      "state": "draft"
+    }
+  },
+  {
+    "target": "claim:mpt-work",
+    "locale": "pt-BR",
+    "sourceLocale": "en",
+    "sourceRevision": 1,
+    "method": "machine",
+    "editorial": {
+      "revision": 1,
+      "author": "Open Knowledge machine translation draft",
+      "rights": "mpt-original",
+      "risk": "standard",
+      "state": "draft"
+    }
+  },
+  {
+    "target": "claim:mpt-height",
+    "locale": "en",
+    "sourceLocale": "pt-BR",
+    "sourceRevision": 1,
+    "method": "machine",
+    "editorial": {
+      "revision": 1,
+      "author": "Open Knowledge machine translation draft",
+      "rights": "mpt-original",
+      "risk": "standard",
+      "state": "draft"
+    }
+  },
+  {
+    "target": "claim:mpt-balance",
+    "locale": "pt-BR",
+    "sourceLocale": "en",
+    "sourceRevision": 1,
+    "method": "machine",
+    "editorial": {
+      "revision": 1,
+      "author": "Open Knowledge machine translation draft",
+      "rights": "mpt-original",
+      "risk": "standard",
+      "state": "draft"
+    }
+  },
+  {
+    "target": "claim:mpt-model",
+    "locale": "pt-BR",
+    "sourceLocale": "en",
+    "sourceRevision": 1,
+    "method": "machine",
+    "editorial": {
+      "revision": 1,
+      "author": "Open Knowledge machine translation draft",
+      "rights": "mpt-original",
+      "risk": "standard",
+      "state": "draft"
+    }
+  },
+  {
+    "target": "claim:mpt-difference",
+    "locale": "en",
+    "sourceLocale": "pt-BR",
+    "sourceRevision": 1,
+    "method": "machine",
+    "editorial": {
+      "revision": 1,
+      "author": "Open Knowledge machine translation draft",
+      "rights": "mpt-original",
+      "risk": "standard",
+      "state": "draft"
+    }
+  },
+  {
+    "target": "claim:mpt-middle",
+    "locale": "en",
+    "sourceLocale": "pt-BR",
+    "sourceRevision": 1,
+    "method": "machine",
+    "editorial": {
+      "revision": 1,
+      "author": "Open Knowledge machine translation draft",
+      "rights": "mpt-original",
+      "risk": "standard",
+      "state": "draft"
+    }
+  },
+  {
+    "target": "claim:mpt-framework",
+    "locale": "pt-BR",
+    "sourceLocale": "en",
+    "sourceRevision": 1,
+    "method": "machine",
+    "editorial": {
+      "revision": 1,
+      "author": "Open Knowledge machine translation draft",
+      "rights": "mpt-original",
+      "risk": "standard",
+      "state": "draft"
+    }
+  },
+  {
+    "target": "claim:mpt-surface",
+    "locale": "en",
+    "sourceLocale": "pt-BR",
+    "sourceRevision": 1,
+    "method": "machine",
+    "editorial": {
+      "revision": 1,
+      "author": "Open Knowledge machine translation draft",
+      "rights": "mpt-original",
+      "risk": "standard",
+      "state": "draft"
+    }
+  },
+  {
+    "target": "claim:mpt-fall",
+    "locale": "en",
+    "sourceLocale": "pt-BR",
+    "sourceRevision": 1,
+    "method": "machine",
+    "editorial": {
+      "revision": 1,
+      "author": "Open Knowledge machine translation draft",
+      "rights": "mpt-original",
+      "risk": "standard",
+      "state": "draft"
+    }
+  },
+  {
+    "target": "claim:mpt-drop",
+    "locale": "pt-BR",
+    "sourceLocale": "en",
+    "sourceRevision": 1,
+    "method": "machine",
+    "editorial": {
+      "revision": 1,
+      "author": "Open Knowledge machine translation draft",
+      "rights": "mpt-original",
+      "risk": "standard",
+      "state": "draft"
+    }
+  },
+  {
+    "target": "claim:mpt-alloys",
+    "locale": "pt-BR",
+    "sourceLocale": "en",
+    "sourceRevision": 1,
+    "method": "machine",
+    "editorial": {
+      "revision": 1,
+      "author": "Open Knowledge machine translation draft",
+      "rights": "mpt-original",
+      "risk": "standard",
+      "state": "draft"
+    }
+  },
+  {
+    "target": "claim:mpt-baseline",
+    "locale": "en",
+    "sourceLocale": "pt-BR",
+    "sourceRevision": 1,
+    "method": "machine",
+    "editorial": {
+      "revision": 1,
+      "author": "Open Knowledge machine translation draft",
+      "rights": "mpt-original",
+      "risk": "standard",
+      "state": "draft"
+    }
+  },
+  {
+    "target": "source:mpt-si",
+    "locale": "en",
+    "sourceLocale": "pt-BR",
+    "sourceRevision": 1,
+    "method": "machine",
+    "editorial": {
+      "revision": 1,
+      "author": "Open Knowledge machine translation draft",
+      "rights": "mpt-original",
+      "risk": "standard",
+      "state": "draft"
+    }
+  },
+  {
+    "target": "source:mpt-count",
+    "locale": "en",
+    "sourceLocale": "pt-BR",
+    "sourceRevision": 1,
+    "method": "machine",
+    "editorial": {
+      "revision": 1,
+      "author": "Open Knowledge machine translation draft",
+      "rights": "mpt-original",
+      "risk": "standard",
+      "state": "draft"
+    }
+  },
+  {
+    "target": "source:mpt-inmetro",
+    "locale": "en",
+    "sourceLocale": "pt-BR",
+    "sourceRevision": 1,
+    "method": "machine",
+    "editorial": {
+      "revision": 1,
+      "author": "Open Knowledge machine translation draft",
+      "rights": "mpt-original",
+      "risk": "standard",
+      "state": "draft"
+    }
+  },
+  {
+    "target": "source:mpt-display",
+    "locale": "pt-BR",
+    "sourceLocale": "en",
+    "sourceRevision": 1,
+    "method": "machine",
+    "editorial": {
+      "revision": 1,
+      "author": "Open Knowledge machine translation draft",
+      "rights": "mpt-original",
+      "risk": "standard",
+      "state": "draft"
+    }
+  },
+  {
+    "target": "source:mpt-uncertainty",
+    "locale": "pt-BR",
+    "sourceLocale": "en",
+    "sourceRevision": 1,
+    "method": "machine",
+    "editorial": {
+      "revision": 1,
+      "author": "Open Knowledge machine translation draft",
+      "rights": "mpt-original",
+      "risk": "standard",
+      "state": "draft"
+    }
+  },
+  {
+    "target": "source:mpt-free",
+    "locale": "en",
+    "sourceLocale": "pt-BR",
+    "sourceRevision": 1,
+    "method": "machine",
+    "editorial": {
+      "revision": 1,
+      "author": "Open Knowledge machine translation draft",
+      "rights": "mpt-original",
+      "risk": "standard",
+      "state": "draft"
+    }
+  },
+  {
+    "target": "source:mpt-lunar",
+    "locale": "pt-BR",
+    "sourceLocale": "en",
+    "sourceRevision": 1,
+    "method": "machine",
+    "editorial": {
+      "revision": 1,
+      "author": "Open Knowledge machine translation draft",
+      "rights": "mpt-original",
+      "risk": "standard",
+      "state": "draft"
+    }
+  },
+  {
+    "target": "source:mpt-orbit",
+    "locale": "pt-BR",
+    "sourceLocale": "en",
+    "sourceRevision": 1,
+    "method": "machine",
+    "editorial": {
+      "revision": 1,
+      "author": "Open Knowledge machine translation draft",
+      "rights": "mpt-original",
+      "risk": "standard",
+      "state": "draft"
+    }
+  },
+  {
+    "target": "source:mpt-ratio",
+    "locale": "pt-BR",
+    "sourceLocale": "en",
+    "sourceRevision": 1,
+    "method": "machine",
+    "editorial": {
+      "revision": 1,
+      "author": "Open Knowledge machine translation draft",
+      "rights": "mpt-original",
+      "risk": "standard",
+      "state": "draft"
+    }
+  },
+  {
+    "target": "source:mpt-sample",
+    "locale": "pt-BR",
+    "sourceLocale": "en",
+    "sourceRevision": 1,
+    "method": "machine",
+    "editorial": {
+      "revision": 1,
+      "author": "Open Knowledge machine translation draft",
+      "rights": "mpt-original",
+      "risk": "standard",
+      "state": "draft"
+    }
+  },
+  {
+    "target": "source:mpt-frequency",
+    "locale": "pt-BR",
+    "sourceLocale": "en",
+    "sourceRevision": 1,
+    "method": "machine",
+    "editorial": {
+      "revision": 1,
+      "author": "Open Knowledge machine translation draft",
+      "rights": "mpt-original",
+      "risk": "standard",
+      "state": "draft"
+    }
+  },
+  {
+    "target": "source:mpt-draw",
+    "locale": "pt-BR",
+    "sourceLocale": "en",
+    "sourceRevision": 1,
+    "method": "machine",
+    "editorial": {
+      "revision": 1,
+      "author": "Open Knowledge machine translation draft",
+      "rights": "mpt-original",
+      "risk": "standard",
+      "state": "draft"
+    }
+  },
+  {
+    "target": "source:mpt-residual",
+    "locale": "pt-BR",
+    "sourceLocale": "en",
+    "sourceRevision": 1,
+    "method": "machine",
+    "editorial": {
+      "revision": 1,
+      "author": "Open Knowledge machine translation draft",
+      "rights": "mpt-original",
+      "risk": "standard",
+      "state": "draft"
+    }
+  },
+  {
+    "target": "source:mpt-physics",
+    "locale": "pt-BR",
+    "sourceLocale": "en",
+    "sourceRevision": 1,
+    "method": "machine",
+    "editorial": {
+      "revision": 1,
+      "author": "Open Knowledge machine translation draft",
+      "rights": "mpt-original",
+      "risk": "standard",
+      "state": "draft"
+    }
+  },
+  {
+    "target": "source:mpt-motion",
+    "locale": "pt-BR",
+    "sourceLocale": "en",
+    "sourceRevision": 1,
+    "method": "machine",
+    "editorial": {
+      "revision": 1,
+      "author": "Open Knowledge machine translation draft",
+      "rights": "mpt-original",
+      "risk": "standard",
+      "state": "draft"
+    }
+  },
+  {
+    "target": "source:mpt-force",
+    "locale": "pt-BR",
+    "sourceLocale": "en",
+    "sourceRevision": 1,
+    "method": "machine",
+    "editorial": {
+      "revision": 1,
+      "author": "Open Knowledge machine translation draft",
+      "rights": "mpt-original",
+      "risk": "standard",
+      "state": "draft"
+    }
+  },
+  {
+    "target": "source:mpt-sliding",
+    "locale": "pt-BR",
+    "sourceLocale": "en",
+    "sourceRevision": 1,
+    "method": "machine",
+    "editorial": {
+      "revision": 1,
+      "author": "Open Knowledge machine translation draft",
+      "rights": "mpt-original",
+      "risk": "standard",
+      "state": "draft"
+    }
+  },
+  {
+    "target": "source:mpt-energy",
+    "locale": "pt-BR",
+    "sourceLocale": "en",
+    "sourceRevision": 1,
+    "method": "machine",
+    "editorial": {
+      "revision": 1,
+      "author": "Open Knowledge machine translation draft",
+      "rights": "mpt-original",
+      "risk": "standard",
+      "state": "draft"
+    }
+  },
+  {
+    "target": "source:mpt-bars",
+    "locale": "pt-BR",
+    "sourceLocale": "en",
+    "sourceRevision": 1,
+    "method": "machine",
+    "editorial": {
+      "revision": 1,
+      "author": "Open Knowledge machine translation draft",
+      "rights": "mpt-original",
+      "risk": "standard",
+      "state": "draft"
+    }
+  },
+  {
+    "target": "source:mpt-ibge",
+    "locale": "en",
+    "sourceLocale": "pt-BR",
+    "sourceRevision": 1,
+    "method": "machine",
+    "editorial": {
+      "revision": 1,
+      "author": "Open Knowledge machine translation draft",
+      "rights": "mpt-original",
+      "risk": "standard",
+      "state": "draft"
+    }
+  }
+]

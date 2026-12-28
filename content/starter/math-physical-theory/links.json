@@ -1,0 +1,1091 @@
+[
+  {
+    "from": "claim:mpt-scale",
+    "to": "source:mpt-si",
+    "type": "evidence",
+    "why": {
+      "en": "The official table assigns the factor 10 to the power of −2 to centi. The text below it explains powers of prefixed units.",
+      "pt-BR": "A tabela oficial dá a centi o fator 10 elevado a −2. O texto logo abaixo explica as potências das unidades com prefixo."
+    },
+    "locator": "§3 · tabela 7, centi (c) · PDF p. 35",
+    "stance": "supports"
+  },
+  {
+    "from": "claim:mpt-rate",
+    "to": "source:mpt-ratio",
+    "type": "evidence",
+    "why": {
+      "en": "The section distinguishes a comparison of like quantities from a rate and shows how to make the denominator one unit.",
+      "pt-BR": "A seção distingue uma razão entre grandezas do mesmo tipo de uma taxa e mostra como reduzir o denominador a uma unidade."
+    },
+    "locator": "§5.6 · ratio, units, unit rate",
+    "stance": "supports"
+  },
+  {
+    "from": "claim:mpt-digits",
+    "to": "source:mpt-display",
+    "type": "evidence",
+    "why": {
+      "en": "The definition concerns distinguishable readings. The half-step bound follows from the specified nearest-step rule.",
+      "pt-BR": "A definição trata das indicações que se conseguem distinguir. O limite de meio passo decorre da regra de arredondamento adotada."
+    },
+    "locator": "VIM3 · 4.15",
+    "stance": "supports"
+  },
+  {
+    "from": "claim:mpt-digits",
+    "to": "source:mpt-uncertainty",
+    "type": "evidence",
+    "why": {
+      "en": "Other contributions can remain even when the display has finer steps.",
+      "pt-BR": "Mesmo com divisões menores no mostrador, outras fontes de incerteza podem persistir."
+    },
+    "locator": "VIM3 · 2.26, 1–3",
+    "stance": "qualifies"
+  },
+  {
+    "from": "claim:mpt-spread",
+    "to": "source:mpt-uncertainty",
+    "type": "evidence",
+    "why": {
+      "en": "The definition and notes cover multiple contributions and ways of reporting dispersion, including intervals with a stated probability.",
+      "pt-BR": "A definição e as notas abordam várias contribuições e formas de expressar a dispersão, inclusive intervalos com probabilidade declarada."
+    },
+    "locator": "VIM3 · 2.26, 1–3",
+    "stance": "supports"
+  },
+  {
+    "from": "claim:mpt-spread",
+    "to": "source:mpt-inmetro",
+    "type": "evidence",
+    "why": {
+      "en": "The first paragraph explains why several values can agree with the available observations. The VIM gives the more precise definition.",
+      "pt-BR": "O primeiro parágrafo explica por que vários valores podem ser compatíveis com as observações. O VIM traz a definição técnica."
+    },
+    "locator": "Incerteza de medição · §1",
+    "stance": "supports"
+  },
+  {
+    "from": "claim:mpt-share",
+    "to": "source:mpt-frequency",
+    "type": "evidence",
+    "why": {
+      "en": "The denominator counts all observations under consideration.",
+      "pt-BR": "O denominador inclui todas as observações consideradas."
+    },
+    "locator": "§1.3 · relative frequency, table 1.11",
+    "stance": "supports"
+  },
+  {
+    "from": "claim:mpt-uniform",
+    "to": "source:mpt-count",
+    "type": "evidence",
+    "why": {
+      "en": "Section 4 derives the counting rule from equal chances and warns that this condition matters.",
+      "pt-BR": "A seção 4 deduz a regra de contagem a partir da igualdade das chances e alerta para a importância dessa condição."
+    },
+    "locator": "§4 · Espaço amostral equiprovável, p. 4 (PDF p. 5)",
+    "stance": "supports"
+  },
+  {
+    "from": "claim:mpt-draws",
+    "to": "source:mpt-draw",
+    "type": "evidence",
+    "why": {
+      "en": "The first draw changes the pool for a draw without replacement. The counts follow by multiplying the available choices.",
+      "pt-BR": "Sem reposição, o primeiro sorteio altera o conjunto disponível. Multiplicar as opções de cada etapa fornece as contagens."
+    },
+    "locator": "§§3.2–3.3 · replacement, multiplication",
+    "stance": "supports"
+  },
+  {
+    "from": "claim:mpt-draws",
+    "to": "source:mpt-count",
+    "type": "evidence",
+    "why": {
+      "en": "Uniform sequential selection makes the ordered pairs in each scheme equally likely.",
+      "pt-BR": "Com sorteios uniformes em sequência, os pares ordenados têm a mesma chance dentro de cada regra."
+    },
+    "locator": "§4 · p. 4 (PDF p. 5)",
+    "stance": "supports"
+  },
+  {
+    "from": "claim:mpt-selection",
+    "to": "source:mpt-sample",
+    "type": "evidence",
+    "why": {
+      "en": "The discussion of representativeness motivates checking missing outcomes. The disk illustration is our own.",
+      "pt-BR": "A discussão sobre representatividade ajuda a identificar resultados excluídos. O exemplo do disco é fictício."
+    },
+    "locator": "§1.2 · sampling bias, Critical Evaluation",
+    "stance": "supports"
+  },
+  {
+    "from": "claim:mpt-pace",
+    "to": "source:mpt-motion",
+    "type": "evidence",
+    "why": {
+      "en": "The summary uses total travel for average speed and displacement for average velocity.",
+      "pt-BR": "O resumo usa a distância total para a rapidez média e o deslocamento para a velocidade vetorial média."
+    },
+    "locator": "§2.3 · speed, average velocity",
+    "stance": "supports"
+  },
+  {
+    "from": "claim:mpt-change",
+    "to": "source:mpt-motion",
+    "type": "evidence",
+    "why": {
+      "en": "The coordinate choice and the velocity difference determine the sign.",
+      "pt-BR": "A escolha do eixo e a variação da velocidade determinam o sinal."
+    },
+    "locator": "§§2.2–2.4 · coordinates, velocity, acceleration",
+    "stance": "supports"
+  },
+  {
+    "from": "claim:mpt-kinematics",
+    "to": "source:mpt-motion",
+    "type": "evidence",
+    "why": {
+      "en": "The equation gives a position from an initial velocity and a constant acceleration. All disk inputs are fictional.",
+      "pt-BR": "A equação dá a posição a partir da velocidade inicial e de uma aceleração constante. Os dados do disco são fictícios."
+    },
+    "locator": "§2.5 · x = x₀ + v₀t + at²/2",
+    "stance": "supports"
+  },
+  {
+    "from": "claim:mpt-push",
+    "to": "source:mpt-force",
+    "type": "evidence",
+    "why": {
+      "en": "The first law covers zero net force. The second gives the magnitude and direction of acceleration.",
+      "pt-BR": "A primeira lei trata da resultante nula. A segunda dá a intensidade, a direção e o sentido da aceleração."
+    },
+    "locator": "§§4.2–4.3 · Newton I, II",
+    "stance": "supports"
+  },
+  {
+    "from": "claim:mpt-slip",
+    "to": "source:mpt-sliding",
+    "type": "evidence",
+    "why": {
+      "en": "The opposing force and the two materials enter the model. The coefficient requires evidence for those conditions.",
+      "pt-BR": "O modelo considera a oposição ao deslizamento e o par de materiais. O valor do coeficiente depende de dados para aquelas condições."
+    },
+    "locator": "§5.1 · kinetic friction, normal force",
+    "stance": "supports"
+  },
+  {
+    "from": "claim:mpt-slip",
+    "to": "source:mpt-force",
+    "type": "evidence",
+    "why": {
+      "en": "An opposing resultant supplies the acceleration that reduces the forward velocity.",
+      "pt-BR": "Uma resultante contrária ao movimento produz a aceleração que reduz a velocidade no sentido inicial."
+    },
+    "locator": "§4.3 · F = ma",
+    "stance": "supports"
+  },
+  {
+    "from": "claim:mpt-energy",
+    "to": "source:mpt-energy",
+    "type": "evidence",
+    "why": {
+      "en": "Mass in kilograms and speed in meters per second give joules. Squaring twice the speed gives the factor four.",
+      "pt-BR": "A massa em quilogramas e a rapidez em metros por segundo dão a energia em joules. O fator quatro vem do quadrado de dois."
+    },
+    "locator": "§§7.1–7.2 · J, KE = mv²/2",
+    "stance": "supports"
+  },
+  {
+    "from": "claim:mpt-work",
+    "to": "source:mpt-energy",
+    "type": "evidence",
+    "why": {
+      "en": "Use the force component along the displacement and the work–energy theorem. The opposite direction gives the minus sign.",
+      "pt-BR": "Use a componente da força ao longo do deslocamento e o teorema do trabalho e da energia cinética. Os sentidos opostos explicam o sinal negativo."
+    },
+    "locator": "§§7.1–7.2 · W, ΔKE",
+    "stance": "supports"
+  },
+  {
+    "from": "claim:mpt-height",
+    "to": "source:mpt-energy",
+    "type": "evidence",
+    "why": {
+      "en": "The near-surface relation concerns differences and the system of the mass and Earth.",
+      "pt-BR": "A relação válida perto da superfície trata de diferenças e considera o conjunto formado pelo corpo e pela Terra."
+    },
+    "locator": "§7.3 · ΔPE = mgh",
+    "stance": "supports"
+  },
+  {
+    "from": "claim:mpt-height",
+    "to": "source:mpt-free",
+    "type": "evidence",
+    "why": {
+      "en": "The booklet explicitly treats 10 m/s² as a convenient approximation for exercises.",
+      "pt-BR": "A apostila apresenta 10 m/s² como uma aproximação que facilita as contas nos exercícios."
+    },
+    "locator": "Cap. 4 · Introdução, p. 26",
+    "stance": "qualifies"
+  },
+  {
+    "from": "claim:mpt-balance",
+    "to": "source:mpt-energy",
+    "type": "evidence",
+    "why": {
+      "en": "A fixed support has zero displacement at its attachment. Connect the work rule to the change in mechanical energy under friction and conservation across all forms.",
+      "pt-BR": "O ponto de fixação do suporte tem deslocamento nulo. Relacione a regra do trabalho à variação da energia mecânica por atrito e à conservação da energia em todas as formas."
+    },
+    "locator": "§§7.1, 7.5–7.6 · work, friction, energy conservation",
+    "stance": "supports"
+  },
+  {
+    "from": "claim:mpt-model",
+    "to": "source:mpt-physics",
+    "type": "evidence",
+    "why": {
+      "en": "The section discusses representation and the limited situations in which a model is useful.",
+      "pt-BR": "A seção discute como se representa um sistema e em que situações o modelo é útil."
+    },
+    "locator": "§1.1 · models, scientific method",
+    "stance": "supports"
+  },
+  {
+    "from": "claim:mpt-difference",
+    "to": "source:mpt-residual",
+    "type": "evidence",
+    "why": {
+      "en": "The text explains the sign of an observed value minus its prediction. The exercise uses this convention outside the fitted-line example.",
+      "pt-BR": "O texto explica o sinal da diferença entre o valor observado e a previsão. O exercício aplica a mesma convenção fora do exemplo de ajuste de reta."
+    },
+    "locator": "§12.3 · fig. 12.10, y − ŷ",
+    "stance": "supports"
+  },
+  {
+    "from": "claim:mpt-middle",
+    "to": "source:mpt-motion",
+    "type": "evidence",
+    "why": {
+      "en": "The kinematic rule yields the two predictions from different initial speeds. The invented observation and cutoff belong to the exercise.",
+      "pt-BR": "A equação do movimento dá as duas previsões para velocidades iniciais distintas. A leitura e o limite são dados inventados para o exercício."
+    },
+    "locator": "§2.5 · x(t), a = 0 or a = −1 m/s²",
+    "stance": "supports"
+  },
+  {
+    "from": "claim:mpt-middle",
+    "to": "source:mpt-residual",
+    "type": "evidence",
+    "why": {
+      "en": "Subtracting the predictions gives −1 cm and +49 cm. The comparison uses the size of each difference.",
+      "pt-BR": "Subtrair as previsões dá −1 cm e +49 cm. A comparação usa o valor absoluto de cada diferença."
+    },
+    "locator": "§12.3 · fig. 12.10, y − ŷ",
+    "stance": "supports"
+  },
+  {
+    "from": "claim:mpt-middle",
+    "to": "source:mpt-uncertainty",
+    "type": "evidence",
+    "why": {
+      "en": "The exercise specifies a hard limit. An uncertainty reported as a standard deviation would require another comparison.",
+      "pt-BR": "O exercício estipula um limite máximo. Uma incerteza expressa como desvio padrão exigiria outro critério de comparação."
+    },
+    "locator": "VIM3 · 2.26, 2",
+    "stance": "qualifies"
+  },
+  {
+    "from": "claim:mpt-framework",
+    "to": "source:mpt-physics",
+    "type": "evidence",
+    "why": {
+      "en": "The discussion distinguishes a repeatedly tested framework from a proposed explanation and describes limits of classical physics.",
+      "pt-BR": "A discussão distingue uma teoria já submetida a muitos testes de uma explicação proposta e apresenta limites da física clássica."
+    },
+    "locator": "§1.1 · theory, hypothesis, range of classical physics",
+    "stance": "supports"
+  },
+  {
+    "from": "claim:mpt-surface",
+    "to": "source:mpt-sliding",
+    "type": "evidence",
+    "why": {
+      "en": "Material dependence motivates the hypothesis. The source gives no result for these fictional surfaces and supplies no ranking between them.",
+      "pt-BR": "A dependência dos materiais motiva a hipótese. A fonte não apresenta resultados para essas superfícies fictícias nem diz qual teria maior atrito."
+    },
+    "locator": "§5.1 · coefficient of kinetic friction",
+    "stance": "supports"
+  },
+  {
+    "from": "claim:mpt-surface",
+    "to": "source:mpt-energy",
+    "type": "evidence",
+    "why": {
+      "en": "With constant opposing force and fixed starting energy the model predicts a shorter stopping distance for a larger force. This is a conditional calculation.",
+      "pt-BR": "Com força contrária constante e a mesma energia inicial, o modelo prevê uma distância de parada menor para uma força maior. É uma dedução condicional."
+    },
+    "locator": "§§7.1–7.2 · W, ΔKE",
+    "stance": "supports"
+  },
+  {
+    "from": "claim:mpt-surface",
+    "to": "source:mpt-physics",
+    "type": "evidence",
+    "why": {
+      "en": "The proposed explanation must allow a result that would count against it. The comparison has yet to be made.",
+      "pt-BR": "Uma explicação que a comparação pode contrariar continua à espera de teste."
+    },
+    "locator": "§1.1 · scientific method",
+    "stance": "qualifies"
+  },
+  {
+    "from": "claim:mpt-fall",
+    "to": "source:mpt-free",
+    "type": "evidence",
+    "why": {
+      "en": "The booklet sets air resistance aside and gives the distance traveled from rest for a shared gravitational acceleration.",
+      "pt-BR": "A apostila despreza a resistência do ar e dá a distância percorrida a partir do repouso para uma aceleração da gravidade comum."
+    },
+    "locator": "Cap. 4 · Introdução, item i, p. 26",
+    "stance": "supports"
+  },
+  {
+    "from": "claim:mpt-fall",
+    "to": "source:mpt-force",
+    "type": "evidence",
+    "why": {
+      "en": "The force comparison singles out the case where gravity acts alone.",
+      "pt-BR": "A discussão das forças identifica o caso em que só a gravidade atua."
+    },
+    "locator": "§4.3 · free fall",
+    "stance": "supports"
+  },
+  {
+    "from": "claim:mpt-fall",
+    "to": "source:mpt-lunar",
+    "type": "evidence",
+    "why": {
+      "en": "The mission account specifies an observational limit on simultaneous release.",
+      "pt-BR": "O relato da missão explicita um limite na identificação da soltura simultânea."
+    },
+    "locator": "NASA SP-289 · p. 2-11",
+    "stance": "qualifies"
+  },
+  {
+    "from": "claim:mpt-drop",
+    "to": "source:mpt-lunar",
+    "type": "evidence",
+    "why": {
+      "en": "The NASA page identifies both objects and reproduces the mission account with its timing qualification.",
+      "pt-BR": "A página da NASA identifica os dois objetos e apresenta o trecho do relatório da missão com a ressalva sobre o instante da soltura."
+    },
+    "locator": "NASA SP-289 · Summary of Scientific Results, p. 2-11",
+    "stance": "supports"
+  },
+  {
+    "from": "claim:mpt-alloys",
+    "to": "source:mpt-orbit",
+    "type": "evidence",
+    "why": {
+      "en": "The authors specify the comparison, the electrostatic method, the reference pair and their result with both uncertainty components.",
+      "pt-BR": "Os autores descrevem a comparação, o método eletrostático, o par de referência e o resultado com as duas componentes de incerteza."
+    },
+    "locator": "arXiv:2209.15487v1 · Abstract, Ti/Pt, η",
+    "stance": "supports"
+  },
+  {
+    "from": "claim:mpt-baseline",
+    "to": "source:mpt-bars",
+    "type": "evidence",
+    "why": {
+      "en": "The ONS recommends a zero baseline for a bar chart. Our arithmetic examines what readers would otherwise compare.",
+      "pt-BR": "O órgão britânico recomenda que as barras comecem em zero. O cálculo mostra o que se compara ao mudar a origem."
+    },
+    "locator": "Bar chart · Axis, §1–2",
+    "stance": "supports"
+  },
+  {
+    "from": "claim:mpt-baseline",
+    "to": "source:mpt-ibge",
+    "type": "evidence",
+    "why": {
+      "en": "The teaching resource connects bar size to the axis and asks where it begins and whether the scale changes.",
+      "pt-BR": "O material relaciona o tamanho das colunas ao eixo e propõe verificar a origem e a regularidade da escala."
+    },
+    "locator": "Gráficos de colunas · escala vertical, perguntas sobre eixos e quebras",
+    "stance": "supports"
+  },
+  {
+    "from": "claim:mpt-baseline",
+    "to": "source:mpt-ratio",
+    "type": "evidence",
+    "why": {
+      "en": "Use the same unit on both bars before simplifying their ratio. The fictional measurements are separate from this reference.",
+      "pt-BR": "Use a mesma unidade nas duas barras antes de simplificar a razão. As medidas fictícias pertencem ao exercício."
+    },
+    "locator": "§5.6 · ratio, common units",
+    "stance": "supports"
+  },
+  {
+    "from": "pathway:mpt-measure",
+    "to": "question:mpt-farther",
+    "type": "association",
+    "why": {
+      "en": "The race asks which unit makes unequal trips comparable.",
+      "pt-BR": "A corrida pergunta qual unidade ajuda a comparar percursos desiguais."
+    }
+  },
+  {
+    "from": "pathway:mpt-measure",
+    "to": "question:mpt-bars",
+    "type": "association",
+    "why": {
+      "en": "Move the baseline and check which numerical comparison changes.",
+      "pt-BR": "Mude a linha de base e confira qual comparação numérica muda."
+    }
+  },
+  {
+    "from": "pathway:mpt-motion",
+    "to": "question:mpt-stop",
+    "type": "association",
+    "why": {
+      "en": "The stop connects a force, a distance and an energy change.",
+      "pt-BR": "A parada relaciona uma força, uma distância e uma variação de energia."
+    }
+  },
+  {
+    "from": "pathway:mpt-motion",
+    "to": "question:mpt-moon",
+    "type": "association",
+    "why": {
+      "en": "Compare motion on a board with motion under gravity alone.",
+      "pt-BR": "Compare o movimento na prancha com o movimento sob a ação exclusiva da gravidade."
+    }
+  },
+  {
+    "from": "pathway:mpt-evidence",
+    "to": "question:mpt-middle",
+    "type": "association",
+    "why": {
+      "en": "The two motion rules predict different readings halfway through.",
+      "pt-BR": "As duas regras de movimento preveem leituras diferentes na metade do tempo."
+    }
+  },
+  {
+    "from": "pathway:mpt-evidence",
+    "to": "question:mpt-moon",
+    "type": "association",
+    "why": {
+      "en": "Compare what two very different tests of free fall could detect.",
+      "pt-BR": "Compare o que dois testes bem diferentes de queda livre conseguiram detectar."
+    }
+  },
+  {
+    "from": "pathway:mpt-chance",
+    "to": "question:mpt-next",
+    "type": "association",
+    "why": {
+      "en": "Ask what the next slide and a card draw have in common.",
+      "pt-BR": "Pergunte o que a próxima jogada e o sorteio de um cartão têm em comum."
+    }
+  },
+  {
+    "from": "pathway:mpt-chance",
+    "to": "question:mpt-bars",
+    "type": "association",
+    "why": {
+      "en": "A cropped scale can change an apparent ratio just as a selection can change a reported share.",
+      "pt-BR": "Uma escala cortada altera a razão aparente, assim como a seleção pode alterar a proporção divulgada."
+    }
+  },
+  {
+    "from": "question:mpt-farther",
+    "to": "concept:mpt-speed",
+    "type": "association",
+    "why": {
+      "en": "The distance divided by elapsed time decides this comparison.",
+      "pt-BR": "A distância dividida pelo tempo decorrido resolve essa comparação."
+    }
+  },
+  {
+    "from": "question:mpt-farther",
+    "to": "concept:mpt-ratio",
+    "type": "soft-foundation",
+    "why": {
+      "en": "Divide each total by its own time to compare one second of each trip.",
+      "pt-BR": "Divida cada total pelo respectivo tempo para comparar um segundo de cada percurso."
+    },
+    "advisory": true
+  },
+  {
+    "from": "question:mpt-farther",
+    "to": "question:mpt-middle",
+    "type": "association",
+    "why": {
+      "en": "A whole-trip average can hide a pause or a change in speed.",
+      "pt-BR": "A média do percurso inteiro pode esconder uma pausa ou uma mudança de rapidez."
+    }
+  },
+  {
+    "from": "question:mpt-farther",
+    "to": "skill:mpt-race",
+    "type": "association",
+    "why": {
+      "en": "Check the race commentary by working back from a rate to a distance.",
+      "pt-BR": "Confira a narração da corrida calculando a distância a partir da taxa."
+    }
+  },
+  {
+    "from": "question:mpt-bars",
+    "to": "concept:mpt-ratio",
+    "type": "association",
+    "why": {
+      "en": "Compare the amounts above 30 mg, then compare the whole masses.",
+      "pt-BR": "Compare as quantidades acima de 30 mg e depois as massas inteiras."
+    }
+  },
+  {
+    "from": "question:mpt-bars",
+    "to": "concept:mpt-selection",
+    "type": "association",
+    "why": {
+      "en": "Hiding part of an axis and excluding observations both change what an audience sees. Only the second changes the sample.",
+      "pt-BR": "Ocultar parte do eixo e excluir observações mudam o que se vê. Só a segunda escolha muda a amostra."
+    }
+  },
+  {
+    "from": "concept:mpt-unit",
+    "to": "concept:mpt-ratio",
+    "type": "association",
+    "why": {
+      "en": "Converting two lengths to the same unit lets you compare their numerical values.",
+      "pt-BR": "Expressar dois comprimentos na mesma unidade permite comparar os números."
+    }
+  },
+  {
+    "from": "concept:mpt-unit",
+    "to": "concept:mpt-display",
+    "type": "association",
+    "why": {
+      "en": "A scale labeled in centimeters might still display tenths of a centimeter.",
+      "pt-BR": "Uma escala em centímetros pode mostrar décimos de centímetro."
+    }
+  },
+  {
+    "from": "concept:mpt-display",
+    "to": "concept:mpt-uncertainty",
+    "type": "association",
+    "why": {
+      "en": "An extra digit cannot correct a shifted zero.",
+      "pt-BR": "Um dígito a mais não corrige o deslocamento do zero."
+    }
+  },
+  {
+    "from": "concept:mpt-ratio",
+    "to": "concept:mpt-relative-frequency",
+    "type": "association",
+    "why": {
+      "en": "The denominator of this ratio includes every recorded trial in the comparison.",
+      "pt-BR": "O denominador dessa razão inclui todas as tentativas consideradas."
+    }
+  },
+  {
+    "from": "concept:mpt-ratio",
+    "to": "concept:mpt-speed",
+    "type": "association",
+    "why": {
+      "en": "The distance per unit of elapsed time gives the average speed.",
+      "pt-BR": "A distância por unidade de tempo decorrido dá a rapidez média."
+    }
+  },
+  {
+    "from": "question:mpt-next",
+    "to": "concept:mpt-relative-frequency",
+    "type": "association",
+    "why": {
+      "en": "The score sheet supplies a fraction with eight in the denominator.",
+      "pt-BR": "O registro das jogadas fornece uma fração com oito no denominador."
+    }
+  },
+  {
+    "from": "question:mpt-next",
+    "to": "concept:mpt-probability",
+    "type": "association",
+    "why": {
+      "en": "A random draw needs a rule for the chances of individual cards.",
+      "pt-BR": "Um sorteio precisa de uma regra para as chances de cada cartão."
+    }
+  },
+  {
+    "from": "question:mpt-next",
+    "to": "concept:mpt-selection",
+    "type": "association",
+    "why": {
+      "en": "Decide which slides count before interpreting a streak.",
+      "pt-BR": "Decida quais jogadas entram na conta antes de interpretar uma sequência de acertos."
+    }
+  },
+  {
+    "from": "concept:mpt-relative-frequency",
+    "to": "concept:mpt-probability",
+    "type": "association",
+    "why": {
+      "en": "The proportion on the cards equals the hit probability when every card has the same chance.",
+      "pt-BR": "A proporção nos cartões coincide com a chance de acerto no sorteio se os cartões forem equiprováveis."
+    }
+  },
+  {
+    "from": "concept:mpt-selection",
+    "to": "concept:mpt-relative-frequency",
+    "type": "association",
+    "why": {
+      "en": "Choosing only the hits changes both the sample and the denominator.",
+      "pt-BR": "Escolher apenas os acertos altera a amostra e o denominador."
+    }
+  },
+  {
+    "from": "concept:mpt-probability",
+    "to": "concept:mpt-uncertainty",
+    "type": "association",
+    "why": {
+      "en": "A probability for an interval needs a model. A maximum allowed error alone gives no such number.",
+      "pt-BR": "Atribuir probabilidade a um intervalo exige um modelo. Só o limite de erro não fornece esse número."
+    }
+  },
+  {
+    "from": "question:mpt-stop",
+    "to": "concept:mpt-kinetic",
+    "type": "association",
+    "why": {
+      "en": "The change in speed fixes the energy difference for the specified mass.",
+      "pt-BR": "Com a massa informada, os dois valores de rapidez determinam a diferença de energia."
+    }
+  },
+  {
+    "from": "question:mpt-stop",
+    "to": "concept:mpt-conservation",
+    "type": "association",
+    "why": {
+      "en": "Widen the system boundary to see where the disk’s energy can go.",
+      "pt-BR": "Inclua a prancha no sistema para acompanhar o destino da energia do disco."
+    }
+  },
+  {
+    "from": "question:mpt-stop",
+    "to": "concept:mpt-work",
+    "type": "association",
+    "why": {
+      "en": "Force and displacement give a second way to calculate the energy change.",
+      "pt-BR": "Força e deslocamento dão outra maneira de calcular a variação de energia."
+    }
+  },
+  {
+    "from": "question:mpt-stop",
+    "to": "question:mpt-middle",
+    "type": "association",
+    "why": {
+      "en": "The slowing rule predicts both the middle position and the final stop.",
+      "pt-BR": "A regra da desaceleração prevê a posição na metade do tempo e a parada final."
+    }
+  },
+  {
+    "from": "concept:mpt-speed",
+    "to": "concept:mpt-acceleration",
+    "type": "association",
+    "why": {
+      "en": "One average describes a whole trip. To track changes, compare velocities at specific times.",
+      "pt-BR": "Uma média descreve o percurso inteiro. Para acompanhar as mudanças, compare velocidades em instantes específicos."
+    }
+  },
+  {
+    "from": "concept:mpt-net-force",
+    "to": "concept:mpt-acceleration",
+    "type": "causes",
+    "why": {
+      "en": "In an inertial frame, a nonzero net force accelerates a body of constant positive mass in the direction of that force.",
+      "pt-BR": "Em um referencial inercial, uma resultante diferente de zero acelera um corpo de massa positiva constante na direção e no sentido da resultante."
+    },
+    "claim": "claim:mpt-push"
+  },
+  {
+    "from": "concept:mpt-net-force",
+    "to": "concept:mpt-friction",
+    "type": "association",
+    "why": {
+      "en": "List all the forces before deciding whether friction alone accounts for the slowdown.",
+      "pt-BR": "Liste todas as forças antes de atribuir a perda de rapidez só ao atrito."
+    }
+  },
+  {
+    "from": "concept:mpt-friction",
+    "to": "concept:mpt-work",
+    "type": "association",
+    "why": {
+      "en": "When sliding friction points against a displacement, its work on the sliding particle is negative.",
+      "pt-BR": "Se o atrito aponta contra o deslocamento, seu trabalho sobre a partícula que desliza é negativo."
+    }
+  },
+  {
+    "from": "concept:mpt-friction",
+    "to": "concept:mpt-hypothesis",
+    "type": "association",
+    "why": {
+      "en": "Changing one material suggests a test of the contact explanation.",
+      "pt-BR": "Trocar um dos materiais permite testar a explicação baseada no contato."
+    }
+  },
+  {
+    "from": "concept:mpt-work",
+    "to": "concept:mpt-kinetic",
+    "type": "association",
+    "why": {
+      "en": "The net work on the particle gives its change in kinetic energy.",
+      "pt-BR": "O trabalho da resultante sobre a partícula dá a variação de energia cinética."
+    }
+  },
+  {
+    "from": "concept:mpt-kinetic",
+    "to": "concept:mpt-conservation",
+    "type": "association",
+    "why": {
+      "en": "Count thermal energy too when the disk stops by sliding friction.",
+      "pt-BR": "Inclua também a energia térmica quando o disco para por atrito."
+    }
+  },
+  {
+    "from": "concept:mpt-kinetic",
+    "to": "concept:mpt-potential",
+    "type": "association",
+    "why": {
+      "en": "A drop in height can supply energy of motion.",
+      "pt-BR": "Uma redução de altura pode transformar energia potencial em energia cinética."
+    }
+  },
+  {
+    "from": "concept:mpt-potential",
+    "to": "concept:mpt-free-fall",
+    "type": "association",
+    "why": {
+      "en": "Compare the final speed from a height difference with the result from the fall time.",
+      "pt-BR": "Compare a rapidez final calculada pelo desnível com o resultado obtido pelo tempo de queda."
+    }
+  },
+  {
+    "from": "concept:mpt-free-fall",
+    "to": "question:mpt-moon",
+    "type": "association",
+    "why": {
+      "en": "The Moon comparison tests a prediction under conditions with very little air.",
+      "pt-BR": "A comparação na Lua testa uma previsão em condições com pouquíssimo ar."
+    }
+  },
+  {
+    "from": "question:mpt-moon",
+    "to": "concept:mpt-theory",
+    "type": "association",
+    "why": {
+      "en": "An agreement tests a particular prediction within the limits of the observation.",
+      "pt-BR": "Uma concordância põe à prova uma previsão específica dentro dos limites da observação."
+    }
+  },
+  {
+    "from": "question:mpt-moon",
+    "to": "concept:mpt-uncertainty",
+    "type": "association",
+    "why": {
+      "en": "The orbital study reports limits that the lunar demonstration could not quantify.",
+      "pt-BR": "O estudo em órbita informa limites que a demonstração na Lua não quantificou."
+    }
+  },
+  {
+    "from": "concept:mpt-theory",
+    "to": "concept:mpt-hypothesis",
+    "type": "association",
+    "why": {
+      "en": "A well-tested account of motion can motivate a local proposal that still needs evidence.",
+      "pt-BR": "Uma explicação do movimento já muito testada pode motivar uma hipótese local que ainda exige evidências."
+    }
+  },
+  {
+    "from": "concept:mpt-model",
+    "to": "concept:mpt-theory",
+    "type": "association",
+    "why": {
+      "en": "Several simplified models can draw on the same body of tested ideas.",
+      "pt-BR": "Vários modelos simplificados podem se apoiar na mesma teoria já testada."
+    }
+  },
+  {
+    "from": "concept:mpt-model",
+    "to": "concept:mpt-residual",
+    "type": "association",
+    "why": {
+      "en": "Subtract the prediction from the reading to evaluate one model at a time.",
+      "pt-BR": "Subtraia a previsão da leitura para avaliar um modelo por vez."
+    }
+  },
+  {
+    "from": "concept:mpt-residual",
+    "to": "concept:mpt-uncertainty",
+    "type": "association",
+    "why": {
+      "en": "To judge a gap, check how much variation the measurement permits.",
+      "pt-BR": "Para avaliar uma diferença, confira a margem atribuída à medida."
+    }
+  },
+  {
+    "from": "question:mpt-middle",
+    "to": "concept:mpt-model",
+    "type": "association",
+    "why": {
+      "en": "Different simplifications give distinct predictions before the disk stops.",
+      "pt-BR": "Simplificações diferentes dão previsões distintas antes de o disco parar."
+    }
+  },
+  {
+    "from": "question:mpt-middle",
+    "to": "concept:mpt-residual",
+    "type": "association",
+    "why": {
+      "en": "Two subtractions can separate two rules that agree at both ends.",
+      "pt-BR": "Duas subtrações podem distinguir regras que coincidem nas duas pontas."
+    }
+  },
+  {
+    "from": "question:mpt-middle",
+    "to": "concept:mpt-acceleration",
+    "type": "soft-foundation",
+    "why": {
+      "en": "Try a steady change of velocity to see why the disk covers more in the first second.",
+      "pt-BR": "Explore uma variação uniforme de velocidade para entender por que o disco percorre mais no primeiro segundo."
+    },
+    "advisory": true
+  },
+  {
+    "from": "question:mpt-middle",
+    "to": "concept:mpt-hypothesis",
+    "type": "association",
+    "why": {
+      "en": "Matching a position does not identify the surface that the disk touched.",
+      "pt-BR": "Acertar uma posição não identifica a superfície em que o disco deslizou."
+    }
+  },
+  {
+    "from": "concept:mpt-speed",
+    "to": "skill:mpt-race",
+    "type": "application",
+    "why": {
+      "en": "Check an average by recovering the total distance.",
+      "pt-BR": "Confira a média recuperando a distância total."
+    }
+  },
+  {
+    "from": "concept:mpt-ratio",
+    "to": "learning-object:mpt-race-notes",
+    "type": "application",
+    "why": {
+      "en": "A unit rate gives both timekeepers the same basis for comparison.",
+      "pt-BR": "Uma taxa por segundo dá aos dois cronometristas a mesma base de comparação."
+    }
+  },
+  {
+    "from": "skill:mpt-race",
+    "to": "learning-object:mpt-race-table",
+    "type": "application",
+    "why": {
+      "en": "The finish sheet invites one more column for the distance per second.",
+      "pt-BR": "A tabela de resultados pede uma coluna a mais para a distância por segundo."
+    }
+  },
+  {
+    "from": "learning-object:mpt-race-table",
+    "to": "learning-object:mpt-race-notes",
+    "type": "association",
+    "why": {
+      "en": "Compare the announcer’s account with the same two timed trips in rows.",
+      "pt-BR": "Compare a narração com os mesmos dois percursos cronometrados nas linhas da tabela."
+    }
+  },
+  {
+    "from": "skill:mpt-race",
+    "to": "project:mpt-race",
+    "type": "application",
+    "why": {
+      "en": "Keep the total and change the rhythm to test what an average leaves open.",
+      "pt-BR": "Mantenha o total e mude o ritmo para explorar o que a média deixa em aberto."
+    }
+  },
+  {
+    "from": "project:mpt-race",
+    "to": "question:mpt-middle",
+    "type": "association",
+    "why": {
+      "en": "An extra frame can distinguish two stories with the same ending.",
+      "pt-BR": "Uma cena a mais pode distinguir duas histórias com o mesmo fim."
+    }
+  },
+  {
+    "from": "concept:mpt-kinetic",
+    "to": "skill:mpt-energy",
+    "type": "application",
+    "why": {
+      "en": "Square the three speeds to find the amount still in motion.",
+      "pt-BR": "Eleve os três valores de rapidez ao quadrado para descobrir a energia que resta no movimento."
+    }
+  },
+  {
+    "from": "skill:mpt-energy",
+    "to": "learning-object:mpt-energy-notes",
+    "type": "application",
+    "why": {
+      "en": "Tell where the four joules are at each instant in the narrative.",
+      "pt-BR": "Diga onde estão os quatro joules em cada instante do relato."
+    }
+  },
+  {
+    "from": "concept:mpt-conservation",
+    "to": "learning-object:mpt-energy-table",
+    "type": "application",
+    "why": {
+      "en": "Look for two energy columns whose sum stays constant in every row.",
+      "pt-BR": "Procure duas colunas de energia cuja soma permaneça constante em todas as linhas."
+    }
+  },
+  {
+    "from": "learning-object:mpt-energy-table",
+    "to": "learning-object:mpt-energy-notes",
+    "type": "association",
+    "why": {
+      "en": "The same three instants can be read as a table or a short account.",
+      "pt-BR": "Os mesmos três instantes aparecem numa tabela e num relato curto."
+    }
+  },
+  {
+    "from": "skill:mpt-energy",
+    "to": "project:mpt-energy",
+    "type": "application",
+    "why": {
+      "en": "Give each joule one place in the picture and describe it aloud.",
+      "pt-BR": "Dê um lugar a cada joule na representação e descreva-o em voz alta."
+    }
+  },
+  {
+    "from": "project:mpt-energy",
+    "to": "question:mpt-stop",
+    "type": "association",
+    "why": {
+      "en": "A token for each joule makes double counting easier to notice.",
+      "pt-BR": "Uma ficha por joule ajuda a perceber uma contagem em dobro."
+    }
+  },
+  {
+    "from": "concept:mpt-residual",
+    "to": "skill:mpt-compare",
+    "type": "application",
+    "why": {
+      "en": "Use the sign to check the subtraction and the size to test the limit.",
+      "pt-BR": "Use o sinal para conferir a subtração e o valor absoluto para testar o limite."
+    }
+  },
+  {
+    "from": "skill:mpt-compare",
+    "to": "learning-object:mpt-compare-notes",
+    "type": "application",
+    "why": {
+      "en": "The verbal account gives all three positions for both predictions.",
+      "pt-BR": "O relato informa as três posições previstas por cada regra."
+    }
+  },
+  {
+    "from": "concept:mpt-model",
+    "to": "learning-object:mpt-compare-table",
+    "type": "application",
+    "why": {
+      "en": "Compare the predictions row by row to choose a useful instant.",
+      "pt-BR": "Compare as previsões linha por linha para escolher um instante útil."
+    }
+  },
+  {
+    "from": "learning-object:mpt-compare-table",
+    "to": "learning-object:mpt-compare-notes",
+    "type": "association",
+    "why": {
+      "en": "The table and the description use the same 2 cm limit.",
+      "pt-BR": "A tabela e a descrição usam o mesmo limite de 2 cm."
+    }
+  },
+  {
+    "from": "skill:mpt-compare",
+    "to": "project:mpt-compare",
+    "type": "application",
+    "why": {
+      "en": "Choose a time before seeing its reading to check a new rule.",
+      "pt-BR": "Escolha um instante antes de conhecer a leitura para testar outra regra."
+    }
+  },
+  {
+    "from": "project:mpt-compare",
+    "to": "question:mpt-middle",
+    "type": "association",
+    "why": {
+      "en": "Compare a sudden change at a join with a smooth slowdown.",
+      "pt-BR": "Compare a mudança brusca na passagem de um trecho a outro com uma desaceleração uniforme."
+    }
+  },
+  {
+    "from": "concept:mpt-relative-frequency",
+    "to": "skill:mpt-cards",
+    "type": "application",
+    "why": {
+      "en": "Count all eight trials before deciding how the boundary affects the result.",
+      "pt-BR": "Conte as oito jogadas antes de ver como a escolha das bordas afeta o resultado."
+    }
+  },
+  {
+    "from": "skill:mpt-cards",
+    "to": "learning-object:mpt-cards-notes",
+    "type": "application",
+    "why": {
+      "en": "Listen for the two distances exactly on the edges.",
+      "pt-BR": "Identifique no relato as duas distâncias que coincidem com as bordas."
+    }
+  },
+  {
+    "from": "concept:mpt-probability",
+    "to": "learning-object:mpt-cards-table",
+    "type": "application",
+    "why": {
+      "en": "The numbered rows give equally likely outcomes under a uniform draw.",
+      "pt-BR": "As linhas numeradas têm a mesma chance quando o sorteio é uniforme."
+    }
+  },
+  {
+    "from": "learning-object:mpt-cards-table",
+    "to": "learning-object:mpt-cards-notes",
+    "type": "association",
+    "why": {
+      "en": "The eight rows and the spoken list preserve the order of the same slides.",
+      "pt-BR": "As oito linhas e a lista em palavras preservam a ordem das mesmas jogadas."
+    }
+  },
+  {
+    "from": "skill:mpt-cards",
+    "to": "project:mpt-cards",
+    "type": "application",
+    "why": {
+      "en": "Check how two captions distinguish a draw from a set of observations.",
+      "pt-BR": "Veja como duas legendas distinguem um sorteio de um conjunto de observações."
+    }
+  },
+  {
+    "from": "project:mpt-cards",
+    "to": "question:mpt-next",
+    "type": "association",
+    "why": {
+      "en": "Extra copies change the draw while the original eight slides stay the same.",
+      "pt-BR": "Cópias extras alteram o sorteio e preservam as oito jogadas originais."
+    }
+  }
+]
