@@ -17,7 +17,7 @@ UPDATES = {
 def inspection_plan():
     plan = inventory.load()
     draft = bundle.load(bundle.EXAMPLE / "bilingual")
-    if plan["revision"] != 2 or draft["mode"] != "draft":
+    if plan["revision"] != 3 or draft["mode"] != "draft":
         raise Invalid("recheck the example against this inventory revision")
     original = inventory.report(plan, bundle.load())
     plan["revision"] += 1

@@ -36,7 +36,7 @@ ADDITIONS = (
 
 def propose(plan, catalog):
     """Keep the current inventory untouched. Never renew a review or grant credit."""
-    if (plan["revision"], catalog["editorial"]["revision"], catalog["mode"]) != (2, 5, "draft"):
+    if (plan["revision"], catalog["editorial"]["revision"], catalog["mode"]) != (3, 5, "draft"):
         raise ValueError("Revisit the M3 proposal for this inventory or catalog revision")
     trial = deepcopy(plan)
     trial["revision"] += 1

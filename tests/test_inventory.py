@@ -13,6 +13,14 @@ from knowledge.reader import Reader
 from tests.support import cli, fixture, record, synthetic_public
 
 
+# Revision 3 adds these proposals and a table track on ph03-c and ts01-c.
+NEW_PROPOSALS = frozenset("""
+    ph02-b ph02-c ph02-d ph03-d ph03-e ph04-a ts02-a ts02-b ts02-c ts02-d ts02-e
+    pl03-a pl03-b te03-b te03-c te04-c te04-d te06-a te06-b te06-c te07-a te07-b
+    ar03-a ar03-b ar03-c ar03-d mu02-c pe04-c
+""".split())
+
+
 def slots(result):
     return [slot for cluster in result["clusters"] for slot in cluster["slots"]]
 
@@ -40,6 +48,11 @@ class InventoryTests(unittest.TestCase):
             music-theory orchestration mixing acoustics english reading writing poetry
             world-history political-history religious-history philosophy theology
             media-literacy debate personal-safety
+            materials-science polymer-science metal-alloys meteorology quantum-physics
+            particle-physics plant-breeding product-engineering mechanical-engineering
+            additive-manufacturing subtractive-manufacturing mechanical-automata animatronics
+            robotics energy-generation fusion-energy animation-2d animation-3d animatics
+            cinematography music-production conflict-resolution
         """.split())
         subjects = {row["id"] for row in result["subdomains"]}
         clusters = {row["id"]: row for row in result["clusters"]}
@@ -68,6 +81,29 @@ class InventoryTests(unittest.TestCase):
         self.assertGreater(counts["planned"], counts["draft"])
         self.assertEqual((counts["reviewed"], counts["published"]), (0, 0))
 
+    def test_new_paths_add_planned_slots_and_reuse_astronomy_and_quantum_theory(self):
+        result = inventory.report(self.plan, self.catalog)
+        self.assertEqual(result["locales"], ["en", "pt-BR"])
+        by_key = {c["proposal"]: c for c in result["clusters"] if "proposal" in c}
+        added = [s for key in NEW_PROPOSALS for s in by_key[key]["slots"]]
+        for key, existing in (("ph03-c", "space"), ("ts01-c", "quantum")):
+            row = by_key[key]
+            self.assertEqual(row["id"], existing)
+            self.assertTrue({"text", "simulation", "table"} <= set(row["representations"]))
+            added.extend(s for s in row["slots"] if s["representation"] == "table")
+        self.assertEqual({s["status"] for s in added}, {"planned"})
+        self.assertEqual(Counter(s["locale"] for s in added), {"en": 255, "pt-BR": 255})
+        self.assertEqual(Counter(s["depth"] for s in added),
+                         {"orientation": 170, "explanation": 170, "advanced": 170})
+        for key in ("ts01-c", "ts02-a", "ts02-b", "ts02-c", "ts02-d", "ts02-e"):
+            self.assertIn("quantum-physics", by_key[key]["subdomains"])
+        self.assertIn("particle-physics", by_key["ts02-c"]["subdomains"])
+        for key in ("ph04-a", "te07-b"):
+            self.assertIn("fusion-energy", by_key[key]["subdomains"])
+        for key in ("ph04-a", "te03-c", "te04-c", "te04-d", "te06-a", "te06-b",
+                    "te06-c", "te07-a", "te07-b", "pe04-c"):
+            self.assertEqual(by_key[key]["risk"], "safety")
+
     def test_localized_label_edits_and_reordering_keep_subject_and_evidence_ids(self):
         before = inventory.report(self.plan, self.catalog)
         plan = deepcopy(self.plan)
@@ -90,8 +126,8 @@ class InventoryTests(unittest.TestCase):
         source = path.read_text()
         named = set(re.findall(r'<a name="([^"]+)">', source))
         topics = {value for value in named if re.fullmatch(r"[a-z]{2}\d{2}-[a-z]", value)}
-        self.assertGreaterEqual(len(topics), 63)
-        self.assertGreaterEqual(len({key.split("-")[0] for key in topics}), 28)
+        self.assertGreaterEqual(len(topics), 91)
+        self.assertGreaterEqual(len({key.split("-")[0] for key in topics}), 34)
         mapped = [row["proposal"] for row in self.plan["clusters"] if "proposal" in row]
         self.assertCountEqual(mapped, topics)
         headings = {re.sub(r"[^a-z0-9 ]", "", h.lower()).replace(" ", "-")
@@ -101,12 +137,38 @@ class InventoryTests(unittest.TestCase):
         self.assertGreaterEqual(len(links), 148)
         rows = [line for line in source.splitlines() if line.startswith("| <a name")]
         self.assertEqual(len(rows), len(topics))
+        neighbors = {}
+        labels = {c["proposal"]: c["label"] for c in self.plan["clusters"] if "proposal" in c}
         for line in rows:
             columns = line.split("|")
+            key = columns[1].split('"')[1]
+            targets = re.findall(r"\]\(#([^)]*)\)", columns[4])
+            self.assertNotIn(key, targets)
+            self.assertEqual(len(targets), len(set(targets)), key)
+            neighbors[key] = targets
+            if key in NEW_PROPOSALS or key in ("ph03-c", "ts01-c"):
+                label = labels[key]
+                self.assertIn(f'{label["en"]} / {label["pt-BR"]}', columns[1])
+                for part in [*columns[2].split(" · "), columns[3], columns[4].split("]")[0]]:
+                    self.assertIn(" / ", part, key)
+                self.assertGreaterEqual(len(targets), 2, key)
             self.assertEqual(len(columns[2].split(" · ")), 3)
             self.assertTrue(columns[3].strip())
             self.assertIn(" / ", columns[4])
-        self.assertGreaterEqual(sum(len(re.findall(r"\]\(#([^)]*)\)", line)) for line in rows), 126)
+        self.assertEqual(set(neighbors), topics)
+        for key, targets in neighbors.items():
+            for other in targets:
+                self.assertIn(key, neighbors[other], (key, other))
+        self.assertGreaterEqual(sum(map(len, neighbors.values())), 288)
+        # A pair of isolated proposals can still have reciprocal links.
+        reached = {"ts01-c"}
+        pending = list(reached)
+        while pending:
+            for other in neighbors[pending.pop()]:
+                if other not in reached:
+                    reached.add(other)
+                    pending.append(other)
+        self.assertEqual(reached, topics)
 
     def test_evidence_is_located_and_cannot_upgrade_another_language_or_depth(self):
         result = inventory.report(self.plan, self.catalog)

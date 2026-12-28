@@ -104,7 +104,7 @@ entries, source and translation revisions, rights gaps and review holds.
 This local diagnostic checks authoring data. Human reviewers must judge
 accuracy, fluency and the actual experience of using each representation.
 
-The optional coverage proposal is specific to inventory revision 2 and pilot revision
+The optional coverage proposal is specific to inventory revision 3 and pilot revision
 5. The proposal recomputes draft evidence references, preserves the original
 slot choices, fills their three missing language counterparts and adds twenty
 more slots per language. It covers selected targets only. Inspect the evidence
