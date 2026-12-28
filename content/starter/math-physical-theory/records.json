@@ -1752,14 +1752,10 @@
       "kind": "table",
       "origin": "fictional",
       "caption": {
-        "en": "Fictional straight trips with pauses included",
-        "pt-BR": "Percursos fictícios em linha reta, com as paradas incluídas"
+        "en": "Fictional trips, including pauses. Disk 1 is in the first row and disk 2 in the second.",
+        "pt-BR": "Percursos fictícios, com as paradas incluídas. O disco 1 está na primeira linha e o disco 2 na segunda."
       },
       "columns": [
-        {
-          "en": "Disk",
-          "pt-BR": "Disco"
-        },
         {
           "en": "Distance (cm)",
           "pt-BR": "Distância (cm)"
@@ -1771,12 +1767,10 @@
       ],
       "rows": [
         [
-          "1",
           "120",
           "3"
         ],
         [
-          "2",
           "150",
           "5"
         ]
@@ -1829,7 +1823,7 @@
       }
     ],
     "editorial": {
-      "revision": 1,
+      "revision": 2,
       "author": "Open Knowledge machine-authored starter draft",
       "rights": "mpt-original",
       "risk": "standard",
@@ -2130,8 +2124,8 @@
       "pt-BR": "Três leituras, duas previsões"
     },
     "summary": {
-      "en": "In this fictional comparison all positions start at 0 cm and reach 200 cm in 2 s. At 1 s the reading is 149 cm. The uniform rule predicts 100 cm, the slowing rule predicts 150 cm.",
-      "pt-BR": "Nesta comparação fictícia, todas as posições partem de 0 cm e chegam a 200 cm em 2 s. Em 1 s, a leitura é 149 cm. O movimento uniforme prevê 100 cm e o que desacelera, 150 cm."
+      "en": "The fictional disk goes from 0 cm to 200 cm in 2 s. At 1 s the reading is 149 cm. Both rules match the endpoints. At 1 s the uniform rule predicts 100 cm and the slowing rule predicts 150 cm.",
+      "pt-BR": "O disco fictício vai de 0 cm a 200 cm em 2 s. Em 1 s, a leitura é de 149 cm. As duas regras acertam os extremos. Em 1 s, o movimento uniforme prevê 100 cm e o que desacelera, 150 cm."
     },
     "domains": [
       "theoretical-science",
@@ -2156,8 +2150,8 @@
       "kind": "table",
       "origin": "fictional",
       "caption": {
-        "en": "Fictional positions and two predictions from the same start",
-        "pt-BR": "Posições fictícias e duas previsões a partir do mesmo ponto"
+        "en": "Fictional position readings at three instants",
+        "pt-BR": "Leituras fictícias de posição em três instantes"
       },
       "columns": [
         {
@@ -2167,33 +2161,19 @@
         {
           "en": "Reading (cm)",
           "pt-BR": "Leitura (cm)"
-        },
-        {
-          "en": "Uniform (cm)",
-          "pt-BR": "Uniforme (cm)"
-        },
-        {
-          "en": "Slowing (cm)",
-          "pt-BR": "Desacelerado (cm)"
         }
       ],
       "rows": [
         [
           "0",
-          "0",
-          "0",
           "0"
         ],
         [
           "1",
-          "149",
-          "100",
-          "150"
+          "149"
         ],
         [
           "2",
-          "200",
-          "200",
           "200"
         ]
       ]
@@ -2245,7 +2225,7 @@
       }
     ],
     "editorial": {
-      "revision": 1,
+      "revision": 2,
       "author": "Open Knowledge machine-authored starter draft",
       "rights": "mpt-original",
       "risk": "standard",

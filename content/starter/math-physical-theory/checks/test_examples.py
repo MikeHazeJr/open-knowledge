@@ -76,11 +76,17 @@ class WorkedExamples(TestCase):
 
     def test_rates_use_the_correct_denominators(self):
         runs = self.table("race")
-        self.assertEqual(runs, [[1, 120, 3], [2, 150, 5]])
-        rates = [Fraction(cm, sec) for _, cm, sec in runs]
+        self.assertEqual(runs, [[120, 3], [150, 5]])
+        for lang in LANGUAGES:
+            table = self.rows["learning-object:mpt-race-table"]
+            self.assertEqual(numbers(table["representation"]["caption"][lang], lang), ["1", "2"])
+            for suffix in ("table", "notes"):
+                account = self.rows[f"learning-object:mpt-race-{suffix}"]["summary"][lang]
+                self.assertEqual(numbers(account, lang), ["1", "120", "3", "2", "150", "5"])
+        rates = [Fraction(cm, sec) for cm, sec in runs]
         self.assertEqual(rates, [40, 30])
         self.assertEqual(sum(rates) / 2, 35)
-        combined = Fraction(sum(row[1] for row in runs), sum(row[2] for row in runs))
+        combined = Fraction(sum(row[0] for row in runs), sum(row[1] for row in runs))
         self.assertEqual(combined, Fraction("33.75"))
         self.check_numbers("question:mpt-farther", "deeper", ["270", "8", "33.75", "35"])
         self.check_numbers("learning-object:mpt-race-notes", "feedback", ["40", "30", "120", "150"])
@@ -111,10 +117,18 @@ class WorkedExamples(TestCase):
             t = min(t, 2)
             return 200 * t - 50 * t**2
 
-        for t, _, first, second in samples:
-            self.assertEqual((first, second), (100 * t, slowing(t)))
+        # Compare the measured column with both prediction series in the adjoining text.
+        uniform = [100 * t for t, _ in samples]
+        decelerating = [slowing(t) for t, _ in samples]
+        for lang in LANGUAGES:
+            table = self.rows["learning-object:mpt-compare-table"]["summary"][lang]
+            account = self.rows["learning-object:mpt-compare-notes"]["summary"][lang]
+            predicted = ["0", "200", "2", "1", "149", "1", str(uniform[1]), str(decelerating[1])]
+            self.assertEqual(numbers(table, lang), predicted)
+            series = [0, 1, 2, *(x for _, x in samples), *uniform, *decelerating]
+            self.assertEqual(numbers(account, lang), list(map(str, series)))
         self.assertEqual(slowing(3), 200)
-        _, reading, first, second = samples[1]
+        reading, first, second = samples[1][1], uniform[1], decelerating[1]
         residuals = (reading - first, reading - second)
         self.assertEqual(residuals, (49, -1))
         self.assertEqual([abs(r) <= 2 for r in residuals], [False, True])

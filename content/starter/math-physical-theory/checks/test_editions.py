@@ -15,6 +15,7 @@ from knowledge import bundle, proof
 from knowledge.formats import ROOT, decode
 
 reconcile = import_module("content.starter.math-physical-theory.checks.reconcile")
+wrapped_numbers = import_module("content.starter.math-physical-theory.checks.typography").wrapped_numbers
 EDITION = {"en": "index.html", "pt-BR": "catalog-pt-BR.html"}
 GAP = "question:mpt-middle/compare/gap"
 # These are long, complete author proofs on a shared machine.
@@ -93,8 +94,11 @@ class Editions(TestCase):
                     expect(table.locator("td")).to_have_text([v for row in rep["rows"] for v in row])
                 fits = "document.documentElement.scrollWidth <= innerWidth"
                 self.assertTrue(page.evaluate(fits))
+                self.assertEqual(page.locator("tbody td").count(), 32)
+                self.assertEqual(wrapped_numbers(page), [])
                 enlarge(page)
                 self.assertTrue(page.evaluate(fits))
+                self.assertEqual(wrapped_numbers(page), [])
 
     def test_keyboard_returns_from_uncertainty_through_the_residual_without_scripts(self):
         page = self.open(GAP, "pt-BR")

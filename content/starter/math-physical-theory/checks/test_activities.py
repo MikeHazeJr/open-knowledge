@@ -1,5 +1,6 @@
 """Mount real, resolved starter cards on the M4 component in an offline test host."""
 
+from importlib import import_module
 from pathlib import Path
 from unittest import TestCase
 
@@ -11,6 +12,7 @@ from knowledge.formats import ROOT
 from knowledge.reader import Reader
 
 STARTER = Path(__file__).resolve().parents[1]
+wrapped_numbers = import_module("content.starter.math-physical-theory.checks.typography").wrapped_numbers
 ASSETS = ("index.mjs", "html.mjs", "objects.mjs", "interval.mjs", "strings.mjs", "activities.css")
 HOST = b"""<!doctype html><html lang=en><meta charset=utf-8>
 <meta name=viewport content="width=device-width, initial-scale=1">
@@ -105,6 +107,7 @@ class ActivityCards(TestCase):
                         surface(page, root="article", focus=True, inline=".ok-term > summary")
                     self.assertTrue(page.evaluate("id => card.focus(id)", key + "/feedback"))
                     surface(page, root="article", focus=True, inline=".ok-term > summary")
+                    self.assertEqual(wrapped_numbers(card), [])
                 page.evaluate("card.destroy()")
                 expect(card).to_have_count(0)
                 self.assertFalse(page.context.cookies())
