@@ -61,6 +61,9 @@ reader behavior, activity checks, inclusion and source review.
 
 ## What to examine
 
+[Checkpoint evidence](EVIDENCE.md) records the exact tested revision,
+results, changes made during verification and outstanding review.
+
 | M3 work | Reviewable draft | Still open |
 | --- | --- | --- |
 | 3.1 Plant development | `pathway:looking-for-leaves` connects reserves and respiration, dormancy, light, genetic variation, the shoot apex, event windows and controls. `question:more-mass` separates dry mass at a given age from timing. | Botanical and statistical review, including species, causal scope and the visibility criterion |
