@@ -327,6 +327,47 @@ through language changes, Studio and passage returns. Reload restored
 clearing history preserved the term bookmark. Trial settings stayed out
 of the export. These draft inspections earn no additional WP.
 
+### First search in Atlas
+
+M2 [d6d679a](https://github.com/MikeHazeJr/open-knowledge/commit/d6d679a284cf37357935223534d10eccc88831ff)
+landed in [1813ffa](https://github.com/MikeHazeJr/open-knowledge/commit/1813ffa22f2d9f9013c77f5842132970a1a62e4d).
+[CI](https://github.com/MikeHazeJr/open-knowledge/actions/runs/52379430645)
+passed 83 shared tests. Search still builds its index on demand. It now
+reuses spellings within each language and prepares each query part once
+per indexed language. Query spellings are local to one lookup.
+
+The independent review matched 7,399 complete result lists, including
+4,778 direct lookups. On the integrated tree, 1,843 pilot result lists and
+52 rendered suggestion lists matched the previous search. The latter
+covered both languages and both draft sizes with storage refused. Seven
+reader checks passed, including accent distinctions, keyboard return,
+source filters and refusal of the draft by the guest builder.
+
+The [paired check](../../reader/tests/check_search.py) compares the
+[previous search](https://github.com/MikeHazeJr/open-knowledge/blob/ebdc7b8487d4541367eb389bd2141be98a8957be/reader/search.mjs)
+with the new module in otherwise identical pages. It measures the first
+keystroke in “dry mass” or “massa seca” through two animation frames.
+Each group discards a warm-up pair and alternates build order. Times below
+are medians in milliseconds, before → after. The 508-record fixture was
+used only for inspection.
+
+| Records · concepts | Language | First input, independent Chromium 156 | First input, Chromium 151 rerun | Page ready, rerun | Repeat input, rerun |
+| --- | --- | ---: | ---: | ---: | ---: |
+| 162 · 47 | en | 66.1 → 31.4 | 221.8 → 183.3 | 940.8 → 1143.2 | 68.2 → 68.8 |
+| 162 · 47 | pt-BR | 66.9 → 60.4 | 380.0 → 142.6 | 1439.7 → 1211.1 | 14.2 → 103.3 |
+| 508 · 122 | en | 107.1 → 54.7 | 847.9 → 586.9 | 2511.8 → 2073.5 | 30.3 → 83.8 |
+| 508 · 122 | pt-BR | 102.6 → 64.0 | 932.8 → 559.1 | 1923.6 → 1943.3 | 140.2 → 24.6 |
+
+First input improved in 20 of 24 independent pairs (six per group).
+The original commit contains the harness without timing results. The
+Chromium 151 columns report a fresh run of `d6d679a` with four pairs per
+group. First input improved in 12 of 16 pairs and repeat input in 7 of 16.
+One optimized pt-BR pilot input took 1,947.6 ms. Compare builds within
+each run, as conditions and browser versions differ. Cold readiness varied
+and a later independent check found no consistent delay. These small
+samples establish neither startup parity nor performance on a physical
+device. The drafts remain unpublished. M2 stays open at zero WP.
+
 ### Remaining integration checks
 
 - Check cold WebKit startup and linked offline returns. Verify direct files
