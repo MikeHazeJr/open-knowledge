@@ -132,8 +132,10 @@ class Guide:
         series = _bars(page)
         if series:
             parts.append('<div class="strips" aria-hidden="true">')
+            # Both columns count leaves. One common baseline permits comparisons
+            # across groups as well as comparisons between days within a group.
+            largest = max(max(values) for values in series) or 1
             for index, values in enumerate(series, start=1):
-                largest = max(values) or 1
                 parts.append(f'<div class="series"><strong>{self.text(columns[index])}</strong>')
                 for row, value in zip(rows, values, strict=True):
                     width = 100 * value / largest
@@ -183,7 +185,8 @@ class Guide:
         key = page["id"]
         rows = [self.edge(item) for item in neighbors(self.reader, key, self.locale)]
         content = '<ol>' + "".join(rows) + '</ol>' if rows else f'<p>{self.label["offline.noLinks"]}</p>'
-        return (f'<article id="{key}" tabindex="-1"><h3><a href="{self.file}#{key}">'
+        return (f'<article id="{key}" tabindex="-1" aria-labelledby="_m6-heading-{key}">'
+                f'<h3 id="_m6-heading-{key}"><a href="{self.file}#{key}">'
                 f'{self.text(page["label"])}</a></h3>'
                 f'<p class="domains">{" · ".join(self.text(d) for d in page["domains"])}</p>'
                 + content + self.versions("#" + key)

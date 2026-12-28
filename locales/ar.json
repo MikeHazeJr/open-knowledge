@@ -46,7 +46,7 @@
   "offline.total": "إجمالي الحقول",
   "offline.observations": "الملاحظات",
   "offline.comparison": "قارن الملاحظات",
-  "offline.scale": "يقارن كل شريط قيم عمود واحد من الصفر إلى أكبر قيمة فيه.",
+  "offline.scale": "تبدأ جميع الأشرطة من الصفر وتستخدم المقياس نفسه.",
   "offline.incoming": "من",
   "offline.outgoing": "إلى",
   "offline.symmetric": "صلة متبادلة",

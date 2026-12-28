@@ -3,6 +3,7 @@
 from dataclasses import dataclass
 from io import BytesIO
 from pathlib import Path
+import re
 from tempfile import TemporaryDirectory
 from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
 
@@ -75,6 +76,20 @@ def _reading(data, guide):
         raise Invalid("inspection page citations changed, review offline warnings")
     page = page.replace(citation, citation + f'<span class="online" {guide.attrs}>'
                         f'{guide.label["offline.requiresConnection"]} · </span>')
+    # A heading is the return destination of each guide article. Give it a direct
+    # way back to that same article without requiring a trip to the directory.
+    seen = []
+
+    def connections(match):
+        key = match[1]
+        seen.append(key)
+        return (match[0] + f'<a class="nearby" href="{href}#{key}" {guide.attrs} '
+                f'aria-labelledby="_m6-open-{key} {key}"><span id="_m6-open-{key}">'
+                f'{guide.label["reader.connections"]}</span></a>')
+
+    page = re.sub(r'<h2 id="([^"]+)" tabindex="-1">.*?</h2>', connections, page, flags=re.S)
+    if seen != [row["id"] for row in guide.package["records"]]:
+        raise Invalid("inspection page headings changed, review guide links")
     for token, replacement in [
         ("</style>", '</style><link rel="stylesheet" href="reading.css">'),
         ("<body>", "<body>" + nav),

@@ -46,7 +46,7 @@
   "offline.total": "Total de campos",
   "offline.observations": "Observaciones",
   "offline.comparison": "Comparar observaciones",
-  "offline.scale": "Cada franja compara una columna, desde cero hasta su valor máximo.",
+  "offline.scale": "Todas las barras parten de cero y usan la misma escala.",
   "offline.incoming": "Desde",
   "offline.outgoing": "Hacia",
   "offline.symmetric": "Relación mutua",

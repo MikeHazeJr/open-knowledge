@@ -64,7 +64,7 @@ python3 -m knowledge read --catalog "$work/edition/catalog.json" --preview --loc
   Consult `catalog.json` for exact originals, methods, source and translation revisions,
   decisions and attributions. `availability.json` carries the gap summary and rights flags.
 - The [guide](guide.py) draws only the known fictional seedling count table at source
-  revision 1. Each column uses its own scale and shows the values. Other tables stay
+  revision 1. Both series show exact values on a shared scale starting at zero. Other tables stay
   tables. Each new visual requires an explicit semantic and rights check.
 
 ## Acceptance before distribution

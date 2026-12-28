@@ -19,7 +19,7 @@ START = "question:first-leaves/compare/next-leaf"
 MIDDLE = "concept:true-leaf/distinguish"
 END = "concept:cotyledon/inside"
 PORTUGUESE = "learning-object:seedling-stages/compare/folha"
-TARGETS = ".offline a, .versions a, summary, .jump a, .action, .neighbor, .claim, th a, .directory a"
+TARGETS = ".offline a, .versions a, .nearby, summary, .jump a, .action, .neighbor, .claim, th a, .directory a"
 
 
 class PortableBrowserTests(unittest.TestCase):
@@ -224,6 +224,28 @@ class PortableBrowserTests(unittest.TestCase):
                 check_connections(self.reader, "concept:cotyledon", lang, guide_connections(page)["concept:cotyledon"])
         self.assertEqual(seen, 112)
 
+    def test_keyboard_round_trip_from_a_record_to_its_own_connections(self):
+        local = self.local()
+        key = "concept:cotyledon"
+        for language in self.catalog["locales"]:
+            name = "index.html" if language == "en" else f"catalog-{language}.html"
+            page = local.open(name, key)
+            focus = page.locator(":focus")
+            expect(focus).to_have_id(key)
+            self.assertEqual(page.locator(".nearby").count(), len(self.catalog["records"]))
+            page.keyboard.press("Tab")
+            label = controls(language).labels["reader.connections"]
+            expect(focus).to_have_accessible_name(re.compile("^" + re.escape(label)))
+            expect(focus).to_have_attribute("href", re.compile("#" + key + "$"))
+            page.keyboard.press("Enter")
+            expect(page.locator("article:focus")).to_have_id(key)
+            expect(page.locator(":target h3 a")).to_be_in_viewport()
+            page.keyboard.press("Tab")
+            expect(focus).to_have_attribute("href", name + "#" + key)
+            page.keyboard.press("Enter")
+            expect(page.locator("h2:focus")).to_have_id(key)
+            expect(focus).to_be_in_viewport()
+
     def test_chart_has_exact_caption_summary_data_and_print_alternative(self):
         page = self.local(width=1240).open("guide-pt-BR.html", "observations")
         figure = page.locator("figure")
@@ -235,7 +257,7 @@ class PortableBrowserTests(unittest.TestCase):
         expect(table.get_by_role("rowheader")).to_have_text(["4", "6"])
         expect(table.get_by_role("cell")).to_have_text(["2", "0", "2", "1"])
         self.assertEqual(figure.locator(".bar").evaluate_all("nodes => nodes.map(n => n.style.width)"),
-                         ["100%", "100%", "0%", "100%"])
+                         ["100%", "100%", "0%", "50%"])
         expect(figure.locator(".strips")).to_have_attribute("aria-hidden", "true")
         page.emulate_media(forced_colors="active")
         expect(table).to_be_visible()
@@ -244,6 +266,21 @@ class PortableBrowserTests(unittest.TestCase):
         expect(page.locator(".jump")).to_be_hidden()
         expect(table).to_be_visible()
         self.assertTrue(page.pdf(format="A4", page_ranges="1-2").startswith(b"%PDF-"))
+
+    def test_count_bars_share_scale_and_start_at_the_logical_edge(self):
+        local = self.local(width=1024)
+        for lang in ("pt-BR", "ar"):
+            page = local.open(f"guide-{lang}.html", "observations")
+            widths = page.locator("figure .bar").evaluate_all("""bars => bars.map(bar => {
+                const rect = bar.getBoundingClientRect();
+                const track = bar.parentElement.getBoundingClientRect();
+                const edge = getComputedStyle(bar).direction === 'rtl' ? 'right' : 'left';
+                return [rect.width, Math.abs(track[edge] - rect[edge])];
+            })""")
+            self.assertGreater(widths[0][0], 0)
+            self.assertEqual(widths[2][0], 0)
+            self.assertAlmostEqual(widths[3][0] * 2, widths[0][0], delta=1)
+            self.assertTrue(all(offset <= 1 for _, offset in widths))
 
     def test_print_edition_keeps_glossary_rights_and_source_addresses(self):
         local = self.local(width=1040)
