@@ -10,7 +10,7 @@ from knowledge import bundle, inventory, proof
 from knowledge.formats import ROOT, decode, encode
 from locales import controls
 
-from reconcile import LANGS, LANE, index, mapping, proposed_plan
+from reconcile import LANGS, LANE, PILOT, index, mapping, proposed_plan, trial
 
 
 def cli(module, *args, check=True):
@@ -60,6 +60,28 @@ class Workflow(TestCase):
         self.assertFalse(report["nativeReviewsComplete"])
         self.assertEqual(report["totals"], {lang: {"unreviewed": len(self.local["records"]) + 1}
                                             for lang in LANGS})
+
+    def test_combined_headline_matches_m7_from_both_inputs(self):
+        spec, pilot = mapping(), bundle.load(PILOT)
+        combined = trial(self.local, pilot, spec)
+        draft = self.work / "joint.json"
+        draft.write_bytes(bundle.export(combined))
+        target = spec["claimUse"]["record"]
+        pair = {target, target + "@en"}
+        catalog = {"catalog", "catalog@pt-BR"}
+        for previous, origin, key in ((LANE, self.local, target), (PILOT, pilot, target + "@en")):
+            result = decode(cli("authoring", "inspect", draft, "--previous", previous, "--target", key).stdout)
+            self.assertEqual(result["mode"], "draft")
+            self.assertFalse(any(t["stale"] for t in result["translations"]))
+            owners = set(index(origin)) | {t["target"] + "@" + t["locale"] for t in origin["translations"]}
+            changed = set(result["impact"]["changed"]) & (owners | catalog)
+            self.assertEqual(changed, catalog | pair if previous == LANE else catalog)
+            evidence = {item["claim"]["id"]: item for item in result["trace"]["evidence"]}
+            self.assertEqual(set(evidence), set(index(combined)[target]["claims"]))
+            for claim in spec["claimUse"]["claims"]:
+                self.assertEqual(evidence[claim]["claim"], index(pilot)[claim])
+                self.assertEqual([item["basis"] for item in evidence[claim]["citations"]],
+                                 [e for e in pilot["links"] if e["from"] == claim and e["type"] == "evidence"])
 
     def test_offline_preview_only_and_round_trip(self):
         archive = self.work / "preview.zip"

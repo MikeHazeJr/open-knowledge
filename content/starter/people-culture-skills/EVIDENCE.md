@@ -114,11 +114,45 @@ cannot update either input or publish a combined package.
    There are no speculative graph targets. Recheck the map when stable
    destinations and revisions are available.
 
-The integration owner would need to reconcile IDs, verify the exact pilot
-claims and passages, revise affected records, links, package and translations,
-then rerun source, language, access and coverage checks on the combined
-revision. Keep the trial ephemeral. It supplies no provenance for a merged
-edition and cannot confer approval.
+### M7 check for the combined headline
+
+The standalone six files are unchanged from
+`38f2a0185897363849a5dadfbd5d31e7e8cd64a9`. In the original trial, adding
+the three pilot claims without revising the headline failed v1 comparison
+against that draft. Use the [M7 handoff](../../../authoring/HANDOFF.md)
+from `4c8608e78eeceb622973f4d3dff2f2cdf5b2b297` for this check.
+
+For a larger inspection copy, assemble the records, rights, translations
+and proposed links first. Call `attach_headline_claims(draft, proposal)`
+from [reconcile.py](checks/reconcile.py) once, in place of appending IDs
+by hand. The function changes only the following pair in that copy.
+
+- `learning-object:pcs-headline` advances from revision 1 to 2 in Brazilian
+  Portuguese. Its two local claims stay in place. The additions are
+  `claim:mass-and-stage`, `claim:dry-mass` and `claim:event-window` from
+  `learning-object:stage-data`.
+- `learning-object:pcs-headline@en` advances from revision 1 to 2 and points
+  to source revision 2. Both texts, their authorship, rights and draft status
+  stay intact. The pilot remains the sole owner of its table and citations.
+
+The two-input trial separately advances the catalog to 6 and its Brazilian
+Portuguese translation to 4, based on source 6. The owner of any larger
+selection must version its own catalog and translated links. Compare that
+selection against each input. In M8.4 the additional review impact covers
+`pathway:pcs-verify` and `project:pcs-bulletin` and their translations.
+Recheck sources, languages, access and coverage before any decision.
+
+The [workflow check](checks/test_workflow.py) runs `authoring inspect`
+against each previous catalog and compares the actual evidence edges.
+These nine targeted checks also exercise stale and repeated edits, the
+fictional table, and a touch visit and return in each language.
+
+```sh
+lane=content/starter/people-culture-skills
+PYTHONPATH=".:$lane/checks" python3 -B -m unittest -v test_connections \
+  test_workflow.Workflow.test_combined_headline_matches_m7_from_both_inputs \
+  test_browser.Inspection.test_trial_touches_the_actual_pilot_table_and_returns
+```
 
 ## References and permissions
 
@@ -173,9 +207,10 @@ python3 -m offline plan --catalog "$lane" --preview
 ### Local evidence on 28 December 2026
 
 Python 3.12.14, jsonschema 4.26.0, Playwright 1.62.0 and headless Chromium
-156.0.8078.79 on Linux. The project suite has 83 tests. The 27 lane tests
-include three new checks covering the note and notice, the attributed
-teachings, and changes to a translation independently of its original.
+156.0.8078.79 on Linux. The earlier revision 2 run covered 83 project tests
+and 27 lane tests, including the note and notice, the attributed teachings
+and a translation change independent of its original. The M7 comparison
+above adds three tests and leaves the standalone export unchanged.
 
 | Check | Observed result |
 | --- | --- |

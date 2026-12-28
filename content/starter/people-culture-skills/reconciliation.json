@@ -286,6 +286,9 @@
   ],
   "claimUse": {
     "record": "learning-object:pcs-headline",
+    "revision": 2,
+    "translationLocale": "en",
+    "translationRevision": 2,
     "via": "learning-object:stage-data",
     "claims": [
       "claim:mass-and-stage",

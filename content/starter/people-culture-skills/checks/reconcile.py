@@ -5,6 +5,7 @@ from copy import deepcopy
 from pathlib import Path
 import sys
 
+from authoring.editing import draft_only
 from authoring.native import report as language_report
 from knowledge import bundle, inventory
 from knowledge.catalog import validate
@@ -61,9 +62,45 @@ def proposed_plan(local, proposal):
     return plan
 
 
+def current_translation(catalog, target, locale, revision):
+    editions = [t for t in catalog["translations"] if t["target"] == target and t["locale"] == locale]
+    require(len(editions) == 1 and editions[0]["sourceRevision"] == revision,
+            f"{target}: missing or stale translation for {locale}")
+    require(editions[0]["method"] == "machine", f"{target}: recheck translation provenance")
+    return editions[0]
+
+
+def attach_headline_claims(draft, proposal):
+    """Apply the proposed pair of revisions once, in an assembled draft only."""
+    require(draft["mode"] == "draft", "use only a draft")
+    draft_only(draft)
+    use = proposal["claimUse"]
+    target, via, claims = use["record"], use["via"], use["claims"]
+    rows = index(draft)
+    require(target in rows and via in rows and any(
+        b["edge"]["from"] == target and b["edge"]["to"] == via and b["edge"] in draft["links"]
+        and b["pilotRevision"] == rows[via]["editorial"]["revision"] for b in proposal["pilotLinks"]
+    ), "recheck the claim source")
+    original = rows[target]
+    selected = set(claims)
+    require(len(claims) == len(selected) == 3 and selected <= set(rows[via]["claims"])
+            and selected <= rows.keys() and selected.isdisjoint(original["claims"]),
+            "recheck the three pilot claims")
+    previous = original["editorial"]["revision"]
+    edition = current_translation(draft, target, use["translationLocale"], previous)
+    require(use["revision"] == previous + 1 and
+            use["translationRevision"] == edition["editorial"]["revision"] + 1,
+            "recheck the headline and translation revisions")
+    original["claims"].extend(claims)
+    original["editorial"]["revision"] = use["revision"]
+    edition["sourceRevision"] = use["revision"]
+    edition["editorial"]["revision"] = use["translationRevision"]
+
+
 def trial(local, pilot, proposal):
-    """Exercise the existing v1 graph with no publication, review or revision claim."""
+    """Exercise both draft inputs in memory with no publication or approval."""
     require(local["mode"] == pilot["mode"] == "draft", "use only the two drafts")
+    draft_only(pilot)
     require(pilot["editorial"]["revision"] == proposal["pilotRevision"], "recheck the pilot")
     for key in ("format", "access", "locales", "defaultLocale", "sourceLocale", "taxonomy"):
         require(local[key] == pilot[key], "reconcile the shared " + key)
@@ -79,18 +116,19 @@ def trial(local, pilot, proposal):
                     "recheck bridge passage")
         require(theirs[edge["to"]]["editorial"]["revision"] == bridge["pilotRevision"],
                 "recheck bridge revision")
-    use = proposal["claimUse"]
-    require(any(b["edge"]["from"] == use["record"] and b["edge"]["to"] == use["via"]
-                for b in proposal["pilotLinks"]), "recheck the claim source")
-    require(set(use["claims"]) <= set(theirs[use["via"]]["claims"]), "unrelated pilot claim")
-    ours[use["record"]]["claims"].extend(use["claims"])
     for key in ("records", "links", "rights"):
         result[key].extend(deepcopy(pilot[key]))
-    # The v1 catalog has one shared taxonomy and one translation for its links.
-    # Keep the safety-tier stamp on this in-memory exercise. An actual edit needs
-    # new package and translation decisions, including the affected lesson.
+    # A joint selection changes both the catalog and its localized link reasons.
+    # Advance each independently beyond both inputs, only in this inspection copy.
+    original = result["editorial"]
+    edition = current_translation(result, "catalog", "pt-BR", original["revision"])
+    other = current_translation(pilot, "catalog", "pt-BR", pilot["editorial"]["revision"])
+    original["revision"] = max(original["revision"], pilot["editorial"]["revision"]) + 1
+    edition["sourceRevision"] = original["revision"]
+    edition["editorial"]["revision"] = max(edition["editorial"]["revision"], other["editorial"]["revision"]) + 1
     result["translations"].extend(deepcopy(t) for t in pilot["translations"] if t["target"] != "catalog")
     result["links"].extend(deepcopy(b["edge"]) for b in proposal["pilotLinks"])
+    attach_headline_claims(result, proposal)
     validate(result)
     return result
 

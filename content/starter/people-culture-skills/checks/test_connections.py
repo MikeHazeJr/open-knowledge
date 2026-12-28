@@ -3,14 +3,16 @@
 from copy import deepcopy
 from unittest import TestCase
 
-from authoring import library, native
+from authoring import editing, library, native
 from authoring.common import Refusal
 from knowledge import bundle
 from knowledge.catalog import validate
 from knowledge.formats import Invalid
 from knowledge.reader import Reader
 
-from reconcile import LANGS, LANE, PILOT, check_table, index, mapping, proposed_plan, trial
+from reconcile import (
+    LANGS, LANE, PILOT, attach_headline_claims, check_table, index, mapping, proposed_plan, trial,
+)
 
 
 def references(catalog):
@@ -136,6 +138,47 @@ class Connections(TestCase):
         columns[1]["pt-BR"] = "Massa fresca no dia 9 (mg)"
         with self.assertRaisesRegex(Invalid, "column"):
             check_table(changed, "pt-BR")
+
+    def test_headline_changes_only_claims_and_the_two_draft_revisions(self):
+        use = self.spec["claimUse"]
+        key = use["record"]
+        before, after = editing.owners(self.local), editing.owners(self.combined)
+        original, edition = deepcopy(before[key]), deepcopy(before[key + "@en"])
+        self.assertEqual((original["sourceLocale"], edition["method"]), ("pt-BR", "machine"))
+        original["claims"].extend(use["claims"])
+        original["editorial"]["revision"] += 1
+        edition["sourceRevision"] = original["editorial"]["revision"]
+        edition["editorial"]["revision"] += 1
+        self.assertEqual(after[key], original)
+        self.assertEqual(after[key + "@en"], edition)
+        self.assertEqual(self.combined["rights"], self.local["rights"] + self.pilot["rights"])
+        self.assertFalse(any(t["stale"] for t in editing.translation_queue(self.combined)))
+        for lang in LANGS:
+            page = self.reader.read(key + "/check", lang)
+            self.assertEqual(page["levels"][0]["lang"], lang)
+            self.assertFalse(page["levels"][0]["fallback"])
+            self.assertEqual(page["details"]["claims"], original["claims"])
+
+    def test_headline_rejects_stale_versions_missing_claims_and_reapplication(self):
+        for field in ("revision", "translationRevision"):
+            bad = mapping()
+            bad["claimUse"][field] -= 1
+            with self.assertRaisesRegex(Invalid, "headline and translation revisions"):
+                trial(self.local, self.pilot, bad)
+        stale = deepcopy(self.local)
+        editing.owners(stale)["learning-object:pcs-headline@en"]["sourceRevision"] += 1
+        with self.assertRaisesRegex(Invalid, "stale translation"):
+            trial(stale, self.pilot, self.spec)
+        other = deepcopy(self.local)
+        editing.owners(other)["learning-object:pcs-headline@en"]["method"] = "unknown"
+        with self.assertRaisesRegex(Invalid, "translation provenance"):
+            trial(other, self.pilot, self.spec)
+        bad = mapping()
+        bad["claimUse"]["claims"].pop()
+        with self.assertRaisesRegex(Invalid, "three pilot claims"):
+            trial(self.local, self.pilot, bad)
+        with self.assertRaisesRegex(Invalid, "three pilot claims"):
+            attach_headline_claims(deepcopy(self.combined), self.spec)
 
     def test_stale_missing_or_premature_links_are_refused(self):
         bad = mapping()
