@@ -1,7 +1,7 @@
 # From a string story to a trial and back
 
-**Private inspection only.** The reader follow-up starts at
-`95c427c8b1843441885dae4faa4749970a82621c` and changes only `reader/`. Its
+**Private inspection only.** The original reader follow-up started at
+`95c427c8b1843441885dae4faa4749970a82621c` and changed only `reader/`. Its
 M2 and M4 goal is an optional detour from the higher-note story or harmonic
 series concept into the string model, with the same passage, language and
 trial on return. The two accessibility fixes cover keyboard graph traversal
@@ -76,9 +76,46 @@ transcript and feedback remain readable.
   activity options. This keeps the optional Studio preview's existing
   entry point intact.
   `reader.workshop`, `reader.tryString`, `reader.workshopText`,
-  `reader.workshopUnavailable` and `reader.pilotDraft` are local UI drafts.
+  `reader.workshopUnavailable`, `reader.trialLifetime` and `reader.pilotDraft`
+  are local UI drafts.
   English and Brazilian Portuguese are the two lesson editions. Other
   requested locales use an explicit preview and fallback notice.
+
+## Include Studio
+
+To inspect the same draft with the ordinary [Studio](../studio/README.md)
+in the same document, run these commands in one checkout. Use a fresh
+private folder and fictional work only. Keep the seven files together,
+including the third-party notices. Do not distribute them.
+
+```sh
+npm --prefix studio ci --ignore-scripts --no-audit --no-fund
+npm --prefix studio run build
+python3 -m reader.workshop --studio NEW_PRIVATE_DIRECTORY
+```
+
+1. Open `index.html?lang=en#question:higher-note/change/model` or replace
+   `en` with `pt-BR`. In **Studio** or **Ateliê**, history starts off.
+   To try it, confirm **Record visits** and bookmark the term. Return
+   to the passage. No account or saved browser copy is required.
+2. Follow the definition to the concept and change the string length as
+   above. Switch languages and try the two returns, then Forward twice.
+   Opening Studio here pauses playback. **Return to model** focuses the
+   result. Changing the language in Studio also keeps the trial.
+3. Open Search, then Studio and **History**. Resume reopens the concept.
+   Clear history to remove visits and Resume. The bookmark still opens the
+   original term. Recording stays on until paused or the tab data is cleared.
+4. **Clear this tab only** removes Studio work and turns recording off.
+   It leaves the model alone. Reloading or opening a new tab resets the
+   model to 0.5 m and 100 Hz. The model sends no settings or answers to Studio.
+
+With storage refused, Studio works in memory. Only an explicit browser
+copy action needs storage. A refused save warns that work remains in the
+tab and pauses recording. Browser navigation history is separate. Clearing
+Studio leaves the address, browser history and downloaded files alone.
+See [privacy and portability](../studio/README.md#privacy-and-portability).
+The [combined evidence](../studio/GOALS.md#private-workshop-inspection)
+records the base, sizes, checks and limits of this follow-up.
 
 ## Verification
 
@@ -90,6 +127,15 @@ python3 -m reader.tests.check_browsers chromium
 python3 -m reader.tests.check_browsers firefox
 python3 -m reader.tests.check_browsers webkit
 node --test activities/tests/*.mjs
+```
+
+After building Studio, exercise the [combined inspection](../studio/tests/test_workshop.py)
+and the [live text-size checks](tests/check_enlargement.py) separately.
+
+```sh
+python3 -m unittest -v studio.tests.test_workshop
+python3 -m reader.tests.check_enlargement chromium --studio --workshop
+python3 -m reader.tests.check_enlargement webkit --studio --workshop
 ```
 
 The [workshop checks](tests/check_workshop.py) build through the private

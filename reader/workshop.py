@@ -10,7 +10,7 @@ import subprocess
 from knowledge import bundle, proof
 from knowledge.formats import Invalid, decode, encode
 from knowledge.reader import Reader
-from reader.__main__ import HERE, SUPPORTED, atlas_script, shell, source
+from reader.__main__ import HERE, SUPPORTED, atlas_script, shell, source, studio_script
 
 PILOT = HERE.parent / "content/pilot"
 ACTIVITIES = HERE.parent / "activities"
@@ -98,7 +98,7 @@ def entrance(paths, words):
     return f'<div class="source-choices">{"".join(options)}</div>'
 
 
-def build(output):
+def build(output, *, studio=False):
     if output.exists():
         raise FileExistsError
     package = bundle.load(PILOT)
@@ -121,6 +121,11 @@ def build(output):
     # These same import-free M4 controllers power the standalone workshop.
     modules = [(ACTIVITIES / name).read_text(encoding="utf-8") for name in ("simulations.mjs", "player.mjs")]
     script = atlas_script() + "\n".join([*modules, source("workshop.mjs")])
+    # Only this fixed inspection may start the draft adapter. Use the normal
+    # Studio bundle and the activity stylesheet already present above.
+    guest, notices = studio_script() if studio else ("", None)
+    options = "optionalStudio()" if studio else "undefined"
+    script += guest + f"\nlaunchAtlas({options}, stringWorkshop());\n"
     templates = [f'<script type="application/json" id="string-passages">{encode(paths).decode()}</script>']
     lessons = {}
     words = {}
@@ -140,19 +145,24 @@ def build(output):
         linked = add_links(path.read_text(encoding="utf-8"), lang, other, labels[lang], words[lang])
         path.write_text(linked, encoding="utf-8")
         (text / f"string-{lang}.html").write_text(lessons[lang], encoding="utf-8")
+    if notices is not None:
+        (output / "third-party-notices.txt").write_bytes(notices)
     (output / "index.html").write_text(html, encoding="utf-8")
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("output", type=Path, help="new directory for private inspection only")
+    parser.add_argument("--studio", action="store_true",
+                        help="include the reader's local Studio after npm --prefix studio run build")
     args = parser.parse_args()
     try:
-        build(args.output)
+        build(args.output, studio=args.studio)
     except FileExistsError:
         parser.error("choose a new output directory")
     except (ValueError, OSError, subprocess.CalledProcessError):
-        parser.error("check the pinned pilot, workshop, Node runtime and output location")
+        hint = ". For --studio run npm --prefix studio run build first" if args.studio else ""
+        parser.error("check the pinned pilot, workshop, Node runtime and output location" + hint)
     print("Private inspection only · unreviewed pilot and string workshop · no distribution")
 
 

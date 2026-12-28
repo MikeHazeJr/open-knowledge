@@ -52,6 +52,7 @@ export function readerStudio({ style, mountActivity } = {}) {
     for (const modal of [...root.querySelectorAll('dialog[open]')].reverse()) modal.close();
     root.host.remove();
     if (reason === 'navigate') return;
+    if (reason === 'return' && current.returnToModel) return current.returnToModel();
     const passage = reason === 'return' && current.target && document.getElementById(current.target);
     (passage || (origin?.isConnected && origin) || trigger).focus();
   }
@@ -103,10 +104,11 @@ export function readerStudio({ style, mountActivity } = {}) {
       active.ui = mountStudio({
         editions, session, open, initial: { target, locale, group },
         surface: {
-          root, status, language, example: catalog.data.mode === 'example',
+          root, status, language, mode: catalog.data.mode, model: !!current.returnToModel,
           machine: catalog.data.translations.some(t => t.method.startsWith('machine') && t.editorial.state !== 'approved'),
         },
       });
+      current.pausePlayback?.();
       panel.showModal();
       if (project) {
         if (!active.ui.onProject(project.target, { returnTo: target })) {

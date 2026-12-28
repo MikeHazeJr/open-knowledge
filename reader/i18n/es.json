@@ -170,6 +170,7 @@
   "reader.panDown": "Mover abajo",
   "reader.previewLanguage": "Vista previa del idioma · Pueden faltar algunas traducciones.",
   "reader.workshop": "Taller de la cuerda vibrante",
+  "reader.trialLifetime": "Al cambiar de idioma se mantienen los ajustes. Al recargar la página o abrirla en otra pestaña, el modelo vuelve a sus valores iniciales.",
   "reader.tryString": "Prueba el modelo de la cuerda",
   "reader.workshopText": "Taller de la cuerda vibrante en texto",
   "reader.workshopUnavailable": "No se pudieron iniciar los controles. Compara los mismos ajustes en las tablas.",

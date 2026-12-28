@@ -83,25 +83,29 @@ def document(catalog):
     return shell(catalog, atlas_script() + "launchAtlas();\n", source("style.css"))
 
 
-def studio_document(catalog):
-    """Embed the fixed local Studio bundle after the normal catalog checks."""
+def studio_script():
+    """Read the optional local bundle and its required notices, without launching Atlas."""
     dist = HERE.parent / "studio" / "dist"
     guest = (dist / "guest.js").read_text(encoding="utf-8")
     notices = (dist / "preview" / "third-party-notices.txt").read_bytes()
     if not guest.strip() or not notices.strip():
         raise Invalid("incomplete Studio build")
-    style = source("style.css") + "\n" + (HERE.parent / "activities" / "activities.css").read_text(encoding="utf-8")
-    # Use the same CSP and inert catalog as every other Atlas build. The
-    # bundle gets no private input, and initialization failure leaves reading intact.
-    script = atlas_script() + """
+    # The bundle gets no private input. Initialization failure leaves reading intact.
+    return """
 function optionalStudio() {
   try {
 """ + guest + """
     return StudioGuest.options();
   } catch { return {}; }
 }
-launchAtlas(optionalStudio());
-"""
+""", notices
+
+
+def studio_document(catalog):
+    """Embed the fixed local Studio bundle after the normal catalog checks."""
+    guest, notices = studio_script()
+    style = source("style.css") + "\n" + (HERE.parent / "activities" / "activities.css").read_text(encoding="utf-8")
+    script = atlas_script() + guest + "launchAtlas(optionalStudio());\n"
     return shell(catalog, script, style), notices
 
 

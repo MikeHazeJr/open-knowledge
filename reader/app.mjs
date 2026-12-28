@@ -80,15 +80,16 @@ export function startAtlas({mountActivity, onReader} = {}, workshop) {
     }
   }
 
-  // Only offer a canonical public passage. Filters, searches, frame stacks
-  // and the separate private workshop inspection stay outside this interface.
+  // Only offer canonical passages. A trial is not a passage or a visit.
+  // Keep its values, searches, filters and frame stacks out of Studio.
   function notifyReader(reason) {
-    if (!onReader || workshop) return;
+    if (!onReader) return;
     const frame = frames[position];
     const target = frame.page ? frame.path : null;
     try {
       onReader({
         menu: app.querySelector('.main-menu'), catalog, target, locale: locale.lang, reason,
+        ...frame.source && workshop.studioActions(focus),
         open(request) {
           if (request?.locale !== locale.lang || typeof request.target !== 'string') return false;
           try {

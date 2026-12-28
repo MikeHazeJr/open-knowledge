@@ -13,13 +13,17 @@ from reader.tests.check_workshop import TERM
 
 class Enlargement(LocalMirror):
     studio = False
+    workshop = False
 
     @classmethod
     def setUpClass(cls):
         super().setUpClass()
         # Both terms start below the fold when the page is scrolled to its top.
-        cls.term = 'question:first-leaves/compare/next-leaf' if cls.studio else TERM
-        command = ['reader', '--example', '--studio'] if cls.studio else ['reader.workshop']
+        example = cls.studio and not cls.workshop
+        cls.term = 'question:first-leaves/compare/next-leaf' if example else TERM
+        command = ['reader', '--example'] if example else ['reader.workshop']
+        if cls.studio:
+            command.append('--studio')
         with TemporaryDirectory() as temp:
             output = Path(temp) / 'edition'
             subprocess.run([sys.executable, '-m', *command, output], check=True, cwd=ROOT, capture_output=True)
@@ -116,8 +120,10 @@ class Enlargement(LocalMirror):
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('engine', choices=('chromium', 'webkit'))
-    parser.add_argument('--studio', action='store_true', help='use the example with the built Studio')
+    parser.add_argument('--studio', action='store_true', help='include Studio, using the example by default')
+    parser.add_argument('--workshop', action='store_true', help='keep the fixed pilot when including Studio')
     args = parser.parse_args()
     Enlargement.engine = args.engine
     Enlargement.studio = args.studio
+    Enlargement.workshop = args.workshop
     unittest.main(argv=[sys.argv[0]], verbosity=2)

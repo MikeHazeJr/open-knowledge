@@ -218,14 +218,15 @@ export function mountStudio({ editions, session, readerHref, open, initial, surf
     if (surface) {
       surface.root.host.lang = uiLanguage;
       byId('studio-window').setAttribute('aria-label', w.studio);
-      byId('studio-return').textContent = target ? w.backToPassage : w.backToReader;
+      byId('studio-return').textContent = target ? w.backToPassage : surface.model ? w.backToModel : w.backToReader;
     } else {
       document.documentElement.lang = uiLanguage;
       document.title = w.studio + ' · Open Knowledge';
       byId('guest').textContent = w.guest;
       byId('guest').href = readerHref(target, locale);
     }
-    byId('preview').textContent = [!surface || surface.example ? w.preview : '', surface?.machine ? w.machine : '',
+    const notice = { draft: w.draft, example: w.preview }[surface?.mode ?? 'example'];
+    byId('preview').textContent = [notice, surface?.machine ? w.machine : '',
       uiLanguage !== locale ? w.englishUI : ''].filter(Boolean).join(' · ');
     const choices = [...languages].filter(([tag]) => editions.has(tag));
     if (!languages.has(locale)) choices.push([locale, locale]);

@@ -170,6 +170,7 @@
   "reader.panDown": "Move down",
   "reader.previewLanguage": "Language preview · Some translations may be missing.",
   "reader.workshop": "String workshop",
+  "reader.trialLifetime": "Changing languages keeps your settings. Reloading the page or opening it in a new tab resets the model.",
   "reader.tryString": "Try the string model",
   "reader.workshopText": "String workshop in text",
   "reader.workshopUnavailable": "The controls could not start. You can compare the same settings in the tables.",
