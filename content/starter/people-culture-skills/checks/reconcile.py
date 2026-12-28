@@ -39,6 +39,7 @@ def proposed_plan(local, proposal):
     require(plan["revision"] == proposal["inventoryRevision"], "recheck the planning baseline")
     topics = {r["proposal"]: r["id"] for r in plan["clusters"] if "proposal" in r}
     entries = index(local)
+    translations = {(t["target"], t["locale"]): t for t in local["translations"]}
     plan["evidence"] = []
     for item in proposal["topics"]:
         require(topics.get(item["proposal"]) == item["cluster"], "unrecognized planning topic")
@@ -47,7 +48,10 @@ def proposed_plan(local, proposal):
             slot = {k: item[k] for k in ("cluster", "depth", "representation", "target", "revision")}
             slot["locale"] = lang
             if lang != record["sourceLocale"]:
-                slot["translationRevision"] = 1
+                edition = translations.get((record["id"], lang))
+                require(edition is not None and edition["sourceRevision"] == item["revision"],
+                        f"{item['target']}: missing or stale translation for {lang}")
+                slot["translationRevision"] = edition["editorial"]["revision"]
             plan["evidence"].append(slot)
     for later in proposal["deferred"]:
         require(later["from"] in entries and topics.get(later["proposal"]) == later["cluster"],

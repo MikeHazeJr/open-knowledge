@@ -125,6 +125,46 @@ class CatalogTests(TestCase):
             self.assertIn("concept:pcs-" + concept,
                           [r["id"] for r in self.view.meanings(phrase, lang)])
 
+    def test_note_and_notice_keep_unsupported_events_and_promises_open(self):
+        for lang, unknown, event, certainty, context in [
+            ("en", "how or when it got there", "“Dropped” adds an event",
+             "makes the delay sound settled", "whether they are making a commitment"),
+            ("pt-BR", "como nem quando foi parar ali", "“Deixou cair” acrescenta um acontecimento",
+             "o atraso parece certo", "se a pessoa assume um compromisso"),
+        ]:
+            with self.subTest(lang=lang):
+                note = self.view.read("learning-object:pcs-note/check", lang)["levels"][0]["body"][0]
+                self.assertIn(unknown, note)
+                self.assertIn(event, note)
+                notice = self.view.read("concept:pcs-register/probe", lang)["levels"][0]["body"]
+                self.assertIn(certainty, notice[0])
+                self.assertIn(context, notice[0])
+                self.assertEqual(notice[1]["target"], "concept:pcs-frame/look")
+
+    def test_teachings_keep_their_attribution_and_distinct_limits(self):
+        for lang, instruction, duty, limit, protection in [
+            ("en", "must set aside", "moral duty", "a just public order", "even to those"),
+            ("pt-BR", "deve deixar de lado", "dever moral", "justa ordem pública", "até para quem"),
+        ]:
+            with self.subTest(lang=lang):
+                lesson = self.view.read("concept:pcs-conscience", lang)
+                inquiry = self.view.read("claim:pcs-inquiry", lang)
+                for text in [inquiry["summary"]["text"], *(level["body"][0] for level in lesson["levels"])]:
+                    self.assertIn("bahá’í", text.lower())
+                    self.assertIn(instruction, text)
+                    self.assertIn("preconceived ideas" if lang == "en" else "ideias preconcebidas", text)
+                source, = inquiry["links"]
+                self.assertEqual(source["to"], "source:pcs-search")
+                self.assertIn("14.7–14.8", source["locator"])
+                self.assertIn("14.8", source["why"]["text"])
+                declaration = self.view.read("claim:pcs-conscience", lang)
+                council, = declaration["links"]
+                self.assertEqual(council["to"], "source:pcs-council")
+                self.assertIn("§ 2", council["locator"])
+                self.assertIn(duty, council["why"]["text"])
+                self.assertIn(limit, council["why"]["text"])
+                self.assertIn(protection, declaration["details"]["scope"]["text"])
+
     def test_exact_machine_drafts_and_native_preflight(self):
         report = native.report(self.local)
         self.assertTrue(report["fieldsComplete"])
@@ -223,3 +263,31 @@ class CatalogTests(TestCase):
         plan["evidence"][0]["revision"] += 1
         with self.assertRaisesRegex(Invalid, "wrong evidence revision"):
             inventory.report(plan, self.local)
+
+    def test_planning_tracks_each_translation_independently(self):
+        local = deepcopy(self.local)
+        targets = {row["proposal"]: row["target"] for row in self.spec["topics"]}
+        self.assertEqual(targets["pe02-c"], "learning-object:pcs-note/read")
+        self.assertEqual(targets["pe03-c"], "concept:pcs-conscience/probe")
+        edition, = (t for t in local["translations"]
+                    if t["target"] == "learning-object:pcs-note" and t["locale"] == "pt-BR")
+        edition["editorial"]["revision"] += 1
+        plan = proposed_plan(local, self.spec)
+        slots = {(s["target"], s["locale"]): s for s in plan["evidence"]}
+        for proposal in ("pe02-c", "pe03-c"):
+            target = targets[proposal]
+            original = self.rows[target.split("/")[0]]
+            self.assertEqual(slots[target, "en"]["revision"], original["editorial"]["revision"])
+            self.assertNotIn("translationRevision", slots[target, "en"])
+        self.assertEqual(slots[targets["pe02-c"], "pt-BR"]["translationRevision"],
+                         edition["editorial"]["revision"])
+        self.assertEqual(inventory.report(plan, local)["totals"]["draft"], 30)
+        slots[targets["pe02-c"], "pt-BR"]["translationRevision"] -= 1
+        with self.assertRaisesRegex(Invalid, "wrong translation revision"):
+            inventory.report(plan, local)
+        edition["sourceRevision"] -= 1
+        with self.assertRaisesRegex(Invalid, "stale translation"):
+            proposed_plan(local, self.spec)
+        local["translations"].remove(edition)
+        with self.assertRaisesRegex(Invalid, "missing or stale translation"):
+            proposed_plan(local, self.spec)

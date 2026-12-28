@@ -14,8 +14,9 @@ o material nem conclusão da M8.4.
 - Base `e7b21ac5adec1538c974065f585e9b661c554bfa`.
   The [pilot](../../pilot/) is at revision 5 and the [inventory](../../inventory.json)
   at revision 2 on this base.
-- The catalog, initial checks and [local reading instructions](README.md)
-  were tested at `fc63084e48a414d715d717f911b145e2dd83b0e3` on `m8/people-culture-skills`.
+- The previous candidate on `m8/people-culture-skills` was
+  `9394bf0960f9ae946ad81c07ce4dbdfd739e81e3`. Use the
+  [local reading instructions](README.md) for the revised draft.
   All changes are confined to `content/starter/people-culture-skills/`.
   The shared [v1 contract](../../../docs/contract.md), pilot, inventory,
   reader, activities and approval records stay unchanged.
@@ -31,10 +32,33 @@ o material nem conclusão da M8.4.
   25 applications and 2 advisory foundations.
 - English is the default. Of 95 records, 54 start in English and 41 in
   Brazilian Portuguese. Both sets of originals and all translations are
-  machine drafts. Each record and the catalog have a translation at revision 1.
+  machine drafts. Five records, the catalog and their six translations are
+  at revision 2. The remaining 90 records and their translations stay at revision 1.
   Source-language fields describe the catalog writing. For example, the
   Holy See link is a Portuguese edition and its explanatory notes are in
   English and Brazilian Portuguese.
+
+## Revision 2
+
+- In `learning-object:pcs-note/check`, the observation places the note on
+  the bench at four. How and when it arrived remain unknown. Compare the
+  new event and person introduced by the writer in the exercise.
+- In `concept:pcs-register/probe`, the later start sounds settled. The
+  speaker might be predicting a delay, reporting a decision or making a
+  commitment. Keep the original uncertainty when translating the notice.
+- In `concept:pcs-conscience` and `claim:pcs-inquiry`, the Bahá’í
+  selection at 14.7–14.8 calls on seekers to set aside preconceived
+  ideas and prejudices. The invitation to compare the arguments belongs
+  to this lesson. In `claim:pcs-conscience` and the corresponding evidence
+  link, section 2 of the Catholic declaration distinguishes a moral duty
+  to seek truth from a right that persists when the duty goes unmet.
+  Respect for a just public order qualifies the exercise of that right.
+  Both passages were checked again in their cited editions. The sources
+  and citation-only conditions are unchanged.
+
+The v1 comparison with the previous candidate returned 12 changed items
+and 20 additional items for review. The catalog revision covers the
+updated evidence links. No translation or review received human approval.
 
 ## What to try
 
@@ -58,7 +82,10 @@ cannot update either input or publish a combined package.
 
 1. **Planning.** The map pairs each of the 15 `people` clusters
    (`pe01`–`pe05`) with one candidate passage, depth, representation and
-   record revision. Each has a specific gap in both languages. The test
+   record revision. The `pe02-c` and `pe03-c` proposals now point to
+   revision 2. For each translated slot the check reads the revision of
+   the corresponding translation and rejects a missing or stale edition.
+   Each topic has a specific gap in both languages. The test
    evaluates these slots in isolation on a disposable plan. It sets aside
    M1 example evidence because those records belong to another catalog.
    This yields 30 proposed draft slots, zero reviewed and zero published.
@@ -137,6 +164,7 @@ python3 -m content.starter.people-culture-skills.checks.reconcile
 python3 -m accessibility.check_reader --catalog "$lane" --preview --require-native
 python3 -m authoring inspect "$lane" --target learning-object:pcs-headline@en
 python3 -m authoring inspect "$lane" --target concept:pcs-recognition
+python3 -m authoring inspect "$lane" --target concept:pcs-conscience
 python3 -m authoring coverage --catalog "$lane"
 python3 -m authoring library --catalog "$lane"
 python3 -m offline plan --catalog "$lane" --preview
@@ -145,13 +173,13 @@ python3 -m offline plan --catalog "$lane" --preview
 ### Local evidence on 28 December 2026
 
 Python 3.12.14, jsonschema 4.26.0, Playwright 1.62.0 and headless Chromium
-156.0.8078.79 on Linux. The initial clean checkout passed the project checks
-and 83 shared tests, plus 23 lane tests. This handoff adds the enlarged-text
-and guide comparison as a 24th lane test. The six catalog inputs are identical.
+156.0.8078.79 on Linux. The project suite has 83 tests. The 27 lane tests
+include three new checks covering the note and notice, the attributed
+teachings, and changes to a translation independently of its original.
 
 | Check | Observed result |
 | --- | --- |
-| v1 validation and portability | 95 records and 92 edges. Export, unpack, compare and re-export returned no changes and the same 236,208-byte wire representation. |
+| v1 validation and portability | 95 records and 92 edges. The revision 2 export has 237,857 bytes and SHA-256 `2c3e5c2887ce2d2f12b745815909977f1b8448a906977201a374a3a7ac63428e`. |
 | Entry and language | 299 paths per language including aliases, 263 canonical destinations and 78 inline term anchors. Direct entry, both optional foundations, accentless Portuguese lookup, nested detours and two returns were exercised. |
 | Rendered offline text | The project check opened all 90 depths and made 372 source comparisons per language. Neither language had a flagged view. |
 | Guide and text sizing | At 320 CSS pixels with reduced motion and scripts off, normal and 200% text with extra spacing passed the project's surface checks in both guides and both editions. Each guide exposed 184 visible relationship entries, one for each endpoint of 92 edges. |

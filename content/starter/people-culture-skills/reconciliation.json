@@ -43,7 +43,7 @@
       "proposal": "pe02-c",
       "cluster": "prose",
       "target": "learning-object:pcs-note/read",
-      "revision": 1,
+      "revision": 2,
       "depth": "orientation",
       "representation": "text",
       "remaining": {
@@ -103,7 +103,7 @@
       "proposal": "pe03-c",
       "cluster": "theology",
       "target": "concept:pcs-conscience/probe",
-      "revision": 1,
+      "revision": 2,
       "depth": "explanation",
       "representation": "text",
       "remaining": {

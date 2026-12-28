@@ -2198,10 +2198,10 @@
         },
         "body": {
           "en": [
-            "The Second Vatican Council’s declaration Dignitatis humanae, section 2, concerns freedom from coercion in religious matters. A Bahá’í selection on independent investigation, paragraphs 14.7 and 14.8, asks seekers to examine their prejudices. Try asking who can pressure someone, then what assumptions a person brings to inquiry."
+            "Section 2 of Dignitatis humanae, a declaration of the Second Vatican Council, addresses protection against coercion in religious matters. A Bahá’í selection on independent investigation says that people seeking truth together must set aside their own prejudices and preconceived ideas (paragraphs 14.7–14.8). As you compare the passages, ask which one focuses on pressure from others and which on the seeker’s own attitudes."
           ],
           "pt-BR": [
-            "O item 2 da declaração Dignitatis humanae, do Concílio Vaticano II, trata da liberdade diante da coação em matéria religiosa. Os parágrafos 14.7 e 14.8 de uma seleção bahá’í sobre investigação independente convidam quem busca a verdade a examinar os próprios preconceitos. Pergunte quem pode pressionar alguém e que ideias a própria pessoa traz para a investigação."
+            "O item 2 de Dignitatis humanae, declaração do Concílio Vaticano II, trata da proteção contra a coação em matéria religiosa. Segundo uma seleção bahá’í sobre investigação independente, quem busca a verdade em conjunto deve deixar de lado os próprios preconceitos e as ideias preconcebidas (parágrafos 14.7 e 14.8). Ao comparar as passagens, pergunte qual delas destaca a pressão exercida por outras pessoas e qual destaca a atitude de quem investiga."
           ]
         }
       },
@@ -2213,7 +2213,7 @@
         },
         "body": {
           "en": [
-            "The Catholic declaration grounds freedom in human dignity, appealing to revelation and reason. The Bahá’í text links examining prejudice to unity in seeking a single truth. What reason does each give for its proposal? Neither text surveys ",
+            "The Catholic declaration grounds religious freedom in human dignity, appealing to revelation and reason. The Bahá’í passage says seekers must set aside prejudice and preconceived ideas. In its account, thinking that only you are right undermines the unity needed to find a single truth. What reasons does each text give for its teaching? Neither passage represents ",
             {
               "anchor": "plural",
               "text": "all voices within a tradition",
@@ -2223,7 +2223,7 @@
             ". A secular reader can compare the arguments while leaving the theological claims open."
           ],
           "pt-BR": [
-            "A declaração católica fundamenta a liberdade na dignidade humana e recorre à revelação e à razão. O texto bahá’í relaciona o exame dos preconceitos à união na busca de uma verdade única. Que motivo cada texto dá para a sua proposta? Nenhum dos textos reúne ",
+            "A declaração católica fundamenta a liberdade religiosa na dignidade humana e recorre à revelação e à razão. Segundo a passagem bahá’í, quem busca a verdade deve deixar de lado preconceitos e ideias preconcebidas. Para o texto, achar que só nós temos razão dificulta a união necessária para encontrar uma verdade única. Que razões cada texto apresenta para seu ensinamento? Nenhuma das passagens representa ",
             {
               "anchor": "plural",
               "text": "todas as vozes de uma tradição",
@@ -2236,7 +2236,7 @@
       }
     ],
     "editorial": {
-      "revision": 1,
+      "revision": 2,
       "author": "Open Knowledge machine-authored draft",
       "rights": "pcs-writing",
       "risk": "standard",
@@ -2578,7 +2578,7 @@
         },
         "body": {
           "en": [
-            "A fictional announcement says “The fair may start later.” Rewriting it as “The fair will start later” turns a possibility into a promise. A translation can sound more formal and still preserve uncertainty. Check for the word that carries it before choosing a ",
+            "A fictional notice says “The fair may start later.” Compare “The fair will start later.” The second version makes the delay sound settled. It could be a prediction or news of a decision. To tell whether it’s a promise, check who is speaking and whether they are making a commitment. Even in a more formal translation, keep the uncertainty of “may” when you write the ",
             {
               "anchor": "frame",
               "text": "headline",
@@ -2588,20 +2588,20 @@
             "."
           ],
           "pt-BR": [
-            "Um comunicado fictício diz “A feira pode começar mais tarde”. A versão “A feira vai começar mais tarde” transforma uma possibilidade em promessa. Uma tradução pode soar mais formal e ainda preservar a dúvida. Antes de escolher a ",
+            "Um aviso fictício diz “A feira pode começar mais tarde”. Compare com “A feira vai começar mais tarde”. Na segunda versão, o atraso parece certo. Pode ser uma previsão ou o anúncio de uma decisão. Para saber se há uma promessa, veja quem fala e se a pessoa assume um compromisso. Mesmo numa tradução mais formal, preserve a incerteza de “pode” ao escrever a ",
             {
               "anchor": "frame",
               "text": "manchete",
               "target": "concept:pcs-frame",
               "level": "look"
             },
-            ", confira qual palavra indica essa incerteza."
+            "."
           ]
         }
       }
     ],
     "editorial": {
-      "revision": 1,
+      "revision": 2,
       "author": "Open Knowledge machine-authored draft",
       "rights": "pcs-writing",
       "risk": "standard",
@@ -4138,16 +4138,16 @@
         },
         "body": {
           "en": [
-            "The invented note was seen at four. The time it fell, the identity of its owner and whether it contained a secret remain unknown. A report might say “A note was visible on the bench at four.” The story can let the bench keep a secret. Label the invention so a reader can tell the pieces apart."
+            "The observation tells us the note was on the bench at four. We don’t know how or when it got there, who owned it or whether it held a secret. “Dropped” adds an event and “a visitor” adds a person. A report could say “At four there was a note on the bench.” In a story, the bench can guard a secret. Label the invention so readers can tell the two versions apart."
           ],
           "pt-BR": [
-            "O bilhete da cena inventada foi visto às quatro. Não sabemos a que horas caiu, de quem era nem se continha um segredo. Uma notícia poderia dizer “Às quatro, via-se um bilhete no banco”. Na história, o banco pode guardar um segredo. Identifique a invenção para que o público consiga distinguir as duas versões."
+            "Pela observação, sabemos que às quatro havia um bilhete no banco. Não sabemos como nem quando foi parar ali, de quem era nem se continha um segredo. “Deixou cair” acrescenta um acontecimento e “um visitante” acrescenta uma pessoa. Uma notícia poderia dizer “Às quatro havia um bilhete no banco”. Na história, o banco pode guardar um segredo. Identifique a invenção para que o público consiga distinguir as duas versões."
           ]
         }
       }
     ],
     "editorial": {
-      "revision": 1,
+      "revision": 2,
       "author": "Open Knowledge machine-authored draft",
       "rights": "pcs-writing",
       "risk": "standard",
@@ -5266,11 +5266,11 @@
     },
     "kind": "observation",
     "scope": {
-      "en": "A Catholic council’s declaration with stated limits. It cannot stand in for every Catholic, settle religious truth or describe enforcement of civil law.",
-      "pt-BR": "Declaração de um concílio católico, com limites expressos. Não representa a voz de cada pessoa católica, não resolve questões de verdade religiosa nem descreve a aplicação de leis civis."
+      "en": "Section 2 says protection against coercion extends even to those who do not fulfill the duty to seek and embrace truth. It ties the exercise of the right to respect for a just public order. Our comparison leaves matters of faith open. It cannot speak for every Catholic or show how civil law is enforced.",
+      "pt-BR": "Segundo o item 2, a proteção contra a coação vale até para quem não cumpre o dever de buscar a verdade e aderir a ela. O texto condiciona o exercício do direito ao respeito à justa ordem pública. A comparação deixa em aberto as questões de fé. Não fala por cada pessoa católica nem mostra como se aplica a lei civil."
     },
     "editorial": {
-      "revision": 1,
+      "revision": 2,
       "author": "Open Knowledge machine-authored draft",
       "rights": "pcs-writing",
       "risk": "standard",
@@ -5281,12 +5281,12 @@
     "id": "claim:pcs-inquiry",
     "sourceLocale": "en",
     "label": {
-      "en": "An invitation to examine prejudice",
-      "pt-BR": "Um convite a examinar preconceitos"
+      "en": "Setting prejudice aside in the search for truth",
+      "pt-BR": "Abandonar preconceitos na busca da verdade"
     },
     "summary": {
-      "en": "The Bahá’í selection on independent investigation asks people seeking truth together to put their own prejudices and assumptions under scrutiny. It connects that effort with unity in the search for a single truth.",
-      "pt-BR": "Na seleção bahá’í sobre investigação independente, quem busca a verdade em grupo é convidado a examinar os próprios preconceitos e pressupostos. O texto associa esse esforço à união na busca de uma verdade única."
+      "en": "The Bahá’í passage on independent investigation says that people seeking truth together must set aside all preconceived ideas and give up their own prejudices and superstitions. It holds that unity is necessary for this search because truth is one.",
+      "pt-BR": "Segundo a passagem bahá’í sobre investigação independente, quem busca a verdade em conjunto deve deixar de lado todas as ideias preconcebidas e abandonar os próprios preconceitos e superstições. O texto considera a união necessária para essa busca porque entende que a verdade é uma só."
     },
     "kind": "observation",
     "scope": {
@@ -5294,7 +5294,7 @@
       "pt-BR": "Ensinamento religioso em uma coletânea em inglês. Trata da atitude de quem investiga. Não institui uma lei civil nem descreve a conduta de todos os fiéis."
     },
     "editorial": {
-      "revision": 1,
+      "revision": 2,
       "author": "Open Knowledge machine-authored draft",
       "rights": "pcs-writing",
       "risk": "standard",
