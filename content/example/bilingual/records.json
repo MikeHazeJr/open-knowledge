@@ -1,0 +1,912 @@
+[
+  {
+    "id": "question:first-leaves",
+    "sourceLocale": "en",
+    "aliases": ["which-leaves", "primeras-hojas"],
+    "label": {
+      "en": "Are the first leaves I see true leaves?",
+      "es": "¿Las primeras hojas que veo son hojas verdaderas?",
+      "pt-BR": "As primeiras folhas que vejo são folhas verdadeiras?",
+      "ar": "هل أول ما أراه من أوراق هو أوراق حقيقية؟"
+    },
+    "summary": {
+      "en": "On a Wisconsin Fast Plants seedling you can see seed leaves open before the first true leaf appears.",
+      "pt-BR": "Nas plântulas de Wisconsin Fast Plants, é possível ver os cotilédones se abrirem antes de aparecer a primeira folha verdadeira.",
+      "ar": "يمكن أن نرى فلقتي بادرة نباتات ويسكونسن سريعة النمو تنفتحان قبل ظهور أول ورقة حقيقية."
+    },
+    "domains": ["plants", "math-reasoning"],
+    "lenses": ["change", "evidence"],
+    "claims": ["claim:seed-leaves", "claim:leaf-stages", "claim:interval"],
+    "about": ["concept:cotyledon", "concept:true-leaf", "concept:time-interval"],
+    "levels": [
+      {
+        "id": "compare",
+        "label": {
+          "en": "Which is which?",
+          "es": "¿Cuál es cuál?",
+          "pt-BR": "Como distinguir as folhas?",
+          "ar": "كيف أميّز بين الأوراق؟"
+        },
+        "body": {
+          "en": [
+            "A ",
+            {"anchor": "seed-leaf", "text": "cotyledon", "target": "concept:cotyledon", "level": "inside"},
+            " is a seed leaf. Watch for a separate ",
+            {"anchor": "next-leaf", "text": "true leaf", "target": "concept:true-leaf", "level": "distinguish"},
+            " as this seedling develops."
+          ],
+          "es": [
+            "Un ",
+            {"anchor": "seed-leaf", "text": "cotiledón", "target": "concept:cotyledon", "level": "inside"},
+            " es una hoja de la semilla. Al crecer la plántula, busca una ",
+            {"anchor": "next-leaf", "text": "hoja verdadera", "target": "concept:true-leaf", "level": "distinguish"},
+            " distinta."
+          ],
+          "pt-BR": [
+            "O ",
+            {"anchor": "seed-leaf", "text": "cotilédone", "target": "concept:cotyledon", "level": "inside"},
+            " é uma folha da semente. Observe se aparece outra folha, a ",
+            {"anchor": "next-leaf", "text": "folha verdadeira", "target": "concept:true-leaf", "level": "distinguish"},
+            ", enquanto a plântula se desenvolve."
+          ],
+          "ar": [
+            "تُسمّى ورقة البذرة ",
+            {"anchor": "seed-leaf", "text": "فلقة", "target": "concept:cotyledon", "level": "inside"},
+            ". ومع نمو البادرة، ابحث عن ورقة أخرى هي ",
+            {"anchor": "next-leaf", "text": "الورقة الحقيقية", "target": "concept:true-leaf", "level": "distinguish"},
+            "."
+          ]
+        }
+      },
+      {
+        "id": "evidence",
+        "label": {"en": "When did it happen?", "pt-BR": "Quando a folha apareceu?"},
+        "body": {
+          "en": [
+            "First sighting or first appearance? If you only check twice, consider the ",
+            {"anchor": "gap", "text": "time interval", "target": "concept:time-interval", "level": "bounds"},
+            " between checks. Which changes could you have missed?"
+          ],
+          "pt-BR": [
+            "A folha apareceu no momento em que você a viu pela primeira vez ou já estava lá? Se você só fez duas observações, pense no ",
+            {"anchor": "gap", "text": "intervalo de tempo", "target": "concept:time-interval", "level": "bounds"},
+            " entre elas. Que mudanças podem ter passado despercebidas?"
+          ]
+        }
+      }
+    ],
+    "editorial": {"revision": 1, "author": "Open Knowledge example author", "rights": "original", "risk": "standard", "state": "draft"}
+  },
+  {
+    "id": "concept:cotyledon",
+    "sourceLocale": "en",
+    "aliases": ["seed-leaf", "cotiledon"],
+    "label": {"en": "Cotyledon", "es": "Cotiledón", "pt-BR": "Cotilédone", "ar": "فلقة"},
+    "summary": {
+      "en": "A cotyledon is a seed leaf, part of the young plant inside the seed.",
+      "es": "Un cotiledón es una hoja de la planta joven dentro de la semilla.",
+      "pt-BR": "O cotilédone é uma folha do embrião dentro da semente.",
+      "ar": "الفلقة هي ورقة من أوراق الجنين داخل البذرة."
+    },
+    "domains": ["plants", "life-science"],
+    "lenses": ["form", "change"],
+    "claims": ["claim:seed-leaves", "claim:leaf-stages"],
+    "levels": [
+      {
+        "id": "inside",
+        "label": {
+          "en": "Before the seed opens",
+          "es": "Antes de que se abra la semilla",
+          "pt-BR": "Antes de a semente se abrir",
+          "ar": "قبل أن تنفتح البذرة"
+        },
+        "body": {
+          "en": [
+            "In a dicot, two seed leaves are already part of the embryo. Seeing them open is a different observation from seeing a new true leaf."
+          ],
+          "es": [
+            "En una dicotiledónea, el embrión ya tiene dos cotiledones. Ver cómo se abren y ver una nueva hoja verdadera son observaciones distintas."
+          ],
+          "pt-BR": [
+            "Nas dicotiledôneas, o embrião já tem dois cotilédones. Ver esses cotilédones se abrirem e ver surgir uma folha verdadeira são observações distintas."
+          ],
+          "ar": [
+            "في النباتات ثنائية الفلقة، للجنين فلقتان بالفعل. نلاحظ انفتاحهما وظهور ورقة حقيقية جديدة في مرحلتين مختلفتين."
+          ]
+        }
+      },
+      {
+        "id": "investigate",
+        "label": {"en": "Look for change", "pt-BR": "Observe o que mudou"},
+        "body": {
+          "en": ["Imagine drawing the same seedling twice. How would you mark the two leaves you recognize from the first drawing?"],
+          "pt-BR": [
+            "Imagine que você desenhou a mesma plântula em dois momentos. No segundo desenho, como você marcaria as duas folhas que já apareciam no primeiro?"
+          ]
+        }
+      }
+    ],
+    "editorial": {"revision": 1, "author": "Open Knowledge example author", "rights": "original", "risk": "standard", "state": "draft"},
+    "vocabulary": {
+      "en": ["seed leaf"],
+      "es": ["hoja de la semilla"],
+      "pt-BR": ["folha da semente", "folha embrionária"],
+      "ar": ["ورقة البذرة"]
+    }
+  },
+  {
+    "id": "concept:true-leaf",
+    "sourceLocale": "en",
+    "aliases": ["true-leaves", "hoja-verdadera"],
+    "label": {"en": "True leaf", "es": "Hoja verdadera", "pt-BR": "Folha verdadeira", "ar": "ورقة حقيقية"},
+    "summary": {
+      "en": "A true leaf is foliage distinct from a seed leaf.",
+      "es": "Una hoja verdadera es una hoja de follaje distinta de un cotiledón.",
+      "pt-BR": "Uma folha verdadeira é uma folha da planta distinta de um cotilédone.",
+      "ar": "الورقة الحقيقية ورقة من أوراق النبات تختلف عن الفلقة."
+    },
+    "domains": ["plants", "life-science"],
+    "lenses": ["change", "form"],
+    "claims": ["claim:seed-leaves", "claim:leaf-stages"],
+    "levels": [
+      {
+        "id": "distinguish",
+        "label": {"en": "Two events to tell apart", "pt-BR": "Dois momentos diferentes", "ar": "حدثان مختلفان"},
+        "body": {
+          "en": [
+            "In Wisconsin Fast Plants, first look for the opening of the ",
+            {"anchor": "pair", "text": "seed leaves", "target": "concept:cotyledon", "level": "inside"},
+            ". Seeing a separate foliage leaf emerge marks another event. The two seed leaves do not turn into that new leaf."
+          ],
+          "pt-BR": [
+            "Nas plântulas de Wisconsin Fast Plants, observe a abertura dos ",
+            {"anchor": "pair", "text": "cotilédones", "target": "concept:cotyledon", "level": "inside"},
+            ". O surgimento de outra folha é um acontecimento diferente. Os cotilédones não se transformam nessa nova folha."
+          ],
+          "ar": [
+            "في بادرات ",
+            {"text": "Wisconsin Fast Plants", "dir": "ltr", "lang": "en"},
+            "، راقب انفتاح ",
+            {"anchor": "pair", "text": "الفلقتين", "target": "concept:cotyledon", "level": "inside"},
+            ". ظهور ورقة أخرى حدث مختلف. لا تتحول الفلقتان إلى هذه الورقة الجديدة."
+          ]
+        }
+      },
+      {
+        "id": "limits",
+        "label": {"en": "What can one picture tell us?", "pt-BR": "O que uma única imagem revela?"},
+        "body": {
+          "en": [
+            "If a true leaf is visible today, you can say it was visible by today. Which earlier observation would help narrow down when it first became visible?"
+          ],
+          "pt-BR": [
+            "Uma foto de hoje mostra uma folha verdadeira. Ela pode ter aparecido antes de hoje. Que observação anterior ajudaria a delimitar quando a folha ficou visível pela primeira vez?"
+          ]
+        }
+      }
+    ],
+    "editorial": {"revision": 1, "author": "Open Knowledge example author", "rights": "original", "risk": "standard", "state": "draft"}
+  },
+  {
+    "id": "concept:imbibition",
+    "sourceLocale": "en",
+    "aliases": ["water-uptake"],
+    "label": {"en": "Seed imbibition", "es": "Imbibición de la semilla", "pt-BR": "Embebição da semente"},
+    "summary": {
+      "en": "Imbibition is the initial uptake of water by a dry seed.",
+      "pt-BR": "A embebição é a absorção inicial de água pela semente seca."
+    },
+    "domains": ["plants", "life-science"],
+    "lenses": ["causation", "flows"],
+    "claims": ["claim:water-swelling"],
+    "levels": [
+      {
+        "id": "effect",
+        "label": {"en": "An early change", "pt-BR": "Uma das primeiras mudanças"},
+        "body": {
+          "en": ["Incoming water can make a dry seed swell. What other event would you need to observe to say that leaves had opened?"],
+          "pt-BR": [
+            "A entrada de água pode fazer uma semente seca inchar. O que mais você precisaria observar para afirmar que as folhas se abriram?"
+          ]
+        }
+      }
+    ],
+    "editorial": {"revision": 1, "author": "Open Knowledge example author", "rights": "original", "risk": "standard", "state": "draft"}
+  },
+  {
+    "id": "concept:seed-swelling",
+    "sourceLocale": "en",
+    "label": {"en": "Seed swelling", "es": "Hinchamiento de la semilla", "pt-BR": "Inchaço da semente"},
+    "summary": {
+      "en": "A seed can expand as it takes in water.",
+      "pt-BR": "Uma semente pode aumentar de tamanho ao absorver água."
+    },
+    "domains": ["plants"],
+    "lenses": ["causation", "change"],
+    "claims": ["claim:water-swelling"],
+    "levels": [
+      {
+        "id": "observe",
+        "label": {"en": "Observation and explanation", "pt-BR": "Observação e explicação"},
+        "body": {
+          "en": ["A larger outline describes a change in size. Water uptake offers a mechanism. How would you label each in a drawing?"],
+          "pt-BR": [
+            "Um contorno maior indica uma mudança de tamanho. A absorção de água pode explicar essa mudança. Que legendas você usaria num desenho para distinguir a observação da explicação?"
+          ]
+        }
+      }
+    ],
+    "editorial": {"revision": 1, "author": "Open Knowledge example author", "rights": "original", "risk": "standard", "state": "draft"}
+  },
+  {
+    "id": "question:seed-outline",
+    "sourceLocale": "pt-BR",
+    "aliases": ["contorno"],
+    "label": {
+      "pt-BR": "O que mudou no contorno da semente?",
+      "es": "¿Qué cambió en el contorno de la semilla?",
+      "en": "How did the seed’s outline change?"
+    },
+    "summary": {
+      "pt-BR": "O contorno pode mostrar que a semente inchou. A absorção de água é uma explicação possível.",
+      "en": "The outline can show that the seed swelled. Water uptake is one possible explanation."
+    },
+    "domains": ["plants"],
+    "lenses": ["change", "causation", "design"],
+    "claims": ["claim:water-swelling"],
+    "about": ["concept:seed-swelling", "concept:imbibition"],
+    "levels": [
+      {
+        "id": "sketch",
+        "label": {"pt-BR": "Duas linhas, duas perguntas", "en": "Two outlines, two questions"},
+        "body": {
+          "pt-BR": [
+            "Imagine dois desenhos da mesma semente, na mesma escala. O segundo contorno envolve o primeiro. Qual mudança você consegue observar? Que informação buscaria para explicar a diferença?"
+          ],
+          "en": [
+            "Imagine two drawings of the same seed at the same scale. The second outline surrounds the first. What change can you see? What information would you look for to explain the difference?"
+          ]
+        }
+      }
+    ],
+    "editorial": {"revision": 1, "author": "Open Knowledge example author", "rights": "original", "risk": "standard", "state": "draft"}
+  },
+  {
+    "id": "concept:time-interval",
+    "sourceLocale": "en",
+    "aliases": ["elapsed-time"],
+    "label": {"en": "Time interval", "es": "Intervalo de tiempo", "pt-BR": "Intervalo de tempo"},
+    "summary": {
+      "en": "A time interval is the duration between two events.",
+      "pt-BR": "Um intervalo de tempo é a duração entre dois eventos."
+    },
+    "domains": ["math-reasoning", "physical-science"],
+    "lenses": ["scale", "evidence"],
+    "claims": ["claim:interval"],
+    "levels": [
+      {
+        "id": "bounds",
+        "label": {"en": "Reason between two checks", "pt-BR": "O que duas observações permitem concluir?"},
+        "body": {
+          "en": [
+            "Imagine that a change occurs once and remains visible. If a reliable check finds it absent at hour 2 and present at hour 5, the change happened after hour 2 and by hour 5. The checks are three hours apart. Many possible moments fit."
+          ],
+          "pt-BR": [
+            "Imagine uma mudança que ocorre uma só vez e continua visível. Duas horas após o início, ainda não havia sinal dela. Após cinco horas, ela já era visível. Se as observações foram confiáveis, a mudança ocorreu depois da marca de duas horas e até a de cinco horas, inclusive. Dentro dessas três horas, há muitos instantes possíveis."
+          ]
+        }
+      }
+    ],
+    "editorial": {"revision": 1, "author": "Open Knowledge example author", "rights": "original", "risk": "standard", "state": "draft"}
+  },
+  {
+    "id": "skill:bound-an-event",
+    "sourceLocale": "en",
+    "label": {
+      "en": "Bound an event in time",
+      "es": "Acotar un suceso en el tiempo",
+      "pt-BR": "Delimitar quando algo aconteceu"
+    },
+    "summary": {
+      "en": "Use two checks to describe the window in which a lasting change occurred.",
+      "pt-BR": "Use duas observações para indicar em que intervalo ocorreu uma mudança que se manteve."
+    },
+    "domains": ["math-reasoning"],
+    "lenses": ["scale", "evidence"],
+    "claims": ["claim:interval"],
+    "criterion": {
+      "en": "Identify both checks, say which endpoints count and explain why the exact instant is still unknown.",
+      "pt-BR": "Identifique as duas observações, diga se a mudança pode ter ocorrido no instante de cada uma delas e explique por que ainda não sabemos o instante exato da mudança."
+    },
+    "levels": [
+      {
+        "id": "try",
+        "label": {"en": "Try your own example", "pt-BR": "Experimente com uma situação do dia a dia"},
+        "body": {
+          "en": [
+            "Think of an unopened letter that has been delivered by the time you look again. When was the last time you were sure the mailbox was empty? Which times could fit?"
+          ],
+          "pt-BR": [
+            "Imagine que, ao olhar de novo na caixa de correio, você encontrou uma carta fechada. Quando foi a última vez que você teve certeza de que a caixa estava vazia? Em que momentos a carta pode ter sido entregue?"
+          ]
+        }
+      }
+    ],
+    "editorial": {"revision": 1, "author": "Open Knowledge example author", "rights": "original", "risk": "standard", "state": "draft"}
+  },
+  {
+    "id": "learning-object:two-notes",
+    "sourceLocale": "en",
+    "label": {
+      "en": "Two notes from a fictional notebook",
+      "es": "Dos notas de un cuaderno ficticio",
+      "pt-BR": "Duas anotações de um caderno fictício"
+    },
+    "summary": {
+      "en": "Fictional observations of one seedling. On day 4 only the seed leaves were visible. On day 6 a true leaf was visible too.",
+      "pt-BR": "Observações fictícias da mesma plântula. No dia 4, só os cotilédones estavam visíveis. No dia 6, já se via também uma folha verdadeira."
+    },
+    "domains": ["plants", "math-reasoning"],
+    "lenses": ["change", "evidence"],
+    "claims": ["claim:leaf-stages", "claim:interval"],
+    "objective": "skill:bound-an-event",
+    "representation": {"kind": "text"},
+    "levels": [
+      {
+        "id": "reason",
+        "label": {"en": "One way to reason", "pt-BR": "Uma forma de pensar"},
+        "body": {
+          "en": [
+            "Assume a visible leaf stays visible and both checks were reliable. The true leaf became visible after the day 4 check and by the day 6 check. Could it have appeared between checks? Propose two possible times."
+          ],
+          "pt-BR": [
+            "Suponha que as duas observações sejam confiáveis e que a folha continue visível depois de aparecer. A folha verdadeira apareceu depois da observação do dia 4. Na observação do dia 6, ela já estava visível. Ela pode ter aparecido entre as observações? Proponha dois momentos possíveis."
+          ]
+        }
+      }
+    ],
+    "editorial": {"revision": 1, "author": "Open Knowledge example author", "rights": "original", "risk": "standard", "state": "draft"}
+  },
+  {
+    "id": "learning-object:two-checks",
+    "sourceLocale": "en",
+    "label": {
+      "en": "Two checks in a table",
+      "es": "Dos observaciones en una tabla",
+      "pt-BR": "Duas observações em uma tabela",
+      "ar": "ملاحظتان في جدول"
+    },
+    "summary": {
+      "en": "Fictional example. Only the two seed leaves were visible on day 4. A true leaf was also visible on day 6.",
+      "pt-BR": "Exemplo fictício. No dia 4 só se viam os dois cotilédones. No dia 6 também se via uma folha verdadeira.",
+      "ar": "مثال خيالي. في اليوم الرابع كانت الفلقتان وحدهما ظاهرتين. وفي اليوم السادس كانت ورقة حقيقية ظاهرة أيضًا."
+    },
+    "domains": ["plants", "math-reasoning"],
+    "lenses": ["scale", "evidence"],
+    "claims": ["claim:leaf-stages", "claim:interval"],
+    "objective": "skill:bound-an-event",
+    "representation": {
+      "kind": "table",
+      "origin": "fictional",
+      "caption": {
+        "en": "Fictional checks of one seedling, two days apart",
+        "pt-BR": "Observações fictícias de uma plântula com dois dias de intervalo",
+        "ar": "ملاحظتان خياليتان للبادرة نفسها يفصل بينهما يومان"
+      },
+      "columns": [
+        {"en": "Day", "pt-BR": "Dia", "ar": "اليوم"},
+        {"en": "Visible seed leaves", "pt-BR": "Cotilédones visíveis", "ar": "عدد الفلقات الظاهرة"},
+        {"en": "Visible true leaves", "pt-BR": "Folhas verdadeiras visíveis", "ar": "عدد الأوراق الحقيقية الظاهرة"}
+      ],
+      "rows": [["4", "2", "0"], ["6", "2", "1"]]
+    },
+    "levels": [
+      {
+        "id": "predict",
+        "label": {"en": "Add a missing check", "pt-BR": "Acrescente uma observação", "ar": "أضف ملاحظة"},
+        "body": {
+          "en": [
+            "Assume reliable checks and that the leaf remains visible. Imagine another row for day 5. How would the window change if that row showed zero true leaves? What if it showed one?"
+          ],
+          "pt-BR": [
+            "Suponha que as observações sejam confiáveis e que a folha continue visível. Imagine uma linha para o dia 5. Como mudaria o intervalo se não houvesse nenhuma folha verdadeira visível nesse dia? E se houvesse uma?"
+          ],
+          "ar": [
+            "افترض دقة الملاحظات وأن الورقة تظل ظاهرة. تخيّل صفًا لليوم الخامس. كيف تتغير الفترة المحتملة إذا لم تكن أي ورقة حقيقية ظاهرة في ذلك اليوم؟ وماذا لو ظهرت واحدة؟"
+          ]
+        }
+      }
+    ],
+    "editorial": {"revision": 1, "author": "Open Knowledge example author", "rights": "original", "risk": "standard", "state": "draft"}
+  },
+  {
+    "id": "learning-object:seedling-stages",
+    "sourceLocale": "pt-BR",
+    "label": {
+      "pt-BR": "Da germinação às primeiras folhas",
+      "es": "De la germinación a las primeras hojas",
+      "en": "From germination to the first leaves"
+    },
+    "summary": {
+      "pt-BR": "No exemplo da Embrapa, a raiz primária aparece antes do desenvolvimento dos cotilédones e do crescimento das folhas verdadeiras. No exemplo fictício a seguir, será que a altura da muda revela quando a primeira folha verdadeira apareceu?",
+      "en": "In Embrapa’s example, the primary root emerges before the cotyledons develop further and the true leaves grow. In the fictional example below, can a seedling’s height tell us when its first true leaf appeared?"
+    },
+    "aliases": ["germinacao-e-folhas"],
+    "vocabulary": {"pt-BR": ["germinação", "desenvolvimento da muda"], "en": ["germination", "seedling development"]},
+    "domains": ["plants", "math-reasoning"],
+    "lenses": ["change", "evidence", "scale"],
+    "claims": ["claim:seedling-milestones", "claim:interval"],
+    "objective": "skill:bound-an-event",
+    "representation": {"kind": "text"},
+    "levels": [
+      {
+        "id": "compare",
+        "label": {"pt-BR": "O que as anotações mostram?", "en": "What do the notes tell us?"},
+        "body": {
+          "pt-BR": [
+            "Imagine duas anotações fictícias sobre a mesma muda. Na segunda-feira, só os cotilédones estavam visíveis. Na quarta-feira, a muda media 2,5 cm e já dava para ver uma ",
+            {"anchor": "folha", "text": "folha verdadeira", "target": "concept:true-leaf", "level": "distinguish"},
+            ". Suponha que as observações sejam confiáveis e que a folha continue visível. Desenhe uma linha do tempo ou explique com suas palavras entre quais observações a folha apareceu. Se você soubesse apenas a altura da muda, o que ficaria em aberto?"
+          ],
+          "en": [
+            "Imagine two fictional observations of the same seedling. On Monday, only the cotyledons were visible. On Wednesday, the seedling was 2.5 cm tall and you could already see a ",
+            {"anchor": "folha", "text": "true leaf", "target": "concept:true-leaf", "level": "distinguish"},
+            ". Assume both observations are reliable and the leaf stays visible. Draw a timeline or explain in your own words how the two observations narrow down when the leaf first appeared. If you knew only the seedling’s height, what would still be uncertain?"
+          ]
+        }
+      }
+    ],
+    "editorial": {"revision": 1, "author": "Open Knowledge example author", "rights": "original", "risk": "standard", "state": "draft"}
+  },
+  {
+    "id": "project:leaf-story",
+    "sourceLocale": "en",
+    "aliases": ["draw-a-timeline"],
+    "label": {
+      "en": "Tell the story between two checks",
+      "es": "Cuenta la historia entre dos observaciones",
+      "pt-BR": "Conte o que aconteceu entre duas observações"
+    },
+    "summary": {
+      "en": "Make a timeline, two sketches with descriptions, or a short written scene. Show what was observed and leave room for what is uncertain.",
+      "pt-BR": "Crie uma linha do tempo, faça dois desenhos com descrições ou escreva uma cena curta. Mostre o que foi observado e deixe claro o que ainda é incerto."
+    },
+    "domains": ["arts-media", "plants", "math-reasoning"],
+    "lenses": ["design", "evidence"],
+    "claims": ["claim:interval", "claim:leaf-stages"],
+    "uses": ["learning-object:two-checks", "learning-object:two-notes"],
+    "hints": [
+      {
+        "en": "Start with either the fictional notes or the table. Mark both observations before filling the gap.",
+        "pt-BR": "Comece pelas anotações fictícias ou pela tabela. Marque as duas observações antes de imaginar o que aconteceu entre elas."
+      },
+      {
+        "en": "Try a second version with a different moment of leaf appearance. Can both versions fit the same observations?",
+        "pt-BR": "Faça outra versão em que a folha apareça em um momento diferente. As duas versões são compatíveis com as mesmas observações?"
+      }
+    ],
+    "levels": [
+      {
+        "id": "make",
+        "label": {"en": "Choose your telling", "pt-BR": "Escolha como contar a história"},
+        "body": {
+          "en": [
+            "Invent a narrator. Distinguish their guesses from the fictional observations. Explain one choice that helps someone notice uncertainty without relying on color or sound."
+          ],
+          "pt-BR": [
+            "Invente um narrador. Separe as suposições dele das observações fictícias. Explique uma escolha que ajude o público a perceber a incerteza sem depender de cores ou sons."
+          ]
+        }
+      }
+    ],
+    "editorial": {"revision": 1, "author": "Open Knowledge example author", "rights": "original", "risk": "standard", "state": "draft"}
+  },
+  {
+    "id": "pathway:looking-for-leaves",
+    "sourceLocale": "en",
+    "label": {
+      "en": "From leaves to time",
+      "es": "De las hojas al tiempo",
+      "pt-BR": "Das folhas à passagem do tempo"
+    },
+    "summary": {
+      "en": "Try a leaf question, explore a measurement and make a story. Start, skip or return anywhere.",
+      "pt-BR": "Explore uma pergunta sobre folhas, investigue uma medida e crie uma história. Você pode começar por onde quiser, pular etapas e voltar a qualquer momento."
+    },
+    "domains": ["plants", "math-reasoning", "arts-media"],
+    "lenses": ["change", "design"],
+    "claims": ["claim:interval", "claim:leaf-stages"],
+    "optional": true,
+    "steps": [
+      "question:first-leaves",
+      "concept:true-leaf",
+      "concept:time-interval",
+      "learning-object:two-checks",
+      "project:leaf-story"
+    ],
+    "levels": [
+      {
+        "id": "detour",
+        "label": {"en": "Another entrance", "pt-BR": "Outro ponto de partida"},
+        "body": {
+          "en": ["Start with the project if you like. What would your story need from the notebook?"],
+          "pt-BR": ["Se preferir, comece pelo projeto. De quais informações do caderno você precisaria para contar a história?"]
+        }
+      }
+    ],
+    "editorial": {"revision": 1, "author": "Open Knowledge example author", "rights": "original", "risk": "standard", "state": "draft"}
+  },
+  {
+    "id": "question:which-root",
+    "sourceLocale": "en",
+    "label": {
+      "en": "Does root always mean the same thing?",
+      "es": "¿Raíz siempre significa lo mismo?",
+      "pt-BR": "Raiz sempre quer dizer a mesma coisa?",
+      "ar": "هل لكلمة جذر معنى واحد دائمًا؟"
+    },
+    "summary": {
+      "en": "The same word can name part of a plant or a value in algebra.",
+      "pt-BR": "A mesma palavra pode indicar parte de uma planta ou um valor na álgebra.",
+      "ar": "قد تعني الكلمة نفسها جزءًا من نبات أو قيمة في الجبر."
+    },
+    "domains": ["plants", "math-reasoning"],
+    "lenses": ["patterns", "form"],
+    "about": ["concept:plant-root", "concept:polynomial-root"],
+    "claims": ["claim:root-functions", "claim:polynomial-zero"],
+    "levels": [
+      {
+        "id": "context",
+        "label": {
+          "en": "Read the sentence around the word",
+          "pt-BR": "Leia as palavras ao redor",
+          "ar": "اقرأ الكلمة في سياقها"
+        },
+        "body": {
+          "en": [
+            "A plant ",
+            {"anchor": "plant", "text": "root", "target": "concept:plant-root", "level": "functions"},
+            " can absorb water. In algebra, 3 is a ",
+            {"anchor": "algebra", "text": "root", "target": "concept:polynomial-root", "level": "substitute"},
+            " of x minus 3. How would you explain each use to someone who only knows the other one?"
+          ],
+          "pt-BR": [
+            "A ",
+            {"anchor": "plant", "text": "raiz", "target": "concept:plant-root", "level": "functions"},
+            " de uma planta pode absorver água. Na álgebra, 3 é uma ",
+            {"anchor": "algebra", "text": "raiz", "target": "concept:polynomial-root", "level": "substitute"},
+            " de x menos 3. Como você explicaria cada sentido a alguém que só conhece o outro?"
+          ],
+          "ar": [
+            "يمكن أن يمتص ",
+            {"anchor": "plant", "text": "جذر", "target": "concept:plant-root", "level": "functions"},
+            " النبات الماء. وفي الجبر، العدد ٣ هو ",
+            {"anchor": "algebra", "text": "جذر", "target": "concept:polynomial-root", "level": "substitute"},
+            " لكثيرة الحدود ",
+            {"text": "x − 3", "dir": "ltr", "lang": "zxx"},
+            ". كيف تشرح كل معنى لمن يعرف المعنى الآخر فقط؟"
+          ]
+        }
+      }
+    ],
+    "editorial": {"revision": 1, "author": "Open Knowledge example author", "rights": "original", "risk": "standard", "state": "draft"}
+  },
+  {
+    "id": "concept:plant-root",
+    "sourceLocale": "en",
+    "aliases": ["botanical-root"],
+    "label": {"en": "Root", "es": "Raíz", "pt-BR": "Raiz", "ar": "جذر"},
+    "summary": {
+      "en": "A plant organ that can take up water and help hold the plant in place.",
+      "pt-BR": "Órgão que pode absorver água e ajudar a fixar a planta.",
+      "ar": "عضو يمكن أن يمتص الماء ويساعد على تثبيت النبات."
+    },
+    "domains": ["plants", "life-science"],
+    "lenses": ["form", "flows"],
+    "claims": ["claim:root-functions"],
+    "levels": [
+      {
+        "id": "functions",
+        "label": {"en": "Two jobs", "pt-BR": "Duas funções", "ar": "وظيفتان"},
+        "body": {
+          "en": [
+            "Anchoring a plant in soil and taking in water are different jobs. What would you draw to show each one?"
+          ],
+          "pt-BR": ["Fixar a planta no solo e absorver água são funções diferentes. Como você desenharia cada uma delas?"],
+          "ar": ["تثبيت النبات في التربة وامتصاص الماء وظيفتان مختلفتان. كيف ترسم كلًا منهما؟"]
+        }
+      }
+    ],
+    "editorial": {"revision": 2, "author": "Open Knowledge example author", "rights": "original", "risk": "standard", "state": "draft"},
+    "vocabulary": {"pt-BR": ["raiz de planta"], "ar": ["جذر النبات"], "en": ["plant root"]}
+  },
+  {
+    "id": "concept:polynomial-root",
+    "sourceLocale": "en",
+    "aliases": ["algebraic-root"],
+    "label": {"en": "Root", "es": "Raíz", "pt-BR": "Raiz", "ar": "جذر"},
+    "summary": {
+      "en": "A value that makes a polynomial equal zero.",
+      "pt-BR": "Valor que faz um polinômio valer zero.",
+      "ar": "قيمة تجعل كثيرة الحدود تساوي صفرًا."
+    },
+    "domains": ["math-reasoning"],
+    "lenses": ["patterns"],
+    "claims": ["claim:polynomial-zero"],
+    "levels": [
+      {
+        "id": "substitute",
+        "label": {"en": "Check the value", "pt-BR": "Verifique o valor", "ar": "اختبر القيمة"},
+        "body": {
+          "en": ["Replace x with 3 in x minus 3. The result is 3 minus 3, or zero. What happens if you try 4 instead?"],
+          "pt-BR": ["Substitua x por 3 em x menos 3. O resultado é 3 menos 3, ou seja, zero. O que acontece se você usar 4?"],
+          "ar": [
+            "عوّض عن ",
+            {"text": "x", "dir": "ltr", "lang": "zxx"},
+            " بالعدد ٣ في التعبير ",
+            {"text": "x − 3", "dir": "ltr", "lang": "zxx"},
+            ". نحصل على ٣ ناقص ٣، أي صفر. ماذا لو جرّبت العدد ٤؟"
+          ]
+        }
+      }
+    ],
+    "editorial": {"revision": 1, "author": "Open Knowledge example author", "rights": "original", "risk": "standard", "state": "draft"},
+    "vocabulary": {"en": ["polynomial zero"], "pt-BR": ["zero do polinômio"], "ar": ["صفر كثيرة الحدود"]}
+  },
+  {
+    "id": "claim:root-functions",
+    "sourceLocale": "en",
+    "label": {"en": "What roots do", "es": "Funciones de las raíces", "pt-BR": "Funções das raízes"},
+    "summary": {
+      "en": "Plant roots can anchor a plant and absorb water.",
+      "pt-BR": "As raízes podem fixar a planta no solo e absorver água."
+    },
+    "kind": "observation",
+    "scope": {
+      "en": "Common root functions in soil. Other functions are possible.",
+      "pt-BR": "Essas funções são comuns em raízes que crescem no solo. As raízes também podem ter outras funções."
+    },
+    "editorial": {"revision": 1, "author": "Open Knowledge example author", "rights": "original", "risk": "standard", "state": "draft"}
+  },
+  {
+    "id": "claim:polynomial-zero",
+    "sourceLocale": "en",
+    "label": {"en": "A zero of a polynomial", "es": "Un cero de un polinomio", "pt-BR": "Um zero de um polinômio"},
+    "summary": {
+      "en": "A root of a polynomial is an input at which its value is zero.",
+      "pt-BR": "Um número é raiz de um polinômio se, ao colocá-lo no lugar da variável, o resultado for zero."
+    },
+    "kind": "definition",
+    "scope": {
+      "en": "A polynomial in one variable. The example uses real numbers.",
+      "pt-BR": "O polinômio tem uma variável. O exemplo usa números reais."
+    },
+    "editorial": {"revision": 1, "author": "Open Knowledge example author", "rights": "original", "risk": "standard", "state": "draft"}
+  },
+  {
+    "id": "claim:water-swelling",
+    "sourceLocale": "en",
+    "label": {
+      "en": "Imbibition and expansion",
+      "es": "Imbibición y expansión",
+      "pt-BR": "Embebição e aumento de volume"
+    },
+    "summary": {
+      "en": "The uptake of water by a dry seed can cause it to swell.",
+      "pt-BR": "Ao absorver água, uma semente seca pode inchar."
+    },
+    "kind": "causal",
+    "scope": {
+      "en": "An early change in a seed that takes up water. No claim about viability, rate or when leaves emerge.",
+      "pt-BR": "Uma mudança inicial em uma semente que absorve água. O inchaço, por si só, não indica se a semente é viável, com que rapidez ela se desenvolve ou quando as folhas vão aparecer."
+    },
+    "editorial": {"revision": 1, "author": "Open Knowledge example author", "rights": "original", "risk": "standard", "state": "draft"}
+  },
+  {
+    "id": "claim:seed-leaves",
+    "sourceLocale": "en",
+    "label": {
+      "en": "Dicot seed leaves",
+      "es": "Cotiledones de las dicotiledóneas",
+      "pt-BR": "Cotilédones das dicotiledôneas"
+    },
+    "summary": {
+      "en": "A dicot embryo has two seed leaves called cotyledons. A later true leaf is a different structure.",
+      "pt-BR": "O embrião de uma dicotiledônea tem duas folhas embrionárias, chamadas cotilédones. A folha verdadeira que surge depois é outra estrutura."
+    },
+    "kind": "definition",
+    "scope": {
+      "en": "Dicots. Other plant groups can have different numbers of seed leaves.",
+      "pt-BR": "Esta descrição vale para as dicotiledôneas. O número de cotilédones pode variar em outros grupos de plantas."
+    },
+    "editorial": {"revision": 1, "author": "Open Knowledge example author", "rights": "original", "risk": "standard", "state": "draft"}
+  },
+  {
+    "id": "claim:leaf-stages",
+    "sourceLocale": "en",
+    "label": {"en": "Two visible stages", "es": "Dos etapas visibles", "pt-BR": "Duas etapas visíveis"},
+    "summary": {
+      "en": "In Wisconsin Fast Plants, seed leaves can be seen opening before the first true leaf emerges.",
+      "pt-BR": "Nas plântulas de Wisconsin Fast Plants, é possível observar a abertura dos cotilédones antes de surgir a primeira folha verdadeira."
+    },
+    "kind": "observation",
+    "scope": {
+      "en": "This program’s plants. The fictional notebook days are illustrative only and do not predict a schedule.",
+      "pt-BR": "A descrição se refere às plantas desse programa. As datas no caderno são fictícias e não servem para prever quando cada etapa vai ocorrer."
+    },
+    "editorial": {"revision": 1, "author": "Open Knowledge example author", "rights": "original", "risk": "standard", "state": "draft"}
+  },
+  {
+    "id": "claim:interval",
+    "sourceLocale": "en",
+    "label": {"en": "Elapsed time", "es": "Tiempo transcurrido", "pt-BR": "Tempo decorrido"},
+    "summary": {
+      "en": "The duration between two events is a time interval.",
+      "pt-BR": "Um intervalo de tempo é a duração entre dois eventos."
+    },
+    "kind": "definition",
+    "scope": {
+      "en": "Measurement vocabulary. The reasoning between fictional checks assumes observations are reliable and the change persists.",
+      "pt-BR": "Termo usado em medições. Para interpretar as observações fictícias, supomos que sejam confiáveis e que a mudança continue visível."
+    },
+    "editorial": {"revision": 1, "author": "Open Knowledge example author", "rights": "original", "risk": "standard", "state": "draft"}
+  },
+  {
+    "id": "claim:seedling-milestones",
+    "sourceLocale": "pt-BR",
+    "label": {
+      "pt-BR": "Etapas do desenvolvimento de mudas",
+      "es": "Etapas del desarrollo de las plántulas",
+      "en": "Stages of seedling development"
+    },
+    "summary": {
+      "pt-BR": "Na descrição da Embrapa, a emergência da raiz primária, o desenvolvimento dos cotilédones e o crescimento das folhas verdadeiras são marcos distintos e sucessivos.",
+      "en": "Embrapa describes three distinct stages in seedling development. First the primary root emerges. Then the cotyledons develop further, followed by the growth of true leaves."
+    },
+    "kind": "observation",
+    "scope": {
+      "pt-BR": "Descrição da produção de mudas de hortaliças. A sequência não define datas nem alturas para cada etapa. Os dados da atividade são fictícios.",
+      "en": "This account concerns the production of vegetable seedlings. The sequence does not specify dates or heights for each stage. The activity uses fictional data."
+    },
+    "editorial": {"revision": 1, "author": "Open Knowledge example author", "rights": "original", "risk": "standard", "state": "draft"}
+  },
+  {
+    "id": "source:oregon",
+    "sourceLocale": "en",
+    "label": {
+      "en": "Vegetative plant parts",
+      "es": "Partes vegetativas de las plantas",
+      "pt-BR": "Partes vegetativas das plantas"
+    },
+    "summary": {
+      "en": "Botanical reference on root structure and function.",
+      "pt-BR": "Referência de botânica em inglês sobre a estrutura e as funções das raízes."
+    },
+    "publisher": "Oregon State University Extension Service",
+    "url": "https://extension.oregonstate.edu/catalog/em-9904-vegetative-plant-parts",
+    "checked": "2026-12-28",
+    "locatorRights": "citation",
+    "editorial": {"revision": 1, "author": "Open Knowledge example author", "rights": "original", "risk": "standard", "state": "draft"}
+  },
+  {
+    "id": "source:utah-roots",
+    "sourceLocale": "en",
+    "label": {
+      "en": "Polynomials, section 2.3, Roots",
+      "es": "Polinomios, sección 2.3, Raíces",
+      "pt-BR": "Polinômios, seção 2.3, Raízes"
+    },
+    "summary": {
+      "en": "Algebra course notes on polynomial zeros. The linked document is a PDF.",
+      "pt-BR": "Notas de aula de álgebra em inglês sobre os zeros de um polinômio. O link leva a um arquivo PDF."
+    },
+    "publisher": "University of Utah, Department of Mathematics",
+    "url": "https://www.math.utah.edu/~bertram/courses/4030/Roots.pdf",
+    "checked": "2026-12-28",
+    "locatorRights": "citation",
+    "editorial": {"revision": 1, "author": "Open Knowledge example author", "rights": "original", "risk": "standard", "state": "draft"}
+  },
+  {
+    "id": "source:seed-anatomy",
+    "sourceLocale": "en",
+    "label": {"en": "Seed Anatomy", "es": "Anatomía de la semilla", "pt-BR": "Anatomia da semente"},
+    "summary": {
+      "en": "Course notes on cotyledons and the organization of the embryo.",
+      "pt-BR": "Material de aula em inglês sobre os cotilédones e a organização do embrião."
+    },
+    "publisher": "Penn State Biology 114",
+    "url": "https://oer.hax.psu.edu/dmw29/sites/biol110-1/plants-iii-vascular-flowering-plants/seed-anatomy",
+    "checked": "2026-12-28",
+    "locatorRights": "citation",
+    "editorial": {"revision": 1, "author": "Open Knowledge example author", "rights": "original", "risk": "standard", "state": "draft"}
+  },
+  {
+    "id": "source:missouri",
+    "sourceLocale": "en",
+    "label": {"en": "Germination 101", "es": "Introducción a la germinación", "pt-BR": "Introdução à germinação"},
+    "summary": {
+      "en": "Extension explanation of early water uptake and seed swelling.",
+      "pt-BR": "Texto de extensão universitária em inglês sobre a absorção inicial de água e o inchaço da semente."
+    },
+    "publisher": "University of Missouri Extension",
+    "url": "https://extension.missouri.edu/news/germination-101",
+    "issued": "2020-06-30",
+    "checked": "2026-12-28",
+    "locatorRights": "citation",
+    "editorial": {"revision": 1, "author": "Open Knowledge example author", "rights": "original", "risk": "standard", "state": "draft"}
+  },
+  {
+    "id": "source:penn-state",
+    "sourceLocale": "en",
+    "label": {
+      "en": "Seed and Seedling Biology",
+      "es": "Biología de semillas y plántulas",
+      "pt-BR": "Biologia das sementes e das plântulas"
+    },
+    "summary": {
+      "en": "Extension account of early dicot development and leaf terminology.",
+      "pt-BR": "Texto de extensão universitária em inglês sobre o desenvolvimento inicial das dicotiledôneas e os termos usados para identificar as folhas."
+    },
+    "publisher": "Penn State Extension",
+    "url": "https://extension.psu.edu/seed-and-seedling-biology",
+    "checked": "2026-12-28",
+    "locatorRights": "citation",
+    "editorial": {"revision": 1, "author": "Open Knowledge example author", "rights": "original", "risk": "standard", "state": "draft"}
+  },
+  {
+    "id": "source:wisconsin",
+    "sourceLocale": "en",
+    "label": {
+      "en": "When to plant Fast Plants?",
+      "es": "¿Cuándo sembrar Fast Plants?",
+      "pt-BR": "Quando plantar as Fast Plants?"
+    },
+    "summary": {
+      "en": "The Wisconsin Fast Plants program describes observable stages in its own model plants.",
+      "pt-BR": "O programa Wisconsin Fast Plants descreve, em inglês, etapas que podem ser observadas nas plantas que utiliza como modelo."
+    },
+    "publisher": "Wisconsin Fast Plants, University of Wisconsin–Madison",
+    "url": "https://fastplants.org/2026/01/15/when-to-plant-fast-plants/",
+    "issued": "2026-01-15",
+    "checked": "2026-12-28",
+    "locatorRights": "citation",
+    "editorial": {"revision": 1, "author": "Open Knowledge example author", "rights": "original", "risk": "standard", "state": "draft"}
+  },
+  {
+    "id": "source:nist",
+    "sourceLocale": "en",
+    "label": {
+      "en": "How Do You Measure a Second?",
+      "es": "¿Cómo se mide un segundo?",
+      "pt-BR": "Como se mede um segundo?"
+    },
+    "summary": {
+      "en": "The measurement institute explains time intervals.",
+      "pt-BR": "O instituto de metrologia dos Estados Unidos explica, em inglês, o que são intervalos de tempo."
+    },
+    "publisher": "National Institute of Standards and Technology",
+    "url": "https://www.nist.gov/how-do-you-measure-it/how-do-you-measure-second",
+    "issued": "2025-03-04",
+    "checked": "2026-12-28",
+    "locatorRights": "citation",
+    "editorial": {"revision": 1, "author": "Open Knowledge example author", "rights": "original", "risk": "standard", "state": "draft"}
+  },
+  {
+    "id": "source:embrapa-hortalicas",
+    "sourceLocale": "pt-BR",
+    "label": {
+      "pt-BR": "Produção de Mudas de Hortaliças",
+      "es": "Producción de plántulas de hortalizas",
+      "en": "Production of vegetable seedlings"
+    },
+    "summary": {
+      "pt-BR": "Livro da Embrapa de 2016. O trecho citado distingue etapas do desenvolvimento das mudas.",
+      "en": "A 2016 book from Embrapa in Brazilian Portuguese. The cited passage distinguishes stages in seedling development."
+    },
+    "publisher": "Embrapa Hortaliças",
+    "url": "https://www.infoteca.cnptia.embrapa.br/infoteca/bitstream/doc/1050963/1/Producao-de-Mudas-de-Hortalicas.pdf#page=117",
+    "checked": "2026-12-28",
+    "locatorRights": "citation",
+    "editorial": {"revision": 1, "author": "Open Knowledge example author", "rights": "original", "risk": "standard", "state": "draft"}
+  }
+]

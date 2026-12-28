@@ -1,0 +1,151 @@
+[
+  {
+    "from": "concept:imbibition",
+    "type": "causes",
+    "to": "concept:seed-swelling",
+    "claim": "claim:water-swelling",
+    "why": {
+      "en": "Water taken up by a dry seed can make it expand.",
+      "pt-BR": "A água absorvida por uma semente seca pode fazê-la inchar.",
+      "ar": "قد يؤدي امتصاص البذرة الجافة للماء إلى انتفاخها."
+    }
+  },
+  {
+    "from": "concept:true-leaf",
+    "type": "hard-prerequisite",
+    "to": "concept:cotyledon",
+    "advisory": true,
+    "why": {
+      "en": "The distinction is easier to explain if you know what a seed leaf is. You may start at either leaf.",
+      "pt-BR": "Saber o que é um cotilédone ajuda a distinguir as folhas. Você pode começar por qualquer uma delas.",
+      "ar": "تساعدك معرفة الفلقة على التمييز بين الورقتين. يمكنك البدء بأي منهما."
+    }
+  },
+  {
+    "from": "concept:cotyledon",
+    "type": "soft-foundation",
+    "to": "concept:imbibition",
+    "advisory": true,
+    "why": {
+      "en": "To picture the earlier seed stage, explore how a dry seed takes up water.",
+      "pt-BR": "Para imaginar uma etapa anterior, explore como a semente seca absorve água."
+    }
+  },
+  {
+    "from": "concept:time-interval",
+    "type": "application",
+    "to": "project:leaf-story",
+    "why": {
+      "en": "Use the gap between two observations to show how precisely you can place a change in time.",
+      "pt-BR": "Use o intervalo entre duas observações para mostrar com que precisão dá para dizer quando ocorreu uma mudança."
+    }
+  },
+  {
+    "from": "concept:true-leaf",
+    "type": "association",
+    "to": "concept:time-interval",
+    "why": {
+      "en": "Spotting a new leaf raises a measurement question. How much time passed between checks?",
+      "pt-BR": "Você notou uma folha nova. Quanto tempo se passou entre as duas observações?"
+    }
+  },
+  {
+    "from": "concept:plant-root",
+    "type": "association",
+    "to": "concept:polynomial-root",
+    "why": {
+      "en": "These words can share a spelling. Compare a biological structure with an algebraic value.",
+      "es": "La misma palabra puede indicar una estructura biológica o un valor algebraico. Compara los dos sentidos.",
+      "pt-BR": "A mesma palavra pode indicar uma estrutura biológica ou um valor algébrico. Compare os dois sentidos.",
+      "ar": "قد تدل الكلمة نفسها على بنية نباتية أو قيمة جبرية. قارن بين المعنيين."
+    }
+  },
+  {
+    "from": "claim:root-functions",
+    "type": "evidence",
+    "to": "source:oregon",
+    "stance": "supports",
+    "locator": "Roots, opening paragraphs",
+    "why": {
+      "en": "Lists absorption and anchorage as functions of roots.",
+      "pt-BR": "O guia inclui a absorção de água e a fixação da planta no solo entre as funções das raízes."
+    }
+  },
+  {
+    "from": "claim:polynomial-zero",
+    "type": "evidence",
+    "to": "source:utah-roots",
+    "stance": "supports",
+    "locator": "Section 2.3, Roots, opening definition on printed page 62 (PDF page 1)",
+    "why": {
+      "en": "The notes give an explicit equivalence between a polynomial root and a zero.",
+      "pt-BR": "As notas de aula explicam que uma raiz de um polinômio também é chamada de zero desse polinômio."
+    }
+  },
+  {
+    "from": "claim:seed-leaves",
+    "type": "evidence",
+    "to": "source:seed-anatomy",
+    "stance": "supports",
+    "locator": "Embryo formation, comparison of monocots and dicots",
+    "why": {
+      "en": "Describes the cotyledons as embryo structures and gives their number in dicots.",
+      "pt-BR": "O texto situa os cotilédones no embrião e indica quantos há nas dicotiledôneas."
+    }
+  },
+  {
+    "from": "claim:water-swelling",
+    "type": "evidence",
+    "to": "source:missouri",
+    "stance": "supports",
+    "locator": "Water, second bullet",
+    "why": {
+      "en": "The extension account connects water uptake to expansion.",
+      "pt-BR": "O texto relaciona a absorção de água ao inchaço da semente."
+    }
+  },
+  {
+    "from": "claim:seed-leaves",
+    "type": "evidence",
+    "to": "source:penn-state",
+    "stance": "supports",
+    "locator": "Early Seedling Development, Dicots (Two-seed Leaves) and Dicots and Monocots",
+    "why": {
+      "en": "The account distinguishes the seed leaves from later foliage in dicots.",
+      "pt-BR": "O texto distingue os cotilédones das folhas que surgem depois nas dicotiledôneas."
+    }
+  },
+  {
+    "from": "claim:leaf-stages",
+    "type": "evidence",
+    "to": "source:wisconsin",
+    "stance": "supports",
+    "locator": "Opening paragraph and Key Life Cycle Events, Early Vegetative Growth",
+    "why": {
+      "en": "The program distinguishes cotyledon opening and true leaf emergence in its own plants.",
+      "pt-BR": "Nas plantas do programa, a abertura dos cotilédones e o aparecimento da primeira folha verdadeira são observados separadamente."
+    }
+  },
+  {
+    "from": "claim:interval",
+    "type": "evidence",
+    "to": "source:nist",
+    "stance": "supports",
+    "locator": "The short answer and the discussion of two events",
+    "why": {
+      "en": "NIST explains elapsed time in terms of two events.",
+      "pt-BR": "O NIST explica o tempo decorrido entre dois eventos."
+    }
+  },
+  {
+    "from": "claim:seedling-milestones",
+    "type": "evidence",
+    "to": "source:embrapa-hortalicas",
+    "stance": "supports",
+    "locator": "Irrigação por estádio de crescimento, primeiro parágrafo, p. 116 (PDF p. 117)",
+    "why": {
+      "en": "The opening list separates primary root emergence, cotyledon development and true leaf growth.",
+      "pt-BR": "A lista inicial distingue a emergência da raiz primária, o desenvolvimento dos cotilédones e o crescimento das folhas verdadeiras."
+    }
+  }
+]

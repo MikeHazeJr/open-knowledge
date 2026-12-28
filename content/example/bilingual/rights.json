@@ -1,0 +1,16 @@
+[
+  {
+    "id": "original",
+    "use": "original",
+    "license": "pending",
+    "credit": "Open Knowledge development example",
+    "basis": "New AI-assisted text, example translations, links, teaching design and fictional table. No distribution license or human review has been granted."
+  },
+  {
+    "id": "citation",
+    "use": "reference",
+    "license": "citation-only",
+    "credit": "See each source record for title, publisher and link.",
+    "basis": "Bibliographic pointers only. No source article, diagram, media or third-party dataset is included or relicensed."
+  }
+]
