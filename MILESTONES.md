@@ -56,12 +56,12 @@ No fixed dates or release scheme are assumed. Proposed: publish verifiable numbe
 **Acceptance:** Every pilot learning objective is reachable via an accessible route. Simulations yield consistent outputs and expose assumptions; exercises assess the objective rather than format preference. No unsupported media licensing.
 
 ## M5 — Creative studio and personalized journeys (24 WP)
-- [ ] M5.1 Create a private notebook and collections with bookmarks, personal questions, sketches/artifact references, sources, hypotheses and reflection; export and import without proprietary lock-in. (7)
+- [ ] M5.1 Create a private learning journal and collections with an optional browsable/searchable history of explored concepts, lessons and paths, resume points, bookmarks, personal questions, sketches/artifact references, sources, hypotheses and reflection; allow deletion and export/import without proprietary lock-in. Provide local history without requiring an account. (7)
 - [ ] M5.2 Provide open-ended project templates, scaffolded starter challenges, optional hints and extensions; track investigation stages and artifacts without forcing uniform answers. (7)
-- [ ] M5.3 Add optional personal learning progress based on observed explanations, applications and creations, distinguishing self-report from evidence; suggest meaningful next paths and spaced review without compulsory streaks or intrusive profiling. (6)
+- [ ] M5.3 Add optional personal learning progress based on observed explanations, applications and creations, distinguishing exposure (visited/read), self-reported understanding and demonstrated understanding; suggest meaningful next paths and spaced review without grades, degrees, credential requirements, compulsory streaks or intrusive profiling. (6)
 - [ ] M5.4 Validate multiple learner-directed routes and privacy controls. Public sharing is optional; no open public posting until moderation and child safety are available. (4)
 
-**Acceptance:** Learner can explore different subject paths, create a personal project, show evidence, export it and keep it private. Core browsing remains account-free.
+**Acceptance:** Learner can explore different subject paths, find and resume previously visited content, create a personal project, show evidence, export it and keep it private. They can clear history without losing access. Core browsing remains account-free; progress is personal, not a credential or degree.
 
 ## M6 — Accessibility, localization and offline delivery (22 WP)
 - [ ] M6.1 WCAG 2.2 AA target with real keyboard/screen-reader tests, accessible graph and simulation alternatives, captions, contrast, typography, reduced motion, zoom and mobile layout. (8)
