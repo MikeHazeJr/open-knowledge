@@ -127,9 +127,42 @@ checks finish leaves no complete report.
 
 With compatible Playwright engines installed, add `--browser webkit` or
 `--browser firefox`. All page requests are restricted to exact in-memory
-responses. Chromium starts offline. The other engines load those local
-responses before switching offline for interaction. No web server starts.
-Only direct probes use file URLs. Keep generated reports outside Git.
+responses. The diagnostic starts no web server. Only direct probes use
+file URLs. Keep generated reports outside Git.
+
+### Verify the offline transition
+
+`browser.configuredOfflineAtStart` records the context option. Chromium
+starts with this option enabled. Other engines may reject even intercepted
+requests in that mode, so they load the in-memory response first.
+`atlasActivity.reportedOnlineAtLoad` records each Atlas document's initial
+`navigator.onLine` value, before any correction. Chromium 151 can report
+online even when the browser blocks real requests.
+
+If a document in the offline context reports online, the harness switches
+the context online and back offline while the in-memory route stays closed
+to outside requests. Every opening must then report exactly `false` before
+interaction. This is the guarantee recorded by `browser.offlineFrom`.
+The activity also checks the flag during each language and return path.
+
+To compare the pinned headless shell with a system Chromium, use the
+project's Playwright version and substitute the local executable if needed.
+Check the engine version in each report.
+
+```sh
+python3 -m playwright install --only-shell chromium
+CHROMIUM_PATH="" python3 -m unittest -v accessibility.test_offline_media
+CHROMIUM_PATH="" python3 -m accessibility.check_offline_media --preview
+CHROMIUM_PATH=/usr/bin/chromium python3 -m unittest -v accessibility.test_offline_media
+CHROMIUM_PATH=/usr/bin/chromium python3 -m accessibility.check_offline_media --preview
+```
+
+The [transport regression test](../accessibility/test_offline_media.py)
+uses a separate page and one loopback-only URL. Chromium must refuse it
+with `ERR_INTERNET_DISCONNECTED` at startup and after each fixture opening.
+The listener must receive exactly one request when the test enables the
+online control. This verifies browser emulation. Direct file access,
+physical disconnection and assistive technology require separate checks.
 
 ## Acceptance before distribution
 

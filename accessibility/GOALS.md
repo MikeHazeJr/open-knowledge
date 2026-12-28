@@ -15,6 +15,20 @@ Only the integration owner updates shared contracts, milestones and goals.
 | M6.3 | [Offline checks](test_offline.py) cover pre-save gaps, pending rights, refusal of guest access to unpublished data, complete catalog equality, local link tests, revision checks, tamper detection and separate directories. | Approved catalog and asset rights, integrated pre-download UI, distribution and correction policies. Direct local-file and print tests on target devices. |
 | M6.4 | [Scenarios](reader-checks.md) and [walkthrough](../offline/edition-checks.md) specify replay paths and limitations. Local Chromium measures delayed loads without a server. | Consenting people using assistive technology, slow connections, phones and desktops. Fix and retest blockers. |
 
+## Offline state check on 2026-12-28
+
+At [dce5e80](https://github.com/MikeHazeJr/open-knowledge/commit/dce5e802635b570e7752b700238b9845272e872b),
+Chromium 151 blocked a loopback request but reported online after navigation.
+The [transition check](../offline/edition-checks.md#verify-the-offline-transition)
+now records the initial reading and requires offline confirmation before interaction.
+Both Atlas openings initially reported online on Chromium 151.0.7922.34
+and offline on 156.0.8078.79. Both passed the transport test and combined
+inspection. Neither run probed direct files.
+
+On this M6 branch WebKit 26.5 still exits 1 for both findings below.
+The [separate M4 correction](https://github.com/MikeHazeJr/open-knowledge/commit/ac4a355369572a78cf21fcaed85b3161dadd5c14)
+passed an independent history check. M2 reflow remains open.
+
 ## Combined offline inspection on 2026-12-28
 
 The [combined check](check_offline_media.py) builds on

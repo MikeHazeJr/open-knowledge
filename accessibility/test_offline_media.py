@@ -2,15 +2,16 @@
 
 from contextlib import closing
 from copy import deepcopy
+import gzip
 from pathlib import Path
 from tempfile import TemporaryDirectory
 import unittest
 from unittest.mock import Mock
 from zipfile import ZipFile
 
-from playwright.sync_api import Error, sync_playwright
+from playwright.sync_api import Error, expect, sync_playwright
 
-from accessibility.browser import launch
+from accessibility.browser import LocalFiles, launch
 from accessibility.check_activity import TABLE, TERM
 from accessibility.check_offline_media import check_atlas, findings, probe_files
 from accessibility.fixtures import cli
@@ -18,6 +19,7 @@ from knowledge import bundle
 from knowledge.formats import Invalid, decode
 from locales import LAUNCH
 from offline.inspection import VISUALS, check_draft, check_visuals, inspect_workshop, restore_draft
+from reader.tests.measure import local_copy
 
 
 class OfflineMediaTests(unittest.TestCase):
@@ -92,12 +94,53 @@ class OfflineMediaTests(unittest.TestCase):
         with self.assertRaises(Error):
             probe_files(browser, self.root / "restored")
 
+    def test_offline_blocks_reachable_loopback_and_confirms_each_document(self):
+        files = {"index.html": b"""<title>Fixture</title><script>
+          addEventListener('offline', event => {
+            if (event.isTrusted) document.title = 'Offline'
+          })
+        </script>"""}
+        payload = gzip.compress(b"<title>Loopback</title>", mtime=0)
+        with sync_playwright() as pw, closing(launch(pw)) as browser, local_copy(payload) as (url, requests):
+            with closing(LocalFiles(browser, files, scripts=True)) as local:
+                page = local.page
+
+                def visit_loopback():
+                    # Let only this test page contact the exact loopback URL.
+                    # Keep the browser's network error page away from the fixture.
+                    with closing(local.context.new_page()) as probe:
+                        probe.route(url, lambda route: route.continue_())
+                        probe.goto(url)
+                        return probe.title()
+
+                def disconnected():
+                    with self.assertRaisesRegex(Error, "ERR_INTERNET_DISCONNECTED"):
+                        visit_loopback()
+                    self.assertEqual(requests, [])
+
+                disconnected()
+                for start_online in (False, True):
+                    if start_online:
+                        # Exercise recovery even on engines without the cold-load bug.
+                        local.context.set_offline(False)
+                    local.open("index.html")
+                    self.assertIs(page.evaluate("navigator.onLine"), False)
+                    if start_online:
+                        self.assertIs(local.online_at_load[-1], True)
+                    if local.online_at_load[-1]:
+                        expect(page).to_have_title("Offline")
+                    disconnected()
+                local.context.set_offline(False)
+                self.assertEqual(visit_loopback(), "Loopback")
+                self.assertEqual(requests, [True])
+
     def test_real_combined_reader_and_activity_use_the_imported_draft(self):
         original = deepcopy(self.catalog)
         with sync_playwright() as pw, closing(launch(pw)) as browser:
             result = check_atlas(browser, self.catalog)
         self.assertEqual(result["horizontalOverflowPx"], {
             target: {"en": 0, "pt-BR": 0} for target in (TABLE, TERM)})
+        self.assertEqual(set(result["reportedOnlineAtLoad"]), {TABLE, TERM.rsplit("/", 1)[0]})
         self.assertEqual(self.catalog, original)
         self.assertEqual(self.catalog["mode"], "draft")
 

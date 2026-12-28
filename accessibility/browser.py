@@ -20,7 +20,7 @@ def launch(playwright):
 
 
 class LocalFiles:
-    """Fulfill only nested in-memory routes. Default to a completely offline cold load."""
+    """Serve only the in-memory fixture and confirm offline state before interaction."""
 
     def __init__(self, browser, files, *, width=320, scripts=False, touch=False, state=None, delay_ms=0,
                  offline_after_load=False):
@@ -36,6 +36,7 @@ class LocalFiles:
         self.files = files
         self.delay_ms = delay_ms
         self.requests, self.errors = [], []
+        self.online_at_load = []
         self.page = self.context.new_page()
         self.page.set_default_timeout(15000)
         self.context.route("**/*", self._respond)
@@ -63,11 +64,16 @@ class LocalFiles:
             self.context.set_offline(False)
         try:
             self.page.goto(ORIGIN + PREFIX + name + ("#" + fragment if fragment else ""))
+            online = self.page.evaluate("navigator.onLine")
+            # Chromium 151 can report online in a new document even when
+            # transport is offline. Repeating set_offline(True) has no effect.
+            # Keep the closed route in place throughout the transition.
+            if online and not self.offline_after_load:
+                self.context.set_offline(False)
         finally:
-            if self.offline_after_load:
-                self.context.set_offline(True)
-        if self.offline_after_load:
-            self.page.wait_for_function("!navigator.onLine")
+            self.context.set_offline(True)
+        self.page.wait_for_function("navigator.onLine === false")
+        self.online_at_load.append(online)
         return self.page
 
     def block_storage(self):

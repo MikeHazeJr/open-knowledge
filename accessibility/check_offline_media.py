@@ -145,6 +145,7 @@ def check_atlas(browser, catalog, *, offline_after_load=False):
             raise Invalid("unexpected cookies")
     return {"mode": "in-memory example", "tableAndLinearText": TABLE, "returnAndSwitch": TERM,
             "languages": list(LAUNCH), "viewportCssPixels": 320, "touch": "emulated",
+            "reportedOnlineAtLoad": dict(zip((TABLE, level), local.online_at_load, strict=True)),
             "horizontalOverflowPx": overflow}
 
 
@@ -182,7 +183,8 @@ def inspect(browser, root, *, probe=False):
     return {
         "scope": "local inspection", "distributionAuthorized": False,
         "browser": {"engine": browser.browser_type.name, "version": browser.version,
-                    "transport": "in-memory only", "offlineFrom": "interaction" if after_load else "cold load",
+                    "transport": "in-memory only", "configuredOfflineAtStart": not after_load,
+                    "offlineFrom": "interaction",
                     "storage": "denied during interactive checks"},
         "directFiles": direct, "textArchive": archive, "reading": reading, "atlasActivity": combined,
         "findings": findings(combined, models),
