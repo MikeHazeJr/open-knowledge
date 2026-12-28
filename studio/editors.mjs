@@ -1,5 +1,5 @@
 import { newPage, templates } from './notebook.mjs';
-import { button, details, el, field, hint, literal, localizedOption, localText, popup, row, select, textBox } from './dom.mjs';
+import { button, details, el, field, hint, literal, localizedOption, localText, row, select, textBox } from './dom.mjs';
 
 function passagePicker(w, passages, targets) {
   const list = el('ol', { class: 'links' });
@@ -37,12 +37,13 @@ function passagePicker(w, passages, targets) {
     row(field(w.add, choices, true), add));
 }
 
-export function pageEditor({ w, passages, session, target, saved }, { index, page, kind, project, template = 'open' }) {
+export function pageEditor({ w, passages, session, target, saved, popup }, { index, page, kind, project, template = 'open' }) {
   const starter = {
     interval: ['learning-object:two-notes/reason', 'learning-object:two-checks/predict', 'project:leaf-story/make'],
     roots: ['concept:plant-root/functions', 'concept:polynomial-root/substitute'],
   }[template];
-  const targets = project ? [project.target, project.returnTo] : starter ?? [target];
+  const targets = project ? [project.target, project.returnTo]
+    : starter?.filter(id => passages.has(id)) ?? (target ? [target] : []);
   const draft = page ? structuredClone(page) : newPage(kind, targets);
   if (project?.target === 'project:leaf-story') template = 'interval';
   const inputs = {};
@@ -77,7 +78,7 @@ export function pageEditor({ w, passages, session, target, saved }, { index, pag
   content.append(passagePicker(w, passages, draft.targets));
   const title = page ? w.edit + ' · ' + w[draft.kind]
     : { note: w.newNote, project: w.newProject, collection: w.newCollection }[kind];
-  popup(w, title, content, {
+  return popup(w, title, content, {
     accept: w.save,
     run() {
       for (const [name, control] of Object.entries(inputs)) draft[name] = control.value;
@@ -88,7 +89,7 @@ export function pageEditor({ w, passages, session, target, saved }, { index, pag
 }
 
 export function addToCollection(scope) {
-  const { w, session, target, saved } = scope;
+  const { w, session, target, saved, popup } = scope;
   const options = session.snapshot().pages.map((page, index) => ({ page, index }))
     .filter(({ page }) => page.kind === 'collection' && !page.targets.includes(target));
   if (!options.length) return pageEditor(scope, { kind: 'collection' });
@@ -109,7 +110,7 @@ export function addToCollection(scope) {
   });
 }
 
-export function reflect({ w, session, target, saved }) {
+export function reflect({ w, session, target, saved, popup }) {
   const reflection = textBox('', 5, { required: true, autofocus: true });
   popup(w, w.reflect, el('div', {}, literal(target), hint(w.aboutReports), field(w.reflection, reflection)), {
     accept: w.save,
@@ -118,7 +119,7 @@ export function reflect({ w, session, target, saved }) {
   });
 }
 
-export function demonstrate({ w, session, target, saved }, offer = {}) {
+export function demonstrate({ w, session, target, saved, popup }, offer = {}) {
   const activity = select(['explain', 'apply', 'create'].map(k => [k, w[k]]), offer.activity);
   const criterion = textBox(offer.criterion?.text ?? '', 3, { required: true,
     lang: offer.criterion?.lang, autofocus: !offer.criterion });

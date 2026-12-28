@@ -1,4 +1,4 @@
-import { button, confirmAction, el, field, hint, popup, row } from './dom.mjs';
+import { button, el, field, hint, row } from './dom.mjs';
 import { readFile } from './session.mjs';
 
 function download(filename, text, type) {
@@ -8,7 +8,7 @@ function download(filename, text, type) {
   setTimeout(() => URL.revokeObjectURL(url), 1000);
 }
 
-export function privacyPanel({ w, session, refresh }) {
+export function privacyPanel({ w, session, refresh, popup, confirmAction }) {
   const state = session.snapshot();
   let selection = 0;
   const warning = el('p', { role: 'alert', class: 'warning' });

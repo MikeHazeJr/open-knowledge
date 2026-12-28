@@ -1,6 +1,6 @@
 import { languages } from './words.mjs';
 import { destinations, find, reviewTargets } from './find.mjs';
-import { button, details, el, field, hint, localizedOption, localText, popup, row, select, textBox } from './dom.mjs';
+import { button, details, el, field, hint, localizedOption, localText, row, select, textBox } from './dom.mjs';
 import { addToCollection, demonstrate, reflect } from './editors.mjs';
 
 export function subjectSelect(w, passages, value, onchange) {
@@ -47,7 +47,7 @@ export function passageLink({ w, passages, editions, open }, target, label) {
 }
 
 export function chooser(scope) {
-  const { w, locale, passages, open } = scope;
+  const { w, locale, passages, open, popup } = scope;
   const destinationsList = destinations(passages);
   const results = el('div', { class: 'choices' });
   const count = el('p', { class: 'hint', role: 'status' });
@@ -88,6 +88,11 @@ function review(scope) {
 export function currentPassage(scope, { bookmarked, readerHref, offer, onProject, compact, expanded }) {
   const { w, locale, target, passages, session, refresh } = scope;
   const item = passages.get(target);
+  const choose = button(w.change, () => chooser(scope), { class: 'link', id: 'choose' });
+  // A subject list, search or map is not a passage. Never attach an earlier
+  // passage to a new note, reflection or bookmark from those screens.
+  if (!item) return el('aside', {}, el('section', { class: 'paper' },
+    el('h2', { class: 'overline' }, w.current), hint(w.noPassage), choose), review(scope));
   const { page, term } = item;
   const skill = page.details.objective;
   const projects = [...passages.values()].filter(item => item.target === item.page.id
@@ -97,14 +102,16 @@ export function currentPassage(scope, { bookmarked, readerHref, offer, onProject
     session.dispatch(index === -1 ? { type: 'bookmark', target } : { type: 'delete', group: 'bookmarks', index });
     refresh(index === -1 ? w.saved : w.deleted, 'bookmark');
   }, { id: 'bookmark', class: 'secondary' });
-  const related = page.links.map(link => {
+  // Leave evidence, causal claims and foundation notices in the Atlas,
+  // which renders their direction, qualifiers and authority together.
+  const related = page.links.filter(link => ['application', 'association'].includes(link.type)).map(link => {
     const other = link.from === page.id ? link.to : link.from;
     return el('div', {}, hint(localText(link.why, w)), passageLink(scope, other));
   });
   const actions = el('div', { id: 'passage-actions', hidden: compact && !expanded },
     domains(w, term ?? page), el('bdi', { class: 'target', dir: 'ltr' }, target),
     el('p', {}, localText(term?.definition ?? page.summary, w)),
-    el('a', { href: readerHref(target, locale), target: '_blank', rel: 'noopener noreferrer',
+    readerHref && el('a', { href: readerHref(target, locale), target: '_blank', rel: 'noopener noreferrer',
       title: w.newTab }, w.read, el('span', { class: 'sr' }, ' · ' + w.newTab)),
     el('hr'), row(bookmark, button(w.addTo, () => addToCollection(scope))),
     row(button(w.reflect, () => reflect(scope), { class: 'link' }),
@@ -120,7 +127,7 @@ export function currentPassage(scope, { bookmarked, readerHref, offer, onProject
     'aria-controls': 'passage-actions' });
   const reference = el('section', { class: 'paper' },
     el('div', { class: 'row split' }, el('h2', { class: 'overline' }, w.current),
-      button(w.change, () => chooser(scope), { class: 'link', id: 'choose' })),
+      choose),
     el('h3', { tabindex: '-1', id: 'current' }, title(w, item)), compact && toggle, actions);
   return el('aside', {}, reference, !compact && review(scope));
 }

@@ -78,8 +78,10 @@ export function createSession({ storage = () => window.localStorage, clock = now
     return detach('removeFailed');
   }
 
+  const status = () => ({ recording, attached: baseline !== null, issue });
   return {
-    snapshot: () => ({ ...structuredClone(data), recording, attached: baseline !== null, issue }),
+    status,
+    snapshot: () => ({ ...structuredClone(data), ...status() }),
     dispatch,
     edit(index, page) {
       commit({ ...data, pages: updatePages(data.pages, index, page, clock()) });

@@ -48,7 +48,18 @@ export function localizedOption(option, field, words) {
   if (field.fallback) option.text += ' · ' + words.fallback + ' ' + (languages.get(field.lang) ?? field.lang);
 }
 
-export function popup(words, title, content, { accept, run, done, danger = false } = {}) {
+// The reader keeps its own document and controls. Keep every nested dialog,
+// including file confirmations, in the same tree as its invoking Studio.
+export function dialogs(host) {
+  return {
+    popup: popup.bind(null, host),
+    confirmAction(words, label, explanation, done, danger = false) {
+      popup(host, words, label, el('p', {}, explanation), { accept: label, done, danger });
+    },
+  };
+}
+
+function popup(host, words, title, content, { accept, run, done, danger = false } = {}) {
   const feedback = el('p', { role: 'alert', class: 'warning' });
   const cancel = button(accept ? words.cancel : words.close, () => dialog.close(), { class: 'secondary' });
   const form = el('form', { autocomplete: 'off', novalidate: true, onsubmit(event) {
@@ -72,16 +83,12 @@ export function popup(words, title, content, { accept, run, done, danger = false
       feedback.scrollIntoView({ block: 'nearest' });
       return;
     }
-    dialog.close();
+    dialog.close('accepted');
     done?.();
-  } }, el('h2', {}, title), content, accept && feedback, el('footer', { class: 'row' }, cancel,
+  } }, el('h2', {}, title), content, accept && feedback, el('div', { class: 'row popup-actions' }, cancel,
     accept && el('button', { type: 'submit', class: danger ? 'danger' : 'primary' }, accept)));
-  const dialog = el('dialog', { 'aria-label': title, onclose: () => dialog.remove() }, form);
-  document.body.append(dialog);
+  const dialog = el('dialog', { class: 'popup', 'aria-label': title, onclose: () => dialog.remove() }, form);
+  host.append(dialog);
   dialog.showModal();
   return dialog;
-}
-
-export function confirmAction(words, label, explanation, done, danger = false) {
-  popup(words, label, el('p', {}, explanation), { accept: label, done, danger });
 }

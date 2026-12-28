@@ -1,7 +1,56 @@
 # M5 studio goals
 
-**Status** · History correction for independent review. No M5 acceptance or
-work points claimed.
+**Status** · Optional Atlas interface for technical review. No M5 acceptance
+or work points claimed.
+
+## Local reader candidate
+
+2026-12-28 · Branch `lane/m5-studio-reader-guest` on exact main
+`95c427c8b1843441885dae4faa4749970a82621c`. Scope is `studio/` only.
+The [adapter](reader.mjs), [example build](atlas.py) and [reader proposal](design.md#atlas-integration-proposal)
+use the normal Atlas application and M4 activity card. The sole integration
+owner retains the reader hooks, shared build, verification policy and
+milestone decisions. No draft, learner input or approval is added to a catalog.
+
+Run the [locked setup](README.md#run-the-checks) from the repository root.
+The [nine new checks](tests/test_atlas.py) exercise the following cases.
+
+- **M5.1 and M5.4** · Cold entry at all 98 example IDs, depths, occurrences
+  and aliases per language, then the same 392 same-tab reads across both
+  languages after partial import and after clearing. Refuse storage.
+  Record, filter, clear, visit
+  again, pause, take a detour, switch languages and Resume. Verify focus,
+  the exact learner export and the independent bookmark. Check search,
+  Back, Forward and opening the final pathway step first.
+- **M5.2 and M5.3** · Open the linked project from the text and table
+  activities in both languages. Cancel to restore the invoking control or
+  save explicitly. Verify the notebook links both the project and the exact
+  source. The learner snapshot stays empty. A failed dialog leaves the
+  ordinary project readable, with Back focusing M4's source prompt.
+- **M5.4** · Open an empty, malformed or denied browser copy. Verify both
+  file downloads and independent imports, failed validation, selective
+  clearing, erasure and preservation of an unrelated key. Erasing in a
+  second tab pauses writes and live recording in the first. Check private
+  strings against guest markup, URL and browser history. Compare all text
+  files and the catalog to the ordinary build and verify the script hash.
+- **Access** · The mobile tests use a 320 CSS pixel viewport. The menu
+  must mount before final focus positioning. The dialog uses local control
+  groups so it does not duplicate page banner and footer landmarks.
+  Run the selected axe rules in both languages with the search and file
+  controls, including forced colors, reduced motion and doubled root text.
+
+The first complete local run passed 19 Node and 31 Python tests with
+Node 24.22.3, Python 3.12.14, Playwright 1.62.0 and Chromium 156.0.8078.79.
+The subsequent 392-read check passed separately and is now in the suite.
+The project browser harness serves the real files in memory with external
+networking disabled. A managed browser policy blocked a direct local-file
+open before page load. Direct file use remains unverified. These are
+fictional examples and automated checks. The ordinary reader still needs
+its owner's integration and verification on the resulting revision.
+Qualified language and rights review, assistive technology, physical
+devices and consented learner testing remain open.
+
+## Previous history correction
 
 **Base** · Integrated `main` revision `3e9ac2e5549fc0544bdc1b75c2d01d14fa8f07b4`.
 The held proposal `d7d2f3155cc121113faddbc35fbeb34debce25fe` comes from
@@ -120,7 +169,7 @@ git status --porcelain
   the guest builds. Physical devices, screen readers, direct local file
   handling and human review remain open.
 
-## Pending combined checks
+## Remaining combined checks
 
 - M2 resolves and renders the guest route before any private callback.
   Repeat two detours from search with the same selected term, visible

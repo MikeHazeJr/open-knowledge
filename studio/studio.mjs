@@ -1,4 +1,4 @@
-import { button, confirmAction, el, field, hint, literal, row, select, textBox } from './dom.mjs';
+import { button, dialogs, el, field, hint, literal, row, select, textBox } from './dom.mjs';
 import { demonstrate, pageEditor, reflect } from './editors.mjs';
 import { dateFormat, entries, find } from './find.mjs';
 import { connect } from './passages.mjs';
@@ -7,7 +7,6 @@ import { currentPassage, passageLink, subjectSelect } from './views.mjs';
 import { copy, languages } from './words.mjs';
 
 const pageSize = 12;
-const byId = id => document.getElementById(id);
 const groups = ['pages', 'bookmarks', 'visits', 'selfReports', 'demonstrations'];
 
 function starters(scope) {
@@ -23,7 +22,7 @@ function starters(scope) {
 }
 
 function entryCard(scope, { data, index, group, targets }) {
-  const { w, dates, session, refresh } = scope;
+  const { w, dates, session, refresh, confirmAction } = scope;
   const isPage = group === 'pages';
   const label = data.title ?? data.target;
   const controls = row();
@@ -60,9 +59,12 @@ function entryCard(scope, { data, index, group, targets }) {
   return el('li', {}, content);
 }
 
-export function mountStudio({ editions, session, readerHref, open, initial }) {
+export function mountStudio({ editions, session, readerHref, open, initial, surface }) {
+  const root = surface?.root ?? document;
+  const byId = id => root.getElementById(id);
+  const { popup, confirmAction } = dialogs(surface ? root : document.body);
   let { target, locale } = initial;
-  let group = 'pages';
+  let group = groups.includes(initial.group) ? initial.group : 'pages';
   let w = copy(locale);
   let query = '';
   let subject = '';
@@ -72,7 +74,7 @@ export function mountStudio({ editions, session, readerHref, open, initial }) {
   let all = [];
   let scope;
   const compact = matchMedia('(max-width: 53rem)');
-  compact.addEventListener('change', () => refresh('', document.activeElement.id));
+  const resize = () => refresh('', root.activeElement?.id);
   const port = connect({
     editions, open,
     visit: t => session.dispatch({ type: 'visit', target: t }),
@@ -83,13 +85,13 @@ export function mountStudio({ editions, session, readerHref, open, initial }) {
       refresh('', switching ? 'language' : 'current');
     },
     project(request) {
-      if (request.returnTo !== target || request.locale !== locale || document.querySelector('dialog[open]')) {
+      if (request.returnTo !== target || request.locale !== locale || root.querySelector('.popup[open]')) {
         return false;
       }
       pageEditor(scope, { kind: 'project', project: request });
     },
     compose(offer) {
-      if (offer.locale !== locale || document.querySelector('dialog[open]')) return false;
+      if (offer.locale !== locale || root.querySelector('.popup[open]')) return false;
       demonstrate(scope, offer);
     },
   });
@@ -117,6 +119,7 @@ export function mountStudio({ editions, session, readerHref, open, initial }) {
     byId('temporary').textContent = attached ? '' : w.temporary;
     byId('history').textContent = recording ? w.active : w.paused;
     byId('history-button').textContent = recording ? w.pause : w.start;
+    surface?.status();
   }
 
   function toggleHistory() {
@@ -180,9 +183,9 @@ export function mountStudio({ editions, session, readerHref, open, initial }) {
         refresh(w.deleted, 'section-visits');
       }, true), { class: 'warn-link' }));
     } else if (group === 'selfReports') {
-      list.append(hint(w.aboutReports), button(w.reflect, () => reflect(scope)));
+      list.append(hint(w.aboutReports), target ? button(w.reflect, () => reflect(scope)) : hint(w.noPassage));
     } else if (group === 'demonstrations') {
-      list.append(hint(w.aboutWork), button(w.evidence, () => demonstrate(scope)));
+      list.append(hint(w.aboutWork), target ? button(w.evidence, () => demonstrate(scope)) : hint(w.noPassage));
     }
     if (items.length) {
       renderCards(list, items);
@@ -205,17 +208,34 @@ export function mountStudio({ editions, session, readerHref, open, initial }) {
     if (group === 'visits' && !all.length) resetFilters();
     w = copy(locale);
     scope = {
-      w, locale, session, target, passages, editions, refresh, dates: dateFormat(locale),
+      w, locale, session, target, passages, editions, refresh, popup, confirmAction, dates: dateFormat(locale),
       saved: next => showGroup(next, w.saved),
       open: (destination, requested = locale) => {
         if (!port.requestOpen(destination, requested)) byId('issue').textContent = w.missingTarget;
       },
     };
-    document.documentElement.lang = locale === 'pt-BR' ? locale : 'en';
-    document.title = w.studio + ' · Open Knowledge';
-    const language = select([...languages].filter(([tag]) => editions.has(tag)), locale, {
+    const uiLanguage = locale === 'pt-BR' ? locale : 'en';
+    if (surface) {
+      surface.root.host.lang = uiLanguage;
+      byId('studio-window').setAttribute('aria-label', w.studio);
+      byId('studio-return').textContent = target ? w.backToPassage : w.backToReader;
+    } else {
+      document.documentElement.lang = uiLanguage;
+      document.title = w.studio + ' · Open Knowledge';
+      byId('guest').textContent = w.guest;
+      byId('guest').href = readerHref(target, locale);
+    }
+    byId('preview').textContent = [!surface || surface.example ? w.preview : '', surface?.machine ? w.machine : '',
+      uiLanguage !== locale ? w.englishUI : ''].filter(Boolean).join(' · ');
+    const choices = [...languages].filter(([tag]) => editions.has(tag));
+    if (!languages.has(locale)) choices.push([locale, locale]);
+    const language = select(choices, locale, {
       id: 'language', onchange: event => {
-        if (!port.passage({ target, locale: event.target.value })) {
+        const next = event.target.value;
+        if (surface && editions.has(next) && surface.language(next)) {
+          locale = next;
+          refresh('', 'language');
+        } else if (surface || !port.passage({ target, locale: next })) {
           event.target.value = locale;
           byId('issue').textContent = w.missingTarget;
         }
@@ -223,11 +243,8 @@ export function mountStudio({ editions, session, readerHref, open, initial }) {
     });
     for (const option of language.options) option.lang = option.value;
     byId('tools').replaceChildren(field(w.language, language, true),
-      button(w.files, () => privacyPanel({ w, session, refresh: text => showGroup('pages', text) }),
+      button(w.files, () => privacyPanel({ w, session, popup, confirmAction, refresh: text => showGroup('pages', text) }),
         { id: 'files', class: 'secondary' }));
-    byId('guest').textContent = w.guest;
-    byId('guest').href = readerHref(target, locale);
-    byId('preview').textContent = w.preview + (document.documentElement.lang !== locale ? ' · ' + w.englishUI : '');
 
     const intro = el('section', { class: 'intro' },
       el('div', {}, el('h1', {}, w.studio),
@@ -253,5 +270,12 @@ export function mountStudio({ editions, session, readerHref, open, initial }) {
   }
 
   refresh();
-  return { passage: port.passage, onProject, refreshStatus };
+  compact.addEventListener('change', resize);
+  return {
+    passage: port.passage, onProject, refreshStatus,
+    destroy() {
+      compact.removeEventListener('change', resize);
+      return group;
+    },
+  };
 }

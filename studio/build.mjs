@@ -29,3 +29,20 @@ await build({
 const notices = ['ajv/LICENSE', 'fast-deep-equal/LICENSE', 'esbuild/LICENSE.md'].map(path =>
   path.split('/')[0] + '\n\n' + readFileSync('node_modules/' + path, 'utf8'));
 writeFileSync('dist/preview/third-party-notices.txt', notices.join('\n\n'));
+
+// The reviewed host can embed one local bundle without runtime imports,
+// remote assets, globals on window or an eval permission. Scope the styles
+// and inline the two original illustrations in Studio's shadow tree.
+const css = await build({
+  entryPoints: ['style.css'], bundle: true, write: false, loader: { '.svg': 'dataurl' },
+});
+await build({
+  stdin: {
+    contents: `import {readerStudio} from './reader.mjs';
+      import {mountActivity} from '../activities/index.mjs';
+      export const options = () => readerStudio({mountActivity, style: ${JSON.stringify(css.outputFiles[0].text)}});`,
+    resolveDir: process.cwd(),
+  },
+  bundle: true, format: 'iife', globalName: 'StudioGuest', target: 'es2022',
+  outfile: 'dist/guest.js', minify: true, legalComments: 'inline',
+});

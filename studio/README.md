@@ -1,8 +1,10 @@
 # Learning studio
 
-This is an independent M5 development preview. It pairs a local notebook
-with the unreviewed [M1 example](../content/example/). Use fictional work
-only. No server, account, tracking, posting or publication is involved.
+This M5 development preview pairs a local notebook with the unreviewed
+[M1 example](../content/example/). Use fictional work only. You can open
+Studio in a local copy of the Atlas or try the standalone notebook. The
+ordinary reader build stays independent until its owner adopts the hooks.
+Both previews work without an account, browser storage or recorded history.
 
 ## Run the checks
 
@@ -24,18 +26,45 @@ export npm_config_cache="$PWD/studio/dist/npm-cache"
 before the npm commands. Installation uses the locked development packages.
 After setup the build and tests work offline. The lane test command builds
 the actual entry point, runs Node tests and checks the same files with Python
-and headless Chromium. It also runs the [combined browser test](tests/test_combined.py)
-with the reader, activity and offline modules from the same checkout.
+and headless Chromium. It runs the [Atlas journeys](tests/test_atlas.py)
+and the [separate component checks](tests/test_combined.py) with the
+reader, activity and offline modules from the same checkout.
 The shared verification command is unchanged and runs separately.
 
-For the preview alone, run `npm --prefix studio run build` and open
-`studio/dist/preview/index.html` in a browser that permits local files.
+## Try Studio inside the Atlas
+
+After setup, build into a fresh folder. This command accepts only the
+built-in example. The [reader proposal](design.md#atlas-integration-proposal)
+shows how to review the exact changes without applying them.
+
+```sh
+npm --prefix studio run build
+python3 -B -m studio.atlas --example studio/dist/atlas
+```
+
+Open `studio/dist/atlas/index.html` in a browser that permits local files.
+Choose **Studio** or **Ateliê** in the reader menu. Try opening it from the
+home screen, then from a word in a passage. Only the passage offers a
+bookmark. **Return to passage** takes you back to the exact word.
+Escape returns to the control that opened Studio.
+
+1. From `#question:which-root/context`, enable **Record visits** and return
+   to the passage. Open the algebra meaning of “root” and follow its link.
+2. Switch to **Português do Brasil** in Studio. Under **Histórico**, try
+   **Pausar histórico** and **Retomar**. Returning and switching languages
+   preserve the passage without adding visits.
+3. At `#learning-object:two-checks/predict`, expand the activity and try the
+   project. Cancel to keep reading, or explicitly save a fictional title.
+   Export both files, clear the tab and import them again. Recording stays
+   paused until you choose it again.
+
+## Try the standalone notebook
+
+The same npm build creates `studio/dist/preview/index.html`.
 Keep the directory together. Local file storage rules vary by browser.
 The automated browser checks serve these same bytes entirely from memory
 at a nested path with networking disabled. They require no listening port.
 All generated files stay under ignored `studio/dist/`.
-
-## Try a fictional journey
 
 1. Choose a passage. Search for `root` and compare the plant and algebra
    meanings by subject. Open one word. Bookmark it, switch to Português
@@ -78,5 +107,5 @@ You can clear the tab, remove a browser copy or erase both. Downloaded
 files and other tabs need separate handling. Never commit personal exports.
 
 See the [design and handoff](design.md) and [goals and evidence](GOALS.md).
-The preview has no reviewed translations, integrated reader or activity
-runtime, release authorization or earned M5 points.
+The example and interface drafts still need independent review. No release
+authorization or earned M5 points are claimed.
