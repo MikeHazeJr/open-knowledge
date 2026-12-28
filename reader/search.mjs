@@ -20,10 +20,15 @@ export function atlasSearch(catalog) {
     'el los las qué por cómo es un una en la del ' +
     'كيف ما هل في من').split(' '));
 
-  // Search copies only. Do not normalize display strings, IDs or pasted URLs.
+  // Fold search copies only. English, pt-BR and nonlinguistic IDs use
+  // Unicode default casing. Other editions may need locale-specific rules.
   function fold(value, lang) {
-    const nfc = value.trim().normalize('NFC');
-    return nfc.toLocaleLowerCase(lang).replaceAll('ß', 'ss').replaceAll('ς', 'σ').normalize('NFC');
+    const text = value.trim();
+    const standard = lang === 'en' || lang === 'pt-BR' || lang === 'zxx';
+    if (standard && !/[^\x00-\x7f]/.test(text)) return text.toLowerCase();
+    const nfc = text.normalize('NFC');
+    const lower = standard ? nfc.toLowerCase() : nfc.toLocaleLowerCase(lang);
+    return lower.replaceAll('ß', 'ss').replaceAll('ς', 'σ').normalize('NFC');
   }
   function broad(value) {
     return value.normalize('NFD').replace(/\p{M}/gu, '').normalize('NFC');
@@ -36,12 +41,30 @@ export function atlasSearch(catalog) {
     return Array.from(segmenters.get(lang).segment(value)).filter(s => s.isWordLike).map(s => s.segment);
   }
 
+  // Many sources repeat the same concept, domain and lens terms. Share
+  // just their search keys, keeping every hit's text, weight and target.
+  const forms = new Map();
+  function keys(text, lang) {
+    let byText = forms.get(lang);
+    if (!byText) {
+      byText = new Map();
+      forms.set(lang, byText);
+    }
+    let pair = byText.get(text);
+    if (!pair) {
+      const key = fold(text, lang);
+      pair = {key, loose: lang === 'pt-BR' ? broad(key) : null};
+      byText.set(text, pair);
+    }
+    return pair;
+  }
+
   for (const row of rows.values()) {
     const id = row.id;
     const fields = [];
     function add(text, lang, weight, type, path = id) {
-      const key = fold(text, lang);
-      fields.push({text, lang, key, loose: lang === 'pt-BR' ? broad(key) : null, weight, type, path});
+      const {key, loose} = keys(text, lang);
+      fields.push({text, lang, key, loose, weight, type, path});
     }
     function translated(map, weight, type, path = id, owner = id) {
       for (const [lang, text] of Object.entries(map || {})) {
@@ -97,9 +120,11 @@ export function atlasSearch(catalog) {
     index.push({row, fields, languages, kind: id.split(':')[0], format: entryFormat(row)});
   }
 
+  const tags = [...forms.keys()];
+  forms.clear();
+
   function search(view, {query = '', subject, language, format, kind, lens} = {}) {
     const phrase = query.trim().normalize();
-    const cache = new Map();
     let direct;
     if (phrase) {
       try { direct = view.read(phrase); } catch (e) { if (!(e instanceof RangeError)) throw e; }
@@ -108,20 +133,31 @@ export function atlasSearch(catalog) {
     const significant = tokens.filter(token => !stop.has(fold(token, view.requested)));
     const terms = significant.length ? significant : tokens;
     const results = [];
-    function match(field, piece) {
-      const key = field.lang + '\n' + piece;
-      if (!cache.has(key)) cache.set(key, fold(piece, field.lang));
-      const needle = cache.get(key);
+
+    // Fold each query part once per indexed language. These spellings
+    // live only for this call.
+    const requested = phrase && view.requested.toLowerCase();
+    function prepare(piece) {
+      const variants = new Map();
+      for (const lang of tags) {
+        const needle = fold(piece, lang);
+        const allowLoose = lang === 'pt-BR' && !/\p{M}/u.test(needle.normalize('NFD'));
+        variants.set(lang, {needle, allowLoose, bonus: lang.toLowerCase() === requested ? 3 : 0});
+      }
+      return variants;
+    }
+    const whole = phrase && prepare(phrase);
+    // A second scan cannot change a miss if tokenization gave us the same phrase.
+    const parts = terms.length === 1 && terms[0] === phrase ? [] : terms.map(prepare);
+    function match(field, variants) {
+      const {needle, allowLoose, bonus} = variants.get(field.lang);
       const strict = field.key.includes(needle);
-      const loose = !strict && field.loose && !/\p{M}/u.test(needle.normalize('NFD')) &&
-        field.loose.includes(needle);
-      if (!strict && !loose) return 0;
+      if (!strict && (!allowLoose || !field.loose.includes(needle))) return 0;
       const text = strict ? field.key : field.loose;
       const exact = text === needle;
       const sense = field.type === 'label' || field.type === 'word';
       return (exact && sense ? (strict ? 200 : 150) : 0) + field.weight * 5 +
-        (exact ? 35 : text.startsWith(needle) ? 10 : 0) + (strict ? 8 : 0) +
-        (field.lang.toLowerCase() === view.requested.toLowerCase() ? 3 : 0);
+        (exact ? 35 : text.startsWith(needle) ? 10 : 0) + (strict ? 8 : 0) + bonus;
     }
 
     for (const entry of index) {
@@ -135,23 +171,23 @@ export function atlasSearch(catalog) {
         score = 1000;
       } else if (phrase) {
         for (const field of fields) {
-          const rank = match(field, phrase);
+          const rank = match(field, whole);
           if (rank > score) { score = rank; hit = field; }
         }
-        if (!score && terms.length) {
+        if (!score && parts.length) {
           let sum = 0;
           let best = 0;
-          for (const term of terms) {
+          for (const part of parts) {
             let top = 0;
             for (const field of fields) {
-              const rank = match(field, term);
+              const rank = match(field, part);
               if (rank > top) top = rank;
               if (rank > best) { best = rank; hit = field; }
             }
             if (!top) { sum = 0; break; }
             sum += top;
           }
-          score = sum / terms.length * 0.72;
+          score = sum / parts.length * 0.72;
         }
         if (!score) continue;
       }
