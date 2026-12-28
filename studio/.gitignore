@@ -1,0 +1,4 @@
+# Locally downloaded files, including browser-renamed copies.
+notebook*.md
+browser-copy*.txt
+records*.json
