@@ -41,6 +41,7 @@ python3 -m knowledge meanings --catalog content/pilot --preview --locale en root
 python3 -m knowledge meanings --catalog content/pilot --preview --locale pt-BR raiz
 python3 -m knowledge editions "$work/editions" --catalog content/pilot
 python3 -m unittest discover -s content/pilot/checks -v
+node --test content/pilot/checks/string-workshop.mjs activities/tests/models.mjs
 ```
 
 Open `index.html` or `catalog-pt-BR.html` from the new `editions` directory.
@@ -61,8 +62,9 @@ reader behavior, activity checks, inclusion and source review.
 
 ## What to examine
 
-[Checkpoint evidence](EVIDENCE.md) records the exact tested revision,
-results, changes made during verification and outstanding review.
+See the [integrated pilot review](CORRECTIONS.md) for the numeric keys,
+workshop limits, source check and remaining reviews. The [first checkpoint](EVIDENCE.md)
+records the earlier draft and its tests.
 
 | M3 work | Reviewable draft | Still open |
 | --- | --- | --- |
@@ -103,7 +105,7 @@ This local diagnostic checks authoring data. Human reviewers must judge
 accuracy, fluency and the actual experience of using each representation.
 
 The optional coverage proposal is specific to inventory revision 2 and pilot revision
-4. The proposal recomputes draft evidence references, preserves the original
+5. The proposal recomputes draft evidence references, preserves the original
 slot choices, fills their three missing language counterparts and adds twenty
 more slots per language. It covers selected targets only. Inspect the evidence
 for every new slot before changing any shared plan. Textual descriptions of

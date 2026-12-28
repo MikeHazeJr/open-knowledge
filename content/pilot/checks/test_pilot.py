@@ -1,5 +1,6 @@
 """Acceptance evidence for the bilingual M3 draft, with no approval fixtures."""
 
+import re
 from collections import Counter, defaultdict
 from copy import deepcopy
 from fractions import Fraction
@@ -7,6 +8,8 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 from unittest import TestCase
 
+from accessibility.publication import catalog_checks
+from authoring import native
 from content.pilot.checks.coverage_proposal import PILOT, propose
 from content.pilot.checks.edition_inventory import rows as edition_rows, summary as edition_summary
 from knowledge import bundle, inventory, revisions
@@ -230,7 +233,14 @@ class PilotChecks(TestCase):
         self.assertEqual([e["to"] for e in evidence], ["source:esoil"])
         self.assertIn("3E", evidence[0]["locator"])
         self.assertIn("day 15", evidence[0]["locator"])
+        self.assertIn("4C", evidence[0]["locator"])
+        article = self.records["source:esoil"]
+        self.assertEqual(article["url"], "https://pubmed.ncbi.nlm.nih.gov/38147542/")
+        credit = next(r for r in self.catalog["rights"] if r["id"] == article["locatorRights"])
+        self.assertIn("10.1073/pnas.2304135120", credit["credit"])
         for locale, name in [("en", "dry mass"), ("pt-BR", "massa seca")]:
+            for term in (name, "3E", "4C", "10.1073/pnas.2304135120"):
+                self.assertIn(term, article["summary"][locale])
             self.assertIn(name, self.records[mass]["summary"][locale])
             self.assertIn(name, self.records[timing]["summary"][locale])
 
@@ -268,14 +278,18 @@ class PilotChecks(TestCase):
         for mark, expected in [("0", (5, 6)), ("1", (4, 5)), ("?", (4, 6))]:
             self.assertEqual(bounds(observations + [(5, mark)]), expected)
         a, b = rows("stage-data")
-        self.assertEqual((a[0], b[0]), ("A", "B"))
+        self.assertEqual(a, ["101", "48", "5", "6"])
+        self.assertEqual(b, ["102", "36", "3", "4"])
         self.assertEqual(int(a[1]) - int(b[1]), 12)
-        self.assertLess(int(b[3]), int(a[2]))  # B was visible before A's last absence.
+        self.assertLess(int(b[3]), int(a[2]))  # Plant 102 was visible before 101's last absence.
         mechanical, electric = rows("signal-map")
-        self.assertEqual(mechanical, ["A", "1", "2", "3", "7", "—"])
-        self.assertEqual(electric, ["B", "1", "4", "?", "6", "7"])
-        self.assertEqual(set("1234567") - set(mechanical + electric), {"5"})
+        self.assertEqual(mechanical, ["201", "1", "2", "3", "7", "—"])
+        self.assertEqual(electric, ["202", "1", "4", "?", "6", "7"])
+        self.assertEqual(set("1234567") - set(mechanical[1:] + electric[1:]), {"5"})
         a, b, c = rows("tone-data")
+        self.assertEqual(a, ["301", "6", "3", "1", "10"])
+        self.assertEqual(b, ["302", "6", "1", "3", "30"])
+        self.assertEqual(c, ["303", "6", "3", "1", "30"])
         self.assertEqual(a[1:4], c[1:4])
         self.assertEqual(int(c[4]) - int(a[4]), 20)
         self.assertEqual((b[1], b[4]), (c[1], c[4]))
@@ -283,6 +297,91 @@ class PilotChecks(TestCase):
         self.assertGreater(int(b[3]), int(c[3]))
         self.assertEqual([[int(n) for n in row] for row in rows("flight-data")],
                          [[t, 2 + 3*t, 2 + 6*max(0, t - 2)] for t in range(5)])
+
+    def test_row_codes_agree_across_both_languages_and_representations(self):
+        for table, prose, en, br in (
+            ("stage-data", "stage-cards", "Plant code", "Código da planta"),
+            ("signal-map", "signal-sketch", "Route code", "Código do caminho"),
+            ("tone-data", "tone-cards", "Profile code", "Código do perfil"),
+        ):
+            row = self.records["learning-object:" + table]
+            partner = self.records["learning-object:" + prose]
+            rep = row["representation"]
+            self.assertEqual(rep["columns"][0], {"en": en, "pt-BR": br})
+            codes = [cells[0] for cells in rep["rows"]]
+            self.assertEqual(len(codes), len(set(codes)))
+            for code in codes:
+                self.assertRegex(code, r"^[1-9][0-9]{2}$")
+                self.assertFalse(any(code in cells[1:] for cells in rep["rows"]))
+            for locale in LANGUAGES:
+                caption = rep["caption"][locale]
+                self.assertEqual(re.findall(r"\b[0-9]{3}\b", caption), codes)
+                # Exercise the independent text version, including its answer.
+                for level in [row["levels"][1], *partner["levels"]]:
+                    text = " ".join(run for run in level["body"][locale] if isinstance(run, str))
+                    self.assertTrue(set(codes) <= set(re.findall(r"\b[0-9]+\b", text)), (table, locale))
+                if table == "signal-map":
+                    parts = ("soundboard", "magnetic pickup") if locale == "en" else ("tampo", "captador magnético")
+                    self.assertRegex(caption, rf"201 .*{parts[0]}.*202 .*{parts[1]}")
+                    answer = row["levels"][1]["body"][locale][0]
+                    self.assertIn("code 5" if locale == "en" else "código 5", answer)
+                elif table == "stage-data":
+                    example = self.records["question:more-mass"]["levels"][1]["body"][locale][0]
+                    self.assertRegex(example, r"101 .*48 mg.*102.*36 mg")
+
+    def test_integrated_language_checks_distinguish_complete_fields_from_review(self):
+        inclusion = catalog_checks(self.catalog)
+        authoring = native.report(self.catalog)
+        self.assertFalse(inclusion["catalogReadyForRenderedChecks"])
+        self.assertEqual(inclusion["rightsPending"], ["original"])
+        self.assertTrue(authoring["fieldsComplete"])
+        self.assertFalse(authoring["nativeReviewsComplete"])
+        self.assertFalse(any(r["languageReview"] or r["subjectReview"] or r["stale"] for r in authoring["items"]))
+        owners = {"catalog", *self.records}
+        for lang in LANGUAGES:
+            edition = inclusion["languages"][lang]
+            self.assertCountEqual(edition["needsLanguageReview"], owners)
+            for issue in ("missing", "unavailable", "vocabularyFallback", "checkEmbeddedText", "lessonsWithTextGaps"):
+                self.assertEqual(edition[issue], [], (lang, issue))
+            self.assertEqual(authoring["totals"][lang], {"unreviewed": len(owners)})
+
+    def test_reinstating_shared_letters_flags_all_seven_cells_in_both_languages(self):
+        copy = deepcopy(self.catalog)
+        targets = {"learning-object:" + suffix for suffix in ("stage-data", "signal-map", "tone-data")}
+        cells, paths = [], defaultdict(list)
+        for index, record in enumerate(copy["records"]):
+            key = record["id"]
+            if key not in targets:
+                continue
+            for i, row in enumerate(record["representation"]["rows"]):
+                row[0] = "ABC"[i]
+                cells.append([key, f"rows/{i}/0", None, "unlocalized"])
+                paths[key].append(f"/records/{index}/representation/rows/{i}/0")
+        self.assertEqual(len(cells), 7)
+        inclusion = catalog_checks(copy)
+        authoring = native.report(copy)
+        self.assertFalse(authoring["fieldsComplete"])
+        for lang in LANGUAGES:
+            self.assertCountEqual(inclusion["languages"][lang]["checkEmbeddedText"], cells)
+            found = {r["target"]: [s.split(" ")[0] for s in r["missing"]]
+                     for r in authoring["items"] if r["locale"] == lang and r["status"] == "missing"}
+            self.assertEqual(found, paths)
+
+    def test_shared_words_and_units_still_block_both_language_checks(self):
+        copy = deepcopy(self.catalog)
+        target = "learning-object:stage-data"
+        row = next(r for r in copy["records"] if r["id"] == target)
+        row["representation"]["rows"][0][:2] = ["Plant", "48 mg"]
+        inclusion = catalog_checks(copy)
+        authoring = native.report(copy)
+        self.assertFalse(authoring["fieldsComplete"])
+        for lang in LANGUAGES:
+            self.assertCountEqual(inclusion["languages"][lang]["checkEmbeddedText"],
+                                  [[target, f"rows/0/{j}", None, "unlocalized"] for j in (0, 1)])
+            affected = [r for r in authoring["items"] if r["locale"] == lang and r["status"] == "missing"]
+            self.assertEqual([r["target"] for r in affected], [target])
+            self.assertCountEqual([path.split(" ")[0].split("/rows/")[1] for path in affected[0]["missing"]],
+                                  ["0/0", "0/1"])
 
     def test_signal_review_tier_follows_the_claim_and_translations(self):
         claim = "claim:magnetic-conversion"
@@ -337,17 +436,25 @@ class PilotChecks(TestCase):
         self.assertIn("claim:tuning", question["claims"])
         self.assertTrue(any(link["type"] == "evidence" and link["from"] == "claim:tuning"
                             and link["to"] == "source:strings" for link in self.links))
-        speed = 200  # m/s in the fictional example
-        cases = [1, Fraction(1, 2), 2, 1]  # m, both limits and reset
+        speed = 100  # m/s with the workshop's 40 N and 4 g/m
+        self.assertEqual(speed ** 2, 40 / Fraction(4, 1000))
+        cases = [Fraction(1, 2), Fraction(1, 4), 1, Fraction(1, 2)]  # m, limits and reset
         periods = [Fraction(2 * length, speed) for length in cases]
         self.assertEqual([t * 1000 for t in periods], [10, 5, 20, 10])
         self.assertEqual([1 / t for t in periods], [100, 200, 50, 100])
         for locale in LANGUAGES:
-            feedback = self.reader.read("question:higher-note/check", locale)["levels"][0]["body"][0]
-            for ms, hz in [(10, 100), (5, 200), (20, 50)]:
-                self.assertIn(f"{ms} ms", feedback)
-                self.assertIn(f"{hz} Hz", feedback)
-            self.assertIn("0,5 m" if locale == "pt-BR" else "0.5 m", feedback)
+            def quantities(level):
+                runs = self.reader.read("question:higher-note/" + level, locale)["levels"][0]["body"]
+                words = "".join(r for r in runs if isinstance(r, str))
+                return re.findall(r"[0-9]+(?:[.,][0-9]+)? (?:m/s|g/m|ms|Hz|N|m)\b", words)
+
+            start, half = ("0,5 m", "0,25 m") if locale == "pt-BR" else ("0.5 m", "0.25 m")
+            self.assertEqual(quantities("change"), [start, "40 N", "4 g/m", "100 m/s", half, "1 m", start])
+            self.assertEqual(quantities("check"), [
+                start, "1 m", "100 m/s", "10 ms", "100 Hz",
+                half, "5 ms", "200 Hz", "1 m", "20 ms", "50 Hz", start, "100 Hz",
+            ])
+            self.assertEqual(quantities("deeper"), [start, "200 Hz", half, "200 Hz"])
 
     def test_proposal_is_separate_draft_evidence_only(self):
         baseline = inventory.load()
