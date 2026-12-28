@@ -57,6 +57,7 @@ export const observationLesson = {
       labels: ['First guess (day)', 'Second guess (day)'],
       action: 'Compare times',
     },
+    example: 'Using only the two original checks, find the full interval of possible times and give two distinct times that fit.',
     worked: [
       'Start with the two original checks. Absence at 4 rules out 4 itself and all earlier times. Presence at 6 permits 6 itself and rules out later times.',
       'Write 4 < t ≤ 6, where t is the instant the true leaf became visible. The window is 6 − 4 = 2 days wide.',
@@ -167,6 +168,7 @@ export const observationLesson = {
       labels: ['Primeira hipótese (dia)', 'Segunda hipótese (dia)'],
       action: 'Comparar instantes',
     },
+    example: 'Use apenas os dois registros iniciais. Qual é o intervalo dos instantes possíveis? Indique dois instantes diferentes que cabem nele.',
     worked: [
       'Comece pelos dois registros originais. A ausência da folha em 4 descarta esse instante e os anteriores. A presença em 6 permite o próprio instante 6 e descarta os posteriores.',
       'Escreva 4 < t ≤ 6, em que t é o instante em que a folha verdadeira ficou visível. O intervalo dura 6 − 4 = 2 dias.',

@@ -1,9 +1,9 @@
 # Activity workshop
 
-An offline development example for [M4](GOALS.md). Start with two readings
-of the same fictional observations, compare a third check, or jump straight
-to the physics of an ideal string. None of the links, explanations, examples,
-transcripts or projects require an answer.
+An offline development example for [M4](GOALS.md). Read two fictional
+observations in a notebook or a table, compare a third check, or jump
+straight to the physics of an ideal string. No link, explanation, example,
+transcript or project requires an answer.
 
 ## Try it locally
 
@@ -21,17 +21,23 @@ Open `dist/workshop/index.html` in a browser that permits local HTML.
 Keep the directory together when moving it. The English, Brazilian Portuguese
 and Arabic inspection files are `index.html`, `pt-BR.html` and `ar.html`.
 The Arabic view demonstrates direction, mixed scripts and explicit English
-fallback for the example lessons. The original catalog has partial translations.
-No reviewed language coverage or distribution permission is implied.
+fallback for the example lessons. The first two lessons have separate draft
+text, instructions, alternatives and feedback in English and Brazilian
+Portuguese. Beyond them, the original catalog records have partial
+translations. These drafts still need independent language review and
+rights clearance.
 
 | Start at this fragment | Try this |
 | --- | --- |
+| `#interval` | Open the notebook and table. Check that seed leaves and true leaves have separate counts. Try the same task with the illustrations hidden |
 | `#learning-object:two-notes/reason` or `#learning-object:two-checks/predict` | Read the actual v1 passages. In the table, open the linear row descriptions. Compare the same two observations in words |
 | `#interval-model` | Change the extra check to day 4.5. Select a visible leaf. The possible window becomes after day 4 through day 4.5. Compare 4.25 and 4.5, then change the finding. Reset clears the two guesses |
 | `#learning-object:seedling-stages/compare/folha` | Switch to Brazilian Portuguese, open the definition with Space and follow the deeper link with Tab and Enter. Explore the next term and return twice with Back |
 | `#project:leaf-story` | Read the original creative brief. Open either project hint in any order |
+| `#interval-explain` | Try a two-voice notebook. Distinguish recorded observations from guesses. In the second example decide whether 2.5 cm can date the appearance of a leaf |
 | `#string-chapters` | Start on any chapter, play, pause, jump and replay. Read the entire transcript. Narration appears only if a matching on-device voice is available |
-| `#string-model` | Halve the initial length to 0.25 m. The first mode doubles from 100 to 200 Hz. Compare its period with the original second mode. Reset and try quadrupling the tension |
+| `#string-model` | Halve the initial length to 0.25 m. The first mode doubles from 100 to 200 Hz. Compare the supports and period with the original second mode. Reset, open the tension and mass controls and quadruple the tension |
+| `#string-worked` | Open any of the three hints or read the whole calculation. Check the period and revise your prediction |
 | `#string-explain` | Compare a spoken explanation, drawing or calculation with a worked case. Try the fixed-rate camera question |
 | `#sources` | Follow the observation evidence into the inspection catalog. External reading needs a connection |
 
@@ -47,18 +53,28 @@ commits and release packages.
 ## Verify
 
 ```sh
+python3 -m activities.language_review
 node --test activities/tests/*.mjs
 python3 -m unittest discover -s activities/tests -v
 make verify
 git status --porcelain
 ```
 
+The [language report](language_review.py) lists fallback and review gaps
+in the catalog fields shown by these activities. It omits learner information
+and the passage text itself. The teaching scripts, controls and diagrams also
+need a separate review. A draft, a fallback or a passing test cannot count
+as complete launch coverage.
+
 The [browser suite](tests/test_workshop.py) uses the ordinary build and actual
 module imports, intercepting the exact bytes in offline Chromium. The same
 `CHROMIUM_PATH` convention as M1 applies. It tests refusal of private storage,
 keyboard and text paths, feedback, two Back actions, reflow, print, source
 links, motion, captions and a simulated on-device speech interface. The
-tests neither record speech nor verify how real voices sound.
+tests neither record speech nor verify how real voices sound. A sweep through
+all 329 settings in both languages compares the selected browser rows with
+their offline counterparts and checks the plotted bounds, nodes, frequencies
+and descriptions. Numerical tests independently check the equations.
 
 For a separate [timing check](tests/measure.py), run
 `python3 -m activities.tests.measure`. It briefly serves exactly two compressed

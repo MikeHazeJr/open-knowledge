@@ -1,5 +1,6 @@
 """Check the ordinary build, its public boundaries and the proposed v1 failures."""
 
+import json
 import re
 import subprocess
 import sys
@@ -131,3 +132,20 @@ class InspectionBuild(unittest.TestCase):
                 self.assertIn(name, result.stderr.decode())
                 self.assertFalse(result.stdout)
         self.assertEqual(command("knowledge", "check", self.directory / "catalog" / "catalog.json").returncode, 0)
+
+    def test_language_report_distinguishes_fallback_and_unreviewed_wording(self):
+        result = command("activities.language_review")
+        self.assertEqual(result.returncode, 0)
+        report = json.loads(result.stdout)
+        self.assertEqual(report["mode"], "example")
+        self.assertEqual(report["outsideCatalog"]["status"], "draft")
+        en, br = (report["displayedFieldIssues"][lang] for lang in ("en", "pt-BR"))
+        self.assertEqual({r["record"] for r in en if r["needsLanguage"]}, {"learning-object:seedling-stages"})
+        self.assertEqual({r["record"] for r in br if r["needsLanguage"]},
+                         {"learning-object:two-notes", "skill:bound-an-event", "project:leaf-story"})
+        self.assertEqual([r["field"] for r in br if r["field"].startswith("hint/")], ["hint/0", "hint/1"])
+        self.assertTrue(any(r["field"] == "compare/folha/definition" for r in br))
+        caption = next(r for r in br if r["field"] == "caption")
+        self.assertFalse(caption["needsLanguage"])
+        self.assertEqual((caption["lang"], caption["method"], caption["review"]), ("pt-BR", "machine", "draft"))
+        self.assertFalse(any("text" in r or "author" in r for r in en + br))

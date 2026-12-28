@@ -90,7 +90,7 @@ export function resultTable(caption, copy, rows) {
     if (!copy.columnKey || !i) return text
     return html`<span class="ok-wide-label">${text}</span><span class="ok-short" aria-hidden="true">${compact[i]}</span>`
   })
-  return table(caption, columns, rows)
+  return table(caption, columns, rows, compact)
 }
 
 function input({ key, initial, unit, values }, copy, lang) {
@@ -119,6 +119,7 @@ function simulation(model, copy, { lang, ui, prefix }, dataLink) {
   return html`<section class="ok-model" lang="${lang}" data-simulation="${model}" aria-label="${copy.title}">
     <h3 ${anchor(prefix, 'model')}>${ui.model} · ${model === 'interval' ? ui.timeline : ui.string}</h3>
     <p>${copy.try}</p>
+    ${dataLink && html`<noscript><p><a href="${dataLink}#${model}">${ui.noScript}</a></p></noscript>`}
     <div class="ok-lab-grid">
       <fieldset data-live-controls hidden>
         <legend>${ui.parameters}</legend>
@@ -209,8 +210,12 @@ export function labCard({ model, locale, example }, { dataLink } = {}) {
     <div class="ok-pair">
       <section>
         <h3 ${anchor(prefix, 'worked')}>${ui.worked}</h3>
-        <ol>${copy.worked.map(step => html`<li>${step}</li>`)}</ol>
+        <p>${copy.example}</p>
         ${hints(copy.hints, strings)}
+        <details data-solution>
+          <summary>${ui.solution}</summary>
+          <ol>${copy.worked.map(step => html`<li>${step}</li>`)}</ol>
+        </details>
       </section>
       ${exercise('compare', copy, strings)}
     </div>

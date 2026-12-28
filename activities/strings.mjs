@@ -71,6 +71,7 @@ const labels = {
   result: ['Result', 'Resultado'],
   compare: ['Compare and evaluate', 'Compare e avalie'],
   worked: ['Worked example', 'Exemplo resolvido'],
+  solution: ['Read the solution step by step', 'Ver a solução passo a passo'],
   recall: ['Recall', 'Relembre'],
   predict: ['Predict', 'Faça uma previsão'],
   explain: ['Explain in your own way', 'Explique do seu jeito'],

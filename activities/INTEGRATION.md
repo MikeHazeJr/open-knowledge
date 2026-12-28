@@ -65,13 +65,25 @@ project opens via `onNavigate` or its fragment. Successful project callbacks
 need no return value. M5 owns any follow-up discussion of saving, resuming
 or deleting a project. The control never passes learner answers.
 
-The M6 proposal at `7d398300ae4ed50e9fe58ddfe58160e3eb41653c` offers ten
+The M6 proposal at `fe3c7e121ec85b33422b08377fbee431e605f518` offers ten
 overlapping controls. The `activityKeys` export maps its `activity.*` keys
 to local keys in `activityStrings[lang]`. The mapped suffixes are `reset`,
 `hint`, `feedback`, `data`, `caption`, `captions`, `transcript`, `description`,
 `pause` and `resume`. Descriptions use the local key `long`. Keep M6 in
-charge of the eventual shared wording. Localized scripts, explanatory
-feedback, units and figure descriptions require a separate content review.
+charge of the eventual shared wording. The shared caption, pause and resume
+actions have matching wording in both launch languages. Keep the longer
+reset and description labels specific to these models. From a trusted
+checkout of that M6 revision, run `python3 -m accessibility.check_activity`
+with the absolute path of this branch's `activities` folder as its argument.
+
+Use [the language report](language_review.py) for the rendered v1 fields in
+this example. M6's catalog-wide language coverage remains separate. For each
+supported language, M3 and the editorial owner should verify a complete,
+current, independently reviewed version of every proposed lesson and activity
+before publication. Include UI, instructions, model output, worked examples,
+feedback, alternatives, captions, transcripts and credits. Show incomplete
+drafts only during inspection. A visible fallback in the v1 reader preserves
+access and does not satisfy launch coverage.
 
 ## Example-only integration
 
@@ -93,7 +105,10 @@ Use `Reader.read()` for each field of `example` with the exact four targets
 exported in [windowPaths](interval.mjs). Supply the same requested edition
 for all four. The first example verifies mode, revision, objective, project
 and table cells. If the data change, stop using that worked example and
-review its calculations. The generic v1 component remains independent.
+review its calculations. The localized example notebook repeats the original
+six numeric cells under its own teaching labels. It has separate prompts
+and feedback and leaves every catalog field intact. The generic v1 component
+remains independent.
 The separate physics draft has no production record binding. M3 should
 propose a scoped objective and source-backed claims before one is assigned.
 

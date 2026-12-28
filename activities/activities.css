@@ -315,3 +315,27 @@
   .ok-activity .ok-model fieldset:not(.ok-options) { padding: .6rem }
   .ok-activity :where(button,select) { padding-inline: .5rem }
 }
+/* Preserve full column headers for accessible navigation. At very narrow
+   widths, stack each row and repeat its compact labels beside intact numbers. */
+.ok-activity .ok-matrix td bdi { white-space: nowrap }
+@container (max-width: 33rem) {
+  .ok-activity .ok-matrix { table-layout: auto }
+}
+@container (max-width: 17rem) {
+  .ok-activity .ok-matrix, .ok-activity .ok-matrix :is(caption, tbody, tr) { display: block }
+  .ok-activity .ok-matrix thead {
+    position: absolute;
+    clip-path: inset(50%);
+    block-size: 1px;
+    inline-size: 1px;
+    overflow: hidden;
+  }
+  .ok-activity .ok-matrix [data-k] {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: .15em .5em;
+  }
+  .ok-activity .ok-matrix [data-k]::before { content: attr(data-k) / ""; font-weight: 650 }
+  .ok-activity .ok-matrix tbody th { background: var(--pine); color: var(--paper) }
+}

@@ -249,7 +249,7 @@ class Workshop(unittest.TestCase):
         page.keyboard.press("Space")
         expect(lab.locator("svg:visible")).to_have_count(0)
         expect(lab.locator("[data-caption]:visible")).to_have_count(4)
-        lab.locator("a[href='data-pt-BR.html#string']").focus()
+        lab.locator("noscript a[href='data-pt-BR.html#string']").focus()
         page.keyboard.press("Enter")
         page.wait_for_url(ORIGIN + "data-pt-BR.html#string")
         expect(page.locator("script")).to_have_count(0)
@@ -282,6 +282,8 @@ class Workshop(unittest.TestCase):
                     expect(book.locator("[data-transcript] li:visible")).to_have_count(4)
                     book.locator("[data-assumptions] summary").press("Enter")
                     expect(book.locator("[data-assumptions] p:visible")).to_have_count(3)
+                    book.locator("[data-solution] summary").press("Space")
+                    expect(book.locator("[data-solution] li:visible")).to_have_count(3)
                 notebook = books.first.locator("[data-notebook]")
                 notebook.locator("summary").press("Space")
                 expect(notebook.locator("tbody bdi")).to_have_text(["4", "2", "0", "6", "2", "1"])
@@ -446,8 +448,96 @@ class Workshop(unittest.TestCase):
                 page.emulate_media(media="print")
                 expect(page.locator("[data-live-controls]:visible, [data-player-controls]:visible")).to_have_count(0)
                 expect(page.locator("[data-transcript] li:visible")).to_have_count(8)
+                expect(page.locator("[data-solution] li:visible")).to_have_count(6)
                 expect(page.locator("[data-exercise] details p:visible")).to_have_count(17)
                 self.assertFalse(page.locator("form, [disabled]").count())
+                page.context.close()
+
+    def test_readable_numbers_and_full_headers_at_320_with_enlarged_text(self):
+        for lang, heading in [("pt-BR", "Frequência (Hz)"), ("en", "Frequency (Hz)")]:
+            with self.subTest(lang=lang):
+                page = self.open("data-" + lang + ".html#string", scripts=False)
+                for size in [100, 125, 150, 175, 200]:
+                    page.evaluate("size => document.documentElement.style.fontSize = size + '%'", size)
+                    self.assertTrue(page.evaluate("document.documentElement.scrollWidth <= innerWidth"))
+                    self.assertTrue(page.locator(".ok-matrix td bdi").evaluate_all("""cells =>
+                      cells.length === 3 * 329 && cells.every(cell => {
+                        const box = cell.getBoundingClientRect()
+                        const parent = cell.parentElement.getBoundingClientRect()
+                        return cell.getClientRects().length === 1 && box.left >= parent.left
+                          && box.right <= parent.right && box.right <= innerWidth
+                      })"""), size)
+                table = page.locator("#string table").last
+                expect(table.get_by_role("rowheader")).to_have_count(4)
+                expect(table.get_by_role("columnheader", name=heading, exact=True)).to_have_count(1)
+                page.context.close()
+
+    def test_every_live_setting_matches_its_plot_description_and_offline_row(self):
+        # Exercise the rendered controls and read back actual DOM values. No
+        # access to model internals or generated application state is needed.
+        for file, language in [("index.html", "en"), ("pt-BR.html", "pt-BR")]:
+            with self.subTest(language=language):
+                page = self.open(file, init=NO_STATE)
+                rows = page.evaluate("""() => {
+                  const results = []
+                  function select(root, key, value) {
+                    const el = root.querySelector('[data-input="' + key + '"]')
+                    el.value = value
+                    el.dispatchEvent(new Event('change', {bubbles:true}))
+                  }
+                  function observe(root) {
+                    const selected = root.querySelectorAll('tbody tr[aria-current=true]')
+                    if (selected.length !== 1) throw new Error('Unexpected selection')
+                    const row = [...selected[0].querySelectorAll('bdi')].map(cell => cell.textContent)
+                    const read = selector => root.querySelector(selector).textContent
+                    if (read('svg desc') !== read('[data-description] p')) throw new Error('Description mismatch')
+                    const output = read('.ok-result')
+                    if (root.dataset.simulation === 'string') {
+                      const frequency = row[2] + ' Hz'
+                      if (frequency !== read('svg [data-value=frequency]') || !output.includes(frequency)
+                        || !output.includes(row[3] + ' ms')) throw new Error('Frequency or period mismatch')
+                      const nodes = root.querySelectorAll('svg circle[visibility=visible]')
+                      if (nodes.length !== Number(row[0]) + 1) throw new Error('Unexpected nodes')
+                    } else {
+                      const point = bound => 40 + 160 * (Number(bound.replace(',', '.')) - 4)
+                      const x = position => Number(root.querySelector('[data-plot=' + position + ']').getAttribute('cx'))
+                      if (x('start') !== point(row[1]) || x('end') !== point(row[2])
+                        || !output.includes(row[3])) throw new Error('Interval mismatch')
+                    }
+                    results.push(row)
+                  }
+                  const checks = document.querySelector('[data-simulation=interval]')
+                  for (const day of [4.5, 5, 5.5]) {
+                    select(checks, 'day', day)
+                    for (const choice of checks.querySelectorAll('[type=radio]')) {
+                      choice.click()
+                      observe(checks)
+                    }
+                  }
+                  const string = document.querySelector('[data-simulation=string]')
+                  string.querySelector('.ok-adjust summary').click()
+                  for (const length of [0.25, 0.5, 0.75, 1]) {
+                    select(string, 'length', length)
+                    for (const tension of [10, 20, 40, 80, 160]) {
+                      select(string, 'tension', tension)
+                      for (const density of [1, 2, 4, 8]) {
+                        select(string, 'density', density)
+                        for (const mode of [1, 2, 3, 4]) {
+                          select(string, 'mode', mode)
+                          observe(string)
+                        }
+                      }
+                    }
+                  }
+                  return results
+                }""")
+                self.assertEqual(len(rows), 329)
+                self.assertEqual(page.evaluate("stateAccess"), 0)
+                page.goto(ORIGIN + f"data-{language}.html")
+                offline = page.locator("tbody tr").evaluate_all(
+                    "rows => rows.map(row => [...row.querySelectorAll('bdi')].map(cell => cell.textContent))"
+                )
+                self.assertEqual(rows, offline)
                 page.context.close()
 
     def test_mounted_pages_navigation_and_deliberate_project_handoff(self):

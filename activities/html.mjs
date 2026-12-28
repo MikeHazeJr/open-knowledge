@@ -31,12 +31,13 @@ export function insert(container, fragment) {
   return root
 }
 
-export function table(caption, columns, rows) {
-  return html`<table>
+export function table(caption, columns, rows, compact = null) {
+  const label = i => compact && html` data-k="${compact[i]}"`
+  return html`<table${compact && html` class="ok-matrix"`}>
     <caption>${caption}</caption>
     <thead><tr>${columns.map(col => html`<th scope="col">${col}</th>`)}</tr></thead>
     <tbody>${rows.map(row => html`<tr>${row.map((cell, index) => index === 0
-      ? html`<th scope="row"><bdi>${cell}</bdi></th>`
-      : html`<td><bdi>${cell}</bdi></td>`)}</tr>`)}</tbody>
+      ? html`<th scope="row"${label(index)}><bdi>${cell}</bdi></th>`
+      : html`<td${label(index)}><bdi>${cell}</bdi></td>`)}</tr>`)}</tbody>
   </table>`
 }
