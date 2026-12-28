@@ -5,7 +5,7 @@ const companion = document.querySelector('template[data-edition]')
 const editions = new Map()
 if (companion) editions.set(workshop.lang, workshop.cloneNode(true))
 const lessons = new Map([...workshop.querySelectorAll('[data-lab]')].map(root =>
-  [root.dataset.lab, connectLesson(root, connectPlayer)]))
+  [root.dataset.lab, attachLab(root)]))
 
 document.addEventListener('change', ({ target }) => {
   if (target.matches('[data-text]:checked')) {
@@ -62,7 +62,10 @@ function showEdition(lang) {
   if (lang !== workshop.lang && editions.has(lang)) {
     const next = editions.get(lang).cloneNode(true)
     const terms = workshop.querySelectorAll('.ok-term[open] > summary[id]')
-    retainDetails(workshop, next, '.ok-record .ok-data details, .ok-record .ok-project > details')
+    // Only the example catalog uses the record helper from simulations.mjs.
+    if (workshop.querySelector('.ok-record')) {
+      retainDetails(workshop, next, '.ok-record .ok-data details, .ok-record .ok-project > details')
+    }
     workshop.replaceWith(next)
     workshop = next
     document.documentElement.lang = lang
@@ -109,6 +112,7 @@ if (companion) {
   // through other chapters and prompts to reach a link keeps the passage.
   function usedPassage(event) {
     const heading = event.target.closest('[data-passage][id]')
+      || event.target.closest('[data-motion]')?.querySelector('h2[id]')
       || event.target.closest('[data-lab] section')?.querySelector(':scope > h3[id]')
       || event.target.closest('[data-lab] header')?.closest('.ok-book')
       || event.target.closest('.ok-record details')?.closest('.ok-record').querySelector('h3[id]')

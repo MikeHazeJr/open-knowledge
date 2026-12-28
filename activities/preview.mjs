@@ -1,7 +1,6 @@
 // Internal static host. Run through python3 -m activities.preview.
-import { createHash } from 'node:crypto'
 import { readFileSync } from 'node:fs'
-import { gzipSync } from 'node:zlib'
+import { editions, paired, inspection } from './inspection.mjs'
 import { html } from './html.mjs'
 import { labCard, lesson, settingText, resultTable, inputChoices } from './labs.mjs'
 import { objectCard, projectCard, controlNotice } from './objects.mjs'
@@ -9,36 +8,8 @@ import { leafPair } from './figures.mjs'
 import { controls, simulationView } from './simulations.mjs'
 import { languageFor } from './strings.mjs'
 
-const asset = path => readFileSync(new URL(path, import.meta.url), 'utf8')
-const style = (asset('activities.css') + asset('preview.css')).replace(/^ +/gm, '')
-// Only fixed import-free code goes inside the module. No catalog fields are
-// serialized into scripts. The same functions back the browser mount.
-const script = (asset('simulations.mjs') + asset('player.mjs') + asset('preview-controls.mjs'))
-  .replace(/^ +/gm, '')
-if (/<\/script/i.test(script) || /<\/style/i.test(style)) throw new Error('Unexpected embedded closing tag')
-const hash = value => createHash('sha256').update(value).digest('base64')
-const editions = {
-  en: ['index.html', 'English', 'ltr'],
-  'pt-BR': ['pt-BR.html', 'Português do Brasil', 'ltr'],
-  ar: ['ar.html', 'العربية', 'rtl'],
-}
-const paired = { en: 'pt-BR', 'pt-BR': 'en' }
-
-function shell(locale, title, body, interactive, companion = '') {
-  const { lang } = languageFor(locale)
-  const rules = "default-src 'none'; base-uri 'none'; form-action 'none'; style-src 'sha256-" + hash(style) + "'"
-    + (interactive ? "; script-src 'sha256-" + hash(script) + "'" : '')
-  const start = html`<!doctype html>
-<html lang="${locale}" dir="${editions[locale][2]}">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="${rules}">
-<title lang="${lang}">Open Knowledge · ${title}</title>`
-  return String(start) + '<style>' + style + '</style></head><body>' + String(body) + companion
-    + (interactive ? '<script type="module">' + script + '</script>' : '') + '</body></html>\n'
-}
+const shell = inspection(['activities.css', 'preview.css'], ['simulations.mjs', 'player.mjs'],
+  'root => connectLesson(root, connectPlayer)')
 
 function languages({ requested, lang, ui }, target = '', data = false) {
   const contexts = {
@@ -234,11 +205,7 @@ const pages = JSON.parse(readFileSync(0, 'utf8'))
 const files = {}
 const workshops = Object.fromEntries(Object.keys(editions).map(locale => [locale, workshop(locale, pages[locale])]))
 for (const [locale, [filename]] of Object.entries(editions)) {
-  // Bundle the exact other launch edition as inert markup. No request,
-  // learner state or executable code is needed to supply the translation.
-  const other = paired[locale]
-  const companion = other ? html`<template data-edition="${other}">${gzipSync(workshops[other], { level: 9 }).toString('base64')}</template>` : ''
-  files[filename] = shell(locale, languageFor(locale).ui.pageTitle, workshops[locale], true, companion)
+  files[filename] = shell(locale, languageFor(locale).ui.pageTitle, workshops[locale], true, workshops[paired[locale]])
   files['data-' + locale + '.html'] = dataEdition(locale)
 }
 process.stdout.write(JSON.stringify(files))

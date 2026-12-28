@@ -195,3 +195,58 @@ checkouts. They did not change another lane's sources.
   No matching on-device voice was available in this browser. The narration
   test used a controlled speech interface to check opt-in, caption sequence,
   exact language, errors and fallback. It supplies no audible evidence.
+
+## Motion studies
+
+Work on `lane/m4-motion-studies` starts from
+`9900644f6fd7adfad72f2a49a9f88c499857f68c` and changes only `activities/`.
+The goal is to compare two ways of filling the time between keyframes and
+show how a rotating pin moves a carriage sideways. The [inspection guide](MOTION.md)
+gives the questions, assumptions, calculations, exact anchors and M2 interface.
+All four pilot passages are read from the pinned draft. The two new models
+are local examples outside the catalog and the first workshop.
+
+### Technical evidence on 2026-12-28
+
+- The [numerical checks](tests/motion.mjs) passed for both studies.
+  At 1 s, A was at 5 m and B at 3.875 m. At 3 s the positions were
+  11 m and 12.125 m. At 30° and 150° the carriage was 2 cm to the
+  right of centre with different pin heights. Reset restored 1 s or 30°
+  independently. Both languages matched the expected 5 and 13 rows.
+- The [seven focused checks](tests/test_motion.py) passed in Chromium
+  151.0.7922.34 and WebKit 26.5 with Python 3.12 and Node.js 24.22.3.
+  They rebuilt and moved the files, checked the hashes, paired markup,
+  native passages, draft hold and all caption and transcript entries.
+  Both passed keyboard, touch emulation, text-only mode, script-disabled
+  comparisons, bilingual Back and Forward, exact passage return, refused
+  storage and history writes, live reduced motion, playback, independent
+  reset and disposal in a right-to-left host. The WebKit test now waits
+  until the live motion preference actually makes Play visible before
+  pressing Enter. Previously the key reached the slider.
+- The browser harness supplied the moved HTML from memory. Chromium
+  started offline. WebKit loaded from the closed local fixture first
+  and went offline before interaction. Each standalone journey requested
+  a single document. No test used the managed local-file route.
+  The English and pt-BR files measured 73,509 and 74,673 bytes,
+  respectively, or 24,897 and 25,017 bytes with gzip on this host.
+- Screenshot inspection at 320–1316 CSS pixels prompted changes to the
+  position marks, rotation arrow, a caption space and the Portuguese table
+  headings. A regression check keeps Ângulo and Tempo whole. WebKit logged
+  a blocked inline style during screenshot capture. Its ordinary page
+  load and interactions showed no such event. Both engines passed the
+  normal and doubled text checks, including the script-disabled tables.
+  A separate local axe-core 4.14.1 check reported zero violations in
+  Chromium at 320 pixels in each edition with the initial page, open
+  disclosures, text mode and enlarged text. Automated checks cannot
+  establish assistive-technology or language quality.
+- The earlier workshop passed both history journeys in both engines.
+  Its M6 check matched all 329 settings per edition, eight caption pairs,
+  17 feedback choices and six hints. The M2 activity mount passed.
+  The reader's string inspection built unchanged. The ordinary guest
+  reader and offline pack rejected the draft pilot without writing output.
+
+The [asset holds](ASSETS.md#motion-studies) remain in force. M2 still owns
+any reader detour and source return. M3 and M7 still need to assess
+the claims, subject scope, rights and both complete editions. Independent
+technical review, actual devices, assistive technology and consented learner
+checks are outstanding. No publication, deployment or earned points.

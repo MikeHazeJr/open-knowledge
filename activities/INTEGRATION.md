@@ -130,6 +130,10 @@ available at every depth unless withdrawn. M4 has no approved publication
 to exercise that transition. The negative checks in this lane work only
 on temporary copies of the draft.
 
+The separate [motion inspection interface](MOTION.md#reader-handoff) lists
+the two standalone fragments, pilot returns, draft-only mount and lifecycle.
+It does not extend the catalog or the guest adapter.
+
 ## Example-only integration
 
 Do not expose the [inspection lessons](labs.mjs) to a guest. M2 can inspect
