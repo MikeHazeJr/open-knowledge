@@ -106,6 +106,79 @@ eight citations. The synthetic bilingual test variant exercises structure
 with fictional tokens and approval metadata in temporary test inputs.
 It cannot establish real language coverage.
 
+### Observed engineering checks
+
+The implementation at `654ecb401201109b270562456b0f83450da9c86d`
+passed `make verify` (83 tests, six goal records and 256 local links) and
+`python3 -m unittest discover -s reader/tests -v` (34 tests) in a clean
+checkout. The second suite made 196 fresh document requests across all
+98 fixture targets and aliases in both supported languages with storage
+denied at 320 CSS pixels. It also exercised repeated terms, returns within
+one concept, invalid links, an empty map and rejected updates.
+
+`8b9a728750c63fbcfa3e42b628dd7941ad83a631` adds the
+[cross-engine check](tests/check_browsers.py) and an updated contract
+proposal with no runtime changes. Playwright 1.62 ran that check in
+Chromium 156, Firefox 153 and WebKit 26.5. Each engine passed at 1366
+and 320 CSS pixels. Each loaded a single document over loopback, then
+finished offline with storage refused. The check follows a search
+suggestion, takes two vocabulary detours, switches to Brazilian Portuguese,
+returns twice, expands a map branch, opens the equivalent list destination
+and checks right-to-left layout in the example.
+
+### Delivery and accessibility probes
+
+One run of `python3 -m reader.tests.measure` used the 216,634-byte
+example document (58,137 bytes with gzip). The local Chromium connection
+was set to 64 KiB/s with 200 ms latency. The first response was followed
+by an offline question-to-source journey and seven returns in each case.
+
+| Input and viewport | Load event | Clicks | Median to next frame callback | Maximum |
+| --- | ---: | ---: | ---: | ---: |
+| English keyboard, 1366 × 900 | 1,424 ms | 16 | 61.2 ms | 161.9 ms |
+| Brazilian Portuguese touch, 390 × 844 | 1,546 ms | 17 | 26.5 ms | 166.8 ms |
+
+Callbacks precede the completed paint. These local samples describe two
+runs on virtual viewports. Repeat with a representative catalog and
+physical devices before setting a performance target.
+
+Additional local checks on the same runtime used separate diagnostic tools.
+
+- A reflow sweep of 11 views in three languages, at five widths from 320
+  to 1440 CSS pixels and three root text sizes up to 200%, showed no
+  document-wide horizontal overflow across 495 combinations. The map and
+  wide tables can still scroll within their own regions.
+- axe-core 4.10.3 reported no violations across 21 views and left color
+  contrast unresolved on ten. A separate probe with disclosures open
+  checked computed foreground and background colors and the visible
+  midpoint of each element. The lowest sampled ratios were 8.11 to 1
+  for 20 arrows and 8.19 to 1 for 82 fallback labels. Inspect overlaps,
+  forced colors and non-text contrast again on real screens.
+- Guidepup Virtual Screen Reader 0.35.0 navigated the plant and algebra
+  senses of “root” and the fallback to Portuguese on the seedling
+  comparison. This exposed run-together names and a repeated translation
+  notice. The corrected check reported the separate word and definition
+  labels, opened the inline meaning and found the deeper link. Chromium
+  keyboard navigation and Back then restored each original occurrence.
+  This models accessible names and reading order only.
+- The inspection environment blocked direct `file:` navigation before
+  the page opened. The checks cover local mirrors and offline browser
+  contexts. Opening a downloaded directory directly still needs a
+  permitted host and browser test.
+
+### Optional integration runs
+
+- [Activity handoff](tests/check_activity.py) passed against M4
+  `642b58ac927d113fadaed6f13833e1a1c2625986`. The separate mobile
+  harness mounted the real activity, checked translated table headings
+  and values, opened the project, and restored a term and its selected
+  language. It used only the M1 fixture.
+- [Edition matrix](tests/check_editions.py) passed against M6
+  `85c27dc4d4c234f7242056d9f81d872518c5750c`. It examined 19 depths
+  in both language variants, detected a missing rendered Portuguese
+  caption and rejected the real partial example. Both runs require the
+  trusted companion modules as described in the [handoff](INTEGRATION.md).
+
 ### Additional checks requiring people or equipment
 
 Test the actual published candidate with competent English and Brazilian
