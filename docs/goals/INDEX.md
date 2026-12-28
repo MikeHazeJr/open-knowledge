@@ -205,9 +205,16 @@ These draft corrections earn no additional WP.
 
 ### Remaining integration checks
 
-- Wire the [optional Studio hooks](../../studio/design.md) into the reader
-  build. Keep history off by default.
-  Recheck cold links, Resume, deletion and blocked storage in both languages.
+- M2 remains open for [live text enlargement in WebKit](https://github.com/MikeHazeJr/open-knowledge/blob/7c1064e45a24ec35a83b8fe619699646b7610e8a/qualification/README.md#private-route-rehearsal-and-open-focus-finding-for-m2).
+  In the M9 rehearsal at 390 × 844 with touch emulation, changing root text
+  to 200% mid-passage moved the focused term’s top from 24 to 2,740 CSS
+  pixels. Starting at 200% passed. Recheck focus after resizing and verify
+  separately on actual Safari with assistive technology.
+- Independently review the [optional Studio integration](https://github.com/MikeHazeJr/open-knowledge/blob/80b2553abe715663f09047be2f32f48bdbe32b10/studio/GOALS.md)
+  before merging. Its bilingual reader checks covered 196 cold routes with
+  storage refused and 392 reads after partial import or erasure. History
+  defaults to off. Visited and Saved help find a passage again and confer
+  no mastery, credit or access privileges.
 - Compare a future offline pilot edition with the same lesson and media
   revisions. The existing text ZIP contains the separate example only.
 - Keep technical checks separate from qualified language, subject and safety
