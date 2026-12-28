@@ -10,6 +10,7 @@ from playwright.sync_api import expect
 from knowledge import learner
 from knowledge.bundle import load
 from knowledge.formats import ROOT
+from knowledge.proof import filename
 from offline.package import build as build_edition
 from reader.__main__ import build as build_reader
 from studio.tests.test_browser import (
@@ -58,10 +59,10 @@ class CombinedTests(StudioBrowser):
     def exercise(self, lang, target):
         marker = "Fictional notebook title 734"
         if lang == "en":
-            record, clear, resume, save = "Record visits", "Clear history", "Resume", "Save"
+            record, clear, save = "Record visits", "Clear history", "Save"
             files, records, notebook = "Privacy & files", "Download learner JSON", "Download notebook Markdown"
         else:
-            record, clear, resume, save = "Registrar visitas", "Limpar histórico", "Retomar", "Salvar"
+            record, clear, save = "Registrar visitas", "Limpar histórico", "Salvar"
             files = "Privacidade e arquivos"
             records, notebook = "Baixar registros em JSON", "Baixar caderno em Markdown"
         page = self.open(width=375, fixed=True)
@@ -74,11 +75,27 @@ class CombinedTests(StudioBrowser):
         press(page, clear)
         confirm(page, clear)
         choose(page, target)
+
+        def switch(edition):
+            page.locator("#language").select_option(edition)
+            expect(page.locator(".ok-activity")).to_have_attribute("lang", edition)
+            atlas = "./atlas/index.html?lang=" + edition + "#" + target
+            offline = "./edition/" + filename(edition, self.reader.default) + "#" + target
+            expect(page.locator("#guest")).to_have_attribute("href", atlas)
+            expect(page.locator("#offline")).to_have_attribute("href", offline)
+            expect(page.locator(".entry")).to_have_count(1)
+
+        # A language change is context even while recording. Resume in
+        # that edition, then switch back at the exact activity passage.
+        other = "pt-BR" if lang == "en" else "en"
+        switch(other)
         page.locator("#history-button").press("Enter")
         choose(page, "concept:true-leaf/distinguish")
+        resume = "Retomar" if other == "pt-BR" else "Resume"
         page.get_by_role("button", name=re.compile("^" + resume)).press("Enter")
         expect(page.locator(".entry")).to_contain_text(target)
-        expect(page.locator(".ok-activity")).to_have_attribute("lang", lang)
+        expect(page.locator(".ok-activity")).to_have_attribute("lang", other)
+        switch(lang)
         project = page.locator(".ok-activity [data-project]")
         project.press("Enter")
         dialog = page.get_by_role("dialog")
