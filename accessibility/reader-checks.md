@@ -3,6 +3,8 @@
 The target is [WCAG 2.2 AA](https://www.w3.org/TR/WCAG22/).
 This checklist separates reproducible checks from observations that require real people,
 devices or a combined build. An automated pass cannot establish conformance.
+Use [native edition checks](native-editions.md) for the complete publication requirement,
+the bilingual grid example and the strict activity check.
 
 ## Reproduce the fixture
 

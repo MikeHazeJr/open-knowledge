@@ -26,6 +26,8 @@ header, .jump {
   justify-content: space-between;
 }
 header > bdi { font-weight: 750; letter-spacing: -.03em }
+.language-status { margin-block-start: 1rem }
+.language-status small { display: block }
 a { color: var(--pine); text-underline-offset: .18em; text-decoration-thickness: .08em }
 a:hover { text-decoration-thickness: .14em }
 a:focus, :target { outline: 3px solid var(--focus); outline-offset: 3px }

@@ -92,7 +92,7 @@ def _reading(data, guide):
         raise Invalid("inspection page headings changed, review guide links")
     for token, replacement in [
         ("</style>", '</style><link rel="stylesheet" href="reading.css">'),
-        ("<body>", "<body>" + nav),
+        ("<body>", "<body>" + nav + guide.selection()),
         ("<main>", '<main id="_m6-reading" tabindex="-1">'),
         ("</main>", guide.glossary() + "</main>" + footer),
     ]:

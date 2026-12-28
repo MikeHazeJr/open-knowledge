@@ -3,9 +3,10 @@
 from collections import Counter
 
 from knowledge.languages import Languages
+from locales import LAUNCH
 
 
-def _fields(package):
+def translatable_fields(package):
     # Count a shared label once, even if dozens of pages use it. Vocabulary is optional.
     for group in ("domains", "lenses"):
         for row in package["taxonomy"][group]:
@@ -35,7 +36,7 @@ def _fields(package):
 def report(package):
     """Use only validated public catalog data. Availability never implies approval."""
     selector = Languages(package)
-    fields = list(_fields(package))
+    fields = list(translatable_fields(package))
     languages = {}
     for locale in sorted(package["locales"]):
         gaps, reviews = [], Counter()
@@ -51,6 +52,7 @@ def report(package):
     return {
         "catalogRevision": package["editorial"]["revision"], "mode": package["mode"],
         "defaultLocale": package["defaultLocale"], "languages": languages,
+        "requiredLocales": list(LAUNCH), "testOnlyLocales": sorted(set(languages) - set(LAUNCH)),
         "rights": {r["id"]: r["license"] for r in package["rights"]},
         "citationLinks": sum(r["id"].startswith("source:") for r in package["records"]),
         "uiReview": "pending", "distributionAuthorized": False,

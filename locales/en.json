@@ -1,4 +1,8 @@
 {
+  "reader.currentLanguage": "Current language",
+  "offline.testEditions": "Test editions",
+  "offline.testEdition": "Test edition",
+  "offline.incomplete": "Incomplete preview. Some fields may appear in another language.",
   "offline.original": "Original work",
   "offline.adaptation": "Adaptation",
   "offline.reference": "Reference",

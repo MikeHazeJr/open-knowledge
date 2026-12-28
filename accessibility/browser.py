@@ -119,3 +119,29 @@ def guide_connections(page):
       ]));
     }
     """)
+
+
+def visible_parts(scope, selectors=None):
+    """Read real visible lesson parts by host selectors, or fixture data-slot markers."""
+    return scope.evaluate("""
+    (root, selectors) => {
+      const slots = selectors
+        ? Object.entries(selectors).flatMap(([key, selector]) =>
+            [...root.querySelectorAll(selector)].map(el => [key, el]))
+        : [...root.querySelectorAll('[data-slot]')].map(el => [el.dataset.slot, el]);
+      const visible = el => !el.closest('[aria-hidden="true"]') &&
+        el.checkVisibility({visibilityProperty: true, opacityProperty: true});
+      const observed = Object.create(null);
+      for (const [key, el] of slots) {
+        if (!visible(el)) continue;
+        if (Object.hasOwn(observed, key)) throw new Error('Duplicate component ' + key);
+        const fallback = '.fallback, [data-fallback="true"]';
+        observed[key] = {
+          text: el.innerText, lang: el.closest('[lang]')?.lang,
+          fallback: Boolean(el.closest(fallback)) || [...el.querySelectorAll(fallback)].some(visible),
+          embedded: [...el.querySelectorAll('[lang]')].filter(visible).map(n => n.lang),
+        };
+      }
+      return observed;
+    }
+    """, selectors)

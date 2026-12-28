@@ -1,4 +1,8 @@
 {
+  "reader.currentLanguage": "اللغة الحالية",
+  "offline.testEditions": "نسخ تجريبية",
+  "offline.testEdition": "نسخة تجريبية",
+  "offline.incomplete": "معاينة غير مكتملة. قد تظهر بعض الحقول بلغة أخرى.",
   "offline.original": "عمل أصلي",
   "offline.adaptation": "عمل مقتبس",
   "offline.reference": "مرجع",

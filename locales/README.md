@@ -5,6 +5,10 @@ The four UTF-8 dictionaries share flat keys. Treat values as plain text. Never i
 The [v1 language contract](../docs/languages.md) and `Reader` own all authored wording,
 search matches, locale metadata and translations. The UI language must never overwrite a passage's language.
 
+English and Brazilian Portuguese are required for every published lesson. Arabic and Spanish
+are test editions in this example. Keep the selected language visible in words. Verify the
+[complete rendered inventory](../accessibility/native-editions.md) separately from the UI key set.
+
 ## Handoff to M2 and M4
 
 Bundle the dictionaries at build time. A network request at page load would break offline reading.

@@ -6,6 +6,8 @@ summary { padding-block: .32rem }
 summary:focus, a:focus { scroll-margin-block: 1.5rem }
 .print-glossary { display: none }
 .online { font-weight: 650 }
+.language-status small { display: block }
+.versions [aria-current] { font-weight: 750; padding-block: .55rem }
 .nearby { display: inline-block; padding-block: .55rem; min-block-size: 1.6rem }
 article h2 { margin-block-end: .25rem }
 footer { border-top: 2px solid #005955; padding-top: 1rem }

@@ -4,6 +4,12 @@ This is a local inspection tool for [v1 catalogs](../docs/contract.md). The supp
 example is unpublished. Its original content, interface labels and translations
 await human review and distribution decisions. Keep generated output local.
 
+The report and reader show the selected language. English and Brazilian
+Portuguese are required. Arabic and Spanish are identified as test editions.
+An incomplete preview must never count as a complete published lesson. Run the
+[native edition checks](../accessibility/native-editions.md) on the candidate
+and its actual rendered states before any publication decision.
+
 ## Try it
 
 From the repository root with the [verification environment](../docs/verification.md),

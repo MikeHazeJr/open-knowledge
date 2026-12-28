@@ -48,6 +48,8 @@ class OfflineTests(unittest.TestCase):
         self.assertEqual(plan["rights"], {"original": "pending", "citation": "citation-only"})
         self.assertEqual(plan["uiReview"], "pending")
         self.assertFalse(plan["distributionAuthorized"])
+        self.assertEqual(plan["requiredLocales"], ["en", "pt-BR"])
+        self.assertEqual(plan["testOnlyLocales"], ["ar", "es"])
         self.assertGreater(plan["citationLinks"], 0)
         source = "learning-object:seedling-stages"
         for lang, expected in (("en", 13), ("pt-BR", 99), ("ar", 113), ("es", 110)):

@@ -5,7 +5,7 @@ from pathlib import Path
 
 from accessibility.contracts import neighbors
 from knowledge.proof import STRINGS, filename
-from locales import controls
+from locales import LAUNCH, controls
 
 CSS = Path(__file__).with_name("guide.css")
 
@@ -42,6 +42,21 @@ class Guide:
     def autonym(self, tag):
         meta = self.locales[tag]
         return f'<bdi lang="{tag}" dir="{meta["dir"]}">{escape(meta["name"])}</bdi>'
+
+    def selection(self):
+        """Declare the actual selection independently of individual fallback languages."""
+        labels = self.label
+        current = f'{labels["reader.currentLanguage"]} · {self.autonym(self.locale)}'
+        if self.locale not in LAUNCH:
+            current += f' ({labels["offline.testEdition"]})'
+        notes = []
+        fixtures = sorted(set(self.locales) - set(LAUNCH))
+        if fixtures:
+            notes.append(labels["offline.testEditions"] + " · " + " · ".join(map(self.autonym, fixtures)))
+        if self.coverage["languages"][self.locale]["fallbacks"]:
+            notes.append(labels["offline.incomplete"])
+        return (f'<div class="language-status" {self.attrs}><strong>{current}</strong>'
+                + "".join(f"<small>{note}</small>" for note in notes) + "</div>")
 
     def text(self, item):
         actual = item["lang"]
@@ -120,7 +135,7 @@ class Guide:
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{labels["offline.inspect"]} · Open Knowledge</title>
 <style>{CSS.read_text(encoding="utf-8")}</style>
-<main id="guide" tabindex="-1"><div class="lead">
+<main id="guide" tabindex="-1">{self.selection()}<div class="lead">
 <section><h1>{labels["offline.inspect"]}</h1>
 <p class="notice">{notice}</p>
 <p>{labels["offline.compressed"]} · <bdi dir="ltr">{self.ui.count(plan["archiveBytes"])}</bdi><br>
@@ -266,6 +281,7 @@ class Guide:
 <a class="skip" href="#guide">{labels["reader.skip"]}</a>
 <header><bdi lang="en" dir="ltr">Open Knowledge</bdi>{self.versions()}</header>
 <main id="guide" tabindex="-1">
+{self.selection()}
 <div class="lead">
 <section><h1>{labels["offline.guide"]}</h1>
 <p>{labels["offline.intro"]}</p><a class="action" href="{self.file}">{labels["offline.open"]}</a>

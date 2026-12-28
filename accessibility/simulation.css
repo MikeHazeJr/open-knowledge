@@ -1,0 +1,48 @@
+/* A test surface with text and data available even if scripts are disabled. */
+:root {
+  background: #faf9f3;
+  color: #152f31;
+  font: 1.05rem/1.55 system-ui, sans-serif;
+  overflow-wrap: anywhere;
+}
+* { box-sizing: border-box }
+[hidden] { display: none !important }
+body { max-inline-size: 62rem; padding: 1.25rem; margin: auto }
+main { scroll-margin-block: 1.25rem }
+nav, .controls { display: flex; align-items: end; gap: .65rem; flex-wrap: wrap }
+button, select {
+  font: inherit;
+  padding: .55rem .85rem;
+  min-block-size: 2.8rem;
+  max-inline-size: 100%;
+  border: 1px solid #00534e;
+  border-radius: .3rem;
+  background: white;
+  color: #00534e;
+}
+select { display: block; min-inline-size: 4.5rem }
+:focus-visible, :target { outline: .2rem solid #9f3400; outline-offset: .2rem }
+main:focus-within:not(:focus) { outline: none }
+[aria-pressed="true"], td[aria-current] { background: #00534e; color: white; font-weight: 750 }
+[aria-pressed="true"] { text-decoration: underline; text-underline-offset: .2rem }
+td[aria-current] { outline: 2px solid #00534e; outline-offset: 2px }
+h1 { font: 500 clamp(2.2rem,5vw,3.65rem)/1.15 Georgia, serif; margin-block: .5rem }
+h2 { font-size: 1.25rem; margin-block-end: 0 }
+.layout { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(21rem,100%),1fr)); gap: 2rem }
+figure { margin: 1rem 0; padding: 1rem; background: #e7f1eb; border-radius: .5rem }
+figcaption, caption, output { font-weight: 700 }
+output { display: block; margin-block-start: .65rem }
+.tiles { display: grid; grid-template-columns: repeat(var(--cols,3), minmax(0,1fr)); gap: .2rem;
+         max-inline-size: calc(2.8rem * var(--cols,3)); margin-block: 1rem }
+.tiles span { display: block; aspect-ratio: 1; background: #00534e; border: 1px solid #00534e }
+table { inline-size: 100%; table-layout: fixed; text-align: center; font-variant-numeric: tabular-nums }
+caption { text-align: start; margin-block-end: .75rem }
+td, th { padding-block: .4rem; border-block-end: 1px solid #758e87 }
+th:first-child { inline-size: 24% }
+section + section { margin-block-start: 2rem }
+@media (max-width: 36rem) { body { padding: .8rem } }
+@media (forced-colors: active) {
+  :focus-visible, td[aria-current] { outline-color: Highlight }
+  .tiles span { border-color: CanvasText }
+}
+@media print { nav, .interactive { display: none } figure, table { break-inside: avoid } }

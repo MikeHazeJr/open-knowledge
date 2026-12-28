@@ -8,12 +8,13 @@ import unittest
 
 from playwright.sync_api import expect, sync_playwright
 
-from accessibility.browser import LocalFiles, ORIGIN, enlarge, guide_connections, launch, surface
+from accessibility.browser import LocalFiles, ORIGIN, enlarge, guide_connections, launch, surface, visible_parts
 from accessibility.contracts import check_connections
 from accessibility.fixtures import cli, restored
+from accessibility.publication import check_matrix, check_rendered, required_parts
 from knowledge.formats import ROOT, Invalid, decode
 from knowledge.reader import Reader
-from locales import controls, dictionaries
+from locales import LAUNCH, controls, dictionaries
 
 START = "question:first-leaves/compare/next-leaf"
 MIDDLE = "concept:true-leaf/distinguish"
@@ -44,6 +45,15 @@ class PortableBrowserTests(unittest.TestCase):
         for name in sorted(k for k in self.files if k.endswith(".html")):
             with self.subTest(edition=name):
                 page = local.open(name)
+                selected = page.locator("html").get_attribute("lang")
+                status = page.locator(".language-status")
+                labels = controls(selected).labels
+                expect(status.locator("strong > bdi")).to_have_attribute("lang", selected)
+                expect(status).to_contain_text(labels["reader.currentLanguage"])
+                expect(status).to_contain_text(labels["offline.incomplete"])
+                self.assertEqual(labels["offline.testEdition"] in status.locator("strong").inner_text(),
+                                 selected in ("ar", "es"))
+                expect(status.locator("small bdi")).to_have_text(["العربية", "Español"])
                 expect(page.get_by_role("main")).to_have_count(1)
                 expect(page.get_by_role("heading", level=1)).to_have_count(1)
                 for large in (False, True):
@@ -66,6 +76,50 @@ class PortableBrowserTests(unittest.TestCase):
             surface(page)
         for reason in ("horizontal overflow", "text contrast", "unnamed button"):
             self.assertIn(reason, str(failure.exception))
+
+    def test_real_rendered_language_coverage_for_every_example_depth(self):
+        local = self.local(width=1024)
+        inventories, renderings, failures = {}, {}, {}
+        for record in self.catalog["records"]:
+            table = record.get("representation", {}).get("kind") == "table"
+            for level in record.get("levels", []):
+                target = record["id"] + "/" + level["id"]
+                parts = required_parts(navigation=["connections"], tables=["observations"] if table else [])
+                inventories[target] = parts
+                selectors = {"title": "h2", "heading": f'h3[id="{target}"]',
+                             "body": f'h3[id="{target}"] + div', "navigation/connections/name": ".nearby"}
+                if table:
+                    selectors.update({"table/observations/caption": "caption",
+                                      "table/observations/headers": "thead",
+                                      "table/observations/data": "tbody"})
+                for lang in LAUNCH:
+                    name = "index.html" if lang == "en" else "catalog-pt-BR.html"
+                    page = local.open(name, target)
+                    expect(page.locator("h3:focus")).to_have_id(target)
+                    article = page.locator("h3:focus").locator("..")
+                    choice = page.locator(".language-status strong bdi")
+                    expect(choice).to_be_visible()
+                    expect(choice).to_have_text(self.catalog["locales"][lang]["name"])
+                    item = renderings[lang, target] = {
+                        "parts": visible_parts(article, selectors), "selected": choice.get_attribute("lang"),
+                        "destination": page.evaluate("location.hash.slice(1)"),
+                    }
+                    self.assertEqual(set(item["parts"]), parts)
+                    try:
+                        check_rendered(parts, item["parts"], locale=lang, selected=item["selected"],
+                                       destination=target, actual_destination=item["destination"])
+                    except Invalid as error:
+                        failures[lang, target] = str(error)
+        self.assertEqual(len(renderings), 38)
+        self.assertIn("body", failures["en", "learning-object:seedling-stages/compare"])
+        self.assertTrue(any(lang == "pt-BR" and key.startswith("skill:bound-an-event/")
+                            for lang, key in failures))
+        for lang in LAUNCH:
+            self.assertNotIn((lang, "learning-object:two-checks/predict"), failures)
+        with self.assertRaisesRegex(Invalid, "wrong language or fallback"):
+            check_matrix(self.catalog, inventories, renderings)
+        print("Direct reading preview · 38 real views · flagged views by language",
+              {tag: sum(lang == tag for lang, _ in failures) for tag in LAUNCH})
 
     def test_preflight_available_before_saving_and_without_active_content(self):
         with TemporaryDirectory() as temp:
@@ -172,6 +226,10 @@ class PortableBrowserTests(unittest.TestCase):
             key("Enter")
             expect(focus).to_have_id(PORTUGUESE)
             expect(page.locator("html")).to_have_attribute("lang", lang)
+            expect(page.locator(".language-status strong bdi")).to_have_attribute("lang", lang)
+            key("Space")
+            expect(focus.locator("..").locator("[aria-current] bdi")).to_have_attribute("lang", lang)
+            key("Space")
             if lang == "ar":
                 expect(page.locator("html")).to_have_attribute("dir", "rtl")
                 expect(focus.locator("../..")).to_have_css("direction", "ltr")

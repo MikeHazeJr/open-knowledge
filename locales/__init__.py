@@ -10,6 +10,8 @@ from knowledge.formats import Invalid, decode, has_text
 
 # No caller-supplied tag becomes a filename. A new UI edition needs QA and review.
 DIRECTIONS = {"en": "ltr", "pt-BR": "ltr", "ar": "rtl", "es": "ltr"}
+# UI fixtures exercise more languages than the launch commitment.
+LAUNCH = ("en", "pt-BR")
 
 
 @dataclass(frozen=True)
