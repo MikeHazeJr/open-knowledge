@@ -238,13 +238,31 @@ Chromium returned to the exact term in both languages. Guest and offline
 builds rejected the draft. Both cards are citation-only and support no claims.
 Item rights and qualified review remain open. M7 earns no additional WP.
 
+### Live enlargement in the reader
+
+M2 [d171722](https://github.com/MikeHazeJr/open-knowledge/commit/d171722c162471781809e909108c5e6c14ce77a5)
+landed in [3018822](https://github.com/MikeHazeJr/open-knowledge/commit/3018822ccda4432491e95a6e2f424c34c88b5335).
+Only the [emulated focus finding](https://github.com/MikeHazeJr/open-knowledge/blob/7c1064e45a24ec35a83b8fe619699646b7610e8a/qualification/README.md#private-route-rehearsal-and-open-focus-finding-for-m2)
+is closed. At 390 × 844 with touch emulation, doubling text mid-passage
+had moved the Portuguese term’s top from 24 to 2,740 CSS pixels. Independent
+review measured the whole term at 684–796 px in WebKit 26.5 after the fix.
+
+[Hosted verification](https://github.com/MikeHazeJr/open-knowledge/actions/runs/52363472581)
+passed all 83 shared tests.
+All 16 [enlargement checks](../../reader/tests/check_enlargement.py) passed
+on the combined revision across WebKit and Chromium 151, in the private
+workshop and the Studio example. Focus stayed on the same element without
+changing the route or recording another visit. Scrolling away was respected.
+The [Resume check](../../studio/tests/test_atlas.py) preserved the passage
+and bookmark after clearing history in both languages. Chromium started
+offline. WebKit rejected the in-memory navigation before load when started
+offline. Its check passed with offline status confirmed after document load
+and before interaction. M2 remains open at zero WP.
+
 ### Remaining integration checks
 
-- M2 remains open for [live text enlargement in WebKit](https://github.com/MikeHazeJr/open-knowledge/blob/7c1064e45a24ec35a83b8fe619699646b7610e8a/qualification/README.md#private-route-rehearsal-and-open-focus-finding-for-m2).
-  In the M9 rehearsal at 390 × 844 with touch emulation, changing root text
-  to 200% mid-passage moved the focused term’s top from 24 to 2,740 CSS
-  pixels. Starting at 200% passed. Recheck focus after resizing and verify
-  separately on actual Safari with assistive technology.
+- Repeat live enlargement on physical Safari with system text settings and
+  VoiceOver. Verify offline startup and direct file access separately.
 - Compare a future offline pilot edition with the same lesson and media
   revisions. The existing text ZIP contains the separate example only.
 - Keep technical checks separate from qualified language, subject and safety
