@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
+  <title>Learning studio · Open Knowledge</title>
+  <link rel="stylesheet" href="./style.css">
+  <script defer src="./studio.js"></script>
+</head>
+<body>
+  <header>
+    <div class="mast wrap">
+      <div class="brand"><svg width="33" height="33" viewBox="0 0 36 36" aria-hidden="true">
+        <path fill="#156354" d="M1 8q9 0 15 6v20Q9 28 1 28zM35 8q-9 0-15 6v20q7-6 15-6z"/>
+        <path fill="#ba582b" d="m18 0 2 4 4 2-4 2-2 4-2-4-4-2 4-2z"/>
+      </svg>Open Knowledge</div>
+      <div id="tools" class="row"></div>
+    </div>
+    <div class="wrap notice">
+      <span id="preview">Unreviewed example · Use fictional work only</span>
+      <a id="guest" href="./reader/index.html" target="_blank" rel="noopener noreferrer">Open the guest reader</a>
+    </div>
+    <div id="status" class="wrap" role="status"></div>
+    <div id="issue" role="alert" class="wrap warning"></div>
+  </header>
+  <div class="wrap">
+    <main id="studio">
+      <h1>Learning studio</h1>
+      <p>The optional notebook needs JavaScript. The guest reader works independently.</p>
+    </main>
+  </div>
+</body>
+</html>
