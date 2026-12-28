@@ -1,0 +1,148 @@
+/* Component styles stay inside the mount. Distances scale with the reader. */
+.ok-activity {
+  --ink: #142e2c;
+  --muted: #395750;
+  --pine: #07574b;
+  --wash: #edf5ed;
+  --rust: #873817;
+  --line: #bfcfc7;
+  --paper: #fffefa;
+  --soft: #f8f3e8;
+  --focus: #812c8a;
+  container-type: inline-size;
+  min-inline-size: 0;
+  color: var(--ink);
+  background: var(--paper);
+  font: 1rem/1.55 system-ui, sans-serif;
+  overflow-wrap: anywhere;
+  text-align: start;
+  text-wrap: pretty;
+}
+.ok-activity *, .ok-activity *::before, .ok-activity *::after { box-sizing: border-box }
+.ok-activity [hidden] { display: none !important }
+.ok-activity :where(h1,h2,h3,h4,p,figure,ol,ul,fieldset) { margin: 0 }
+.ok-activity :where(h1,h2,h3,h4) {
+  line-height: 1.2;
+  text-wrap: balance;
+  letter-spacing: -.015em;
+}
+.ok-activity :where(h1,h2) { font-family: Georgia, 'Times New Roman', serif }
+.ok-activity h2 { font-size: clamp(1.65rem, 5cqi, 2.5rem) }
+.ok-activity h3 { font-size: 1.18rem }
+.ok-activity h4 { font-size: 1.06rem }
+.ok-activity :where(p, .ok-prompt, ol, ul) { max-inline-size: 68ch }
+.ok-activity :where(ol,ul) { padding-inline-start: 1.4em }
+.ok-activity :where(p, .ok-prompt, ol, ul, li, h2, h3, h4, details, figure, fieldset) + :where(p, .ok-prompt, ol, ul, li, h2, h3, h4, details, figure, fieldset) {
+  margin-block-start: .8em;
+}
+.ok-activity :where(article, section, header, .ok-data, .ok-project) + :where(section, .ok-data, .ok-objective) {
+  margin-block-start: 1.4rem;
+}
+.ok-activity a {
+  color: var(--pine);
+  font-weight: 650;
+  text-decoration: underline;
+  text-underline-offset: .17em;
+}
+.ok-activity :where(a, button, summary, select, input) { cursor: pointer; touch-action: manipulation }
+.ok-activity :where(a, summary):hover { color: var(--rust) }
+.ok-activity :where(button, select) {
+  display: inline-block;
+  max-inline-size: 100%;
+  min-block-size: 2.8rem;
+  padding: .5em .85em;
+  color: var(--pine);
+  background: var(--paper);
+  border: 1px solid var(--pine);
+  border-radius: .5em;
+  font: inherit;
+  font-weight: 650;
+  white-space: normal;
+  text-align: start;
+}
+.ok-activity button:hover { background: var(--wash) }
+.ok-activity :where(button.ok-primary, button[aria-current="step"]) {
+  color: var(--paper);
+  background: var(--pine);
+}
+.ok-activity :where(*:focus-visible, [tabindex="-1"]:focus) {
+  outline: .2rem solid var(--focus);
+  outline-offset: .2rem;
+  box-shadow: 0 0 0 .2rem white;
+}
+.ok-activity :where([tabindex], summary, a, input, select, button) { scroll-margin-block: 1.2rem }
+.ok-activity .ok-sr {
+  position: absolute;
+  block-size: 1px;
+  inline-size: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.ok-activity .ok-kicker {
+  display: block;
+  font-weight: 750;
+  font-size: .79rem;
+  letter-spacing: .09em;
+  text-transform: uppercase;
+  color: var(--rust);
+  margin-block-end: .6rem;
+}
+.ok-activity .ok-note {
+  display: inline-block;
+  font: 500 .88rem/1.45 system-ui, sans-serif;
+  color: var(--rust);
+  letter-spacing: 0;
+  text-wrap: wrap;
+}
+.ok-activity details:not(.ok-term) {
+  padding-inline: 1rem;
+  border-inline-start: .23rem solid var(--pine);
+  background: var(--wash);
+  border-start-end-radius: .55rem;
+  border-end-end-radius: .55rem;
+}
+.ok-activity details[open]:not(.ok-term) { padding-block-end: 1rem }
+.ok-activity summary { padding-block: .65rem; font-weight: 680; color: var(--pine) }
+.ok-activity .ok-term, .ok-activity .ok-term > summary { display: inline }
+.ok-activity .ok-term > summary {
+  text-decoration: underline dotted .13em;
+  text-underline-offset: .2em;
+  padding: 0;
+}
+.ok-activity .ok-term > div { padding: 1em; margin-block: .6em; background: var(--wash) }
+.ok-activity .ok-term > div a { display: block; margin-block-start: .65em }
+.ok-activity .ok-objective { border-block-start: 1px solid var(--line); padding-block-start: 1em }
+.ok-activity .ok-objective a { display: block; margin-block-start: .5rem }
+.ok-activity table {
+  inline-size: 100%;
+  table-layout: fixed;
+  border-collapse: collapse;
+  margin-block-end: 1em;
+  font-variant-numeric: tabular-nums;
+}
+.ok-activity caption { text-align: start; font-weight: 650; padding-block-end: .65rem }
+.ok-activity :where(td,th) {
+  text-align: start;
+  vertical-align: top;
+  padding: .65em;
+  border-block-end: 1px solid var(--line);
+}
+.ok-activity thead { background: var(--pine); color: var(--paper) }
+.ok-activity thead .ok-note { color: inherit }
+.ok-activity tbody tr:nth-child(even) { background: var(--wash) }
+@container (max-width: 25rem) {
+  .ok-activity :where(td,th) { padding: .45rem .24rem; font-size: .94em }
+  .ok-activity details:not(.ok-term) { padding-inline: .65rem }
+}
+@media (forced-colors: active) {
+  .ok-activity button[aria-current="step"] { border-width: .25rem }
+  .ok-activity *:focus-visible { outline-color: Highlight }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ok-activity *, .ok-activity *::before, .ok-activity *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
