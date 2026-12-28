@@ -99,4 +99,4 @@ function stringWorkshop() {
   return {index, render, matches: path => paths.has(path)};
 }
 
-launchAtlas({workshop: stringWorkshop()});
+launchAtlas(undefined, stringWorkshop());

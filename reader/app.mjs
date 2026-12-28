@@ -1,6 +1,7 @@
 // Document-local navigation, independent of any learner history. The only
 // value sent to the browser history API is an index into this tab's frames.
-export function startAtlas({mountActivity, workshop} = {}) {
+// Keep the fixed draft inspection separate from guest integration options.
+export function startAtlas({mountActivity} = {}, workshop) {
   const app = document.getElementById('app');
   app.setAttribute('aria-busy', 'true');
   const status = document.getElementById('announce');
@@ -288,9 +289,9 @@ export function startAtlas({mountActivity, workshop} = {}) {
   paint({cold: true});
 }
 
-export function launchAtlas(options) {
+export function launchAtlas(options, workshop) {
   try {
-    startAtlas(options);
+    startAtlas(options, workshop);
   } catch {
     const app = document.getElementById('app');
     app.dataset.error = 'startup';
