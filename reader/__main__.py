@@ -83,7 +83,29 @@ def document(catalog):
     return shell(catalog, atlas_script() + "launchAtlas();\n", source("style.css"))
 
 
-def build(output, catalog=None):
+def studio_document(catalog):
+    """Embed the fixed local Studio bundle after the normal catalog checks."""
+    dist = HERE.parent / "studio" / "dist"
+    guest = (dist / "guest.js").read_text(encoding="utf-8")
+    notices = (dist / "preview" / "third-party-notices.txt").read_bytes()
+    if not guest.strip() or not notices.strip():
+        raise Invalid("incomplete Studio build")
+    style = source("style.css") + "\n" + (HERE.parent / "activities" / "activities.css").read_text(encoding="utf-8")
+    # Use the same CSP and inert catalog as every other Atlas build. The
+    # bundle gets no private input, and initialization failure leaves reading intact.
+    script = atlas_script() + """
+function optionalStudio() {
+  try {
+""" + guest + """
+    return StudioGuest.options();
+  } catch { return {}; }
+}
+launchAtlas(optionalStudio());
+"""
+    return shell(catalog, script, style), notices
+
+
+def build(output, catalog=None, *, studio=False):
     # The sole preview path is the checked-in example. Neither a request
     # parameter nor a supplied catalog can switch the gate to preview.
     example = catalog is None
@@ -94,7 +116,7 @@ def build(output, catalog=None):
     if not example:
         require_language_coverage(package)
     exported = bundle.export(package)
-    html = document(exported)
+    html, notices = studio_document(exported) if studio else (document(exported), None)
     output.mkdir(parents=True, exist_ok=False)
     # Never advertise a test locale as a completed guest text edition.
     # Retain the original catalog, including the full ledger, byte for byte.
@@ -106,6 +128,8 @@ def build(output, catalog=None):
         (text / "catalog.json").write_bytes(exported)
         for tag in SUPPORTED:
             (text / proof.filename(tag, "en")).write_bytes(proof.render(package, locale=tag).encode())
+    if notices is not None:
+        (output / "third-party-notices.txt").write_bytes(notices)
     (output / "index.html").write_bytes(html.encode("utf-8"))
 
 
@@ -115,15 +139,18 @@ def main():
     source = parser.add_mutually_exclusive_group(required=True)
     source.add_argument("--example", action="store_true", help="inspect the local M1 example only")
     source.add_argument("--catalog", type=Path, help="published v1 catalog file or directory")
+    parser.add_argument("--studio", action="store_true",
+                        help="include optional local Studio after npm --prefix studio run build")
     args = parser.parse_args()
     try:
-        build(args.output, args.catalog)
+        build(args.output, args.catalog, studio=args.studio)
     except FileExistsError:
         parser.error("choose a new output directory")
     except (ValueError, OSError):
         # Avoid echoing rejected input or private paths in tool logs.
+        hint = ". For --studio run npm --prefix studio run build first" if args.studio else ""
         parser.error("check input, rights, reviews and output path. Supply a validated published "
-                     "catalog complete in en and pt-BR, or the built-in --example")
+                     "catalog complete in en and pt-BR, or the built-in --example" + hint)
 
 
 if __name__ == "__main__":

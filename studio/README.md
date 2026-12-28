@@ -3,7 +3,7 @@
 This M5 development preview pairs a local notebook with the unreviewed
 [M1 example](../content/example/). Use fictional work only. You can open
 Studio in a local copy of the Atlas or try the standalone notebook. The
-ordinary reader build stays independent until its owner adopts the hooks.
+ordinary reader command includes the notebook when built with `--studio`.
 Both previews work without an account, browser storage or recorded history.
 
 ## Run the checks
@@ -33,14 +33,19 @@ The shared verification command is unchanged and runs separately.
 
 ## Try Studio inside the Atlas
 
-After setup, build into a fresh folder. This command accepts only the
-built-in example. The [reader proposal](design.md#atlas-integration-proposal)
-shows how to review the exact changes without applying them.
+After setup, build into a fresh folder. Use the same checkout for both
+commands. The [integration notes](design.md#atlas-integration) describe
+the limited information that Atlas shares with Studio.
 
 ```sh
 npm --prefix studio run build
-python3 -B -m studio.atlas --example studio/dist/atlas
+python3 -B -m reader --studio --example studio/dist/atlas
 ```
+
+The former `studio.atlas --example` command delegates to this builder.
+For a reviewed catalog, the [reader instructions](../reader/README.md)
+explain input checks and the separate text edition. Neither command grants
+permission to distribute a catalog or the tools.
 
 Open `studio/dist/atlas/index.html` in a browser that permits local files.
 Choose **Studio** or **Ateliê** in the reader menu. Try opening it from the
@@ -57,6 +62,16 @@ Escape returns to the control that opened Studio.
    project. Cancel to keep reading, or explicitly save a fictional title.
    Export both files, clear the tab and import them again. Recording stays
    paused until you choose it again.
+
+**Visited** means you opened a passage while recording was on. **Saved**
+confirms an explicit action such as adding a bookmark. Neither reports
+what you understood or marks a lesson complete. Clearing history removes
+Resume points and leaves bookmarks and the original lesson links intact.
+
+**Visitado** indica que você abriu um trecho com o histórico ativado.
+**Registro salvo** confirma uma ação sua, como adicionar um favorito.
+Esses registros não avaliam o que você aprendeu nem marcam a aula como
+concluída. Limpar o histórico mantém os favoritos e o acesso aos trechos.
 
 ## Try the standalone notebook
 

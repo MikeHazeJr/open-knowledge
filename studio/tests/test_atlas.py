@@ -1,4 +1,4 @@
-"""Exercise the actual reader example with the proposed post-navigation callbacks."""
+"""Exercise the reader's ordinary --studio output, offline and without a server."""
 
 import base64
 import hashlib
@@ -9,8 +9,9 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 
 from knowledge import bundle, learner
-from reader.tests.browser import DOCUMENT, ROOT, LocalMirror, build_files, expect
+from reader.tests.browser import DOCUMENT, ROOT, LocalMirror, bilingual, build_files, expect
 from studio.tests.test_browser import AT, KEY, STUDIO, TERM, confirm, dialog, download, press, upload
+from tests.support import synthetic_public
 from tests.test_reader import targets
 
 TABLE = "learning-object:two-checks/predict"
@@ -60,7 +61,8 @@ class AtlasStudio(LocalMirror):
         super().setUpClass()
         temp = cls.enterClassContext(TemporaryDirectory(dir=STUDIO / "dist"))
         output = Path(temp) / "combined"
-        subprocess.run([sys.executable, "-B", "-m", "studio.atlas", "--example", output], cwd=ROOT, check=True)
+        subprocess.run([sys.executable, "-B", "-m", "reader", "--studio", "--example", output],
+                       cwd=ROOT, check=True)
         cls.files = {p.relative_to(output).as_posix(): p.read_bytes() for p in output.rglob("*") if p.is_file()}
 
     def test_real_example_keeps_catalog_text_and_script_policy(self):
@@ -80,6 +82,146 @@ class AtlasStudio(LocalMirror):
         p = self.open(scripts=False, storage="refused")
         expect(p.locator('a[href="text/index.html"]')).to_be_visible()
         expect(p.locator('a[href="text/catalog-pt-BR.html"]')).to_be_visible()
+
+    def test_studio_uses_the_same_publication_boundary(self):
+        # Entirely fictional approvals, used only inside this temporary directory.
+        with TemporaryDirectory() as temp:
+            root = Path(temp)
+            out = root / "edition"
+            source = root / "catalog.json"
+            source.write_bytes(bundle.export(synthetic_public()))
+            command = [sys.executable, "-m", "reader", "--studio", out, "--catalog"]
+            for rejected in (ROOT / "content/pilot", source):
+                result = subprocess.run([*command, rejected], cwd=ROOT, capture_output=True)
+                self.assertEqual(result.returncode, 2)
+                self.assertIn(b"validated published catalog", result.stderr)
+                self.assertFalse(out.exists())
+            package = bilingual()
+            source.write_bytes(bundle.export(package))
+            (root / "saves.json").write_text(MARKER)
+            subprocess.run([*command, source], cwd=ROOT, check=True)
+            edition = {p.relative_to(out).as_posix(): p.read_bytes() for p in out.rglob("*") if p.is_file()}
+        plain = build_files(package)
+        self.assertEqual(set(edition), {*plain, "third-party-notices.txt"})
+        self.assertEqual(edition["third-party-notices.txt"], self.files["third-party-notices.txt"])
+        for name, data in plain.items():
+            if name != "index.html":
+                self.assertEqual(edition[name], data)
+        self.assertNotIn(MARKER.encode(), b"".join(edition.values()))
+        for lang in ("en", "pt-BR"):
+            p = self.open(TERM, locale=lang, storage="refused", files=edition)
+            self.focused(p, TERM)
+            shell = studio(p)
+            expect(shell.locator("#history")).to_have_text("History off" if lang == "en"
+                                                           else "Histórico desativado")
+            leave(shell)
+            self.focused(p, TERM)
+            self.assertEqual(p.evaluate("storageAccess"), [])
+            self.assertEqual(len(self.requests), 1)
+
+    def test_unavailable_private_tools_do_not_block_reader_navigation(self):
+        setup = """
+            const add = window.addEventListener;
+            window.addEventListener = function (type, ...args) {
+                if (type === 'storage') throw new DOMException('unavailable', 'SecurityError');
+                return add.call(this, type, ...args);
+            };
+        """
+        p = self.open(TERM, storage="refused", setup=setup)
+        expect(p.locator("#studio-open")).to_have_count(0)
+        self.focused(p, TERM)
+        p.keyboard.press("Space")
+        p.keyboard.press("Tab")
+        p.keyboard.press("Enter")
+        self.focused(p, ALGEBRA)
+        p.go_back()
+        self.focused(p, TERM)
+        self.assertEqual(p.evaluate("storageAccess"), [])
+        self.assertEqual(len(self.requests), 1)
+
+    def test_same_lesson_as_guest_resumed_and_after_clearing(self):
+        for lang in ("en", "pt-BR"):
+            en = lang == "en"
+            with self.subTest(lang=lang):
+                def lesson(page):
+                    self.focused(page, TABLE)
+                    expect(page.locator("html")).to_have_attribute("lang", lang)
+                    self.assertEqual(page.url, DOCUMENT + "?lang=" + lang + "#" + TABLE)
+                    self.assertEqual(page.evaluate("storageAccess"), [])
+                    text = page.locator(".passage > .prose")
+                    expect(text).to_be_visible()
+                    expect(text).to_have_attribute("lang", lang)
+                    return text.inner_text(), page.locator(".table-wrap table").inner_text()
+
+                # The deep link works in a fresh context without any local data.
+                guest = self.open(TABLE, locale=lang, storage="refused", width=320, reduced=True)
+                expected = lesson(guest)
+                shell = studio(guest)
+                expect(shell.locator("#history")).to_have_text("History off" if en else "Histórico desativado")
+                shell.locator("#section-visits").press("Enter")
+                expect(shell.locator("#list .entry")).to_have_count(0)
+                leave(shell)
+                self.assertEqual(guest.evaluate("storageAccess"), [])
+                self.assertEqual(len(self.requests), 1)
+
+                # Start a different tab without a history or a saved browser copy.
+                p = self.open(locale=lang, storage="refused", width=320, reduced=True)
+                shell = studio(p)
+                record(p, shell, lang)
+                choose(p, shell, TABLE)
+                self.assertEqual(lesson(p), expected)
+                shell = studio(p)
+                shell.locator("#passage-toggle").press("Enter")
+                shell.locator("#bookmark").press("Enter")
+                expect(shell.locator("#status")).to_have_text("Saved" if en else "Registro salvo")
+                shell.locator("#section-visits").press("Enter")
+                expect(shell.locator("#list .entry .overline")).to_have_text("Visited" if en else "Visitado")
+                expect(shell.locator("#list .entry .target")).to_have_text(TABLE)
+                label = "Download learner JSON" if en else "Baixar registros em JSON"
+                files(shell)
+                saved = learner.restore(download(p, label))
+                self.assertTrue(saved["recordHistory"])
+                self.assertEqual([v["target"] for v in saved["visits"]], [TABLE])
+                self.assertEqual(saved["bookmarks"], [TABLE])
+                self.assertEqual(saved["selfReports"], [])
+                self.assertEqual(saved["demonstrations"], [])
+                p.keyboard.press("Escape")
+                leave(shell)
+                p.locator("#open-search").press("Enter")
+                expect(p.locator("#search")).to_be_visible()
+                shell = studio(p)
+                resume = re.compile("^Resume" if en else "^Retomar")
+                shell.get_by_role("button", name=resume).press("Enter")
+                self.assertEqual(lesson(p), expected)
+
+                shell = studio(p)
+                shell.locator("#history-button").press("Enter")
+                # This concept has an advisory prerequisite. No earlier visit
+                # to its seed-leaf reference or other progress is required.
+                detour = "concept:true-leaf/distinguish"
+                choose(p, shell, detour)
+                self.focused(p, detour)
+                shell = studio(p)
+                shell.get_by_role("button", name=resume).press("Enter")
+                self.assertEqual(lesson(p), expected)
+
+                shell = studio(p)
+                clear = "Clear history" if en else "Limpar histórico"
+                press(shell, clear)
+                confirm(p, clear)
+                expect(shell.get_by_role("button", name=resume)).to_have_count(0)
+                shell.locator("#section-bookmarks").press("Enter")
+                expect(shell.locator("#list .entry .target")).to_have_text(TABLE)
+                files(shell)
+                state = learner.restore(download(p, label))
+                self.assertEqual(state, {**learner.empty(), "bookmarks": [TABLE]})
+                p.keyboard.press("Escape")
+                leave(shell)
+                p.locator("#open-search").press("Enter")
+                expect(p.locator("#search")).to_be_visible()
+                p.goto(guest.url)
+                self.assertEqual(lesson(p), expected)
+                self.assertEqual(len(self.requests), 1)
 
     def test_history_clear_new_visit_resume_and_exact_term_back(self):
         for lang, other in [("en", "pt-BR"), ("pt-BR", "en")]:
