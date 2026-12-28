@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-@@SCRIPT_HASH@@'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+  <title>Open Knowledge</title>
+  <link rel="icon" href="data:,">
+  <style>@@STYLE@@</style>
+</head>
+<body>
+  <div id="app">
+    <main class="shell startup">
+      <h1>Open Knowledge</h1>
+      <p class="loading" role="status">Opening the atlas… <span lang="pt-BR">Abrindo o atlas…</span></p>
+      <noscript><style>.loading { display: none }</style>Use the text edition to read without JavaScript.</noscript>
+      <p><a href="text/index.html" hreflang="en">Open the text edition</a></p>
+      <p lang="pt-BR"><a href="text/catalog-pt-BR.html" hreflang="pt-BR">Abrir a edição em texto</a></p>
+    </main>
+  </div>
+  <div id="announce" role="status" class="sr" aria-atomic="true"></div>
+  <script type="application/json" id="catalog">@@CATALOG@@</script>
+  <script type="application/json" id="messages">@@MESSAGES@@</script>
+  <script type="application/json" id="languages">@@SUPPORTED@@</script>
+  <script type="module">@@SCRIPT@@</script>
+</body>
+</html>

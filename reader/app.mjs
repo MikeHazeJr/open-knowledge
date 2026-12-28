@@ -1,0 +1,279 @@
+// Document-local navigation, independent of any learner history. The only
+// value sent to the browser history API is an index into this tab's frames.
+export function startAtlas({mountActivity} = {}) {
+  const app = document.getElementById('app');
+  app.setAttribute('aria-busy', 'true');
+  const status = document.getElementById('announce');
+  const catalog = atlasCatalog(JSON.parse(document.getElementById('catalog').textContent));
+  catalog.supported = JSON.parse(document.getElementById('languages').textContent);
+  catalog.editions = catalog.data.mode === 'example' ? Object.keys(catalog.data.locales) : catalog.supported;
+  const messages = JSON.parse(document.getElementById('messages').textContent);
+  const initial = new URL(location.href).searchParams.get('lang');
+  let locale = atlasLocale(catalog, messages, initial);
+  let view = catalog.view(locale.lang);
+  let explicit = !!initial;
+  let search;
+  const frames = [];
+  const preferences = {listOnly: typeof SVGSVGElement === 'undefined'};
+  app.classList.toggle('text-controls', preferences.listOnly);
+  let position = -1;
+  let historyEnabled = true;
+  let release = [];
+  let lastFrame = null;
+  try { history.scrollRestoration = 'manual'; } catch { /* optional */ }
+
+  function route(raw, options = {}) {
+    const frame = {
+      path: raw, section: 'home', filters: {}, shown: 12, pathId: options.pathId,
+      ...options.query !== undefined && {filters: {query: options.query}},
+    };
+    try {
+      const [kind, ...rest] = raw.split('/');
+      const suffix = rest.join('/');
+      if (!raw) return frame;
+      if (['~subjects', '~paths', '~references', '~questions', '~search', '~map'].includes(raw)) {
+        frame.section = raw.slice(1);
+      } else if (kind === '~subject' && catalog.taxa.domains.has(suffix)) {
+        frame.section = 'search';
+        frame.filters.subject = suffix;
+      } else if (kind === '~lens' && catalog.taxa.lenses.has(suffix)) {
+        frame.section = 'search';
+        frame.filters.lens = suffix;
+      } else if (kind === '~map') {
+        frame.section = 'map';
+        frame.center = view.read(suffix).target;
+        frame.path = '~map/' + frame.center;
+      } else {
+        const page = view.read(raw);
+        frame.path = page.target;
+        frame.page = page.id;
+        frame.section = 'entry';
+      }
+    } catch (error) {
+      if (!(error instanceof RangeError)) throw error;
+      frame.section = 'missing';
+    }
+    return frame;
+  }
+
+  function href(path) {
+    return (explicit ? '?lang=' + encodeURIComponent(locale.lang) : '') + '#' + path;
+  }
+  function write(action) {
+    if (!historyEnabled) return;
+    const path = frames[position].path;
+    const state = {atlas: position};
+    try {
+      history[action](state, '', href(path));
+    } catch {
+      // Local-file hosts may accept a fragment but reject query changes.
+      try { history[action](state, '', '#' + path); }
+      catch { historyEnabled = false; }
+    }
+  }
+  function replace(path) {
+    frames[position].path = path;
+    write('replaceState');
+    const plain = document.getElementById('plain-edition');
+    if (plain && frames[position].page) plain.hash = path;
+  }
+  function focus(id, center = false) {
+    let target = document.getElementById(id);
+    const activity = frames[position].activityFocus;
+    if (activity && id === activity) {
+      const host = document.getElementById('activity');
+      const prompt = host && Array.from(host.querySelectorAll('[data-passage]'))
+        .find(item => item.dataset.passage === id);
+      if (prompt) {
+        host.closest('details').open = true;
+        target = prompt;
+      }
+    }
+    if (target?.closest('.visual[hidden]')) {
+      target = document.getElementById(id.replace(/^map-/, 'list-')) || document.getElementById('list-title');
+      if (target.closest('.visual[hidden]')) target = document.getElementById('list-title');
+    }
+    if (!target || target.closest('[hidden]')) target = document.querySelector('main h1');
+    if (!target) return;
+    target.setAttribute('data-navigated', '');
+    target.focus({preventScroll: true});
+    const box = target.getBoundingClientRect();
+    if (center || box.top < 8 || box.bottom > innerHeight - 8) {
+      target.scrollIntoView({block: center ? 'center' : 'nearest', inline: 'nearest'});
+    }
+  }
+  function announce(...items) {
+    status.lang = locale.ui;
+    status.dir = locale.uiDir;
+    status.replaceChildren(...items.flat(Infinity).filter(Boolean));
+  }
+  function remember(origin, returnTo) {
+    const frame = frames[position];
+    if (!frame) return;
+    frame.y = scrollY;
+    const inTrail = origin?.closest?.('.trail, .return-link');
+    frame.focus = returnTo || (!inTrail && origin?.id) || frame.lastContent || frame.focus;
+    if (returnTo) {
+      frame.openTerm = null;
+      replace(returnTo);
+    }
+  }
+  function go(path, options = {}) {
+    remember(options.origin, options.returnTo);
+    const current = frames[position];
+    const next = route(path, options);
+    const samePage = next.page && current?.page === next.page;
+    if (samePage) next.pathId ||= current.pathId;
+    if (options.returnTo) {
+      // A term may lead to another depth in its own record. Save this
+      // occurrence before inheriting any outer return from that record.
+      next.fromTerm = options.returnTo;
+      next.fromIndex = position;
+    } else if (samePage) {
+      next.fromTerm = current.fromTerm;
+      next.fromIndex = current.fromIndex;
+    }
+    frames.splice(++position, Infinity, next);
+    write('pushState');
+    paint({focusId: options.focusId});
+  }
+  function move(index) {
+    if (!frames[index] || index === position) return;
+    remember(document.activeElement?.closest('main [id]'));
+    if (historyEnabled) {
+      try { history.go(index - position); return; }
+      catch { historyEnabled = false; }
+    }
+    position = index;
+    paint({restore: true});
+  }
+  function readHash() {
+    const fragment = location.hash.slice(1);
+    try { return decodeURIComponent(fragment); }
+    catch { return fragment; }
+  }
+  function onHistory(event) {
+    const path = readHash();
+    if (event.type === 'hashchange' && frames[position]?.path === path) return;
+    const index = event.state?.atlas;
+    const known = Number.isInteger(index) && frames[index]?.path === path;
+    if (known && position === index) return;
+    if (position >= 0) {
+      const active = document.activeElement;
+      // Browser Back from a definition should highlight its term, not a
+      // transient link inside a closed disclosure.
+      remember(active?.closest('main [id]'));
+    }
+    if (known) position = index;
+    else {
+      const next = route(path);
+      frames.splice(++position, Infinity, next);
+    }
+    write('replaceState');
+    paint({restore: known});
+  }
+
+  function setLanguage(tag, anchor) {
+    const frame = frames[position];
+    const focusId = anchor || frame.lastContent || frame.page && frame.path || 'heading';
+    if (frame.page && focusId.startsWith(frame.page + '/')) frame.path = focusId;
+    frame.y = scrollY;
+    explicit = true;
+    locale = atlasLocale(catalog, messages, tag);
+    view = catalog.view(locale.lang);
+    write('replaceState');
+    paint({restore: true, focusId});
+    const local = document.getElementById(focusId)?.closest('.passage, article, main');
+    const notice = local?.querySelector('.passage > [data-fallback], .passage > [id^="machine-"]') ||
+      local?.querySelector('[data-fallback]');
+    const copy = notice?.cloneNode(true);
+    copy?.removeAttribute('id');
+    announce(node('bdi', {lang: locale.lang, dir: locale.dir}, locale.name(locale.lang)), copy && [' · ', copy]);
+  }
+
+  function paint({focusId, restore = false, cold = false} = {}) {
+    const frame = frames[position];
+    for (const dispose of release) dispose();
+    release = [];
+    document.documentElement.lang = locale.lang;
+    document.documentElement.dir = locale.dir;
+    app.lang = locale.ui;
+    app.dir = locale.dir;
+    const deferred = [];
+    const helpers = createUI({
+      catalog, view, locale, frame, position, href, go, move, focus, announce, replace, setLanguage, preferences,
+      previous: frames.slice(0, position), canAdvance: position + 1 < frames.length,
+      lookup: () => search ||= atlasSearch(catalog),
+      defer: callback => deferred.push(callback), mountActivity,
+    });
+    status.replaceChildren();
+    try {
+      const elements = atlasViews(helpers);
+      app.replaceChildren(...elements);
+      delete app.dataset.error;
+      for (const setup of deferred) {
+        const dispose = setup();
+        if (typeof dispose === 'function') release.push(dispose);
+      }
+    } catch {
+      app.dataset.error = 'view';
+      app.replaceChildren(node('main', {class: 'shell startup'},
+        helpers.heading('heading', locale.t('error')),
+        helpers.button('retry', 'primary', () => location.reload(), locale.t('retry')), ' ',
+        helpers.textLink()));
+      focus('heading');
+      return;
+    } finally {
+      app.removeAttribute('aria-busy');
+    }
+    const title = app.querySelector('h1 bdi') || app.querySelector('h1');
+    document.title = (title?.firstChild?.nodeValue || title?.textContent || locale.t('home')) + ' · Open Knowledge';
+    const target = focusId || restore && frame.focus || frame.page && frame.path ||
+      (frame.section === 'search' && !frame.filters.query && frame.path === '~search' ? 'search' : 'heading');
+    window.scrollTo(0, restore ? frame.y || 0 : 0);
+    if (!cold || frame.path) focus(target);
+    lastFrame = frame;
+  }
+
+  // Keep recent focus only in the current document. Never persist a query,
+  // a passage, a camera position or a breadcrumb to a learner store.
+  app.addEventListener('focusin', event => {
+    const target = event.target;
+    if (!target.closest('main') || target.closest('.language-select, .trail, .return-link')) return;
+    const frame = frames[position];
+    if (target.closest('#activity')) {
+      const anchor = target.closest('[data-passage]')?.dataset.passage;
+      if (anchor && (anchor === frame.page || anchor.startsWith(frame.page + '/'))) {
+        frame.activityFocus = frame.lastContent = anchor;
+      }
+    } else if (target.id) {
+      frame.lastContent = target.id;
+      frame.activityFocus = null;
+    }
+  });
+  window.addEventListener('popstate', onHistory);
+  window.addEventListener('hashchange', onHistory);
+  window.addEventListener('pageshow', event => {
+    if (event.persisted && lastFrame) focus(lastFrame.lastContent || lastFrame.path);
+  });
+  frames.push(route(readHash()));
+  position = 0;
+  write('replaceState');
+  paint({cold: true});
+}
+
+export function launchAtlas(options) {
+  try {
+    startAtlas(options);
+  } catch {
+    const app = document.getElementById('app');
+    app.dataset.error = 'startup';
+    app.removeAttribute('aria-busy');
+    const loading = document.querySelector('.loading');
+    if (loading) {
+      loading.setAttribute('role', 'alert');
+      loading.replaceChildren('The atlas could not open. Try the text edition below. ',
+        node('span', {lang: 'pt-BR'}, 'Não foi possível abrir o atlas. Tente a edição em texto abaixo.'));
+    }
+  }
+}
