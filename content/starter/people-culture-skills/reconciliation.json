@@ -1,0 +1,352 @@
+{
+  "base": "e7b21ac5adec1538c974065f585e9b661c554bfa",
+  "pilotRevision": 5,
+  "inventoryRevision": 2,
+  "topics": [
+    {
+      "proposal": "pe01-a",
+      "cluster": "attention",
+      "target": "concept:pcs-memory/look",
+      "revision": 1,
+      "depth": "orientation",
+      "representation": "text",
+      "remaining": {
+        "en": "Does not test attention, replication or clinical use.",
+        "pt-BR": "Não avalia atenção, replicação de estudos nem uso clínico."
+      }
+    },
+    {
+      "proposal": "pe02-a",
+      "cluster": "close-reading",
+      "target": "question:pcs-page/translate",
+      "revision": 1,
+      "depth": "explanation",
+      "representation": "text",
+      "remaining": {
+        "en": "A short reading of uncertainty. Phonics and audio are open.",
+        "pt-BR": "Leitura breve sobre incerteza. Faltam relações entre sons e letras e uma opção em áudio."
+      }
+    },
+    {
+      "proposal": "pe02-b",
+      "cluster": "stories",
+      "target": "concept:pcs-voice/probe",
+      "revision": 1,
+      "depth": "explanation",
+      "representation": "text",
+      "remaining": {
+        "en": "One fictional viewpoint exercise. Extended fiction remains open.",
+        "pt-BR": "Um exercício de foco narrativo. Falta trabalhar narrativas longas."
+      }
+    },
+    {
+      "proposal": "pe02-c",
+      "cluster": "prose",
+      "target": "learning-object:pcs-note/read",
+      "revision": 1,
+      "depth": "orientation",
+      "representation": "text",
+      "remaining": {
+        "en": "No extended research paper or reporting practice with real people.",
+        "pt-BR": "Não inclui pesquisa extensa nem reportagem com pessoas reais."
+      }
+    },
+    {
+      "proposal": "pe02-d",
+      "cluster": "verse",
+      "target": "concept:pcs-line/look",
+      "revision": 1,
+      "depth": "orientation",
+      "representation": "text",
+      "remaining": {
+        "en": "Line breaks only. No recorded performance, meter or sonnet study.",
+        "pt-BR": "Só a quebra de verso. Faltam gravação, métrica e estudo do soneto."
+      }
+    },
+    {
+      "proposal": "pe02-e",
+      "cluster": "translation",
+      "target": "project:pcs-zine/revise",
+      "revision": 1,
+      "depth": "explanation",
+      "representation": "project",
+      "remaining": {
+        "en": "One editorial choice across editions. Regional variation needs review.",
+        "pt-BR": "Uma escolha de escrita entre edições. A variação regional exige revisão."
+      }
+    },
+    {
+      "proposal": "pe03-a",
+      "cluster": "societies",
+      "target": "question:pcs-archive/timeline",
+      "revision": 1,
+      "depth": "orientation",
+      "representation": "text",
+      "remaining": {
+        "en": "Two Brazilian legal provisions. No history of regime transitions or wider regional survey.",
+        "pt-BR": "Dois dispositivos legais brasileiros. Faltam a história das transições de regime e estudos de outras regiões."
+      }
+    },
+    {
+      "proposal": "pe03-b",
+      "cluster": "traditions",
+      "target": "concept:pcs-recognition/look",
+      "revision": 1,
+      "depth": "orientation",
+      "representation": "text",
+      "remaining": {
+        "en": "One site and one institution in Salvador. Community accounts and a wider history of religious change remain open.",
+        "pt-BR": "Um terreiro e uma instituição em Salvador. Faltam relatos da comunidade e um panorama das mudanças religiosas."
+      }
+    },
+    {
+      "proposal": "pe03-c",
+      "cluster": "theology",
+      "target": "concept:pcs-conscience/probe",
+      "revision": 1,
+      "depth": "explanation",
+      "representation": "text",
+      "remaining": {
+        "en": "Two attributed passages only. Further traditions and disagreements need specialist input.",
+        "pt-BR": "Apenas duas passagens com autoria identificada. Outras tradições e divergências exigem análise especializada."
+      }
+    },
+    {
+      "proposal": "pe03-d",
+      "cluster": "ideas",
+      "target": "question:pcs-turn/ideas",
+      "revision": 1,
+      "depth": "explanation",
+      "representation": "text",
+      "remaining": {
+        "en": "Two interpretive lenses. Primary philosophical texts and contested readings remain open.",
+        "pt-BR": "Duas perspectivas de interpretação. Faltam os textos filosóficos primários e as leituras em disputa."
+      }
+    },
+    {
+      "proposal": "pe04-a",
+      "cluster": "news",
+      "target": "learning-object:pcs-tally/count",
+      "revision": 1,
+      "depth": "explanation",
+      "representation": "table",
+      "remaining": {
+        "en": "Fictional responses only. No estimate of an actual population.",
+        "pt-BR": "Apenas respostas inventadas. Não estima a opinião de uma população real."
+      }
+    },
+    {
+      "proposal": "pe04-b",
+      "cluster": "disagreement",
+      "target": "concept:pcs-restate/look",
+      "revision": 1,
+      "depth": "orientation",
+      "representation": "text",
+      "remaining": {
+        "en": "One distortion and an optional reply. No moderation or assessed debate.",
+        "pt-BR": "Uma distorção e uma resposta opcional. Sem moderação nem avaliação de debate."
+      }
+    },
+    {
+      "proposal": "pe05-a",
+      "cluster": "safety",
+      "target": "learning-object:pcs-exit/choose",
+      "revision": 1,
+      "depth": "orientation",
+      "representation": "text",
+      "remaining": {
+        "en": "Reading only. Local safety, age and accessibility checks remain open. No rehearsal.",
+        "pt-BR": "Só leitura. Faltam revisão de segurança local, adequação etária e acessibilidade. Sem encenação."
+      }
+    },
+    {
+      "proposal": "pe05-b",
+      "cluster": "citizenship",
+      "target": "question:pcs-turn/options",
+      "revision": 1,
+      "depth": "orientation",
+      "representation": "text",
+      "remaining": {
+        "en": "A small fictional decision. No claim about formal civic procedures.",
+        "pt-BR": "Uma pequena decisão fictícia. Não descreve procedimentos cívicos formais."
+      }
+    },
+    {
+      "proposal": "pe05-c",
+      "cluster": "budgets",
+      "target": "learning-object:pcs-costs/plan",
+      "revision": 1,
+      "depth": "explanation",
+      "representation": "table",
+      "remaining": {
+        "en": "Arithmetic with fixed prices only. No household advice or real transactions.",
+        "pt-BR": "Cálculo com preços fixados para o exercício. Sem aconselhamento familiar ou transações reais."
+      }
+    }
+  ],
+  "pilotLinks": [
+    {
+      "fromPassage": "learning-object:pcs-headline/test",
+      "toPassage": "learning-object:stage-data/compare",
+      "pilotRevision": 2,
+      "edge": {
+        "from": "learning-object:pcs-headline",
+        "type": "association",
+        "to": "learning-object:stage-data",
+        "why": {
+          "en": "Use the pilot’s fictional table to check the claim about timing separately from the day 9 dry mass chart.",
+          "pt-BR": "Use a tabela fictícia do piloto para verificar a afirmação sobre tempo separadamente do gráfico de massa seca do dia 9."
+        }
+      }
+    },
+    {
+      "fromPassage": "learning-object:pcs-headline/check",
+      "toPassage": "concept:observation-window/idea",
+      "pilotRevision": 1,
+      "edge": {
+        "from": "learning-object:pcs-headline",
+        "type": "association",
+        "to": "concept:observation-window",
+        "why": {
+          "en": "A last absence and a first presence bound the time only under stated observation conditions.",
+          "pt-BR": "A última ausência e a primeira presença delimitam o período apenas nas condições de observação indicadas."
+        }
+      }
+    },
+    {
+      "fromPassage": "skill:pcs-audit/try",
+      "toPassage": "question:more-mass/compare",
+      "pilotRevision": 2,
+      "edge": {
+        "from": "skill:pcs-audit",
+        "type": "association",
+        "to": "question:more-mass",
+        "why": {
+          "en": "Identify which comparison the chart actually supports before writing a title.",
+          "pt-BR": "Identifique qual comparação o gráfico realmente sustenta antes de escrever um título."
+        }
+      }
+    },
+    {
+      "fromPassage": "project:pcs-zine/make",
+      "toPassage": "project:leaf-story/make",
+      "pilotRevision": 2,
+      "edge": {
+        "from": "project:pcs-zine",
+        "type": "association",
+        "to": "project:leaf-story",
+        "why": {
+          "en": "Use a record of observations as a starting point, marking each invented transition.",
+          "pt-BR": "Parta de um registro de observações e identifique as transições inventadas."
+        }
+      }
+    },
+    {
+      "fromPassage": "concept:pcs-voice/probe",
+      "toPassage": "concept:keyframe/idea",
+      "pilotRevision": 1,
+      "edge": {
+        "from": "concept:pcs-voice",
+        "type": "association",
+        "to": "concept:keyframe",
+        "why": {
+          "en": "A narrator and a creator of frames both choose what a reader or viewer gets to see.",
+          "pt-BR": "Quem narra e quem cria quadros escolhe o que o público pode ver."
+        }
+      }
+    },
+    {
+      "fromPassage": "concept:pcs-memory/probe",
+      "toPassage": "concept:comparison-control/idea",
+      "pilotRevision": 1,
+      "edge": {
+        "from": "concept:pcs-memory",
+        "type": "association",
+        "to": "concept:comparison-control",
+        "why": {
+          "en": "To study the effect of a suggestion, compare otherwise similar tasks with and without it.",
+          "pt-BR": "Para estudar o efeito de uma sugestão, compare tarefas semelhantes com e sem a sugestão."
+        }
+      }
+    },
+    {
+      "fromPassage": "concept:pcs-line/probe",
+      "toPassage": "project:tone-portrait/make",
+      "pilotRevision": 1,
+      "edge": {
+        "from": "concept:pcs-line",
+        "type": "association",
+        "to": "project:tone-portrait",
+        "why": {
+          "en": "Compare a verbal description of emphasis with a description of sound, keeping the two kinds of evidence separate.",
+          "pt-BR": "Compare uma descrição verbal da ênfase com uma descrição do som, distinguindo os dois tipos de evidência."
+        }
+      }
+    }
+  ],
+  "claimUse": {
+    "record": "learning-object:pcs-headline",
+    "via": "learning-object:stage-data",
+    "claims": [
+      "claim:mass-and-stage",
+      "claim:dry-mass",
+      "claim:event-window"
+    ]
+  },
+  "deferred": [
+    {
+      "from": "concept:pcs-selection",
+      "proposal": "ma04-a",
+      "cluster": "chance",
+      "question": {
+        "en": "How can selection affect an estimate?",
+        "pt-BR": "Como a seleção pode afetar uma estimativa?"
+      }
+    },
+    {
+      "from": "learning-object:pcs-headline",
+      "proposal": "ma04-b",
+      "cluster": "plotting",
+      "question": {
+        "en": "Which axis would support a timing claim?",
+        "pt-BR": "Que eixo ajudaria a verificar uma afirmação sobre o tempo?"
+      }
+    },
+    {
+      "from": "concept:pcs-judgment",
+      "proposal": "ts01-a",
+      "cluster": "models",
+      "question": {
+        "en": "What would change an interpretation?",
+        "pt-BR": "O que poderia mudar uma interpretação?"
+      }
+    },
+    {
+      "from": "concept:pcs-line",
+      "proposal": "mu01-a",
+      "cluster": "musical-forms",
+      "question": {
+        "en": "How does a pause affect a phrase?",
+        "pt-BR": "Como uma pausa afeta uma frase?"
+      }
+    },
+    {
+      "from": "project:pcs-zine",
+      "proposal": "ar02-a",
+      "cluster": "design",
+      "question": {
+        "en": "Can the same clue be found in the drawing and its description?",
+        "pt-BR": "A pista aparece tanto no desenho quanto na descrição?"
+      }
+    },
+    {
+      "from": "concept:pcs-budget",
+      "proposal": "ma01-a",
+      "cluster": "numbers",
+      "question": {
+        "en": "Which number is a total and which is a unit price?",
+        "pt-BR": "Qual número é um total e qual é um preço por unidade?"
+      }
+    }
+  ]
+}

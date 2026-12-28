@@ -1,0 +1,252 @@
+{
+  "domains": [
+    {
+      "id": "math-reasoning",
+      "label": {
+        "en": "Mathematics and reasoning",
+        "pt-BR": "Matemática e raciocínio"
+      },
+      "scope": {
+        "en": "Number, logic, patterns, measurement, probability and data.",
+        "pt-BR": "Números, lógica, padrões, medidas, probabilidade e dados."
+      }
+    },
+    {
+      "id": "physical-science",
+      "label": {
+        "en": "Physical and Earth sciences",
+        "pt-BR": "Ciências físicas e da Terra"
+      },
+      "scope": {
+        "en": "Physics, chemistry, Earth systems, astronomy and observable phenomena.",
+        "pt-BR": "Física, química, sistemas terrestres, astronomia e fenômenos observáveis."
+      }
+    },
+    {
+      "id": "theoretical-science",
+      "label": {
+        "en": "Theoretical sciences",
+        "pt-BR": "Ciências teóricas"
+      },
+      "scope": {
+        "en": "Models, derivations, testable predictions and clearly identified speculative ideas.",
+        "pt-BR": "Modelos, deduções, previsões testáveis e ideias especulativas identificadas como tais."
+      }
+    },
+    {
+      "id": "life-science",
+      "label": {
+        "en": "Life sciences",
+        "pt-BR": "Ciências da vida"
+      },
+      "scope": {
+        "en": "Cells, DNA, genetics, development, evolution and ecology.",
+        "pt-BR": "Células, DNA, genética, desenvolvimento, evolução e ecologia."
+      }
+    },
+    {
+      "id": "plants",
+      "label": {
+        "en": "Botany and horticulture",
+        "pt-BR": "Botânica e horticultura"
+      },
+      "scope": {
+        "en": "Plants, their structures, development, environments and cultivation.",
+        "pt-BR": "Estrutura, desenvolvimento, ambiente e cultivo de plantas."
+      }
+    },
+    {
+      "id": "medicine-health",
+      "label": {
+        "en": "Medicine and health",
+        "pt-BR": "Medicina e saúde"
+      },
+      "scope": {
+        "en": "Health literacy, evidence and human health. Clinical review required before publication.",
+        "pt-BR": "Compreensão de informações de saúde, evidências e saúde humana. Exige revisão clínica antes da publicação."
+      }
+    },
+    {
+      "id": "technology-engineering",
+      "label": {
+        "en": "Technology and engineering",
+        "pt-BR": "Tecnologia e engenharia"
+      },
+      "scope": {
+        "en": "Computing, design, materials, systems, making and simulation.",
+        "pt-BR": "Computação, projetos, materiais, sistemas, construção e simulação."
+      }
+    },
+    {
+      "id": "arts-media",
+      "label": {
+        "en": "Arts and creative production",
+        "pt-BR": "Artes e produção criativa"
+      },
+      "scope": {
+        "en": "Visual arts, craft, storytelling, performance, entertainment and media production.",
+        "pt-BR": "Artes visuais, artesanato, narrativas, artes cênicas, entretenimento e produção de mídia."
+      }
+    },
+    {
+      "id": "music",
+      "label": {
+        "en": "Music and sound",
+        "pt-BR": "Música e som"
+      },
+      "scope": {
+        "en": "Listening, composition, instruments, acoustics and musical cultures.",
+        "pt-BR": "Escuta, composição, instrumentos, acústica e culturas musicais."
+      }
+    },
+    {
+      "id": "people",
+      "label": {
+        "en": "People, cultures and everyday skills",
+        "pt-BR": "Pessoas, culturas e habilidades do dia a dia"
+      },
+      "scope": {
+        "en": "History, society, philosophy, language, communication and practical skills.",
+        "pt-BR": "História, sociedade, filosofia, linguagem, comunicação e habilidades práticas."
+      }
+    }
+  ],
+  "lenses": [
+    {
+      "id": "patterns",
+      "label": {
+        "en": "Patterns",
+        "pt-BR": "Padrões"
+      },
+      "scope": {
+        "en": "What repeats? What differs?",
+        "pt-BR": "O que se repete? O que muda?"
+      }
+    },
+    {
+      "id": "causation",
+      "label": {
+        "en": "Cause and effect",
+        "pt-BR": "Causa e efeito"
+      },
+      "scope": {
+        "en": "What mechanism and evidence connect these events?",
+        "pt-BR": "Que mecanismo liga esses acontecimentos? Que evidências há dessa ligação?"
+      }
+    },
+    {
+      "id": "scale",
+      "label": {
+        "en": "Scale and measurement",
+        "pt-BR": "Escala e medição"
+      },
+      "scope": {
+        "en": "Which unit, interval and precision fit the question?",
+        "pt-BR": "Que unidade, intervalo e precisão fazem sentido para a pergunta?"
+      }
+    },
+    {
+      "id": "systems",
+      "label": {
+        "en": "Systems and models",
+        "pt-BR": "Sistemas e modelos"
+      },
+      "scope": {
+        "en": "Where are the boundaries? Which assumptions matter?",
+        "pt-BR": "Onde estão os limites? Quais hipóteses importam?"
+      }
+    },
+    {
+      "id": "flows",
+      "label": {
+        "en": "Matter and energy",
+        "pt-BR": "Matéria e energia"
+      },
+      "scope": {
+        "en": "What enters, leaves or changes form?",
+        "pt-BR": "O que entra, sai ou se transforma?"
+      }
+    },
+    {
+      "id": "form",
+      "label": {
+        "en": "Structure and function",
+        "pt-BR": "Estrutura e função"
+      },
+      "scope": {
+        "en": "How does the arrangement affect what is possible?",
+        "pt-BR": "Como a disposição das partes afeta as possibilidades?"
+      }
+    },
+    {
+      "id": "change",
+      "label": {
+        "en": "Stability and change",
+        "pt-BR": "Estabilidade e mudança"
+      },
+      "scope": {
+        "en": "What changes, when, and relative to which starting point?",
+        "pt-BR": "O que muda, quando e a partir de que ponto?"
+      }
+    },
+    {
+      "id": "evidence",
+      "label": {
+        "en": "Evidence and uncertainty",
+        "pt-BR": "Evidências e incerteza"
+      },
+      "scope": {
+        "en": "Which conclusions do these observations support? What remains unknown?",
+        "pt-BR": "Que conclusões as observações sustentam? O que ainda está em aberto?"
+      }
+    },
+    {
+      "id": "perspective",
+      "label": {
+        "en": "Perspective and ethics",
+        "pt-BR": "Perspectiva e ética"
+      },
+      "scope": {
+        "en": "Whose experience is represented? Who may be affected?",
+        "pt-BR": "Que experiências estão representadas? Quem pode ser afetado?"
+      }
+    },
+    {
+      "id": "design",
+      "label": {
+        "en": "Creative design",
+        "pt-BR": "Design criativo"
+      },
+      "scope": {
+        "en": "What might you make, compare or revise?",
+        "pt-BR": "O que você poderia criar, comparar ou rever?"
+      }
+    }
+  ],
+  "relations": {
+    "hard-prerequisite": {
+      "en": "Recommended background",
+      "pt-BR": "Base recomendada"
+    },
+    "soft-foundation": {
+      "en": "Helpful background",
+      "pt-BR": "Base útil"
+    },
+    "association": {
+      "en": "Related to",
+      "pt-BR": "Tem relação com"
+    },
+    "causes": {
+      "en": "Can cause",
+      "pt-BR": "Pode causar"
+    },
+    "application": {
+      "en": "Applied in",
+      "pt-BR": "Aplica-se em"
+    },
+    "evidence": {
+      "en": "Evidence from",
+      "pt-BR": "Evidências de"
+    }
+  }
+}

@@ -1,0 +1,884 @@
+[
+  {
+    "from": "question:pcs-square",
+    "to": "pathway:pcs-verify",
+    "type": "association",
+    "why": {
+      "en": "Follow the cards from the fictional stall to a headline.",
+      "pt-BR": "Siga as fichas da barraca fictícia até a manchete."
+    }
+  },
+  {
+    "from": "question:pcs-square",
+    "to": "pathway:pcs-context",
+    "type": "association",
+    "why": {
+      "en": "A plaque raises a question about the difference between a document and an event.",
+      "pt-BR": "Uma placa levanta a questão da diferença entre um documento e um acontecimento."
+    }
+  },
+  {
+    "from": "question:pcs-square",
+    "to": "pathway:pcs-retell",
+    "type": "association",
+    "why": {
+      "en": "An empty seat can become the narrator of a short story.",
+      "pt-BR": "Uma cadeira vazia pode se tornar a narradora de uma história."
+    }
+  },
+  {
+    "from": "question:pcs-square",
+    "to": "pathway:pcs-share",
+    "type": "association",
+    "why": {
+      "en": "A shared notice board invites two proposals for the same space.",
+      "pt-BR": "Um mural compartilhado convida a comparar duas propostas para o mesmo espaço."
+    }
+  },
+  {
+    "from": "pathway:pcs-verify",
+    "to": "question:pcs-poll",
+    "type": "association",
+    "why": {
+      "en": "Use the voluntary poll to test what a majority refers to.",
+      "pt-BR": "Use a enquete voluntária para verificar a que maioria a notícia se refere."
+    }
+  },
+  {
+    "from": "question:pcs-poll",
+    "to": "concept:pcs-memory",
+    "type": "association",
+    "why": {
+      "en": "A recollection can contain a detail first supplied in a question.",
+      "pt-BR": "Uma lembrança pode conter um detalhe sugerido pela própria pergunta."
+    }
+  },
+  {
+    "from": "question:pcs-poll",
+    "to": "concept:pcs-frame",
+    "type": "association",
+    "why": {
+      "en": "A headline may leave the total number of replies out.",
+      "pt-BR": "Uma manchete pode omitir o total de respostas."
+    }
+  },
+  {
+    "from": "question:pcs-poll",
+    "to": "concept:pcs-selection",
+    "type": "soft-foundation",
+    "why": {
+      "en": "Knowing who could reply helps when moving from cards to people.",
+      "pt-BR": "Saber quem pôde responder ajuda a avaliar o que as fichas dizem sobre as pessoas."
+    },
+    "advisory": true
+  },
+  {
+    "from": "concept:pcs-memory",
+    "to": "concept:pcs-origin",
+    "type": "association",
+    "why": {
+      "en": "Keep the wording of a question with the response to track where details entered.",
+      "pt-BR": "Guarde a formulação da pergunta junto à resposta para rastrear de onde vieram os detalhes."
+    }
+  },
+  {
+    "from": "concept:pcs-origin",
+    "to": "concept:pcs-lateral",
+    "type": "association",
+    "why": {
+      "en": "A second site can help identify the publisher of the first.",
+      "pt-BR": "Um segundo site pode ajudar a identificar quem publicou o primeiro."
+    }
+  },
+  {
+    "from": "concept:pcs-lateral",
+    "to": "concept:pcs-frame",
+    "type": "association",
+    "why": {
+      "en": "Check whether several headlines rely on the same report.",
+      "pt-BR": "Confira se várias manchetes dependem do mesmo relato."
+    }
+  },
+  {
+    "from": "concept:pcs-selection",
+    "to": "concept:pcs-frame",
+    "type": "association",
+    "why": {
+      "en": "A change from “volunteers” to “residents” changes the group being described.",
+      "pt-BR": "Trocar “voluntários” por “moradores” muda o grupo descrito."
+    }
+  },
+  {
+    "from": "concept:pcs-selection",
+    "to": "skill:pcs-weigh",
+    "type": "application",
+    "why": {
+      "en": "Test whether a claim goes beyond the people invited to reply.",
+      "pt-BR": "Veja se a afirmação vai além das pessoas convidadas a responder."
+    }
+  },
+  {
+    "from": "concept:pcs-frame",
+    "to": "skill:pcs-weigh",
+    "type": "application",
+    "why": {
+      "en": "Repair a headline by putting its missing total back.",
+      "pt-BR": "Reponha na manchete o total que faltava."
+    }
+  },
+  {
+    "from": "skill:pcs-weigh",
+    "to": "learning-object:pcs-cards",
+    "type": "application",
+    "why": {
+      "en": "Use the two sentences of counts to write a precise headline.",
+      "pt-BR": "Use as contagens em texto para escrever uma manchete precisa."
+    }
+  },
+  {
+    "from": "skill:pcs-weigh",
+    "to": "learning-object:pcs-tally",
+    "type": "application",
+    "why": {
+      "en": "Read down each column to find the size of the sample.",
+      "pt-BR": "Leia as colunas para descobrir o tamanho da amostra."
+    }
+  },
+  {
+    "from": "learning-object:pcs-cards",
+    "to": "learning-object:pcs-tally",
+    "type": "association",
+    "why": {
+      "en": "The same invented counts can be checked in sentences or columns.",
+      "pt-BR": "As mesmas contagens inventadas podem ser conferidas em frases ou colunas."
+    }
+  },
+  {
+    "from": "concept:pcs-frame",
+    "to": "skill:pcs-audit",
+    "type": "application",
+    "why": {
+      "en": "Check whether a headline has quietly switched the outcome.",
+      "pt-BR": "Verifique se a manchete trocou o resultado em discussão sem avisar."
+    }
+  },
+  {
+    "from": "skill:pcs-audit",
+    "to": "learning-object:pcs-headline",
+    "type": "application",
+    "why": {
+      "en": "Compare the headline’s time claim with the quantity a mass chart measures.",
+      "pt-BR": "Compare a afirmação sobre tempo com a grandeza apresentada no gráfico de massa."
+    }
+  },
+  {
+    "from": "learning-object:pcs-headline",
+    "to": "learning-object:pcs-tally",
+    "type": "association",
+    "why": {
+      "en": "An accurate number can be attached to a claim the data cannot settle.",
+      "pt-BR": "Um número correto pode acompanhar uma afirmação que os dados não permitem avaliar."
+    }
+  },
+  {
+    "from": "skill:pcs-weigh",
+    "to": "project:pcs-bulletin",
+    "type": "application",
+    "why": {
+      "en": "Write a correction that keeps the count and narrows the conclusion.",
+      "pt-BR": "Escreva uma correção que preserve a contagem e limite a conclusão."
+    }
+  },
+  {
+    "from": "skill:pcs-audit",
+    "to": "project:pcs-bulletin",
+    "type": "application",
+    "why": {
+      "en": "Name a different measurement the second headline would need.",
+      "pt-BR": "Indique outra medida de que a segunda manchete precisaria."
+    }
+  },
+  {
+    "from": "project:pcs-bulletin",
+    "to": "project:pcs-zine",
+    "type": "association",
+    "why": {
+      "en": "Show readers which page reports an observation and which invents a scene.",
+      "pt-BR": "Mostre em que página há um relato de observação e em qual há uma cena inventada."
+    }
+  },
+  {
+    "from": "pathway:pcs-context",
+    "to": "question:pcs-archive",
+    "type": "association",
+    "why": {
+      "en": "Follow the two dates on a historical label to the original legal wording.",
+      "pt-BR": "Siga as duas datas de uma legenda histórica até os textos legais da época."
+    }
+  },
+  {
+    "from": "question:pcs-archive",
+    "to": "concept:pcs-charter",
+    "type": "association",
+    "why": {
+      "en": "The two articles address the public exercise of religion differently.",
+      "pt-BR": "Os dois artigos tratam do exercício público da religião de maneiras diferentes."
+    }
+  },
+  {
+    "from": "question:pcs-archive",
+    "to": "concept:pcs-origin",
+    "type": "soft-foundation",
+    "why": {
+      "en": "Checking when a text was produced helps avoid reading one period into another.",
+      "pt-BR": "Conferir quando um texto foi produzido ajuda a não confundir épocas."
+    },
+    "advisory": true
+  },
+  {
+    "from": "concept:pcs-charter",
+    "to": "concept:pcs-conscience",
+    "type": "association",
+    "why": {
+      "en": "Distinguish a provision about public worship from a teaching about coercion.",
+      "pt-BR": "Distinga uma norma sobre culto público de um ensinamento sobre coação."
+    }
+  },
+  {
+    "from": "concept:pcs-conscience",
+    "to": "concept:pcs-plural",
+    "type": "association",
+    "why": {
+      "en": "An attributed teaching can coexist with different interpretations in a tradition.",
+      "pt-BR": "Um ensinamento com fonte identificada pode conviver com interpretações diferentes numa tradição."
+    }
+  },
+  {
+    "from": "concept:pcs-heritage",
+    "to": "concept:pcs-plural",
+    "type": "association",
+    "why": {
+      "en": "Ask whose voices a public account includes and whose interpretations may be absent.",
+      "pt-BR": "Pergunte que vozes um relato público inclui e que interpretações talvez fiquem de fora."
+    }
+  },
+  {
+    "from": "concept:pcs-heritage",
+    "to": "concept:pcs-origin",
+    "type": "association",
+    "why": {
+      "en": "A decision to renew recognition has a date and an institutional author.",
+      "pt-BR": "Uma decisão de revalidação tem data e autoria institucional."
+    }
+  },
+  {
+    "from": "concept:pcs-charter",
+    "to": "skill:pcs-situate",
+    "type": "application",
+    "why": {
+      "en": "Use the two legal provisions to distinguish text from lived experience.",
+      "pt-BR": "Use os dois dispositivos legais para distinguir texto e experiência vivida."
+    }
+  },
+  {
+    "from": "concept:pcs-heritage",
+    "to": "skill:pcs-situate",
+    "type": "application",
+    "why": {
+      "en": "Place the meeting and the decision on the timeline of a registration.",
+      "pt-BR": "Situe o encontro e a decisão na linha do tempo de um registro."
+    }
+  },
+  {
+    "from": "skill:pcs-situate",
+    "to": "learning-object:pcs-plaque",
+    "type": "application",
+    "why": {
+      "en": "Find the phrase in a museum label that the documents cannot support.",
+      "pt-BR": "Identifique na legenda do museu a expressão que os documentos não sustentam."
+    }
+  },
+  {
+    "from": "skill:pcs-situate",
+    "to": "project:pcs-exhibit",
+    "type": "application",
+    "why": {
+      "en": "A visitor needs both the source of a statement and its limits.",
+      "pt-BR": "Quem visita a exposição precisa da fonte de uma afirmação e dos limites dela."
+    }
+  },
+  {
+    "from": "learning-object:pcs-plaque",
+    "to": "concept:pcs-frame",
+    "type": "association",
+    "why": {
+      "en": "Both exhibit labels and headlines can turn a narrow statement into a sweeping claim.",
+      "pt-BR": "Tanto uma legenda quanto uma manchete podem transformar uma afirmação restrita numa generalização."
+    }
+  },
+  {
+    "from": "pathway:pcs-retell",
+    "to": "question:pcs-page",
+    "type": "association",
+    "why": {
+      "en": "An empty bench gives three kinds of writing the same starting point.",
+      "pt-BR": "Um banco vazio oferece o mesmo ponto de partida a três formas de escrita."
+    }
+  },
+  {
+    "from": "question:pcs-page",
+    "to": "concept:pcs-voice",
+    "type": "association",
+    "why": {
+      "en": "Ask what a chair could see from where it stood.",
+      "pt-BR": "Pergunte o que uma cadeira poderia ver de onde estava."
+    }
+  },
+  {
+    "from": "question:pcs-page",
+    "to": "concept:pcs-register",
+    "type": "association",
+    "why": {
+      "en": "Find the phrase that keeps a possibility open through a change of language.",
+      "pt-BR": "Ache a expressão que mantém uma possibilidade em aberto na mudança de língua."
+    }
+  },
+  {
+    "from": "concept:pcs-register",
+    "to": "concept:pcs-frame",
+    "type": "association",
+    "why": {
+      "en": "A single verb can turn a proposed change into an apparent decision.",
+      "pt-BR": "Um verbo pode transformar uma proposta em aparente decisão."
+    }
+  },
+  {
+    "from": "concept:pcs-voice",
+    "to": "concept:pcs-cronica",
+    "type": "association",
+    "why": {
+      "en": "The person moving a chair tells a different story from the chair itself.",
+      "pt-BR": "Quem muda uma cadeira de lugar conta uma história diferente da que a cadeira contaria."
+    }
+  },
+  {
+    "from": "concept:pcs-cronica",
+    "to": "concept:pcs-line",
+    "type": "association",
+    "why": {
+      "en": "Try retelling a short scene with a break that delays a detail.",
+      "pt-BR": "Experimente recontar uma cena breve com uma quebra de verso que adie um detalhe."
+    }
+  },
+  {
+    "from": "concept:pcs-voice",
+    "to": "skill:pcs-compose",
+    "type": "application",
+    "why": {
+      "en": "Changing the storyteller changes what can be reported firsthand.",
+      "pt-BR": "Mudar quem conta a história muda o que se pode relatar em primeira mão."
+    }
+  },
+  {
+    "from": "concept:pcs-line",
+    "to": "project:pcs-zine",
+    "type": "application",
+    "why": {
+      "en": "Move one word across a line break and explain the new emphasis.",
+      "pt-BR": "Passe uma palavra para o verso seguinte e explique a mudança de destaque."
+    }
+  },
+  {
+    "from": "concept:pcs-register",
+    "to": "skill:pcs-compose",
+    "type": "application",
+    "why": {
+      "en": "Keep uncertainty visible even if the message becomes more formal.",
+      "pt-BR": "Preserve a incerteza mesmo que a mensagem fique mais formal."
+    }
+  },
+  {
+    "from": "skill:pcs-compose",
+    "to": "learning-object:pcs-note",
+    "type": "application",
+    "why": {
+      "en": "Test whether a new verb invents a cause or an event.",
+      "pt-BR": "Teste se um verbo novo inventa uma causa ou um acontecimento."
+    }
+  },
+  {
+    "from": "skill:pcs-compose",
+    "to": "project:pcs-zine",
+    "type": "application",
+    "why": {
+      "en": "Create two genres with a shared clue and different voices.",
+      "pt-BR": "Crie textos de dois gêneros com uma pista comum e vozes diferentes."
+    }
+  },
+  {
+    "from": "learning-object:pcs-note",
+    "to": "learning-object:pcs-plaque",
+    "type": "association",
+    "why": {
+      "en": "A time attached to a record need not be the time of the event.",
+      "pt-BR": "A data ou hora de um registro pode ser diferente da do acontecimento."
+    }
+  },
+  {
+    "from": "pathway:pcs-share",
+    "to": "question:pcs-turn",
+    "type": "association",
+    "why": {
+      "en": "A choice between times raises questions about attendance and resources.",
+      "pt-BR": "Uma escolha de horário levanta questões sobre presença e recursos."
+    }
+  },
+  {
+    "from": "question:pcs-turn",
+    "to": "concept:pcs-restate",
+    "type": "association",
+    "why": {
+      "en": "Keep the difference between a trial and a permanent change in view.",
+      "pt-BR": "Preserve a diferença entre um teste e uma mudança permanente."
+    }
+  },
+  {
+    "from": "concept:pcs-restate",
+    "to": "concept:pcs-judgment",
+    "type": "association",
+    "why": {
+      "en": "Changing one’s reply is different from controlling how it is received.",
+      "pt-BR": "Mudar a própria resposta é diferente de controlar a reação de quem a recebe."
+    }
+  },
+  {
+    "from": "concept:pcs-judgment",
+    "to": "concept:pcs-ritual",
+    "type": "association",
+    "why": {
+      "en": "Compare what a person chooses with what a shared habit might cultivate.",
+      "pt-BR": "Compare o que uma pessoa escolhe com o que um hábito coletivo pode cultivar."
+    }
+  },
+  {
+    "from": "concept:pcs-ritual",
+    "to": "concept:pcs-heritage",
+    "type": "association",
+    "why": {
+      "en": "Ask what people pass on by taking part, keeping the two historical settings distinct.",
+      "pt-BR": "Pergunte o que as pessoas transmitem ao participar, sem confundir os dois contextos históricos."
+    }
+  },
+  {
+    "from": "question:pcs-turn",
+    "to": "question:pcs-poll",
+    "type": "association",
+    "why": {
+      "en": "An opinion poll and a count of arrivals can answer different questions about a time slot.",
+      "pt-BR": "Uma enquete de opinião e uma contagem de entradas respondem a perguntas diferentes sobre um horário."
+    }
+  },
+  {
+    "from": "concept:pcs-restate",
+    "to": "skill:pcs-plan",
+    "type": "application",
+    "why": {
+      "en": "Preserve each proposal’s purpose when comparing its cost.",
+      "pt-BR": "Preserve o objetivo de cada proposta ao comparar os custos."
+    }
+  },
+  {
+    "from": "concept:pcs-budget",
+    "to": "skill:pcs-plan",
+    "type": "application",
+    "why": {
+      "en": "Set a common limit and test the same delivery fee.",
+      "pt-BR": "Estabeleça um limite comum e teste a mesma taxa de entrega."
+    }
+  },
+  {
+    "from": "skill:pcs-plan",
+    "to": "learning-object:pcs-costs",
+    "type": "application",
+    "why": {
+      "en": "Compare each row with the one-day limit.",
+      "pt-BR": "Compare cada linha com o limite de um dia."
+    }
+  },
+  {
+    "from": "skill:pcs-plan",
+    "to": "learning-object:pcs-prices",
+    "type": "application",
+    "why": {
+      "en": "Build both totals from the same invented prices.",
+      "pt-BR": "Monte os dois totais com os mesmos preços inventados."
+    }
+  },
+  {
+    "from": "learning-object:pcs-costs",
+    "to": "learning-object:pcs-prices",
+    "type": "association",
+    "why": {
+      "en": "The numbers in the table also appear as a spoken or written calculation.",
+      "pt-BR": "Os números da tabela também aparecem numa conta que se pode ler em voz alta ou em silêncio."
+    }
+  },
+  {
+    "from": "skill:pcs-plan",
+    "to": "project:pcs-meeting",
+    "type": "application",
+    "why": {
+      "en": "Turn an estimate into a choice that the group could reconsider.",
+      "pt-BR": "Use uma estimativa para fazer uma escolha que o grupo possa rever."
+    }
+  },
+  {
+    "from": "pathway:pcs-share",
+    "to": "question:pcs-space",
+    "type": "association",
+    "why": {
+      "en": "The optional reading-only example considers when to stop.",
+      "pt-BR": "O exemplo opcional, só para leitura, trata de quando parar."
+    }
+  },
+  {
+    "from": "question:pcs-space",
+    "to": "concept:pcs-boundary",
+    "type": "association",
+    "why": {
+      "en": "Consider an accessible way to leave without answering.",
+      "pt-BR": "Considere uma forma acessível de sair sem responder."
+    }
+  },
+  {
+    "from": "concept:pcs-boundary",
+    "to": "skill:pcs-leave",
+    "type": "application",
+    "why": {
+      "en": "Consider more than one way to seek help without contact.",
+      "pt-BR": "Considere mais de uma forma de buscar ajuda sem contato físico."
+    }
+  },
+  {
+    "from": "skill:pcs-leave",
+    "to": "learning-object:pcs-exit",
+    "type": "application",
+    "why": {
+      "en": "Check how a blocked route changes a fictional person’s choices.",
+      "pt-BR": "Veja como uma passagem bloqueada altera as opções de uma pessoa fictícia."
+    }
+  },
+  {
+    "from": "question:pcs-archive",
+    "to": "concept:pcs-recognition",
+    "type": "association",
+    "why": {
+      "en": "Compare the dates of rules about worship with a later decision about protecting a particular place.",
+      "pt-BR": "Compare as datas das normas sobre culto com uma decisão posterior sobre a proteção de um lugar específico."
+    }
+  },
+  {
+    "from": "concept:pcs-recognition",
+    "to": "concept:pcs-heritage",
+    "type": "association",
+    "why": {
+      "en": "Which public decision concerns a place, and which concerns a practice passed on between generations?",
+      "pt-BR": "Qual decisão pública diz respeito a um lugar e qual trata de uma prática transmitida entre gerações?"
+    }
+  },
+  {
+    "from": "concept:pcs-recognition",
+    "to": "skill:pcs-situate",
+    "type": "application",
+    "why": {
+      "en": "Decide how far a label can go when two accounts come from one institution.",
+      "pt-BR": "Decida o que cabe numa legenda quando os dois relatos vêm da mesma instituição."
+    }
+  },
+  {
+    "from": "claim:pcs-record",
+    "to": "source:pcs-document",
+    "type": "evidence",
+    "stance": "supports",
+    "locator": "Observe its parts / Try to make sense of it / Use it as historical evidence",
+    "why": {
+      "en": "The three sections move from identifying the document to looking for other evidence.",
+      "pt-BR": "As três seções passam da identificação do documento à busca de outras fontes."
+    }
+  },
+  {
+    "from": "claim:pcs-lateral",
+    "to": "source:pcs-lateral",
+    "type": "evidence",
+    "stance": "supports",
+    "locator": "Teaching Lateral Reading, introductory paragraphs 1–2",
+    "why": {
+      "en": "The introduction contrasts checking elsewhere with staying on one page.",
+      "pt-BR": "A introdução compara a busca em outras fontes com a leitura restrita a uma página."
+    }
+  },
+  {
+    "from": "claim:pcs-framing",
+    "to": "source:pcs-frames",
+    "type": "evidence",
+    "stance": "supports",
+    "locator": "News Frames, closing discussion immediately before License",
+    "why": {
+      "en": "The guide distinguishes headline and word choices from inclusion and omission.",
+      "pt-BR": "O guia distingue as palavras da manchete das decisões sobre o que entra e o que fica de fora."
+    }
+  },
+  {
+    "from": "claim:pcs-suggestion",
+    "to": "source:pcs-memory",
+    "type": "evidence",
+    "stance": "supports",
+    "locator": "Misinformation, stop-sign and yield-sign slide experiment, paragraphs before the definition of the effect",
+    "why": {
+      "en": "The chapter describes the original slide, the misleading question and the later choice between images.",
+      "pt-BR": "O capítulo descreve a imagem original, a pergunta que induz ao erro e a escolha posterior entre imagens."
+    }
+  },
+  {
+    "from": "claim:pcs-sample",
+    "to": "source:pcs-selection",
+    "type": "evidence",
+    "stance": "supports",
+    "locator": "3.2.3, Volunteer sampling, broadcast call-in example",
+    "why": {
+      "en": "People with stronger views may be more likely to volunteer. The square’s numbers are invented.",
+      "pt-BR": "Quem tem uma opinião mais forte pode ter mais vontade de participar. Os números da praça são fictícios."
+    }
+  },
+  {
+    "from": "claim:pcs-empire",
+    "to": "source:pcs-empire",
+    "type": "evidence",
+    "stance": "supports",
+    "locator": "Constituição de 1824, título 1º, art. 5º",
+    "why": {
+      "en": "The article specifies both the established religion and the conditions for other worship.",
+      "pt-BR": "O artigo identifica a religião do Império e as condições de culto para as demais religiões."
+    }
+  },
+  {
+    "from": "claim:pcs-republic",
+    "to": "source:pcs-republic",
+    "type": "evidence",
+    "stance": "supports",
+    "locator": "Constituição de 1891, art. 72, § 3º",
+    "why": {
+      "en": "The paragraph permits public worship and refers to ordinary law.",
+      "pt-BR": "O parágrafo permite o culto público e faz referência ao direito comum."
+    }
+  },
+  {
+    "from": "claim:pcs-change",
+    "to": "source:pcs-empire",
+    "type": "evidence",
+    "stance": "supports",
+    "locator": "1824, art. 5º",
+    "why": {
+      "en": "The earlier text specifies domestic or private settings.",
+      "pt-BR": "O texto anterior especifica o âmbito doméstico ou particular."
+    }
+  },
+  {
+    "from": "claim:pcs-change",
+    "to": "source:pcs-republic",
+    "type": "evidence",
+    "stance": "supports",
+    "locator": "1891, art. 72, § 3º",
+    "why": {
+      "en": "The later text explicitly addresses public exercise.",
+      "pt-BR": "O texto posterior prevê expressamente o exercício público."
+    }
+  },
+  {
+    "from": "claim:pcs-heritage",
+    "to": "source:pcs-living",
+    "type": "evidence",
+    "stance": "supports",
+    "locator": "Article 2, paragraph 1, definition and compatibility clause",
+    "why": {
+      "en": "The definition links community recognition to transmission and change, with explicit limits.",
+      "pt-BR": "A definição liga o reconhecimento pela comunidade à transmissão e à mudança e apresenta limites explícitos."
+    }
+  },
+  {
+    "from": "claim:pcs-roda",
+    "to": "source:pcs-roda",
+    "type": "evidence",
+    "stance": "supports",
+    "locator": "Identificação da ação de salvaguarda, Descrição, parágrafos 1–3",
+    "why": {
+      "en": "The account identifies practitioners, a partnership to document transmission and the council’s decision of 11 November 2024.",
+      "pt-BR": "A descrição identifica participantes, a parceria para documentar a transmissão e a decisão do conselho em 11 de novembro de 2024."
+    }
+  },
+  {
+    "from": "claim:pcs-diversity",
+    "to": "source:pcs-diversity",
+    "type": "evidence",
+    "stance": "supports",
+    "locator": "Differentiations, discussion of devotional expression and the subsequent three principles",
+    "why": {
+      "en": "The page gives the distinction and describes variation within traditions.",
+      "pt-BR": "A página explica a distinção e descreve diferenças dentro de uma mesma tradição."
+    }
+  },
+  {
+    "from": "claim:pcs-conscience",
+    "to": "source:pcs-council",
+    "type": "evidence",
+    "stance": "supports",
+    "locator": "Dignitatis humanae, §§ 1–2, edição em português",
+    "why": {
+      "en": "The passage discusses coercion in civil society alongside religious duties and limits.",
+      "pt-BR": "O trecho aborda a coação na sociedade civil e também deveres e limites religiosos."
+    }
+  },
+  {
+    "from": "claim:pcs-inquiry",
+    "to": "source:pcs-search",
+    "type": "evidence",
+    "stance": "supports",
+    "locator": "Part II, chapter 12, The Independent Investigation of Truth, 14.7–14.8",
+    "why": {
+      "en": "The passage discusses the obstacles that prior assumptions present to people investigating together.",
+      "pt-BR": "A passagem trata dos obstáculos que as ideias prévias podem criar para quem investiga em grupo."
+    }
+  },
+  {
+    "from": "claim:pcs-choice",
+    "to": "source:pcs-choice",
+    "type": "evidence",
+    "stance": "supports",
+    "locator": "§ 4.3, Volition, discussion of convictions, intentions and the success of projects",
+    "why": {
+      "en": "The author distinguishes what belongs to volition from circumstances such as reputation and success.",
+      "pt-BR": "A autora distingue o que cabe à vontade de circunstâncias como a reputação e o sucesso."
+    }
+  },
+  {
+    "from": "claim:pcs-ritual",
+    "to": "source:pcs-rites",
+    "type": "evidence",
+    "stance": "supports",
+    "locator": "§ 3, Ritual Psychology and Social Values, opening paragraphs on Zhou rites and music",
+    "why": {
+      "en": "The discussion connects performing rituals with attitudes and the cultivation of character.",
+      "pt-BR": "O verbete relaciona a prática dos ritos às atitudes e à formação do caráter."
+    }
+  },
+  {
+    "from": "claim:pcs-tone",
+    "to": "source:pcs-tone",
+    "type": "evidence",
+    "stance": "supports",
+    "locator": "Chapter 6, numbered definitions of purpose, tone and audience",
+    "why": {
+      "en": "The chapter separates the reason for writing from the intended readers and the attitude conveyed.",
+      "pt-BR": "O capítulo distingue a razão para escrever, o público a que se dirige o texto e a atitude expressa."
+    }
+  },
+  {
+    "from": "claim:pcs-voice",
+    "to": "source:pcs-narrator",
+    "type": "evidence",
+    "stance": "supports",
+    "locator": "Page 2, Point of View, paragraphs on first person",
+    "why": {
+      "en": "The authors discuss both access to one perspective and its limitations.",
+      "pt-BR": "Os autores abordam tanto o acesso a um ponto de vista quanto as limitações dessa escolha."
+    }
+  },
+  {
+    "from": "claim:pcs-chronicle",
+    "to": "source:pcs-chronicle",
+    "type": "evidence",
+    "stance": "supports",
+    "locator": "Texto inicial, características, Cotidiano e comentários sobre o estilo pessoal",
+    "why": {
+      "en": "The municipal lesson discusses everyday subjects and the writer’s individual angle.",
+      "pt-BR": "A aula da rede municipal aborda os assuntos do dia a dia e o olhar de quem escreve."
+    }
+  },
+  {
+    "from": "claim:pcs-line",
+    "to": "source:pcs-verse",
+    "type": "evidence",
+    "stance": "supports",
+    "locator": "Enjambment, opening definition and contrast with an end-stopped line",
+    "why": {
+      "en": "The definition distinguishes the end of a verse line from a break in the sentence.",
+      "pt-BR": "A definição distingue o fim do verso de uma interrupção da frase."
+    }
+  },
+  {
+    "from": "claim:pcs-distortion",
+    "to": "source:pcs-argument",
+    "type": "evidence",
+    "stance": "supports",
+    "locator": "Numbered fallacy example 8, straw man, immediately after the discussion of irrelevant conclusion",
+    "why": {
+      "en": "Hansen describes a distortion that makes a view easier to refute.",
+      "pt-BR": "Hansen descreve uma distorção que facilita a refutação de um ponto de vista."
+    }
+  },
+  {
+    "from": "claim:pcs-budget",
+    "to": "source:pcs-budget",
+    "type": "evidence",
+    "stance": "supports",
+    "locator": "2ª edição, módulo 2, p. 25, § 2.3, Como iniciar e 1ª etapa, Planejamento",
+    "why": {
+      "en": "The passage sets a time period and identifies the estimates for planning.",
+      "pt-BR": "O trecho define um período e identifica as estimativas usadas no planejamento."
+    }
+  },
+  {
+    "from": "claim:pcs-safe",
+    "to": "source:pcs-withdraw",
+    "type": "evidence",
+    "stance": "supports",
+    "locator": "March 2025, p. 1, opening safety guidance, Know your limits and Obtain help",
+    "why": {
+      "en": "The sheet prioritizes safety, distance, leaving imminent danger and getting help.",
+      "pt-BR": "A ficha dá prioridade à segurança, à distância, à saída diante de perigo iminente e à busca de ajuda."
+    }
+  },
+  {
+    "from": "claim:pcs-safe",
+    "to": "source:pcs-distance",
+    "type": "evidence",
+    "stance": "supports",
+    "locator": "Control measures, De-escalation techniques, first and third bullets and last paragraph",
+    "why": {
+      "en": "The British guide addresses distance, avoiding arguments and workplace emergency procedures. Those procedures depend on the setting.",
+      "pt-BR": "O guia britânico trata de manter distância, evitar discussões e seguir os procedimentos de emergência de cada local de trabalho."
+    }
+  },
+  {
+    "from": "claim:pcs-meeting",
+    "to": "source:pcs-minutes",
+    "type": "evidence",
+    "stance": "supports",
+    "locator": "Data e Resumo, processo 1067-T-82",
+    "why": {
+      "en": "The catalog connects the place, meeting date and case number. Only these fields are needed.",
+      "pt-BR": "A ficha relaciona o local, a data da reunião e o número do processo. Bastam esses campos."
+    }
+  },
+  {
+    "from": "claim:pcs-recognition",
+    "to": "source:pcs-recognition",
+    "type": "evidence",
+    "stance": "supports",
+    "locator": "Abertura, segundo parágrafo e seção Marco histórico, dois primeiros parágrafos",
+    "why": {
+      "en": "The announcement commemorates a vote and discusses the contribution of the mapping project. It is distinct from the catalog entry, but both come from Iphan.",
+      "pt-BR": "O anúncio comemora uma votação e trata do papel do mapeamento. É diferente da ficha da ata, mas ambos vêm do Iphan."
+    }
+  }
+]

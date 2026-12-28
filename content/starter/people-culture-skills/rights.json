@@ -1,0 +1,192 @@
+[
+  {
+    "id": "pcs-writing",
+    "use": "original",
+    "license": "pending",
+    "credit": "Open Knowledge · machine-authored people, culture and skills drafts and translations. Common v1 taxonomy from the project pilot.",
+    "basis": "Original prose, fictional counts and scenarios, tables, descriptive source notes and machine translations. Shared taxonomy wording retained under the existing project hold. No permission to distribute a catalog or reuse source material is implied."
+  },
+  {
+    "id": "pcs-cite-document",
+    "use": "reference",
+    "license": "citation-only",
+    "credit": "National Archives, Analyze a Written Document, intermediate worksheet. Page reviewed 6 April 2023.",
+    "basis": "The page identifies material created by the agency as public domain. That notice does not clear third-party documents. Only the worksheet URL is cited."
+  },
+  {
+    "id": "pcs-cite-lateral",
+    "use": "reference",
+    "license": "citation-only",
+    "credit": "Digital Inquiry Group, Civic Online Reasoning, Teaching Lateral Reading, collection introduction.",
+    "basis": "The site distinguishes downloadable lessons and other material. No assumption that a lesson license covers the page. No download, excerpt or adaptation.",
+    "terms": "https://cor.inquirygroup.org/creative-commons/"
+  },
+  {
+    "id": "pcs-cite-frames",
+    "use": "reference",
+    "license": "citation-only",
+    "credit": "MediaSmarts, Navigating Digital Media Literacy, Teacher Textbook, News Frames.",
+    "basis": "Chapter footer reserves all rights. Link to the discussion only. The headlines and poll in this draft are original inventions."
+  },
+  {
+    "id": "pcs-cite-memory",
+    "use": "reference",
+    "license": "citation-only",
+    "credit": "Cara Laney and Elizabeth F. Loftus, Eyewitness Testimony and Memory Biases, Noba textbook series, Psychology, online module.",
+    "basis": "The module lists CC BY-NC-SA 4.0. No chapter, images, questions or other materials are reproduced. Check third-party credits separately.",
+    "terms": "https://creativecommons.org/licenses/by-nc-sa/4.0/"
+  },
+  {
+    "id": "pcs-cite-selection",
+    "use": "reference",
+    "license": "citation-only",
+    "credit": "Statistics Canada, Statistics, Power from Data! Section 3.2.3, modified 2 September 2021.",
+    "basis": "Statistics Canada Open Licence has attribution and exclusion conditions. No data, graphs or worked examples imported. The local counts are fictional.",
+    "terms": "https://www.statcan.gc.ca/en/terms-conditions/open-licence"
+  },
+  {
+    "id": "pcs-cite-empire",
+    "use": "reference",
+    "license": "citation-only",
+    "credit": "Câmara dos Deputados, Constituição de 1824, Publicação Original, título 1º, art. 5º.",
+    "basis": "Citation only. Article 8 IV of Law 9.610 excludes official texts within its scope. No assumption of permission for portal design, notes, images or translations.",
+    "terms": "https://www.planalto.gov.br/ccivil_03/leis/l9610.htm"
+  },
+  {
+    "id": "pcs-cite-republic",
+    "use": "reference",
+    "license": "citation-only",
+    "credit": "Câmara dos Deputados, Constituição de 1891, Publicação Original, art. 72, § 3º.",
+    "basis": "Citation only. Article 8 IV of Law 9.610 excludes official texts within its scope. No assumption of permission for portal design, notes, images or translations.",
+    "terms": "https://www.planalto.gov.br/ccivil_03/leis/l9610.htm"
+  },
+  {
+    "id": "pcs-cite-living",
+    "use": "reference",
+    "license": "citation-only",
+    "credit": "UNESCO General Conference, Paris, Convention for the Safeguarding of the Intangible Cultural Heritage, 17 October 2003.",
+    "basis": "Link to the legal text only. No reuse clearance inferred for UNESCO material, emblems, presentations, photos or community expressions."
+  },
+  {
+    "id": "pcs-cite-roda",
+    "use": "reference",
+    "license": "citation-only",
+    "credit": "Iphan, Bem Brasileiro, Revalidação do Samba de Roda da Bahia, descrição da ação, decisão de 11 de novembro de 2024.",
+    "basis": "Official account linked only. No permission inferred for the page, associated documentation, performances, recordings, sacred content, community knowledge or images."
+  },
+  {
+    "id": "pcs-cite-diversity",
+    "use": "reference",
+    "license": "citation-only",
+    "credit": "Harvard Divinity School, Religion and Public Life, Our Approach, Core Principles.",
+    "basis": "Institutional teaching page. No work-specific reuse permission established. Link only. No text, design or instructional materials imported."
+  },
+  {
+    "id": "pcs-cite-council",
+    "use": "reference",
+    "license": "citation-only",
+    "credit": "Second Vatican Council, Dignitatis humanae, declaration promulgated 7 December 1965. Portuguese edition on the Holy See site.",
+    "basis": "The Holy See identifies institutional copyright arrangements. No permission inferred for this text or translation. Only the citation travels.",
+    "terms": "https://www.vatican.va/roman_curia/institutions_connected/lev/docs_lev/copyright_en.htm"
+  },
+  {
+    "id": "pcs-cite-search",
+    "use": "reference",
+    "license": "citation-only",
+    "credit": "Bahá’í Reference Library, Bahá’í Sacred Writings, The Independent Investigation of Truth, paragraphs 14.7–14.8.",
+    "basis": "Bahá’í International Community notes copyright and separate conditions. No quotation, reproduction or translation of the source text.",
+    "terms": "https://www.bahai.org/legal/"
+  },
+  {
+    "id": "pcs-cite-choice",
+    "use": "reference",
+    "license": "citation-only",
+    "credit": "Margaret Graver, Epictetus. First published 23 December 2008. Substantive revision 16 July 2025.",
+    "basis": "The encyclopedia says contributors retain entry copyright with specified exceptions. Link only. No entry, translation or primary text reproduced.",
+    "terms": "https://plato.stanford.edu/info.html"
+  },
+  {
+    "id": "pcs-cite-rites",
+    "use": "reference",
+    "license": "citation-only",
+    "credit": "Mark Csikszentmihalyi, Confucius. First published 31 March 2020. Substantive revision 2 May 2024.",
+    "basis": "The encyclopedia says contributors retain entry copyright with specified exceptions. Link only. No entry, translation or primary text reproduced.",
+    "terms": "https://plato.stanford.edu/info.html"
+  },
+  {
+    "id": "pcs-cite-argument",
+    "use": "reference",
+    "license": "citation-only",
+    "credit": "Hans Hansen, Fallacies. First published 29 May 2015. Substantive revision 30 August 2024.",
+    "basis": "The encyclopedia says contributors retain entry copyright with specified exceptions. Link only. No entry, translation or primary text reproduced.",
+    "terms": "https://plato.stanford.edu/info.html"
+  },
+  {
+    "id": "pcs-cite-tone",
+    "use": "reference",
+    "license": "citation-only",
+    "credit": "Allison Kilgannon, Provincial English, chapter 6, BCcampus, 2022.",
+    "basis": "Book notice lists CC BY-NC-SA 4.0 with exceptions. Chapter lists separate text attributions. Link only. No examples or exercises adapted.",
+    "terms": "https://creativecommons.org/licenses/by-nc-sa/4.0/"
+  },
+  {
+    "id": "pcs-cite-narrator",
+    "use": "reference",
+    "license": "citation-only",
+    "credit": "Joe Moxley and Riley H. Welcker, Elements of Fiction Writing, Advanced Community College ESL Composition, page 2.",
+    "basis": "Page states CC BY-NC-ND 4.0 except where otherwise noted. Only cited. No adaptation or translated excerpt.",
+    "terms": "https://creativecommons.org/licenses/by-nc-nd/4.0/"
+  },
+  {
+    "id": "pcs-cite-chronicle",
+    "use": "reference",
+    "license": "citation-only",
+    "credit": "Conexão Escola, Secretaria Municipal de Educação de Goiânia, Língua Portuguesa – O gênero textual crônica.",
+    "basis": "No work-specific reuse permission established. Page references third-party illustrations. Only the discussion is linked. No image, exercise or excerpt."
+  },
+  {
+    "id": "pcs-cite-verse",
+    "use": "reference",
+    "license": "citation-only",
+    "credit": "Academy of American Poets, Enjambment, glossary at Poets.org.",
+    "basis": "No clearance for glossary prose or poetic examples assumed. No poems, excerpts or recordings copied. The local lines were written for this draft."
+  },
+  {
+    "id": "pcs-cite-budget",
+    "use": "reference",
+    "license": "citation-only",
+    "credit": "Banco Central do Brasil, Departamento de Promoção da Cidadania Financeira, Caderno de Educação Financeira, 2ª edição, Brasília, 2026, ficha catalográfica e p. 25.",
+    "basis": "Link to the official PDF. No broad reuse right inferred from free access. No workbook example, design, exercise, chart or artwork imported."
+  },
+  {
+    "id": "pcs-cite-distance",
+    "use": "reference",
+    "license": "citation-only",
+    "credit": "Health and Safety Executive, Control measures to prevent violence and aggression, De-escalation techniques.",
+    "basis": "Site lists the Open Government Licence v3.0 with exceptions, including restrictions on logos. Link only. No training text or images copied.",
+    "terms": "https://www.hse.gov.uk/help/copyright.htm"
+  },
+  {
+    "id": "pcs-cite-withdraw",
+    "use": "reference",
+    "license": "citation-only",
+    "credit": "CISA, De-escalation Series for Critical Infrastructure Owners and Operators, De-escalate, March 2025, PDF p. 1.",
+    "basis": "Agency document cited only. No permission inferred for marks, images or credited third-party material. Do not copy or distribute the sheet."
+  },
+  {
+    "id": "pcs-cite-minutes",
+    "use": "reference",
+    "license": "citation-only",
+    "credit": "Iphan, Biblioteca Digital, 1ª fase, Ata da 108ª Reunião Ordinária do Conselho Consultivo. Descriptive record, Resumo. The meeting took place on 31 May 1984.",
+    "basis": "The site footer lists CC BY-ND 3.0. Only the catalog page is cited. No rights assumed for the minutes, scan, community knowledge or any translation.",
+    "terms": "https://creativecommons.org/licenses/by-nd/3.0/deed.pt_BR"
+  },
+  {
+    "id": "pcs-cite-recognition",
+    "use": "reference",
+    "license": "citation-only",
+    "credit": "Iphan, Iphan celebra 40 anos de tombamento do Terreiro da Casa Branca (BA), 27 May 2024.",
+    "basis": "The site footer lists CC BY-ND 3.0. Citation only. No images, quotations, audio, sacred material or translations of the article.",
+    "terms": "https://creativecommons.org/licenses/by-nd/3.0/deed.pt_BR"
+  }
+]
