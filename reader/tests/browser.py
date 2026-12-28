@@ -10,7 +10,7 @@ from copy import deepcopy
 from pathlib import Path
 from urllib.parse import urlsplit
 
-from playwright.sync_api import expect, sync_playwright
+from playwright.sync_api import Expect, sync_playwright
 
 from knowledge.bundle import export
 from knowledge.languages import _fields
@@ -18,6 +18,11 @@ from tests.support import synthetic_public
 
 ROOT = Path(__file__).resolve().parents[2]
 LANE = ROOT / 'reader'
+
+# Match the shared browser suite's ceilings, without changing Playwright's
+# global expectations for other suites. An assertion still fails on timeout.
+expect = Expect()
+expect.set_options(timeout=30_000)
 
 
 class Browser(unittest.TestCase):
@@ -33,6 +38,10 @@ class Browser(unittest.TestCase):
         browser_type = getattr(playwright, cls.engine)
         cls.browser = browser_type.launch(executable_path=executable, headless=True, timeout=120000)
         cls.addClassCleanup(cls.browser.close)
+
+    def new_page(self, context):
+        context.set_default_timeout(60_000)
+        return context.new_page()
 
     def focused(self, page, key):
         active = page.locator(':focus')
@@ -149,8 +158,7 @@ class Guest(Browser):
             context.add_init_script(setup)
         if no_graph:
             context.add_init_script("Object.defineProperty(window, 'SVGSVGElement', {value:undefined})")
-        page = context.new_page()
-        page.set_default_timeout(6000)
+        page = self.new_page(context)
         errors = []
         page.on('pageerror', lambda error: errors.append(error.message))
         self.addCleanup(self.assertEqual, errors, [])

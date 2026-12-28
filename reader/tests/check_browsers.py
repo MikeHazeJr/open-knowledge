@@ -5,9 +5,7 @@ import gzip
 import sys
 import unittest
 
-from playwright.sync_api import expect
-
-from reader.tests.browser import Browser, build_files
+from reader.tests.browser import Browser, build_files, expect
 from reader.tests.measure import local_copy
 
 
@@ -35,7 +33,7 @@ class Engines(Browser):
                 }});
               }
             """)
-            p = context.new_page()
+            p = self.new_page(context)
             errors = []
             resources = []
             p.on('pageerror', lambda error: errors.append(error.message))

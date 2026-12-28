@@ -5,11 +5,9 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from playwright.sync_api import expect
-
 from knowledge.formats import Invalid, encode
 from reader.__main__ import build
-from reader.tests.browser import DOCUMENT, Guest, bilingual, build_files
+from reader.tests.browser import DOCUMENT, Guest, bilingual, build_files, expect
 from tests.support import record
 from tests.test_reader import targets
 
@@ -27,17 +25,20 @@ def element(page, id):
 class Journeys(Guest):
     def test_each_cold_link_and_alias_and_step_without_storage(self):
         p = self.open(storage='refused', mobile=True, width=320)
+        paths = list(targets(self.package))
         for lang, query in [('en', ''), ('pt-BR', 'lang=pt-BR&')]:
-            for index, (path, canonical) in enumerate(targets(self.package)):
+            for index, (path, canonical) in enumerate(paths):
+                # A transport timeout must fail the test immediately. Starting
+                # another load on the same page would interrupt a pending one.
+                p.goto(DOCUMENT + f'?{query}cold={index}#' + path)
                 with self.subTest(lang=lang, path=path):
-                    # Each iteration makes a new document request.
-                    p.goto(DOCUMENT + f'?{query}cold={index}#' + path)
                     expect(p.locator(':focus')).to_have_id(canonical)
                     self.assertEqual(p.evaluate('location.hash'), '#' + canonical)
                     self.assertEqual(p.evaluate('document.documentElement.lang'), lang)
                     self.assertEqual(p.evaluate('storageAccess'), [])
                     self.assertEqual(p.locator('.fallback, .unreviewed, .notice').count(), 0)
                     self.layout(p)
+        self.assertEqual(len(self.requests), 1 + 2 * len(paths))
         self.assertEqual(p.context.cookies(), [])
 
     def test_incomplete_candidate_leaves_previous_portuguese_depth_open(self):
@@ -389,8 +390,87 @@ class Journeys(Guest):
                 self.layout(p)
                 self.assertEqual(p.evaluate('storageAccess'), [])
 
+    def test_portuguese_hint_fits_after_resizing_without_losing_the_query(self):
+        p = self.open(locale='pt-BR', width=1366, storage='refused')
+        search = p.locator('#search')
+        label = p.locator('label[for=search]')
+
+        def viewport(width):
+            p.set_viewport_size({'width': width, 'height': 840})
+
+        for route in ('', '~search', '~references'):
+            if route:
+                p.goto(DOCUMENT + '?lang=pt-BR#' + route)
+            refs = route == '~references'
+            full = 'Buscar títulos, conceitos ou editoras' if refs else 'Faça uma pergunta ou busque um termo'
+            short = 'Busque uma fonte' if refs else 'Faça uma pergunta'
+            expect(search).to_have_attribute('placeholder', full)
+            for width in (951, 729, 390, 320):
+                with self.subTest(route=route, width=width):
+                    viewport(width)
+                    # Measure with the placeholder font independently of the
+                    # reader's sizing spans, including the tablet grid break.
+                    fits = search.evaluate("""async el => {
+                      await new Promise(done => requestAnimationFrame(() => requestAnimationFrame(done)));
+                      const text = document.createElement('canvas').getContext('2d');
+                      text.font = getComputedStyle(el, '::placeholder').font;
+                      const style = getComputedStyle(el);
+                      const usable = el.clientWidth - parseFloat(style.paddingLeft) - parseFloat(style.paddingRight);
+                      return el.placeholder !== '' && text.measureText(el.placeholder).width <= usable;
+                    }""")
+                    self.assertTrue(fits)
+                    expect(search).to_have_accessible_name(full)
+                    self.layout(p)
+            expect(search).to_have_attribute('placeholder', short)
+            p.evaluate("document.documentElement.style.fontSize='200%'")
+            expect(label).to_be_visible()
+            expect(label).to_have_text(full)
+            expect(search).to_have_attribute('placeholder', '')
+            expect(search).to_have_accessible_name(full)
+            self.layout(p)
+            p.evaluate("document.documentElement.style.fontSize=''")
+            search.fill('raiz')
+            search.evaluate('el => el.setSelectionRange(1, 3)')
+            viewport(1366)
+            expect(search).to_have_attribute('placeholder', full)
+            expect(label).to_be_hidden()
+            expect(search).to_be_focused()
+            expect(search).to_have_value('raiz')
+            self.assertEqual(search.evaluate('el => [el.selectionStart, el.selectionEnd]'), [1, 3])
+        self.assertEqual(p.evaluate('storageAccess'), [])
+        self.assertEqual(len(self.requests), 1)
+
+    def test_cold_source_notice_follows_the_browser_and_keeps_connection_advice(self):
+        p = self.open('source:embrapa-hortalicas', storage='refused', offline=True)
+        note = p.locator('.source-info .offline')
+        advice = 'External links require a connection.'
+        expect(p.locator('.source-info')).to_contain_text(advice)
+        # Check what the document actually observed on this browser build.
+        self.assertEqual(note.inner_text(), '' if p.evaluate('navigator.onLine') else
+                         'You’re offline. Follow the external link when you reconnect.')
+        for offline in (False, True):
+            p.context.set_offline(offline)
+            p.wait_for_function('offline => navigator.onLine === !offline', arg=offline)
+            if offline:
+                expect(note).to_contain_text('You’re offline')
+            else:
+                expect(note).to_be_empty()
+            expect(p.locator('.source-info')).to_contain_text(advice)
+        p.locator('#language').select_option('pt-BR')
+        expect(note).to_contain_text('sem conexão')
+        p.context.set_offline(False)
+        expect(note).to_be_empty()
+        expect(p.locator('.source-info')).to_contain_text('Os links externos exigem conexão.')
+        self.assertEqual(p.evaluate('storageAccess'), [])
+        self.assertEqual(len(self.requests), 1)
+
     def test_reference_discovery_citation_rights_and_locale_formatted_dates(self):
-        p = self.open('~references', mobile=True, locale='pt-BR')
+        # An intercepted document can initially report online even in an
+        # offline context. Establish a real transition before the first
+        # source render. All requests remain confined to the in-memory mirror.
+        p = self.open('~references', mobile=True, locale='pt-BR', offline=False)
+        p.context.set_offline(True)
+        p.wait_for_function('navigator.onLine === false')
         p.locator('#filter-format').select_option('pdf')
         p.locator('#filter-language').select_option('pt-BR')
         p.locator('#filter-subject').select_option('plants')
@@ -403,6 +483,7 @@ class Journeys(Guest):
         self.focused(p, 'source:embrapa-hortalicas')
         expect(p.locator('time')).to_have_text('28/12/2026')
         expect(p.locator('.source-info .external')).to_have_attribute('href', re.compile(r'https://.*\.pdf#page=117'))
+        expect(p.locator('.source-info')).to_contain_text('Os links externos exigem conexão.')
         expect(p.locator('.source-info .offline')).to_contain_text('sem conexão')
         expect(p.locator('.connection .evidence')).to_contain_text('p. 116')
         expect(p.locator('.connection .evidence')).to_contain_text('A lista inicial')
@@ -410,7 +491,9 @@ class Journeys(Guest):
         expect(p.locator('.credit').last).to_contain_text('Apenas referência')
         self.layout(p)
         p.context.set_offline(False)
+        p.wait_for_function('navigator.onLine === true')
         expect(p.locator('.source-info .offline')).to_be_empty()
+        expect(p.locator('.source-info')).to_contain_text('Os links externos exigem conexão.')
         p.go_back()
         self.focused(p, 'result-source:embrapa-hortalicas')
         p.locator('#clear').tap()

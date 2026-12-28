@@ -2,15 +2,13 @@
 
 import unittest
 
-from playwright.sync_api import expect
-
 from accessibility.browser import enlarge, surface, visible_parts
 from accessibility.publication import catalog_checks, check_matrix, check_rendered, required_parts
 from knowledge.formats import Invalid, decode
 from knowledge.reader import Reader
 from locales import LAUNCH, dictionaries
 from reader.__main__ import SUPPORTED
-from reader.tests.browser import DOCUMENT, LANE, Guest, build_files
+from reader.tests.browser import DOCUMENT, LANE, Guest, build_files, expect
 from tests.support import fixture
 
 

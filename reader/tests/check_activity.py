@@ -7,10 +7,8 @@ import unittest
 from pathlib import Path
 from urllib.parse import urlsplit
 
-from playwright.sync_api import expect
-
 from reader.__main__ import MODULES, SUPPORTED
-from reader.tests.browser import Browser, LANE, ROOT, DOCUMENT, MIRROR, build_files
+from reader.tests.browser import Browser, LANE, ROOT, DOCUMENT, MIRROR, build_files, expect
 
 
 class WithActivity(Browser):
@@ -53,8 +51,7 @@ class WithActivity(Browser):
         context = self.browser.new_context(offline=True, viewport={'width': 390, 'height': 844},
                                            is_mobile=True, has_touch=True, service_workers='block')
         self.addCleanup(context.close)
-        p = context.new_page()
-        p.set_default_timeout(6000)
+        p = self.new_page(context)
         p.route('**/*', serve)
         p.on('pageerror', lambda error: errors.append(error.message))
         p.goto(DOCUMENT + '#learning-object:two-checks/predict')

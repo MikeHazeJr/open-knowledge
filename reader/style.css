@@ -176,6 +176,9 @@ footer { border-block-start: 1px solid var(--line); background: #f4f6ef; margin-
 .try { margin-block-start: 1rem; font-size: .9rem; color: var(--muted); gap: .5rem }
 .try > :first-child { margin-inline-start: .2rem }
 .search-form { position: relative }
+.search-prompt { display: block; margin-block-end: .5rem; font-weight: 550 }
+.hint-samples { position: absolute; inset: 0; visibility: hidden; overflow: hidden; pointer-events: none }
+.hint-samples > span { display: block; inline-size: max-content; white-space: pre }
 .search-box {
   display: flex; align-items: center; background: var(--white); border: 1px solid var(--control);
   border-radius: .9rem; padding: .4rem; gap: .8rem; box-shadow: 0 5px 15px #103e2910;

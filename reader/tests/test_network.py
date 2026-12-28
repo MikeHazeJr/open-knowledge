@@ -2,10 +2,8 @@
 
 import unittest
 
-from playwright.sync_api import expect
-
 from knowledge.reader import Reader
-from reader.tests.browser import Guest, bilingual, build_files
+from reader.tests.browser import Guest, bilingual, build_files, expect
 
 
 class Network(Guest):
