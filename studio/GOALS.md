@@ -3,11 +3,50 @@
 **Status** · Optional Atlas interface for technical review. No M5 acceptance
 or work points claimed.
 
-## Local reader candidate
+## Normal reader build
+
+The [Atlas integration](design.md#atlas-integration) starts from
+`36cd2de94164fd4c94987ee2c7024875d866a1e0`. Use the
+[ordinary reader command](../reader/README.md#include-studio) with `--studio`.
+The lightweight edition remains available. The earlier in-memory source
+substitutions have been retired. Both builds keep the publication checks.
+
+The [Atlas checks](tests/test_atlas.py) now run the standard entry point.
+In addition to the journeys below, they exercise a temporary fictional
+published catalog, reject a draft and a partial edition, and confirm guest
+navigation when Studio cannot start. A paired check opens the same table
+lesson directly, through Resume and after history erasure in both languages
+with storage refused. It compares the passage, table, language, URL and
+focus. Only the requested bookmark may remain after erasure.
+
+On Chromium 151, both versions of the lesson opened at
+`learning-object:two-checks/predict`. Resume worked while recording and
+while paused. The first export had one visit and one bookmark, with no
+reflection or demonstration. After clearing, only the bookmark remained.
+All 196 cold example addresses opened with storage refused. The script
+policy checks passed. The Studio entry measured 349,097 bytes (99,675
+with gzip) and the smaller entry 230,373 bytes (62,010 with gzip).
+The catalog and text files matched exactly.
+
+After [setup](README.md#run-the-checks), run the focused checks from the
+project root. The second command includes 392 same-tab openings after a
+partial import and after clearing. All learner records are fictional.
+
+```sh
+npm --prefix studio run build
+python3 -m unittest -v studio.tests.test_atlas
+node --test studio/tests/*.test.mjs
+python3 -m unittest -v reader.tests.test_build.Build.test_deterministic_closed_inputs_no_history_or_inventory reader.tests.check_workshop.Workshop.test_keyboard_story_concept_trial_return_and_forward
+```
+
+The tests grant no review or rights. Independent technical, language,
+privacy, assistive-technology and device checks remain separate.
+
+## Earlier local reader candidate
 
 2026-12-28 · Branch `lane/m5-studio-reader-guest` on exact main
 `95c427c8b1843441885dae4faa4749970a82621c`. Scope is `studio/` only.
-The [adapter](reader.mjs), [example build](atlas.py) and [reader proposal](design.md#atlas-integration-proposal)
+The [adapter](reader.mjs), [example build](atlas.py) and [reader proposal](design.md#atlas-integration)
 use the normal Atlas application and M4 activity card. The sole integration
 owner retains the reader hooks, shared build, verification policy and
 milestone decisions. No draft, learner input or approval is added to a catalog.
@@ -45,8 +84,8 @@ The subsequent 392-read check passed separately and is now in the suite.
 The project browser harness serves the real files in memory with external
 networking disabled. A managed browser policy blocked a direct local-file
 open before page load. Direct file use remains unverified. These are
-fictional examples and automated checks. The ordinary reader still needs
-its owner's integration and verification on the resulting revision.
+fictional examples and automated checks. This earlier result covered the
+example host only.
 Qualified language and rights review, assistive technology, physical
 devices and consented learner testing remain open.
 

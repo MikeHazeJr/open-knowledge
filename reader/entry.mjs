@@ -41,7 +41,7 @@ function termControl(u, level, term, notices) {
     panel.hidden = !open;
     toggle.setAttribute('aria-expanded', String(open));
     frame.openTerm = open ? id : null;
-    replace(id);
+    replace(id, open ? 'visit' : 'context');
     if (open) {
       announce(raw(term.text, level.lang), ' · ', raw(term.definition.text, term.definition.lang),
         fallback(term.definition));

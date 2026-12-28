@@ -5,72 +5,42 @@ The [M1 guest contract](../docs/contract.md) and
 consumes public, locally resolved passages after a successful guest read.
 A studio failure may affect private work. It cannot make a guest request
 ineligible. [The fixture host](preview.mjs) is an inspection tool for the
-example. The [Atlas adapter](reader.mjs) brings the same interface to a
-separate copy of the actual reader. No shared module is changed.
+example. The [Atlas adapter](reader.mjs) connects the notebook to the
+ordinary reader when the builder selects `--studio`.
 
-## Atlas integration proposal
+## Atlas integration
 
-Base `95c427c8b1843441885dae4faa4749970a82621c`. The normal Atlas owns
-eligibility, rendering, routes, browser history and the text alternative.
-Studio owns the opt-in session, dialog and downloads. No private route,
-new field, account, backend or public posting is needed.
+[Build both components](README.md#try-studio-inside-the-atlas) from the same
+checkout. Atlas owns publication checks, routes, focus and the script-free
+alternative. Studio owns the private session, dialogs and exports. The
+[reader builder](../reader/__main__.py) embeds the local `guest.js` from
+[build.mjs](build.mjs), includes the activity styles, copies the third-party
+notices and hashes the complete inline script. No source substitutions are
+needed. The small build omits the bundle and its build dependencies.
 
-After the [local build](README.md#try-studio-inside-the-atlas), inspect
-the two proposed reader changes from the repository root.
+The [reader](../reader/app.mjs) calls the optional `onReader` after rendering
+and mounting the activity, before positioning the last focused control.
+[Opening a definition](../reader/entry.mjs) updates its canonical occurrence.
+The callback receives `{menu, catalog, target, locale, reason, open, language}`.
+An exception leaves the guest page available. The private draft workshop
+has no notebook observer.
 
-```sh
-python3 -B -m studio.atlas --hooks
-python3 -B -m studio.atlas --hooks | git apply --check -
-```
-
-The [example builder](atlas.py) uses the same proposed changes in memory
-on M2's built-in example output. It checks that each insertion point is
-unique and recalculates the inline script hash. It accepts no catalog,
-approval override, URL switch or private input. It leaves the ordinary
-reader and its text files intact. This source substitution is for local
-inspection only. Incorporate the reviewed hooks directly in M2 before
-building a combined edition.
-
-**For the reader owner**
-
-1. Add the optional `onReader` callback shown by `--hooks` to
-   [app.mjs](../reader/app.mjs). Invoke it after a successful view and
-   deferred components, before final scrolling and focus. Mounting the
-   menu after positioning can push the focused heading off a narrow screen.
-   Contain exceptions so an absent or failed enhancement leaves guest
-   reading and the script-free alternative available.
-2. Send `{menu, catalog, target, locale, reason, open, language}`. The menu
-   is the current navigation element. The catalog is Atlas's validated
-   public resolver. Use a canonical ID, depth or occurrence for an entry
-   and null on every other screen. Never send a query, answer, filter,
-   private draft, frame, scroll offset or identifier for a person.
-3. Use `visit` for deliberate successful entry navigation and opening an
-   inline definition in [entry.mjs](../reader/entry.mjs). Use `context`
-   for cold entry, language changes, closing a definition, native history,
-   explicit returns and repaint. Only an active opt-in records the target
-   and UTC instant. Home, search, map and missing pages record nothing.
-4. `open({target, locale})` checks the active language and canonical target
-   before invoking Atlas navigation. It retains the source occurrence for
-   Back. `language(tag)` uses M2's same-passage switch. The menu button
-   opens a native modal. Escape restores its invoker. Return to passage
-   restores the exact destination. A notebook from a non-entry screen
-   can start with no passage. Dismissal keeps the selected section and
-   clears the search and filter controls.
-5. [build.mjs](build.mjs) creates the self-contained `studio/dist/guest.js`.
-   It wraps M4's ordinary `mountActivity` and embeds the Studio styles and
-   original illustrations. Include that local bundle in the same module
-   scope as Atlas and call `launchAtlas(StudioGuest.options())` with the
-   initialization fallback shown in [atlas.py](atlas.py). Include M4's
-   scoped `activities/activities.css` and the generated third-party notices.
-   Keep the M2 content and publication checks, content security policy,
-   hash of the final script, and standalone text routes. A build without
-   Studio can continue to call `launchAtlas()`.
-6. Rebuild and rerun [these journeys](tests/test_atlas.py) against the
-   combined artifact. Retire the example-only substitutions once the
-   shared build owns the hooks. Verify both launch languages and each
-   installed destination with storage refused, restored and cleared.
-   Keep real devices, assistive technology and independent editorial,
-   privacy and rights review as separate requirements.
+- `menu` is the current navigation element. `catalog` resolves the validated
+  public snapshot. `target` is an entry, depth, occurrence or null. Never
+  send a query, answer, filter, private note or browser frame to Studio.
+- `visit` marks deliberate entry navigation and opening a definition. Only an
+  active opt-in records the target and UTC instant. Cold loads, Back, Forward,
+  closing a definition, language changes and repaint use `context`.
+  Home, search, maps and missing pages supply no passage to record.
+- `open({target, locale})` checks the current language and a canonical
+  destination before using Atlas navigation. `language(tag)` switches the
+  current passage. Escape closes the dialog and restores its invoker.
+  Return to passage restores the exact destination.
+- [Integration tests](tests/test_atlas.py) exercise the ordinary CLI with
+  the example, a temporary fictional publication and rejected drafts.
+  They also check storage refusal, clearing, partial imports, private
+  exports and a failed optional startup. Separate human, device, privacy
+  and rights reviews remain open.
 
 The menu and the dialog share a single in-memory session. The adapter
 indexes public pages on first use. Dismissing the panel removes private
@@ -80,7 +50,7 @@ change or erasure pauses saving and recording without rewriting the copy.
 Shadow DOM separates styles and control IDs. Any script allowed at the
 same origin still needs to be trusted.
 
-## Reader boundary for M2
+## Passage lookup and standalone preview
 
 [The passage adapter](passages.mjs) indexes already validated, resolved
 `Reader.read(id, locale)` pages. Each edition supplies complete pages
@@ -90,7 +60,7 @@ resolution, editorial eligibility and guest rendering with the reader.
 Resolve aliases before notifying the studio. No title, search match or
 history item chooses a different meaning for an existing ID.
 
-| Direction | Proposed call | Behavior |
+| Direction | Standalone preview call | Behavior |
 | --- | --- | --- |
 | Reader to studio | `studio.passage({target, locale, reason: 'context'})` | Acknowledge the current canonical passage and explicit requested edition. Use on initial attachment, focus restoration or language changes. No visit |
 | Reader to studio | `studio.passage({target, locale, reason: 'visit'})` | Once after a successful, deliberate passage open. Only a locally enabled session adds a target and UTC instant |

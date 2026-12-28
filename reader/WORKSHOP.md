@@ -125,8 +125,9 @@ blocked direct `file:` navigation before loading any lesson.
 The optional `python3 -m studio.atlas --hooks` check from `dbccf49`
 initially rejected the changed guest entry point. After separating the
 inspection argument, the check produced the proposed diff and the
-resulting example script passed a syntax check. No observer was installed
-in the reader.
+resulting example script passed a syntax check. The subsequent
+[Studio build](README.md#include-studio) uses the reader's optional observer
+directly. This draft workshop continues to run without it.
 
 | Local observation | Result |
 | --- | --- |

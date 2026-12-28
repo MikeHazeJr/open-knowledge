@@ -1,7 +1,7 @@
 // Document-local navigation, independent of any learner history. The only
 // value sent to the browser history API is an index into this tab's frames.
 // Keep the fixed draft inspection separate from guest integration options.
-export function startAtlas({mountActivity} = {}, workshop) {
+export function startAtlas({mountActivity, onReader} = {}, workshop) {
   const app = document.getElementById('app');
   app.setAttribute('aria-busy', 'true');
   const status = document.getElementById('announce');
@@ -79,11 +79,35 @@ export function startAtlas({mountActivity} = {}, workshop) {
       catch { historyEnabled = false; }
     }
   }
-  function replace(path) {
+
+  // Only offer a canonical public passage. Filters, searches, frame stacks
+  // and the separate private workshop inspection stay outside this interface.
+  function notifyReader(reason) {
+    if (!onReader || workshop) return;
+    const frame = frames[position];
+    const target = frame.page ? frame.path : null;
+    try {
+      onReader({
+        menu: app.querySelector('.main-menu'), catalog, target, locale: locale.lang, reason,
+        open(request) {
+          if (request?.locale !== locale.lang || typeof request.target !== 'string') return false;
+          try {
+            if (view.read(request.target).target !== request.target) return false;
+          } catch { return false; }
+          go(request.target, {origin: target ? {id: target} : undefined});
+          return true;
+        },
+        language: tag => setLanguage(tag, target),
+      });
+    } catch { /* optional private tools cannot block guest navigation */ }
+  }
+
+  function replace(path, reason = 'context') {
     frames[position].path = path;
     write('replaceState');
     const plain = document.getElementById('plain-edition');
     if (plain && frames[position].page) plain.hash = path;
+    if (frames[position].page) notifyReader(reason);
     const trial = document.getElementById('open-workshop');
     if (trial) {
       trial.dataset.route = '~workshop/' + path;
@@ -161,7 +185,7 @@ export function startAtlas({mountActivity} = {}, workshop) {
     }
     frames.splice(++position, Infinity, next);
     write('pushState');
-    paint({focusId: options.focusId});
+    paint({focusId: options.focusId, reason: 'visit'});
   }
   function move(index) {
     if (!frames[index] || index === position) return;
@@ -217,7 +241,7 @@ export function startAtlas({mountActivity} = {}, workshop) {
     announce(node('bdi', {lang: locale.lang, dir: locale.dir}, locale.name(locale.lang)), copy && [' · ', copy]);
   }
 
-  function paint({focusId, restore = false, cold = false} = {}) {
+  function paint({focusId, restore = false, cold = false, reason = 'context'} = {}) {
     const frame = frames[position];
     for (const dispose of release) dispose();
     release = [];
@@ -256,13 +280,13 @@ export function startAtlas({mountActivity} = {}, workshop) {
     document.title = (title?.firstChild?.nodeValue || title?.textContent || locale.t('home')) + ' · Open Knowledge';
     const target = focusId || restore && frame.focus || frame.page && frame.path ||
       (frame.section === 'search' && !frame.filters.query && frame.path === '~search' ? 'search' : 'heading');
+    notifyReader(reason);
     window.scrollTo(0, restore ? frame.y || 0 : 0);
     if (!cold || frame.path) focus(target);
     lastFrame = frame;
   }
 
-  // Keep recent focus only in the current document. Never persist a query,
-  // a passage, a camera position or a breadcrumb to a learner store.
+  // Keep recent focus only in this document. Focusing an item is not a visit.
   app.addEventListener('focusin', event => {
     const target = event.target;
     if (!target.closest('main') || target.closest('.language-select, .trail, .return-link')) return;

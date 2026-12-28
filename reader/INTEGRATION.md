@@ -144,11 +144,11 @@ make an incompatible revision appear valid.
 
 ## M4 activities and M5
 
-The standalone build ends with `launchAtlas()`. The optional combined
-entry point is `launchAtlas({mountActivity})` with M4's reviewed module
-and scoped styles included by the integration build. Recompute script
-hashes and repeat offline checks for such a bundle. No runtime URL,
-configuration query or external script can activate it here.
+The standalone build ends with `launchAtlas()`. With [`--studio`](README.md#include-studio),
+the same builder adds M4's activity adapter, scoped styles and the local
+Studio bundle. It hashes the full inline module for the content security
+policy and copies the notices. No URL, query or external script can turn
+this on. Failed initialization leaves the guest reader available.
 
 [The adapter](activity.mjs) passes a copy of the resolved learning object,
 selected locale, skill referenced by `details.objective` and a project
@@ -172,10 +172,13 @@ does not modify the standalone artifact.
 python3 -m reader.tests.check_activity PATH_TO_TRUSTED_ACTIVITIES_DIRECTORY
 ```
 
-The reader supplies no studio, account or automatic progress hook. M5 can
-later offer an explicit project action with the canonical target and source
-passage. It must work independently of guest routing and without granting
-the reader access to private journal data.
+The optional [Studio interface](../studio/design.md) receives a successful
+passage through `onReader` before final focus positioning. The callback
+can fail without interrupting guest navigation. Fresh opens, language
+changes and Back deliver context only. Deliberately following an entry or
+opening a term can record a visit only when the learner has enabled history.
+Studio keeps private state outside reader frames. A project can return
+to its source without saving. The regular project link remains available.
 
 The [paired inspection](WORKSHOP.md) uses a separate entry point for the
 fixed M3 draft and M4 string model. Keep M4's inspection labs out of the

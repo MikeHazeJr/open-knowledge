@@ -45,6 +45,29 @@ For the [private string workshop inspection](WORKSHOP.md), use the
 separate fixed draft command. It connects the pilot story to the actual
 model in English and Brazilian Portuguese. It accepts no caller catalog.
 
+## Include Studio
+
+Build the optional tools from this same checkout with Node 24, npm and
+the [locked Studio setup](../studio/README.md). Choose a new directory.
+
+```sh
+npm --prefix studio ci --ignore-scripts --no-audit --no-fund
+npm --prefix studio run build
+python3 -m reader --example --studio dist/reader-studio
+```
+
+Open **Studio** or **Ateliê** from a passage. Work starts in this tab.
+Recording visits and keeping a browser copy require separate choices.
+The [privacy guide](../studio/README.md#privacy-and-portability) covers
+export, deletion, recovery and shared devices. Reading works with both off.
+
+The same `--studio` flag works with `--catalog` under all the usual
+publication and language checks. Keep the generated third-party notices
+with the local files. Rebuild Studio before compiling a changed checkout.
+Omit the flag for a smaller reader with no Node build step. Both variants
+retain the same text files and catalog. The draft string inspection stays
+separate.
+
 ## Try a route
 
 - Type `root`, `raiz` or `جذر`. The plant and mathematical meanings have
@@ -101,8 +124,9 @@ locations offer a search route without substituting another lesson.
 The URL records the chosen language and destination. The browser can retain
 these in ordinary history. The reader keeps a tab's search text, filter
 choices, scroll positions, expanded branches, camera and focus in memory.
-It writes only a numeric position to browser history state. It does not read
-or write a learner store, cookies or analytics. With the History API disabled,
+It writes only a numeric position to browser history state. Reading never
+consults a learner store. Studio can keep an explicitly requested local
+copy. Neither build uses cookies or analytics. With the History API disabled,
 in-page Back and Forward still work. The address bar may stay on the initial
 URL. Use the links themselves to open another copy. Reloading starts a new
 in-memory trail.
