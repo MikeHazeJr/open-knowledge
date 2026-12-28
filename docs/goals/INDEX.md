@@ -389,6 +389,28 @@ The note kept the 50 Hz observation while a fresh trial started at 100 Hz.
 The restored text link opened at the same term. The guest reader and
 offline builder refused both drafts. M5 remains open at zero WP.
 
+### Optional cultural library planning
+
+After independent technical review, [8161dc9](https://github.com/MikeHazeJr/open-knowledge/commit/8161dc90b25622e1dd35026fa032fcaf402b02f6)
+landed in [52ae63a](https://github.com/MikeHazeJr/open-knowledge/commit/52ae63a72f7458955eb3e08d74a7e5afb55dad8b).
+The [M7 plan](../../authoring/culture/README.md) proposes five links to
+specific editions or objects. It adds no works, media or translated editions.
+The pilot export retained its digest, 162 records, 206 links and 45 sources.
+
+[Hosted verification](https://github.com/MikeHazeJr/open-knowledge/actions/runs/52405106803)
+passed 83 shared tests. Six planning checks and nine library tests passed
+locally. All five draft passage links resolved in English and Brazilian
+Portuguese without fallback. Nine command-line checks refused the proposal
+file across catalog validation, reading, lookup, export, guest and offline
+builds. None produced an edition or catalog.
+
+Direct requests for three Library of Congress records returned HTTP 403
+during research. Only indexed notices were available for those records.
+Live citation checks, independent language and accessibility review, and
+rights decisions for each proposed use in the US and Brazil remain open.
+Other territories are unassessed. Distribution remains blocked.
+M7 earns no points. The total remains 18 of 220 provisional WP.
+
 ### Remaining integration checks
 
 - Check cold WebKit startup and linked offline returns. Verify direct files
