@@ -22,6 +22,7 @@ const editions = {
   'pt-BR': ['pt-BR.html', 'Português do Brasil', 'ltr'],
   ar: ['ar.html', 'العربية', 'rtl'],
 }
+const paired = { en: 'pt-BR', 'pt-BR': 'en' }
 
 function shell(locale, title, body, interactive, companion = '') {
   const { lang } = languageFor(locale)
@@ -83,6 +84,11 @@ function workshop(locale, { example, catalogFile, sources }) {
   const { notes, table: checks, stages, skill, project } = example
   const plant = lesson('interval', lang)
   const dataLink = 'data-' + locale + '.html'
+  function links(model) {
+    const tag = paired[locale]
+    const alternate = tag && html`<a href="${editions[tag][0]}#${model}-model" hreflang="${tag}">${ui.alternate}</a>`
+    return { dataLink, alternate }
+  }
   const body = html`<div class="ok-activity ok-shell" lang="${lang}" dir="ltr">
     ${top(strings)}
     <main id="activities" tabindex="-1">
@@ -107,11 +113,11 @@ function workshop(locale, { example, catalogFile, sources }) {
         <a href="${dataLink}">${ui.allData}</a><a href="#sources">${ui.sources}</a>
       </nav>
       <section class="ok-book" id="interval" tabindex="-1">
-        ${labCard({ model: 'interval', locale, example }, { dataLink })}
+        ${labCard({ model: 'interval', locale, example }, links('interval'))}
         ${navigation(strings, 'interval')}
       </section>
       <section class="ok-book" id="string" tabindex="-1">
-        ${labCard({ model: 'string', locale }, { dataLink })}
+        ${labCard({ model: 'string', locale }, links('string'))}
         ${navigation(strings, 'string')}
       </section>
       <section class="ok-records">
@@ -230,7 +236,7 @@ const workshops = Object.fromEntries(Object.keys(editions).map(locale => [locale
 for (const [locale, [filename]] of Object.entries(editions)) {
   // Bundle the exact other launch edition as inert markup. No request,
   // learner state or executable code is needed to supply the translation.
-  const other = { en: 'pt-BR', 'pt-BR': 'en' }[locale]
+  const other = paired[locale]
   const companion = other ? html`<template data-edition="${other}">${gzipSync(workshops[other], { level: 9 }).toString('base64')}</template>` : ''
   files[filename] = shell(locale, languageFor(locale).ui.pageTitle, workshops[locale], true, companion)
   files['data-' + locale + '.html'] = dataEdition(locale)

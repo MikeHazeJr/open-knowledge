@@ -53,7 +53,8 @@ class Switch(Browser):
             length.select_option("1")
             result = page.locator("#string .ok-result")
             expect(result).to_contain_text("Down from 100 Hz")
-            activate(page.locator('[data-switch][hreflang="pt-BR"]'))
+            menu = "#string .ok-index" if touch else ".ok-top"
+            activate(page.locator(menu + ' a[hreflang="pt-BR"]'))
             expect(page.locator("html")).to_have_attribute("lang", "pt-BR")
             self.focused(page, "string-model")
             expect(length).to_have_value("1")

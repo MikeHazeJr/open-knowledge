@@ -30,8 +30,11 @@ function linkPassage(target) {
   }
   for (const nav of workshop.querySelectorAll('.ok-languages[data-section]')) {
     const id = nav.dataset.section
-    const inside = target?.id.startsWith(id + '/') || document.getElementById(id)?.contains(target)
+    const section = document.getElementById(id)
+    const inside = target?.id.startsWith(id + '/') || section?.contains(target)
     for (const link of nav.querySelectorAll('a')) point(link, inside ? target.id : id)
+    const alternate = section?.querySelector('.ok-index a[hreflang]')
+    if (alternate) point(alternate, inside ? target.id : id + '-model')
   }
 }
 
@@ -69,7 +72,7 @@ if (companion) {
   ready.then(available => {
     if (available) return
     document.getElementById('fresh-copy').hidden = false
-    for (const link of workshop.querySelectorAll('.ok-languages a:not([aria-current])')) {
+    for (const link of workshop.querySelectorAll('a[hreflang]:not([aria-current])')) {
       link.setAttribute('aria-describedby', 'fresh-copy')
     }
   })
@@ -81,14 +84,17 @@ if (companion) {
     try { history.replaceState({ edition }, '', hash || location.href) }
     catch { /* A working history is optional. */ }
   }
-  // Someone may scroll straight to a control without following a fragment.
-  document.addEventListener('focusin', event => {
+  // Follow a direct interaction even without a fragment. Simply tabbing
+  // through other chapters and prompts to reach a link keeps the passage.
+  function usedPassage(event) {
     const heading = event.target.closest('[data-passage][id]')
       || event.target.closest('[data-lab] section')?.querySelector(':scope > h3[id]')
     if (heading) linkPassage(heading)
-  })
+  }
+  document.addEventListener('change', usedPassage)
+  document.addEventListener('click', usedPassage)
   document.addEventListener('click', async event => {
-    const link = event.target.closest('.ok-languages a')
+    const link = event.target.closest('a[hreflang]')
     if (!link || event.defaultPrevented || event.button !== 0 || event.ctrlKey || event.metaKey
         || event.shiftKey || event.altKey || !['en', 'pt-BR'].includes(link.hreflang)) return
     event.preventDefault()

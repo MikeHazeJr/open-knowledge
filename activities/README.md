@@ -45,9 +45,10 @@ The two models have a text-and-data switch. Native controls work with a
 keyboard and touch. Open the assumptions to inspect every allowed value,
 what stays fixed, how to calculate the result and where the model fails.
 
-To compare languages, change the length to 1 m and choose **Português do
-Brasil** in this tab. The model still shows 50 Hz and 20 ms. Check the
-Portuguese explanation of the drop from 100 Hz, then try Back or **English**.
+To compare languages, change the length to 1 m. Press Shift+Tab from that
+control and choose **Read in Brazilian Portuguese**. The model still shows
+50 Hz and 20 ms. Check the Portuguese explanation of the drop from 100 Hz,
+then try Back or **English**.
 Each model keeps its own settings, open guidance and text-only choice.
 The notebook also keeps any optional guesses and translates feedback if you
 asked for it. A chapter stays selected and waits for Play. **Reset model**
@@ -57,10 +58,9 @@ The workshop keeps a trial in memory. A fresh load or separate tab starts
 at the defaults. In-tab switching between the two launch languages uses
 JavaScript and the browser's built-in gzip decoder (`DecompressionStream`).
 Without that decoder a notice explains that the ordinary language links
-open a fresh copy. The
-Arabic test file and the separate data and catalog files also use normal
-links. No account, saved progress or additional download is needed to try
-the models.
+open a fresh copy. The Arabic test file and the separate data and catalog
+files also use normal links. No account, saved progress or additional
+download is needed to try the models.
 
 With scripts off the worked calculations, feedback,
 static chapter illustrations and descriptions remain available. The

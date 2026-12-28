@@ -26,6 +26,7 @@ const labels = {
   within: ['Explore this page', 'Explore esta página'],
   language: ['Language', 'Idioma'],
   currentLanguage: ['Current language', 'Idioma atual'],
+  alternate: ['Read in Brazilian Portuguese', 'Ler em inglês'],
   freshLanguage: [
     'In this browser, switching languages opens a fresh copy with the initial model settings.',
     'Neste navegador, mudar de idioma abre uma nova cópia com os valores iniciais dos modelos.',

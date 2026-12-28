@@ -184,7 +184,7 @@ function simulation(model, copy, { lang, ui, prefix }, dataLink) {
   </section>`
 }
 
-export function labCard({ model, locale, example }, { dataLink } = {}) {
+export function labCard({ model, locale, example }, { dataLink, alternate } = {}) {
   const pair = model === 'interval' && windowExample(example)
   if (dataLink && !/^data-(?:en|pt-BR|ar)\.html$/.test(dataLink)) throw new TypeError('Expected local data')
   const prefix = dataLink ? model : null
@@ -210,6 +210,7 @@ export function labCard({ model, locale, example }, { dataLink } = {}) {
     ${prefix && html`<nav class="ok-index" aria-label="${copy.title}">
       ${['model', 'chapters', 'predict', 'worked', 'explain'].map(key =>
         html`<a href="#${prefix}-${key}">${ui[key]}</a>`)}
+      ${alternate}
     </nav>`}
     ${simulation(model, copy, strings, dataLink)}
     ${player(model, copy, strings)}

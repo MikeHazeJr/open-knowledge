@@ -101,7 +101,7 @@ class LanguageState(WorkshopCase):
         string.locator("[data-input=tension]").press("End")
         string.locator("[data-input=density]").press("Home")
         expect(string.locator(".ok-result")).to_contain_text("Up from 1,600 Hz")
-        # The latest focus was inside the string model, even though the
+        # The latest adjustment was inside the string model, even though the
         # original cold link pointed at the other model.
         page.locator('[data-switch][hreflang="pt-BR"]').press("Enter")
         expect(page).to_have_url(ORIGIN + "pt-BR.html#string-model")
@@ -153,6 +153,32 @@ class LanguageState(WorkshopCase):
         self.assertEqual(page.evaluate("stateAccess"), 0)
         self.assertFalse(page.context.cookies())
 
+    def test_tabbing_through_other_sections_keeps_the_last_used_passage(self):
+        page = self.open("index.html#string-model", init=NO_STATE)
+        page.keyboard.press("Tab")
+        expect(page.locator("[data-input=length]")).to_be_focused()
+        page.keyboard.press("End")
+        target = '#string .ok-languages a[hreflang="pt-BR"]'
+        for _ in range(60):
+            page.keyboard.press("Tab")
+            if page.evaluate("selector => document.activeElement.matches(selector)", target):
+                break
+        expect(page.locator(target)).to_be_focused()
+        expect(page.locator(target)).to_have_attribute("href", "pt-BR.html#string-model")
+        page.keyboard.press("Enter")
+        expect(page).to_have_url(ORIGIN + "pt-BR.html#string-model")
+        expect(page.locator(":target:focus")).to_have_id("string-model")
+        page.keyboard.press("Tab")
+        expect(page.locator("[data-input=length]")).to_be_focused()
+        expect(page.locator("[data-input=length]")).to_have_value("1")
+        expect(page.locator("#string .ok-result")).to_contain_text("Caiu de 100 Hz")
+        page.keyboard.press("Shift+Tab")
+        expect(page.locator('#string .ok-index [hreflang="en"]')).to_be_focused()
+        page.keyboard.press("Enter")
+        expect(page).to_have_url(ORIGIN + "index.html#string-model")
+        expect(page.locator(":target:focus")).to_have_id("string-model")
+        expect(page.locator("#string .ok-result")).to_contain_text("Down from 100 Hz")
+
     def test_touch_from_brazil_preserves_input_open_guidance_and_cold_link_is_fresh(self):
         page = self.open("pt-BR.html", init=NO_STATE, reduced=True, touch=True, width=375)
         model = page.locator("[data-simulation=interval]")
@@ -162,7 +188,7 @@ class LanguageState(WorkshopCase):
         model.locator("[data-practice] select").first.select_option("5.75")
         link = page.locator('#interval .ok-languages [hreflang="en"]')
         expect(link).to_have_attribute("href", "index.html#interval-model")
-        targets = page.locator(".ok-languages a, [data-live-controls] select:visible, .ok-options label, [data-reset]")
+        targets = page.locator("a[hreflang], [data-live-controls] select:visible, .ok-options label, [data-reset]")
         self.assertTrue(targets.evaluate_all("""els => els.length > 10 && els.every(el => {
           const box = el.getBoundingClientRect()
           return box.width >= 44 && box.height >= 44
