@@ -73,6 +73,64 @@ python3 -m knowledge read --catalog "$work/edition/catalog.json" --preview --loc
   revision 1. Both series show exact values on a shared scale starting at zero. Other tables stay
   tables. Each new visual requires an explicit semantic and rights check.
 
+## Inspect the combined reader and media
+
+Use the repository's Python and Chromium setup, plus Node as described in
+the [workshop instructions](../activities/README.md). From the project root,
+run the [diagnostic](../accessibility/check_offline_media.py). It prints a
+JSON report and removes its temporary copies. It takes no learner files,
+media URLs or arbitrary catalogs.
+
+```sh
+python3 -m accessibility.check_offline_media --preview
+python3 -m unittest -v accessibility.test_offline_media
+```
+
+1. The [input checks](inspection.py) pack the [bilingual draft](../content/example/README.md)
+   for local inspection. They verify and restore the ZIP, reload the restored
+   catalog and rebuild a byte-identical archive. The guest builder must refuse it.
+   The reader check compares every launch-language depth with that catalog without scripts.
+2. Atlas and the generic activity component read the restored records through
+   the [reader test host](../reader/tests/check_activity.py). The in-memory
+   example mode preserves the draft warning, wording, revisions and decisions.
+   No Atlas document is saved. Both tables and both linear readings must
+   pair each column label with the same value. A definition detour returns
+   to the exact term before a language switch.
+3. The [worked workshop](../activities/INTEGRATION.md) still requires the
+   original example. The observation tables must match between fixtures.
+   Check both models in English and Brazilian Portuguese, including captions,
+   transcripts, descriptions, silent reduced-motion playback, linear data,
+   keyboard interaction, touch simulation, language changes and Back.
+   Arabic exercises a separate test page. The [five original visuals](../activities/ASSETS.md)
+   have pending rights. Keep them and their scripts outside the text ZIP.
+   A citation authorizes no copying. No part of this check grants distribution rights.
+
+Add `--probe-files` to check direct opening of the restored reader where
+permitted. If policy blocks it, leave that policy in place. The report
+distinguishes the block from a missing or broken file and gives terminal
+commands in both languages. For example, to read the same passage without a browser,
+use one of these local commands.
+
+```sh
+python3 -m knowledge read --preview --catalog content/example/bilingual --locale en learning-object:seedling-stages/compare/folha
+python3 -m knowledge read --preview --catalog content/example/bilingual --locale pt-BR learning-object:seedling-stages/compare/folha
+```
+
+**Para ler sem navegador**, mantenha a política de segurança e use o segundo
+comando. A saída em JSON inclui o texto do trecho, a definição de *folha
+verdadeira* e o endereço de retorno. O conteúdo ainda aguarda revisão.
+
+Use `--require-files` when a policy block must fail the run. Without a probe
+the report says `not-tested`. A nonempty `findings` list also returns status 1.
+Check the specific routes and browser in the report. A failure before all
+checks finish leaves no complete report.
+
+With compatible Playwright engines installed, add `--browser webkit` or
+`--browser firefox`. All page requests are restricted to exact in-memory
+responses. Chromium starts offline. The other engines load those local
+responses before switching offline for interaction. No web server starts.
+Only direct probes use file URLs. Keep generated reports outside Git.
+
 ## Acceptance before distribution
 
 - [ ] Supply a cleared public catalog and reviewed UI. Confirm every source, component,

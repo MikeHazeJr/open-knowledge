@@ -15,6 +15,57 @@ Only the integration owner updates shared contracts, milestones and goals.
 | M6.3 | [Offline checks](test_offline.py) cover pre-save gaps, pending rights, refusal of guest access to unpublished data, complete catalog equality, local link tests, revision checks, tamper detection and separate directories. | Approved catalog and asset rights, integrated pre-download UI, distribution and correction policies. Direct local-file and print tests on target devices. |
 | M6.4 | [Scenarios](reader-checks.md) and [walkthrough](../offline/edition-checks.md) specify replay paths and limitations. Local Chromium measures delayed loads without a server. | Consenting people using assistive technology, slow connections, phones and desktops. Fix and retest blockers. |
 
+## Combined offline inspection on 2026-12-28
+
+The [combined check](check_offline_media.py) builds on
+[95c427c](https://github.com/MikeHazeJr/open-knowledge/commit/95c427c8b1843441885dae4faa4749970a82621c).
+[Run it locally](../offline/edition-checks.md#inspect-the-combined-reader-and-media)
+to reproduce the measurements. Only the original and corrected example
+fixtures are in scope. The two products still have distinct input policies.
+
+- **M6.1 and M6.2** · Chromium 156 and WebKit 26.5 matched 38 script-free
+  views in 158 source comparisons without launch-language fallback.
+  Both checked the combined Atlas activity table, both linear readings,
+  Brazilian decimal formatting and the return to `compare/folha`. The
+  worked workshop separately retained all four changed model settings.
+  It supplied 658 checked data rows, 16 caption and transcript pairs,
+  34 feedback choices, 12 hints and four solutions across the two languages.
+- **M6.3** · The 93,675-byte local text ZIP contained 12 files and 2,328
+  local links. Its SHA-256 was
+  `585b050256f3d4414ae522b75cf29eab5fa9af8a936854dc9805724f287e9262`
+  after both export and reimport. The guest builder refused the draft.
+  Five workshop assets at revision 1 retain pending rights and stay outside
+  the ZIP. The [regression cases](test_offline_media.py) cover changed
+  dependencies, rights, missing files, browser policy and the combined mount.
+- **M6.4** · Chromium passed the in-memory run. Managed Chromium blocked
+  direct file navigation. WebKit received only intercepted local responses
+  before offline interaction. It reported the issues below. Firefox 153
+  launched but failed to create a usable page here. None of these runs
+  establishes device, assistive technology, fluent language, rights or
+  learner qualification.
+
+### Findings for integration
+
+1. **M2** · In WebKit at 320 CSS pixels, select Português do Brasil on
+   `learning-object:two-checks/predict` or the returning Brazilian term.
+   The page becomes 329 pixels wide. This also occurs with the unmodified
+   example on the table route, even with the activity panel closed.
+   The language label measures 104 pixels across with 129 pixels of
+   scrollable content. Check [the compact selector](../reader/style.css)
+   and its [label](../reader/ui.mjs). English stayed at 320 pixels.
+2. **M4** · Open the interval model, adjust the day, switch languages
+   and go Back. In the same document, follow the link to the string model,
+   adjust the length, switch languages and go Back again. In WebKit
+   the second heading holds focus but lies outside the viewport. This
+   also reproduced at normal text size. A fresh visit to the string
+   model alone kept the heading visible. All four returns kept the
+   expected fragment while CSS `:target` matched no element. Recheck
+   [history and scroll restoration](../activities/preview-controls.mjs)
+   after the browser finishes restoring the second entry.
+
+Both findings need owner follow-up and repeat checks on the corrected
+products. Keep the original four-language fallback example available.
+
 ## Reader and workshop checkpoint on 2026-12-28
 
 [Checking the portable reader and workshop](https://github.com/MikeHazeJr/open-knowledge/commit/8caa6fe3391dc51c6e0bfc1e5be06337380a69ab)
