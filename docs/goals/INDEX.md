@@ -24,25 +24,57 @@ local checks, their limits and the remaining acceptance criteria.
 
 | Component | Candidate | Main checkpoint | Evidence and next check |
 | --- | --- | --- | --- |
-| [M2 Atlas](../../reader/GOALS.md) | [5dd37ce](https://github.com/MikeHazeJr/open-knowledge/commit/5dd37ce696349f201b0129352bea37bbec645df7) | [1b2d10b](https://github.com/MikeHazeJr/open-knowledge/commit/1b2d10b9cf26195fe6595930ed63a34f5f3b5785) · [CI](https://github.com/MikeHazeJr/open-knowledge/actions/runs/52269966156) | 34 distinct tests passed across Chromium 151 and 156, including 196 guest routes. Neither full run passed alone. Recheck the initial offline notice, timeouts and the pt-BR search hint after resizing. |
-| [M3 Pilot](../../content/pilot/EVIDENCE.md) | [73bc7e1](https://github.com/MikeHazeJr/open-knowledge/commit/73bc7e194fd36d3ffbe41cb03a33c37ca81fe006) | [560e955](https://github.com/MikeHazeJr/open-knowledge/commit/560e9554063b5b566e0dc3df772882dfb67469f2) · [CI](https://github.com/MikeHazeJr/open-knowledge/actions/runs/52273965985) | 19 tests passed. Each edition preserved 620 addresses including aliases. Keep 58 proposed coverage entries separate. Recheck `source:esoil` and resolve seven alphabetic row codes. |
-| [M4 Activities](../../activities/GOALS.md) | [642b58a](https://github.com/MikeHazeJr/open-knowledge/commit/642b58ac927d113fadaed6f13833e1a1c2625986) | [b4e98e1](https://github.com/MikeHazeJr/open-knowledge/commit/b4e98e1fb44b037f84d3dcd889fec3982ab87258) · [CI](https://github.com/MikeHazeJr/open-knowledge/actions/runs/52252713558) | 19 Node and 24 Python tests passed with longer browser waits. Both languages matched 329 settings. Preserve inputs on language change and reconcile the pilot’s proposed 2 m case with the model’s 1 m limit. |
+| [M2 Atlas](../../reader/VERIFICATION.md) | [1364bad](https://github.com/MikeHazeJr/open-knowledge/commit/1364bad55d5b75896c32977bc3ff3ec37bdb0f67) | [20bd8de](https://github.com/MikeHazeJr/open-knowledge/commit/20bd8deee72071648b45938df8de3d54e3d62197) · [CI](https://github.com/MikeHazeJr/open-knowledge/actions/runs/52319627968) | 40 reader and 15 integration tests passed on the combined tree, including 196 cold routes with storage blocked. Firefox and WebKit passed offline. Chromium 156 confirmed the keyboard return, Portuguese prompt and 8.41:1 table header contrast. The Studio test host passed. The shared learner interface remains open. |
+| [M3 Pilot](../../content/pilot/CORRECTIONS.md) | [e08344c](https://github.com/MikeHazeJr/open-knowledge/commit/e08344c9b4d15bd7c38486286914ac2126058b9a) | [e7b21ac](https://github.com/MikeHazeJr/open-knowledge/commit/e7b21ac5adec1538c974065f585e9b661c554bfa) · [CI](https://github.com/MikeHazeJr/open-knowledge/actions/runs/52299764389) | 23 pilot tests, 17 editorial checks and 11 model tests passed. Both editions kept all 620 addresses and 150 term returns. The ideal string example uses the workshop’s 0.25–1 m range. The 58 proposed inventory entries remain separate. Recheck the PubMed locator and item rights before release. |
+| [M4 Activities](../../activities/INTEGRATION.md) | [eada923](https://github.com/MikeHazeJr/open-knowledge/commit/eada923753db75a09d9b9ca841c25c7a1fd3f7b3) | [ffd5d01](https://github.com/MikeHazeJr/open-knowledge/commit/ffd5d01de11bc6599a79feebe54a228bd80b06c4) · [CI](https://github.com/MikeHazeJr/open-knowledge/actions/runs/52298419793) | 20 Node and 35 Python tests passed. Both languages matched 329 settings. Two trials survived 20 switches from each language with storage refused. Without gzip support the workshop warns before starting fresh. Firefox and the inclusion check needed longer waits. Narration, accessibility and independent reviews remain open. |
 | [M5 Studio](../../studio/GOALS.md) | [04b811a](https://github.com/MikeHazeJr/open-knowledge/commit/04b811af79d5120ba2ac5adb705b44ceaf76aaed) | [7ada028](https://github.com/MikeHazeJr/open-knowledge/commit/7ada0284f940e4f79d4e9891cff7a28ee1a25b63) · [CI](https://github.com/MikeHazeJr/open-knowledge/actions/runs/52288666507) | 42 Studio tests and seven offline checks passed. One of six guest tests needed a longer navigation wait for the 196 routes. The first visit and Resume reappear after clearing filtered history in both languages. A test host connects the reader, activities and offline edition. The shared interface and device review remain open. |
 | [M6 Access and offline use](../../accessibility/GOALS.md) | [c7dab0f](https://github.com/MikeHazeJr/open-knowledge/commit/c7dab0fdf16ff560b46f4c9fed45ab0faee4750e) | [60e2419](https://github.com/MikeHazeJr/open-knowledge/commit/60e2419a0fb56bdd96e19e7cbfbed55bc5923639) · [CI](https://github.com/MikeHazeJr/open-knowledge/actions/runs/52273744586) | 43 checks and three reader tests passed. The example archive reproduced exactly with 2,328 local links. Supply 13 missing English and 99 missing pt-BR fields. Keep the pilot and four-language example separate. |
 | [M7 Authoring](../../authoring/GOALS.md) | [8bb7a23](https://github.com/MikeHazeJr/open-knowledge/commit/8bb7a231cbd589d624b6af42e22bab81c60aede3) | [c58525c](https://github.com/MikeHazeJr/open-knowledge/commit/c58525c69b7701362725eb3ad8d530b177973d76) · [CI](https://github.com/MikeHazeJr/open-knowledge/actions/runs/52274191152) | 61 tests and two atlas checks passed. The desk exported the draft unchanged. Only fictional approvals were exercised. Verify reviewer authority and rights for each source and original. |
 
-The bilingual pilot is an inspection copy. Its 6,872 local links resolved.
-The reader builder refused the draft. A temporary copy used numeric row
-codes with keys in both languages for `stage-data`, `signal-map` and
-`tone-data`. M6 and M7 then cleared all seven flags and still detected an
-untranslated word. The pilot remains unchanged, with 163 targets awaiting
-review in each language.
+The pilot remains an inspection copy. Its 6,872 local links resolved.
+After offline restoration, all 174 depths per language opened with
+JavaScript disabled. All 1,452 comparisons with source text passed.
+The guest builder and standard offline planner rejected the draft. Both
+languages now use the same seven numeric keys with localized captions in
+`stage-data`, `signal-map` and `tone-data`. M6 and M7 found no missing
+table text. Both still flagged untranslated words and units in negative
+tests. All 163 targets per language await independent review.
+The 45 references are citation-only.
+The [primary paper](https://www.pnas.org/doi/10.1073/pnas.2304135120)
+supports a dry mass comparison. Its figures 3E and 4C do not give dates
+for the first leaf.
 
 English and Brazilian Portuguese need independent subject and language
 review, rights checks and complete accessible media.
 Real devices, assistive technology and a consented learner study remain open.
 No release is authorized. Published reading remains independent of accounts,
 progress and local history.
+
+### String comparison on the combined draft
+
+At [20bd8de](https://github.com/MikeHazeJr/open-knowledge/commit/20bd8deee72071648b45938df8de3d54e3d62197), the [workshop](../../activities/README.md)
+opened directly at `#string-model` in offline Chromium. In text mode with
+reduced motion and no audio, the status and first table row agreed.
+Mode 1, tension 40 N and mass per length 4 g/m stayed fixed. At 100 m/s the
+round trip takes twice as long when the length doubles, so the prediction
+was half the frequency.
+
+| Step | Length | Frequency | Period |
+| --- | --- | --- | --- |
+| Open in English | 0.5 m | 100 Hz | 10 ms |
+| Change only length | 1 m | 50 Hz | 20 ms |
+| Switch to pt-BR and revisit the tab | 1 m | 50 Hz | 20 ms |
+| Reset in pt-BR | 0,5 m | 100 Hz | 10 ms |
+
+The separate [pilot](../../content/pilot/handoff.md) used the Atlas test host
+with the original draft decisions. On “frequência fundamental”, Space opened
+the definition. Tab and Enter opened `concept:harmonic-series/deeper`.
+The return control restored focus to `question:higher-note/change/model`
+in pt-BR. Both the standalone proof and the linked offline draft restored
+the same term with JavaScript disabled. The workshop and pilot
+remain separate views. The workshop lacks a direct link to this passage.
+Text mode still shows the hidden diagram’s caption.
+These observations cover the interface and idealized calculation only.
 
 ## Open for the user
 
