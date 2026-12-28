@@ -1,0 +1,83 @@
+{
+  "format": "open-knowledge.starter-inspection/1",
+  "inputs": [
+    {
+      "path": "content/pilot",
+      "commit": "4c8608e78eeceb622973f4d3dff2f2cdf5b2b297",
+      "revision": 5,
+      "translationRevision": 3,
+      "catalogSha256": "b1f2351a2be0e8ad55236528f392180aea099648291967dde10f7d40855aa7b0"
+    },
+    {
+      "path": "content/starter/math-physical-theory",
+      "commit": "14bccef4914c82635a04ac97325548f93e39b05d",
+      "revision": 2,
+      "translationRevision": 2,
+      "catalogSha256": "f349a3e6511ea7f32e14f322b673dfb1c8bacbf3f0017aed76ca075b63b69db8",
+      "proposal": "checks/bridges.json",
+      "proposalSha256": "2dd751d96fc1f05c3f17d83e3355ba0e2420e84821bafe03b03ebf32818d143f",
+      "associations": 14
+    },
+    {
+      "path": "content/starter/life-plants-health",
+      "commit": "f5432cba77cf277b6ec2a08f206acf779c63cd5d",
+      "revision": 2,
+      "translationRevision": 2,
+      "catalogSha256": "2c5d5a382d3394362aa541bbcc9a46721ffbe09e73f71d1331b201bcb53f3d9f",
+      "proposal": "checks/pilot-links.json",
+      "proposalSha256": "38e3b4b2fc74b446613b58db74921aa7ed148ca04d20a035d0b07d319645ff38",
+      "associations": 9
+    },
+    {
+      "path": "content/starter/technology-arts-music",
+      "commit": "886d26f36f486be6581b021c50bc4c515e318f2e",
+      "revision": 2,
+      "translationRevision": 2,
+      "catalogSha256": "5063e858a2b15b41a29961722f9884fc6c4b952ed1d5b915ef176a0fbb81301b",
+      "proposal": "reconciliation.json",
+      "proposalSha256": "3e1e92f63f9a0cd2e273f4ddc7a82c3c8972f6c92d18b51549b7870c108af070",
+      "associations": 12
+    },
+    {
+      "path": "content/starter/people-culture-skills",
+      "commit": "20b5edc495a8608fdd72885d6b22261fea44a808",
+      "revision": 2,
+      "translationRevision": 2,
+      "catalogSha256": "2c3e5c2887ce2d2f12b745815909977f1b8448a906977201a374a3a7ac63428e",
+      "proposal": "reconciliation.json",
+      "proposalSha256": "413fe28226d78f59a98becd0a37d427202b347c6053623088ae57de6b2890572",
+      "associations": 7
+    }
+  ],
+  "selection": {
+    "scope": "Machine-assisted selection of the full pilot taxonomy, five draft catalogs, proposed association explanations and the headline claim references. Both languages require qualified review.",
+    "revision": 8,
+    "translationRevision": 6,
+    "author": "Temporary draft selection",
+    "distributionPermission": "pending",
+    "rights": {
+      "id": "trial-compilation",
+      "use": "original",
+      "license": "pending",
+      "credit": "Temporary compatibility check",
+      "basis": "No distribution or editorial approval. Check assembly provenance separately."
+    }
+  },
+  "sharedCitation": {
+    "url": "https://educa.ibge.gov.br/professores/educa-recursos/20773-tipos-de-graficos-no-ensino.html",
+    "use": "citation-only",
+    "citations": [
+      {
+        "source": "source:mpt-ibge",
+        "claim": "claim:mpt-baseline",
+        "locatorRights": "mpt-cite-ibge"
+      },
+      {
+        "source": "source:tam-ibge",
+        "claim": "claim:tam-baseline",
+        "locatorRights": "tam-cite-ibge"
+      }
+    ]
+  },
+  "draftSha256": "fe16b77b1dabfb772eeba9b345155549d824817e47e96506d71049cc265232b2"
+}
