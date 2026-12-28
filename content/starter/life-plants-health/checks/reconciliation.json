@@ -1,0 +1,92 @@
+{
+  "inventoryRevision": 2,
+  "pilotRevision": 5,
+  "starterRevision": 2,
+  "locales": [
+    "en",
+    "pt-BR"
+  ],
+  "passages": [
+    {
+      "proposal": "ls01-a",
+      "cluster": "living-systems",
+      "target": "concept:lph-cell/deeper",
+      "depth": "explanation",
+      "representation": "text",
+      "sourceLocale": "pt-BR",
+      "revision": 1,
+      "translationRevision": 1
+    },
+    {
+      "proposal": "ls02-a",
+      "cluster": "inheritance",
+      "target": "question:lph-look-alikes/model",
+      "depth": "explanation",
+      "representation": "text",
+      "sourceLocale": "pt-BR",
+      "revision": 1,
+      "translationRevision": 1
+    },
+    {
+      "proposal": "ls02-b",
+      "cluster": "populations",
+      "target": "concept:lph-web/deeper",
+      "depth": "explanation",
+      "representation": "text",
+      "sourceLocale": "en",
+      "revision": 1,
+      "translationRevision": 1
+    },
+    {
+      "proposal": "pl02-a",
+      "cluster": "gardens",
+      "target": "project:lph-shade/choices",
+      "depth": "explanation",
+      "representation": "project",
+      "sourceLocale": "pt-BR",
+      "revision": 1,
+      "translationRevision": 1
+    },
+    {
+      "proposal": "mh01-a",
+      "cluster": "body",
+      "target": "question:lph-breathe/human",
+      "depth": "explanation",
+      "representation": "text",
+      "sourceLocale": "pt-BR",
+      "revision": 1,
+      "translationRevision": 1
+    },
+    {
+      "proposal": "mh01-b",
+      "cluster": "health-evidence",
+      "target": "learning-object:lph-poll-table/feedback",
+      "depth": "explanation",
+      "representation": "table",
+      "sourceLocale": "en",
+      "revision": 1,
+      "translationRevision": 1
+    },
+    {
+      "proposal": "mh02-a",
+      "cluster": "animals",
+      "target": "question:lph-breathe/carp",
+      "depth": "orientation",
+      "representation": "text",
+      "sourceLocale": "pt-BR",
+      "revision": 1,
+      "translationRevision": 1
+    }
+  ],
+  "unmapped": [
+    {
+      "proposal": "pl01-b",
+      "cluster": "plant-roots",
+      "target": "concept:lph-photosynthesis/idea",
+      "reason": {
+        "en": "The introductory text slot already uses concept:plant-root/functions. The M3 proposal reserves the explanatory text slot for concept:radicle/idea. This short account of carbon and light supplies neither an advanced inquiry nor a diagram.",
+        "pt-BR": "O texto introdutório já corresponde a concept:plant-root/functions. A proposta da M3 reserva a explicação em texto para concept:radicle/idea. O trecho sobre carbono e luz não traz uma investigação avançada nem um diagrama."
+      }
+    }
+  ]
+}

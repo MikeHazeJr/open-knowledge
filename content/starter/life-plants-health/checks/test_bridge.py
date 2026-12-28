@@ -4,6 +4,7 @@ import re
 from copy import deepcopy
 from unittest import TestCase
 
+from content.pilot.checks.coverage_proposal import propose as pilot_plan
 from knowledge import bundle, inventory
 from knowledge.formats import Invalid, decode, encode
 from knowledge.reader import Reader
@@ -108,3 +109,68 @@ class ProposalChecks(TestCase):
                 self.assertEqual(page["levels"][0]["lang"], lang)
                 if kind == "Local":
                     self.assertEqual(page["details"]["editorial"]["risk"], clusters[key]["risk"])
+
+    def test_proposed_slots_match_existing_plan_without_displacing_pilot(self):
+        mapping = decode((STARTER / "checks" / "reconciliation.json").read_bytes())
+        plan = inventory.load()
+        snapshot = encode(plan)
+        self.assertEqual(mapping["inventoryRevision"], plan["revision"])
+        self.assertEqual(mapping["pilotRevision"], self.pilot["editorial"]["revision"])
+        self.assertEqual(mapping["starterRevision"], self.starter["editorial"]["revision"])
+        self.assertCountEqual(mapping["locales"], plan["locales"])
+        self.assertEqual(set(mapping["locales"]), {"en", "pt-BR"})
+        local = {row["id"]: row for row in self.starter["records"]}
+        document = (STARTER / "RECONCILIATION.md").read_text(encoding="utf-8")
+        passages = mapping["passages"]
+        omitted, = mapping["unmapped"]
+        self.assertEqual(len(passages), 7)
+        self.assertEqual(omitted["proposal"], "pl01-b")
+        self.assertTrue(all(omitted["reason"][lang] for lang in mapping["locales"]))
+        self.assertEqual(len({p["proposal"] for p in [*passages, omitted]}), 8)
+        for item in [*passages, omitted]:
+            prefix = f'| Local | `{item["proposal"]}` | `{item["cluster"]}` | `{item["target"]}` | '
+            slot = ("Unmapped · Sem correspondência" if item is omitted
+                    else f'`{item["depth"]}` · `{item["representation"]}`')
+            self.assertIn(prefix + slot + " |", document)
+
+        # Respect existing evidence and the pilot's proposed selections in both languages.
+        base = pilot_plan(plan, self.pilot)
+        baseline = inventory.report(base, self.candidate)
+        self.assertEqual(baseline["totals"], {"planned": 722, "draft": 58, "reviewed": 0, "published": 0})
+        slots = {(cluster["id"], s["depth"], s["representation"], s["locale"]): s
+                 for cluster in baseline["clusters"] for s in cluster["slots"]}
+        for lang in mapping["locales"]:
+            for depth, owner in (("orientation", "concept:plant-root/functions"),
+                                 ("explanation", "concept:radicle/idea")):
+                self.assertEqual(slots[omitted["cluster"], depth, "text", lang]["target"], owner)
+
+        trial = deepcopy(base)
+        trial["revision"] += 1
+        proposed = set()
+        for item in passages:
+            record = local[item["target"].split("/")[0]]
+            self.assertEqual(record["sourceLocale"], item["sourceLocale"])
+            for lang in mapping["locales"]:
+                key = item["cluster"], item["depth"], item["representation"], lang
+                self.assertEqual(slots[key]["status"], "planned")
+                proposed.add(key)
+                evidence = {k: item[k] for k in ("cluster", "depth", "representation", "target", "revision")}
+                evidence["locale"] = lang
+                if lang != item["sourceLocale"]:
+                    evidence["translationRevision"] = item["translationRevision"]
+                trial["evidence"].append(evidence)
+
+        # The v1 validator checks actual domain, representation, revisions and localized fields.
+        report = inventory.report(trial, self.candidate)
+        additions = {(c["id"], s["depth"], s["representation"], s["locale"]): s
+                     for c in report["clusters"] for s in c["slots"] if ":lph-" in s.get("target", "")}
+        self.assertEqual(len(proposed), 14)
+        self.assertEqual(set(additions), proposed)
+        for row in additions.values():
+            self.assertEqual(row["status"], "draft")
+            self.assertFalse(row["reviewsComplete"] or row["rightsCleared"])
+        self.assertEqual((report["totals"]["reviewed"], report["totals"]["published"]), (0, 0))
+        self.assertEqual(len(base["evidence"]), 58)
+        self.assertEqual(len(plan["evidence"]), 15)
+        self.assertEqual(encode(plan), snapshot)
+        self.assertEqual(encode(inventory.load()), snapshot)
