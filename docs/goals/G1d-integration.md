@@ -46,6 +46,8 @@ Check local documentation and goal records. Test packaging, navigation and inval
 
 2026-12-28. At 024c461, `make verify` passed all 76 tests with clean status before and after. Ran the full suite in a clean Python 3.12 environment with the hash-pinned wheels and Playwright Chromium headless shell. Replayed the documented commands from an archive and compared both exports. Scratch checks caught both a dropped record and omitted language links.
 
+2026-12-28. The public CI run `52213078776` at e8b2a25 passed the pinned tool installation, project checks and test suite without private inputs or saved artifacts. The integration guide names proposed first files for each lane. Checked both proposed activity routes against their exported skill ID.
+
 ## Audit
 
 ## Summary

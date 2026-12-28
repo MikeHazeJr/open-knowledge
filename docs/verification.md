@@ -12,7 +12,7 @@ with fictional metadata.
 
 | Check | What to inspect |
 | --- | --- |
-| [Guest](../tests/test_reader.py) and [local data](../tests/test_learner.py) | Enumerate canonical IDs, aliases, depths and terms. Open the last step first. Remove advisory links. Compare content before and after clearing visits. Reject unusable private state independently |
+| [Guest](../tests/test_reader.py) and [local data](../tests/test_learner.py) | Enumerate canonical IDs, aliases, depths and terms. Open the last step first. Remove advisory links for every route across nine language requests. Compare content before and after clearing visits. Reject unusable private state independently |
 | [Language](../tests/test_languages.py) | Check composed and combining accents, mixed-case regional tags, homonyms, visible fallback, stale language metadata and an original lesson before and after adding English |
 | [Offline browser](../tests/test_browser.py) | Load the CLI output through an in-memory document route in offline Chromium. Use keyboard disclosures, follow a definition, return twice to the exact occurrences without scripts, and check the target after two Back actions. Check automatic Back focus separately with the linked editions’ local script enabled. Test language, direction and accessible names at 320 CSS pixels |
 | [Browser locale adapter](../knowledge/intl.mjs) | A separate offline test enables scripts only for this optional module. Check dates, decimal separators, units and vocabulary matches with the browser's locale data |
@@ -28,7 +28,7 @@ content.
 
 ## Public CI boundary
 
-The intended baseline is one ordinary Ubuntu 24.04 job on pushes to main
+The [verification workflow](../.github/workflows/verify.yml) runs one ordinary Ubuntu 24.04 job on pushes to main
 and the M1 working branches, and pull requests targeting main. Use only
 read access to repository contents. Cancel superseded runs. Limit a job to
 15 minutes, skip private repositories and upload no artifacts. Never pass

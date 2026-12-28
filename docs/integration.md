@@ -59,6 +59,44 @@ that subsystem is unavailable. M6 and M2 share the cold-link and focus tests.
 M8 expansion and M9 qualification remain separate. No follow-on work is
 authorized by this document.
 
+## Suggested first files
+
+After G1 approval, fetch the integrated `main`, record its full revision once
+and branch every lane from that same revision. The [goal index](goals/INDEX.md)
+identifies the separately audited integration commit. Confirm that its tested
+contracts match the selected base. The following are proposed new files,
+with no framework or hosting commitment.
+
+- **M2** can start in `reader/index.html`, `reader/routes.mjs` and
+  `reader/tests/guest.mjs`. Consume the exported `catalog.json` with the
+  [reader contract](../knowledge/reader.py) as the reference. Compare
+  canonical targets, vocabulary meanings, neighborhood directions and
+  return anchors. Keep planned topics out of guest search.
+- **M3** can own `content/pilot/manifest.json`, `taxonomy.json`, `rights.json`,
+  `records.json`, `links.json` and `translations.json` together in that
+  directory. Begin with one original plant question and a scoped evidence
+  trail. Run `python3 -m knowledge check content/pilot`. Propose inventory
+  evidence separately for integration. Never copy a synthetic approval.
+- **M4** can start in `activities/interval.mjs` and
+  `activities/tests/interval.mjs`. Compare `learning-object:two-notes/reason`
+  with `learning-object:two-checks/predict` for the same skill. Read the
+  representation, objective, task, optional hints and table headers from the
+  resolved record. Build the activity as an enhancement of accessible text.
+- **M6** can own `accessibility/reader-checks.md`, `locales/pt-BR.json`
+  and `offline/edition-checks.md`. Compare English, pt-BR and Arabic routes
+  with the generated editions. Coordinate UI keys with M2 and M4 before
+  adding strings. Keep real participant notes and review credentials private.
+- **M7** can start in `authoring/review.py` and
+  `authoring/tests/test_review.py`. Exercise `bundle.load`,
+  `revisions.compare(previous, candidate)` and `inventory.report(plan, catalog)`
+  with proposed corrections. Require independent approval and a separate
+  authorization to distribute. Never expose an editor preview to a guest.
+
+Keep `knowledge/`, `schemas/`, `content/example/`, `content/inventory.json`,
+`tests/`, `docs/goals/`, `MILESTONES.md`, the build and CI under one integration
+owner. A lane can propose changes with a minimal failing example and its own
+compatibility check. Avoid simultaneous edits to shared contracts or status.
+
 ## Network acceptance example for M2
 
 Start with the [neighborhood API](contract.md#neighborhoods-and-curriculum-plans)
