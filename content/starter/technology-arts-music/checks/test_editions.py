@@ -257,6 +257,12 @@ class Editions(TestCase):
                 if scale == 2:
                     page.evaluate("document.documentElement.style.fontSize = '225%'")
                     page.emulate_media(forced_colors="active")
+                    self.assertTrue(page.evaluate('matchMedia("(forced-colors: active)").matches'))
+                    omission = ("each bar omits the first 30 mg" if lang == "en"
+                                else "cada barra deixa de fora os primeiros 30 mg")
+                    expect(page.locator(".answer")).to_be_visible()
+                    expect(page.locator(".answer")).to_contain_text(omission)
+                    self.assertNotRegex(page.locator(".answer").inner_text(), r"(?i)hatch|hachur")
                     self.assertGreaterEqual(page.locator("tbody th").first.bounding_box()["width"],
                                             page.locator("table").bounding_box()["width"] - 2)
                 for role, count in (("table", 1), ("columnheader", 3), ("rowheader", 3), ("cell", 6)):

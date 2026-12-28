@@ -10,8 +10,8 @@ acceptance, distribution permission or work points are claimed.
 | Boundary | Value |
 | --- | --- |
 | Parent | `e7b21ac5adec1538c974065f585e9b661c554bfa` |
-| Material and tests | `a494bf2c7d35e12680e314d98dbc22241a920377` on `m8/starter-technology-arts-music` |
-| v1 export | 202,437 bytes, SHA-256 `ecdcdd1942496fd661edc4ec295daaf7112269590685e432cfa4ae51167c2f3c` |
+| First material commit | `a494bf2c7d35e12680e314d98dbc22241a920377` on `m8/starter-technology-arts-music` |
+| v1 export at revision 2 | 202,561 bytes, SHA-256 `5063e858a2b15b41a29961722f9884fc6c4b952ed1d5b915ef176a0fbb81301b` |
 | Selection | 18 concepts, 5 questions, 3 optional paths, 4 skills, 8 exercises, 3 projects, 19 scoped claims and 17 sources |
 | Direct access | 85 teaching passages and 69 inline occurrences, for 231 addresses per language including the 77 records |
 | Relations | 41 associations, 26 applications, 9 advisory foundations and 23 evidence links. No mandatory prerequisites |
@@ -97,7 +97,7 @@ visibility and reliable checks from the same angle and at the same hour.
 The lighter seedling's interval comes first. Neither the mass ranking nor
 the order of events alone supplies a cause.
 
-## Verification on the material commit
+## Verification on the first material commit
 
 On 2026-12-28, a clean archive passed `make verify` (83 tests) and the
 [starter suite](checks/) (19 tests). The latter uses the project setup,
@@ -168,6 +168,23 @@ the starter baseline worked in both languages, with no unexpected page
 requests. The complete navigation suite ran in Chromium. Firefox 153.0
 failed during sandbox startup before opening a test page. Direct local-file
 navigation, physical devices and screen readers remain unverified.
+
+## Revision 2 corrections
+
+Compared with `befc2da8eb827f0f130c7c9703b0f519c2f67816`, the v1 comparison
+identifies four changes. The Portuguese original of `concept:tam-captions`
+and its English translation now explicitly synchronize captions with audio.
+The English catalog and its Portuguese translation distinguish contributions
+of 3 and −3 from two zero inputs on the advisory link from
+`question:tam-silence` to `concept:tam-mix`. All four revisions advance to 2.
+The 14 dependent items identified for review remain drafts.
+
+The separate chart explanation says that each bar in B omits the first
+30 mg. Both languages convey this even when forced colors hide the pattern.
+The four targeted checks passed for caption timing and cancellation,
+revision tracking, signed sums and the bilingual chart at 320 CSS pixels
+with enlarged text and forced colors. The pilot table, source citations
+and rights holds are unchanged.
 
 ## Decisions still needed
 

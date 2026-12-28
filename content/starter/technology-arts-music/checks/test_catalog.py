@@ -63,7 +63,14 @@ class Starter(TestCase):
     def test_complete_fields_and_absent_reviews(self):
         rows = [self.package, *self.records.values(), *self.package["translations"]]
         self.assertEqual({r["editorial"]["state"] for r in rows}, {"draft"})
-        self.assertEqual({r["editorial"]["revision"] for r in rows}, {1})
+        originals = {"catalog": self.package, **self.records}
+        revised = {"catalog", "concept:tam-captions"}
+        for item in self.package["translations"]:
+            key = item["target"]
+            original = originals[key]
+            expected = 2 if key in revised else 1
+            self.assertEqual((original["editorial"]["revision"], item["sourceRevision"],
+                              item["editorial"]["revision"]), (expected,) * 3, key)
         self.assertFalse(any("approval" in r["editorial"] for r in rows))
         self.assertEqual({t["method"] for t in self.package["translations"]}, {"machine"})
         self.assertEqual(sum(r["editorial"]["risk"] == "safety" for r in self.records.values()), 14)
@@ -81,6 +88,22 @@ class Starter(TestCase):
         self.assertEqual(coverage["totals"], {lang: {"unreviewed": 78} for lang in LANGS})
         self.assertTrue(coverage["fieldsComplete"])
         self.assertFalse(coverage["nativeReviewsComplete"])
+
+    def test_caption_timing_and_two_explanations_for_zero(self):
+        for lang, timing, cancellation, inputs in (
+            ("en", "synchronized with the audio", "3 and −3 cancel", "both inputs are zero"),
+            ("pt-BR", "em sincronia com o áudio", "3 e −3 se anulam", "as duas entradas valem zero"),
+        ):
+            with self.subTest(lang=lang):
+                lesson = self.reader.read("concept:tam-captions/idea", lang)
+                self.assertIn("claim:tam-caption", lesson["details"]["claims"])
+                self.assertIn(timing, lesson["summary"]["text"])
+                scene = self.reader.read("question:tam-silence/scene", lang)
+                edge, = (e for e in scene["links"] if e["to"] == "concept:tam-mix")
+                self.assertTrue(edge["advisory"])
+                self.assertEqual((edge["why"]["lang"], edge["why"]["fallback"]), (lang, False))
+                self.assertIn(cancellation, edge["why"]["text"])
+                self.assertIn(inputs, edge["why"]["text"])
 
     def test_source_traceability_and_reference_only_use(self):
         rights = {r["id"]: r for r in self.package["rights"]}

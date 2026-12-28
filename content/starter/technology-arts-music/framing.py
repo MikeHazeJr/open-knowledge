@@ -75,11 +75,11 @@ def render(row, lang, locales):
     partial = Fraction(high - CUT, low - CUT)
     answer = say(
         f"Choose A. Plant {first} has one third more dry mass than plant {second}. "
-        f"In B the hatched strip marks the first {CUT} mg left out of each bar. "
+        f"In B, each bar omits the first {CUT} mg. "
         f"Only the parts left over have a ratio of {partial} to 1. "
         f"The difference stays at {high - low} mg. To compare totals by length, start both bars at zero.",
         f"Escolha A. A planta {first} tem um terço a mais de massa seca que a planta {second}. "
-        f"Em B, a faixa hachurada indica os primeiros {CUT} mg que ficaram de fora de cada barra. "
+        f"Em B, cada barra deixa de fora os primeiros {CUT} mg. "
         f"Só os trechos restantes estão na proporção de {partial} para 1. "
         f"A diferença continua sendo de {high - low} mg. Para comparar os totais pelo comprimento, "
         "comece as duas barras no zero.")

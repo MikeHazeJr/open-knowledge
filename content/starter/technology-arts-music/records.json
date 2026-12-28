@@ -3518,8 +3518,8 @@
       "pt-BR": "Legendas e transcrições descritivas"
     },
     "summary": {
-      "en": "Captions keep important speech and sounds in time with the action. A descriptive transcript also gives the visual clues needed to follow the scene.",
-      "pt-BR": "As legendas acompanham as falas e os sons importantes no momento em que ocorrem. A transcrição descritiva inclui também as pistas visuais necessárias para acompanhar a cena."
+      "en": "Captions present speech and other important sounds as text synchronized with the audio. A descriptive transcript also gives the visual clues needed to follow the scene.",
+      "pt-BR": "As legendas apresentam as falas e outros sons importantes em sincronia com o áudio. A transcrição descritiva inclui também as pistas visuais necessárias para acompanhar a cena."
     },
     "domains": [
       "arts-media"
@@ -3596,7 +3596,7 @@
       }
     ],
     "editorial": {
-      "revision": 1,
+      "revision": 2,
       "author": "Open Knowledge AI-assisted starter draft",
       "rights": "tam-writing",
       "risk": "standard",

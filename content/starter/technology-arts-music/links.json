@@ -264,8 +264,8 @@
     "to": "concept:tam-mix",
     "advisory": true,
     "why": {
-      "en": "Keep the signs to distinguish cancellation from two empty inputs.",
-      "pt-BR": "Preserve os sinais para distinguir o cancelamento de duas entradas nulas."
+      "en": "Check each track’s contribution. The values 3 and −3 cancel. If both inputs are zero, the sum is also zero.",
+      "pt-BR": "Confira a contribuição de cada faixa. Os valores 3 e −3 se anulam. Se as duas entradas valem zero, a soma também é zero."
     }
   },
   {
