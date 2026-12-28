@@ -68,13 +68,17 @@ class BilingualExample(TestCase):
         current = {(r["target"], r["locale"]): r for r in self.draft["translations"]}
         self.assertTrue(previous.keys() <= current.keys())
         self.assertEqual(len(current.keys() - previous.keys()), 24)
+        corrected = {("claim:seedling-milestones", "en"), ("claim:water-swelling", "pt-BR")}
+        self.assertTrue(corrected <= current.keys() - previous.keys())
         for key, version in current.items():
             original = owners[key[0]]
             self.assertEqual(version["method"], "machine")
             self.assertEqual(version["sourceLocale"], original["sourceLocale"])
             self.assertEqual(version["sourceRevision"], original["editorial"]["revision"])
-            if key not in previous:
-                self.assertEqual(version["editorial"]["revision"], 1)
+            if key in corrected:
+                self.assertEqual((version["sourceRevision"], version["editorial"]["revision"]), (1, 2), key)
+            elif key not in previous:
+                self.assertEqual(version["editorial"]["revision"], 1, key)
             else:
                 expected = deepcopy(previous[key])
                 if key[0] == ROOT or (key[1] == "pt-BR" and key[0] in {

@@ -698,7 +698,7 @@
     "kind": "causal",
     "scope": {
       "en": "An early change in a seed that takes up water. No claim about viability, rate or when leaves emerge.",
-      "pt-BR": "Uma mudança inicial em uma semente que absorve água. O inchaço, por si só, não indica se a semente é viável, com que rapidez ela se desenvolve ou quando as folhas vão aparecer."
+      "pt-BR": "O exemplo descreve uma mudança inicial na semente que absorve água. Não aborda a viabilidade da semente, o ritmo de desenvolvimento nem o momento em que surgem as folhas."
     },
     "editorial": {"revision": 1, "author": "Open Knowledge example author", "rights": "original", "risk": "standard", "state": "draft"}
   },
@@ -761,7 +761,7 @@
     },
     "summary": {
       "pt-BR": "Na descrição da Embrapa, a emergência da raiz primária, o desenvolvimento dos cotilédones e o crescimento das folhas verdadeiras são marcos distintos e sucessivos.",
-      "en": "Embrapa describes three distinct stages in seedling development. First the primary root emerges. Then the cotyledons develop further, followed by the growth of true leaves."
+      "en": "Here are three milestones from Embrapa’s account of seedling development. The primary root emerges, the cotyledons develop further, and then the true leaves grow."
     },
     "kind": "observation",
     "scope": {

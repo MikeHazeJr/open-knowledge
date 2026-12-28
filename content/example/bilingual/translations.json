@@ -477,7 +477,7 @@
     "sourceLocale": "en",
     "sourceRevision": 1,
     "method": "machine",
-    "editorial": {"revision": 1, "author": "Open Knowledge AI translation example", "rights": "original", "risk": "standard", "state": "draft"}
+    "editorial": {"revision": 2, "author": "Open Knowledge AI translation example", "rights": "original", "risk": "standard", "state": "draft"}
   },
   {
     "target": "claim:seed-leaves",
@@ -509,7 +509,7 @@
     "sourceLocale": "pt-BR",
     "sourceRevision": 1,
     "method": "machine",
-    "editorial": {"revision": 1, "author": "Open Knowledge AI translation example", "rights": "original", "risk": "standard", "state": "draft"}
+    "editorial": {"revision": 2, "author": "Open Knowledge AI translation example", "rights": "original", "risk": "standard", "state": "draft"}
   },
   {
     "target": "source:oregon",

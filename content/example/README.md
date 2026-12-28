@@ -53,8 +53,8 @@ checked against this draft separately from the workshop UI and media.
 The starting point is [`3e9ac2e`](https://github.com/MikeHazeJr/open-knowledge/commit/3e9ac2e5549fc0544bdc1b75c2d01d14fa8f07b4).
 The [six-file v1 catalog](../../docs/contract.md) preserves the example’s
 31 records, 14 links, aliases, term destinations, original passages and
-source locators. The canonical draft export has 67,955 bytes and SHA-256
-`3f4acb21ecd2d35c71eab40b16335802cd1fac2f6e2c13de2de24a0698d16575`.
+source locators. The canonical draft export has 67,936 bytes and SHA-256
+`0f4eb901e5f6fa31dc8a1291f4b7bde6e6d5cc9c437824fa862660671b2eedca`.
 The separate [pilot](../pilot/README.md) has its own revision history.
 Compare each draft to the original fixture, never to the other draft.
 
@@ -68,6 +68,13 @@ Compare each draft to the original fixture, never to the other draft.
   original to revision 2. Its three translations still have their previous
   text and now reference that exact revision as drafts. The other new
   English vocabulary list belongs to the Portuguese seedling activity.
+- Two of the 24 new translations now have draft revision 2. Both still
+  refer to source revision 1. The English `claim:seedling-milestones`
+  selects three successive milestones from Embrapa’s four-stage production
+  cycle. The pt-BR `claim:water-swelling` limits the example to an early
+  change. [Missouri Extension](https://extension.missouri.edu/news/germination-101)
+  connects water uptake to swelling in the second bullet under *Water*.
+  The example makes no claim about viability, rate or when leaves emerge.
 - [Claim links](bilingual/links.json) keep the original titles, citations and
   locators associated with the [source records](bilingual/records.json).
   Translated titles help readers identify a work. They do not imply that
