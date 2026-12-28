@@ -8,6 +8,10 @@ version requests and proposed boundaries. Only the integration owner
 updates shared contracts and milestone records. No work points, independent
 approval, learner outcomes or release readiness are claimed here.
 
+The [reader follow-up](WORKSHOP.md) on `95c427c` covers a bilingual
+passage and trial return for M2 and M4, the enlarged graph focus fix and
+the narrow WebKit reflow check. Its model pairing is for local inspection.
+
 ## M2.1 · Guest discovery · 7 WP
 
 Enable responsive subject, question and keyword browsing. Resolve stable
