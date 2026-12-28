@@ -141,6 +141,8 @@
   "reader.list": "القائمة فقط",
   "reader.skipMap": "انتقل إلى قائمة الروابط",
   "reader.connectionList": "قائمة الروابط",
+  "reader.inspectEdge": "اختر اسم العلاقة لمعرفة سبب الارتباط بين المدخلين.",
+  "reader.backToMap": "العودة إلى الخريطة",
   "reader.pan": "اسحب أو استخدم مفاتيح الأسهم للتحريك. استخدم + و− للتكبير والتصغير و0 للملاءمة.",
   "reader.zoomIn": "تكبير",
   "reader.zoomOut": "تصغير",

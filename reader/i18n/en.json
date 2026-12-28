@@ -141,6 +141,8 @@
   "reader.list": "List only",
   "reader.skipMap": "Skip to connection list",
   "reader.connectionList": "Connection list",
+  "reader.inspectEdge": "Select a relationship label to see why the entries connect.",
+  "reader.backToMap": "Back to map",
   "reader.pan": "Drag or use arrow keys to pan. Use + and − to zoom, 0 to fit.",
   "reader.zoomIn": "Zoom in",
   "reader.zoomOut": "Zoom out",

@@ -73,6 +73,14 @@ export function connectionPanel(u, target) {
     'aria-label': t('network'), 'aria-describedby': 'pan-help'}, diagram);
   const zoomText = el('span', {class: 'scale', dir: 'ltr'});
   const listing = el('div', {class: 'linear', id: 'linear'});
+  const reasons = new Map();
+  const explanation = el('section', {id: 'map-explanation', hidden: true, 'aria-label': t('reason'),
+    keydown: event => {
+      if (event.key === 'Escape') {
+        event.preventDefault();
+        explain(null, true);
+      }
+    }});
   const listHeading = el('h3', {id: 'list-title', tabindex: -1}, t('connectionList'));
   const toggle = button('show-map', 'secondary', () => {
     preferences.listOnly = !preferences.listOnly;
@@ -85,6 +93,7 @@ export function connectionPanel(u, target) {
   function reset() {
     state.expanded.clear();
     state.limits.clear();
+    state.explained = null;
     state.camera = null;
     draw();
     place();
@@ -104,7 +113,8 @@ export function connectionPanel(u, target) {
     tool('fit-map', t('fit'), 'fit', () => camera.fit()),
     tool('reset-map', t('resetView'), 'reset', reset)));
   visual.append(jump('skip-map', 'list-title', 'skip', t('skipMap')),
-    viewport, toolbar, el('p', {class: 'pan-help', id: 'pan-help'}, t('pan')));
+    viewport, toolbar, el('p', {class: 'pan-help', id: 'pan-help'}, t('pan'), ' ', t('inspectEdge')),
+    explanation);
   panel.append(el('div', {class: 'section-heading'}, heading,
     frame.section === 'entry' && link('~map/' + target, {id: 'open-map', class: 'quiet'},
       icon('map'), t('openMap')), typeof SVGSVGElement !== 'undefined' && toggle), pair);
@@ -124,15 +134,17 @@ export function connectionPanel(u, target) {
     if (!branch.canExpand || branch.key === '0') return null;
     const id = area + '-expand-' + branch.key;
     const action = t(branch.open ? 'collapse' : 'expand');
-    const label = action + ' ' + description(branch.center);
+    const domain = branch.center.domains[0];
+    // Use the same action and localized name for speech and for display.
+    // Keep lang/dir and any fallback notice on the name and subject.
+    const label = [action, ' ', field(branch.center.label, true),
+      domain && screen(' · ', field(domain, true))];
     const control = button(id, area === 'map' ? 'node-toggle' : 'quiet expansion', () => {
       if (branch.open) state.expanded.delete(branch.key);
       else state.expanded.add(branch.key);
       redraw(id, area === 'map' && !branch.open ? 'map-link-' + branch.key + '-0' : null);
-    }, icon(branch.open ? 'minus' : 'plus'), area === 'list' && action,
-    area === 'list' && field(branch.center.label, true));
-    control.title = label;
-    control.setAttribute('aria-label', label);
+    }, icon(branch.open ? 'minus' : 'plus'), area === 'list' ? label : screen(label));
+    control.title = action + ' ' + description(branch.center);
     control.setAttribute('aria-expanded', String(branch.open));
     return control;
   }
@@ -159,15 +171,64 @@ export function connectionPanel(u, target) {
     const arms = children.map(item => {
       const direction = item.direction;
       const arrow = {incoming: '←', outgoing: '→', symmetric: '↔'}[direction];
-      return el('div', {class: 'arm'},
-        el('span', {class: 'wire-label', 'data-relation': item.link.type, title: item.link.why.text},
-          el('span', {class: 'wire-arrow flip', 'aria-hidden': 'true'}, arrow),
-          field(item.link.label, true), item.link.advisory && el('small', {}, t('advice'))),
-        graphBranch(item.child, item));
+      const id = item.child.key;
+      const why = el('button', {type: 'button', id: 'map-why-' + id, class: 'wire-label',
+        'aria-controls': 'map-explanation', 'data-alternate': 'list-link-' + id,
+        'data-relation': item.link.type, title: item.link.why.text,
+        click: () => explain(state.explained === id ? null : id, true)},
+      el('span', {class: 'wire-arrow flip', 'aria-hidden': 'true'}, arrow),
+      field(item.link.label, true), item.link.advisory && el('small', {}, t('advice')),
+      screen(' · ', t(direction), ' · ', t('reason'), ' · ',
+        title(center.id, false), ' · ', title(item.record.id, false)));
+      reasons.set(id, {branch, item, why});
+      // Tab enters an expanded branch at its first destination. The
+      // relationship follows that branch in the keyboard traversal.
+      return el('div', {class: 'arm'}, graphBranch(item.child, item), why);
     });
     const more = showMore(branch, 'map');
     return el('div', {class: 'branch'}, card,
       arms.length > 0 && el('div', {class: 'arms'}, arms, more));
+  }
+
+  function facts(branch, item, onMap) {
+    const {link: edge, direction, record, child} = item;
+    const destination = link(record.id, {
+      id: (onMap ? 'map-fact-' : 'list-link-') + child.key, class: 'destination',
+      'data-alternate': onMap ? 'list-link-' + child.key : null,
+    }, field(record.label, true), record.domains.map(domain =>
+      el('span', {class: 'context'}, ' · ', field(domain, true))));
+    const other = el('span', {class: 'edge-context'}, field(branch.center.label, true));
+    const arrow = el('span', {class: 'flow-arrow flip', 'aria-hidden': 'true', dir: 'ltr'},
+      direction === 'symmetric' ? '↔' : '→');
+    return el('div', {class: 'facts', 'data-from': edge.from, 'data-to': edge.to, 'data-stance': edge.stance},
+      el('div', {class: 'relation'}, field(edge.label, true), ' · ', t(direction)),
+      el('div', {class: 'edge-title'},
+        direction === 'incoming' ? [destination, ' ', arrow, ' ', other] : [other, ' ', arrow, ' ', destination]),
+      el('code', {dir: 'ltr'}, record.id),
+      edge.advisory && el('div', {class: 'advice'}, t('advice')),
+      edge.stance ? evidence(edge) : el('p', {}, field(edge.why)),
+      edge.claim && link(edge.claim, {
+        id: (onMap ? 'map-claim-' : 'edge-claim-') + child.key, class: 'quiet edge-claim',
+        'data-alternate': onMap ? 'edge-claim-' + child.key : null,
+      }, t('viewEvidence'), icon('next', 'flip')));
+  }
+
+  function explain(key, moveFocus = false) {
+    const previous = reasons.get(state.explained);
+    const current = reasons.get(key);
+    state.explained = current ? key : null;
+    for (const [id, {why}] of reasons) why.setAttribute('aria-expanded', String(id === key));
+    explanation.hidden = !current;
+    if (current) {
+      explanation.replaceChildren(
+        el('h3', {id: 'map-reason', tabindex: -1, 'data-alternate': 'list-link-' + key}, t('reason')),
+        facts(current.branch, current.item, true),
+        button('map-return', 'quiet', () => explain(null, true), icon('back', 'flip'), t('backToMap')));
+      if (moveFocus) focus('map-reason', true);
+    } else {
+      explanation.replaceChildren();
+      if (moveFocus && previous) focus(previous.why.id);
+    }
   }
 
   function linearBranch(branch) {
@@ -175,21 +236,9 @@ export function connectionPanel(u, target) {
     const list = el('ol', {class: 'connection-list'});
     for (const item of branch.children) {
       const {link: edge, direction, record, child} = item;
-      const destination = link(record.id, {id: 'list-link-' + child.key, class: 'destination'},
-        title(record.id));
-      const other = el('span', {class: 'edge-context'}, field(branch.center.label, true));
-      const arrow = el('span', {class: 'flow-arrow flip', 'aria-hidden': 'true', dir: 'ltr'},
-        direction === 'symmetric' ? '↔' : '→');
       list.append(el('li', {class: 'connection', 'data-node': record.id,
         'data-edge': edge.type, 'data-direction': direction},
-        el('div', {class: 'relation'}, field(edge.label, true), ' · ', t(direction)),
-        el('div', {class: 'edge-title'},
-          direction === 'incoming' ? [destination, ' ', arrow, ' ', other] : [other, ' ', arrow, ' ', destination]),
-        el('code', {dir: 'ltr'}, record.id),
-        edge.advisory && el('div', {class: 'advice'}, t('advice')),
-        edge.stance ? evidence(edge) : el('p', {}, field(edge.why)),
-        edge.claim && link(edge.claim, {id: 'edge-claim-' + child.key, class: 'quiet'},
-          t('viewEvidence'), icon('next', 'flip')),
+        facts(branch, item, false),
         el('div', {class: 'branch-actions'}, expandControl(child, 'list'),
           link('~map/' + record.id, {id: 'center-' + child.key, class: 'quiet'},
             icon('map'), t('moreAt'), ' ', field(record.label, true))),
@@ -200,9 +249,11 @@ export function connectionPanel(u, target) {
 
   function draw() {
     const tree = connectionTree(view, target, state);
+    reasons.clear();
     listing.replaceChildren(listHeading, link(target, {id: 'list-link-0', class: 'list-center'},
       title(root.id)), linearBranch(tree));
     if (typeof SVGSVGElement !== 'undefined') diagram.replaceChildren(graphBranch(tree));
+    explain(state.explained);
     updateMode();
   }
   function place() {
@@ -307,7 +358,7 @@ function graphCamera(viewport, diagram, state, output, u) {
     }
     for (const arm of diagram.querySelectorAll('.arm')) {
       const parent = arm.parentElement.parentElement.firstElementChild;
-      const child = arm.lastElementChild.firstElementChild;
+      const child = arm.querySelector(':scope > .branch > .graph-card');
       const [x1, y1] = point(parent, true);
       const [x2, y2] = point(child, false);
       const path = document.createElementNS(ns, 'path');

@@ -7,6 +7,7 @@ import unittest
 from pathlib import Path
 
 from accessibility.browser import surface, visible_parts
+from accessibility.contracts import check_connections, routes
 from accessibility.publication import catalog_checks, check_matrix, check_rendered, required_parts
 from knowledge import bundle
 from knowledge.formats import Invalid, decode
@@ -19,6 +20,52 @@ from tests.support import record
 from tests.test_reader import targets
 
 PILOT = ROOT / 'content' / 'pilot'
+
+
+def exposed_connections(page):
+    """Read the list and open each map explanation without consulting the embedded catalog."""
+    return page.locator('#connections').evaluate("""panel => {
+      function visible(el) {
+        if (!el?.checkVisibility({visibilityProperty: true, opacityProperty: true}) ||
+            el.closest('[aria-hidden=true]')) throw Error('Hidden or absent relationship content');
+        return el;
+      }
+      // Ignore the separate unreviewed-translation superscript here. The
+      // marked strings are checked independently on both presentations.
+      const text = bdi => visible(bdi).firstChild.nodeValue;
+      function read(row, facts, wire) {
+        const destination = facts.querySelector('.destination');
+        const name = wire ? row.querySelector('strong > .field > bdi') :
+          destination.querySelector(':scope > .field > bdi');
+        const target = visible(wire ? row.querySelector('a') : destination).hash.slice(1);
+        const label = (wire || facts.querySelector('.relation')).querySelector('.field > bdi');
+        const why = facts.querySelector('p .field > bdi');
+        const advice = facts.querySelector('.advice');
+        const claim = facts.querySelector('.edge-claim');
+        const locator = facts.querySelector('.evidence > bdi');
+        const stance = facts.dataset.stance || null;
+        if (stance) visible(facts.querySelector('.evidence > strong'));
+        if (target !== visible(destination).hash.slice(1) || facts.querySelector('[data-fallback]'))
+          throw Error('Wrong destination or fallback in explanation');
+        return {
+          from: facts.dataset.from, to: facts.dataset.to,
+          type: row.dataset.edge, direction: row.dataset.direction, target,
+          name: text(name), lang: name.lang, label: text(label),
+          domains: [...destination.querySelectorAll('.context .field > bdi')].map(text),
+          why: text(why), whyLang: why.lang, advisory: Boolean(advice && visible(advice)),
+          claim: claim && visible(claim).hash.slice(1), stance, locator: locator && text(locator)
+        };
+      }
+      const list = [...panel.querySelectorAll('.connection')].map(row =>
+        read(row, row.querySelector(':scope > .facts')));
+      const map = [...panel.querySelectorAll('.graph-card[data-edge]')].map(card => {
+        const wire = visible(card.closest('.arm').querySelector(':scope > .wire-label'));
+        wire.click();
+        if (wire.getAttribute('aria-expanded') !== 'true') throw Error('Closed explanation');
+        return read(card, panel.querySelector('#map-explanation .facts'), wire);
+      });
+      return [list, map];
+    }""")
 
 
 class Pilot(DepthChecks, LocalMirror):
@@ -83,6 +130,7 @@ class Pilot(DepthChecks, LocalMirror):
     def test_every_record_depth_term_and_alias_in_one_document_per_language(self):
         addresses = list(targets(self.package))
         self.assertEqual(len(addresses), 620)
+        self.assertEqual(dict(addresses), routes(self.package))
         for lang in SUPPORTED:
             p = self.open(locale=lang, mobile=lang == 'pt-BR', storage='refused', reduced=True)
             for path, canonical in addresses:
@@ -209,6 +257,46 @@ class Pilot(DepthChecks, LocalMirror):
             self.assertEqual(p.evaluate('storageAccess'), [])
             self.assertEqual(len(self.requests), 1)
 
+    def test_clipped_map_branches_leave_toolbar_tappable(self):
+        p = self.open(locale='pt-BR', mobile=True, width=320, storage='refused', reduced=True)
+        for path in ['question:two-voices/notice/quality', 'question:draw-a-flight/compare/rule']:
+            p.goto(DOCUMENT + '?lang=pt-BR#' + path)
+            self.focused(p, path)
+            p.keyboard.press('Space')
+            expect(p.locator('.definition:not([hidden])')).to_be_visible()
+            bar = p.locator('.camera-controls')
+            bar.evaluate("el => el.scrollIntoView({block: 'center'})")
+            # Check real hit targets inside the rounded buttons. A branch
+            # can extend beyond the map, behind the separate toolbar.
+            self.assertEqual(bar.locator('button').evaluate_all("""buttons => buttons.map(el => {
+              const rect = el.getBoundingClientRect();
+              if (rect.width < 44 || rect.height < 44) return el.id;
+              for (let y = 6.5; y < 38; y++) for (let x = 6.5; x < 38; x++) {
+                const target = document.elementFromPoint(rect.left + x, rect.top + y);
+                if (!el.contains(target)) return el.id;
+              }
+              return true;
+            })"""), [True] * 8)
+            for id_ in ('pan-left', 'pan-right'):
+                before = p.locator('.diagram').get_attribute('style')
+                p.locator('#' + id_).tap()
+                self.assertNotEqual(p.locator('.diagram').get_attribute('style'), before)
+            if path.startswith('question:draw-a-flight/'):
+                # Focus must reveal an off-map action before activation.
+                expand = p.locator('#map-expand-0-2')
+                expand.focus()
+                self.focused(p, 'map-expand-0-2')
+                self.assertTrue(expand.evaluate("""el => {
+                  const box = el.getBoundingClientRect();
+                  const target = document.elementFromPoint(box.left + box.width/2, box.top + box.height/2);
+                  return box.width >= 24 && box.height >= 24 && el.contains(target);
+                }"""))
+                expand.tap()
+                expect(expand).to_have_attribute('aria-expanded', 'true')
+            self.layout(p)
+        self.assertEqual(len(self.requests), 1)
+        self.assertEqual(p.evaluate('storageAccess'), [])
+
     def test_all_pilot_connections_in_both_views(self):
         for lang in SUPPORTED:
             p = self.open(locale=lang, mobile=lang == 'pt-BR', storage='refused', reduced=True)
@@ -245,6 +333,8 @@ class Pilot(DepthChecks, LocalMirror):
                 self.assertEqual(listing, expected, path)
                 self.assertEqual(drawn, [[*line[:5], item['link']['why']['text'], line[6]]
                                          for line, item in zip(expected, items, strict=True)], path)
+                observations = exposed_connections(p)
+                self.assertEqual(check_connections(self.reference, path, lang, *observations), len(items))
                 count += len(items)
                 self.layout(p)
             self.assertEqual(count, 2 * len(self.package['links']))

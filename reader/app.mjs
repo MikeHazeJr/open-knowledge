@@ -90,7 +90,8 @@ export function startAtlas({mountActivity} = {}) {
       }
     }
     if (target?.closest('.visual[hidden]')) {
-      target = document.getElementById(id.replace(/^map-/, 'list-')) || document.getElementById('list-title');
+      target = document.getElementById(target.dataset.alternate || id.replace(/^map-/, 'list-')) ||
+        document.getElementById('list-title');
       if (target.closest('.visual[hidden]')) target = document.getElementById('list-title');
     }
     if (!target || target.closest('[hidden]')) target = document.querySelector('main h1');

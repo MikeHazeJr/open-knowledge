@@ -141,6 +141,8 @@
   "reader.list": "Só a lista",
   "reader.skipMap": "Ir para a lista de conexões",
   "reader.connectionList": "Lista de conexões",
+  "reader.inspectEdge": "Selecione o nome da relação para ver por que os itens se conectam.",
+  "reader.backToMap": "Voltar ao mapa",
   "reader.pan": "Arraste ou use as setas para mover. Use + e − para ampliar ou reduzir e 0 para ajustar.",
   "reader.zoomIn": "Ampliar",
   "reader.zoomOut": "Reduzir",
