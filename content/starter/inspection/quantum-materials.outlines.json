@@ -1,0 +1,115 @@
+{
+  "status": "planning-only",
+  "catalogInput": false,
+  "rights": "pending",
+  "provenance": "Machine-assisted outlines in English and Brazilian Portuguese. No human review. No record IDs reserved.",
+  "baseInventoryRevision": 2,
+  "planningInventory": {
+    "revision": 3,
+    "commit": "5a897bc8d4159f6a72c656fc5c0073582f410097"
+  },
+  "references": [
+    {
+      "url": "https://doi.org/10.1063/1.447218",
+      "title": "Electron–electron and electron-hole interactions in small semiconductor crystallites: The size dependence of the lowest excited electronic state",
+      "publication": "The Journal of Chemical Physics 80, 4403–4409 (1984)",
+      "use": "citation-only",
+      "scope": "Publisher metadata checked via Crossref. Inspect the original model, conditions and limitations before writing claims."
+    },
+    {
+      "url": "https://doi.org/10.1103/PhysRevB.53.16338",
+      "title": "Measurement and assignment of the size-dependent optical spectrum in CdSe quantum dots",
+      "publication": "Physical Review B 53, 16338–16346 (1996)",
+      "use": "citation-only",
+      "scope": "Publisher metadata checked via Crossref. Verify which quantity was measured and how transitions were assigned before citing a result."
+    }
+  ],
+  "outlines": [
+    {
+      "cluster": "quantum",
+      "proposal": "ts01-c",
+      "planningLink": {
+        "cluster": "atomic-transitions",
+        "proposal": "ts02-b",
+        "why": {
+          "en": "Compare how energy differences are represented for an isolated atom and a small crystal. Establish the limits of each model separately before comparing transitions.",
+          "pt-BR": "Compare como se representam as diferenças de energia num átomo isolado e num cristal pequeno. Delimite o alcance de cada modelo antes de comparar as transições."
+        }
+      },
+      "reference": "https://doi.org/10.1063/1.447218",
+      "question": {
+        "en": "A model predicts an energy gap. Where would you look for it in a measurement?",
+        "pt-BR": "Um modelo prevê uma diferença de energia. Onde você procuraria essa diferença numa medição?"
+      },
+      "firstLook": {
+        "en": "Show two invented energy levels as a pair of labeled lines and as two rows of text. Move both up by the same amount. Ask what changed and what stayed the same.",
+        "pt-BR": "Apresente dois níveis de energia fictícios em linhas identificadas e também em duas linhas de texto. Desloque os dois níveis para cima pelo mesmo valor. O que mudou? O que permaneceu igual?"
+      },
+      "detour": {
+        "en": "Offer a fictional absorption graph with photon energy on the horizontal axis and a matching table. Ask what assumptions a reader would need to connect a peak with the proposed transition.",
+        "pt-BR": "Ofereça um gráfico fictício de absorção com a energia do fóton no eixo horizontal e uma tabela equivalente. Que hipóteses seriam necessárias para associar um pico à transição proposta?"
+      },
+      "connections": [
+        {
+          "target": "concept:model-assumption",
+          "revision": 1,
+          "why": {
+            "en": "Separate the model's predicted levels from what an instrument could record.",
+            "pt-BR": "Diferencie os níveis previstos pelo modelo daquilo que um instrumento poderia registrar."
+          }
+        },
+        {
+          "target": "concept:tam-quantization",
+          "revision": 1,
+          "why": {
+            "en": "Ask whether steps in a digital display alone can establish a physical energy gap.",
+            "pt-BR": "Os saltos nos valores de um visor digital bastam para demonstrar uma diferença entre níveis de energia?"
+          }
+        }
+      ]
+    },
+    {
+      "cluster": "matter",
+      "proposal": "ph02-a",
+      "planningLink": {
+        "cluster": "structure-properties",
+        "proposal": "ph02-b",
+        "why": {
+          "en": "Compare the role of particle size in an optical measurement with the role of geometry in a bending test. Which variables belong to the sample and which describe the measurement?",
+          "pt-BR": "Compare o papel do tamanho das partículas numa medição óptica com o da geometria num ensaio de flexão. Quais variáveis caracterizam a amostra e quais descrevem a medição?"
+        }
+      },
+      "reference": "https://doi.org/10.1103/PhysRevB.53.16338",
+      "question": {
+        "en": "Two samples have the same chemical formula. What else would you want to know before comparing their spectra?",
+        "pt-BR": "Duas amostras têm a mesma fórmula química. O que mais você gostaria de saber antes de comparar os espectros delas?"
+      },
+      "firstLook": {
+        "en": "Compare fictional sample cards with different particle sizes. Find the same peak on two absorption plots or in a table with units. Which way did the peak shift? How uncertain is the comparison?",
+        "pt-BR": "Compare fichas fictícias de amostras com partículas de tamanhos diferentes. Localize o mesmo pico em dois gráficos de absorção ou numa tabela com unidades. Em que sentido o pico se deslocou? Qual é a incerteza dessa comparação?"
+      },
+      "detour": {
+        "en": "Vary the spread of sizes on paper while keeping the mean fixed. Ask which additional comparison could distinguish a change in peak position from a change in width.",
+        "pt-BR": "No papel, varie a dispersão dos tamanhos e mantenha a média. Que outra comparação ajudaria a distinguir uma mudança de posição do pico de uma mudança de largura?"
+      },
+      "connections": [
+        {
+          "target": "concept:comparison-control",
+          "revision": 1,
+          "why": {
+            "en": "Identify a reference sample and the conditions to keep alike.",
+            "pt-BR": "Escolha uma amostra de referência e identifique as condições que devem ser mantidas iguais."
+          }
+        },
+        {
+          "target": "concept:mpt-uncertainty",
+          "revision": 1,
+          "why": {
+            "en": "Check what the reported uncertainty means before interpreting a difference.",
+            "pt-BR": "Confira o significado da incerteza informada antes de interpretar uma diferença."
+          }
+        }
+      ]
+    }
+  ]
+}
