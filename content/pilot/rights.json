@@ -1,0 +1,239 @@
+[
+  {
+    "id": "original",
+    "use": "original",
+    "license": "pending",
+    "credit": "Open Knowledge pilot draft and project example contributors",
+    "basis": "AI-assisted original writing, machine translations, fictional data, visual descriptions and editorial revisions of the project’s M1 examples. Rights review and distribution permission are pending."
+  },
+  {
+    "id": "cite-tomato",
+    "use": "reference",
+    "license": "citation-only",
+    "credit": "R. Goto and E. S. Silva, in Hortaliças-fruto, EDUEM, 2018, pp. 387–400. ISBN 978-65-86383-01-0. DOI 10.7476/9786586383010.0014.",
+    "basis": "External link only. Chapter PDF first page lists CC BY 4.0 except where otherwise noted. For potential reuse identify the relevant credit, link the source and license, describe changes and check each exception separately. Figures excluded from this pilot.",
+    "terms": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  {
+    "id": "cite-germination",
+    "use": "reference",
+    "license": "citation-only",
+    "credit": "Gerardo Carrera-Castaño, Julián Calleja-Cabrera, Mónica Pernas, Luis Gómez and Luis Oñate-Sánchez. Plants 9(6), 703, 2020. DOI 10.3390/plants9060703.",
+    "basis": "External link only. The article’s copyright notice specifies CC BY 4.0. Future reuse requires credit, source, terms, a record of changes and separate checks for credited components.",
+    "terms": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  {
+    "id": "cite-leaf",
+    "use": "reference",
+    "license": "citation-only",
+    "credit": "Shahid Ali, Naeem Khan and Linan Xie. International Journal of Molecular Sciences 21(14), 5132, 2020. DOI 10.3390/ijms21145132.",
+    "basis": "External link only. The article’s copyright notice specifies CC BY 4.0. Credit, source, terms and change notice required for any future adaptation. Recheck third-party material.",
+    "terms": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  {
+    "id": "cite-violoes",
+    "use": "reference",
+    "license": "citation-only",
+    "credit": "Milton Ernesto Romero Romero, Rafael Pedrosa Salgado and Evandro Mazina Martins. Revista Vórtex 11(2), 1–31, 2023. DOI 10.33871/23179937.2023.11.2.7762.",
+    "basis": "External link only. The article’s Licença section specifies CC BY 4.0. Retain author and first-publication credit, source and terms and describe changes for any future reuse. Check third-party components independently.",
+    "terms": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  {
+    "id": "cite-biology",
+    "use": "reference",
+    "license": "citation-only",
+    "credit": "Mary Ann Clark, Matthew Douglas and Jung Choi. Biology 2e. OpenStax, Rice University, 2018. Online edition, citation notice © July 22, 2026 OpenStax.",
+    "basis": "External link only. The web edition’s preface at https://openstax.org/books/biology-2e/pages/preface and §32.2 licensing and citation notices specify CC BY-NC-SA 4.0. Check permitted purpose, share-alike, per-page book link and author credit, any changes and separate figure or trademark terms before considering reuse. No rights inferred for older editions or downloads.",
+    "terms": "https://creativecommons.org/licenses/by-nc-sa/4.0/"
+  },
+  {
+    "id": "cite-physics",
+    "use": "reference",
+    "license": "citation-only",
+    "credit": "William Moebs, Samuel J. Ling and Jeff Sanny. University Physics Volume 1. OpenStax, Rice University, 2016. Online edition, citation notice © June 11, 2026 OpenStax.",
+    "basis": "External link only. The web edition’s preface at https://openstax.org/books/university-physics-volume-1/pages/preface and §13.4 licensing and citation notices specify CC BY-NC-SA 4.0. Check permitted purpose, share-alike, per-page book link and author credit, any changes and separate figure or trademark terms before considering reuse. No permissions inferred from library metadata.",
+    "terms": "https://creativecommons.org/licenses/by-nc-sa/4.0/"
+  },
+  {
+    "id": "cite-css-en",
+    "use": "reference",
+    "license": "citation-only",
+    "credit": "Mozilla Contributors, MDN Web Docs. Using CSS animations, English page last modified 2026-11-10.",
+    "basis": "External link only. The article footer and https://developer.mozilla.org/en-US/docs/MDN/Writing_guidelines/Attrib_copyright_license specify CC BY-SA 2.5 or later for prose unless excepted. Attribute contributors, title and URL, link terms, identify changes and check share-alike compatibility before reuse. Separate code, screenshots and logos excluded.",
+    "terms": "https://creativecommons.org/licenses/by-sa/2.5/"
+  },
+  {
+    "id": "cite-css-pt",
+    "use": "reference",
+    "license": "citation-only",
+    "credit": "Mozilla Contributors, MDN Web Docs. Usando animações CSS, Brazilian Portuguese page last modified 2026-03-20.",
+    "basis": "External link only. The article footer and https://developer.mozilla.org/en-US/docs/MDN/Writing_guidelines/Attrib_copyright_license specify CC BY-SA 2.5 or later for prose unless excepted. Attribute contributors, title and URL, link terms, identify changes and check share-alike compatibility before reuse. Separate code, screenshots and logos excluded.",
+    "terms": "https://creativecommons.org/licenses/by-sa/2.5/"
+  },
+  {
+    "id": "cite-nasa",
+    "use": "reference",
+    "license": "citation-only",
+    "credit": "NASA Scientific Visualization Studio, Ernie Wright (USRA). Moon Phase and Libration, 2026 and 2026 South Up. SVS 5587 and 5588, 2025-12-11.",
+    "basis": "External link only. The linked descriptions and captions support the comparison. NASA guidelines address educational use, acknowledgement, endorsement and third-party exclusions. No blanket clearance assumed for any images, audio, video, data, likeness or mark. Recheck each component separately.",
+    "terms": "https://www.nasa.gov/nasa-brand-center/images-and-media/"
+  },
+  {
+    "id": "cite-space-place",
+    "use": "reference",
+    "license": "citation-only",
+    "credit": "NASA Space Place, What Is an Orbit? Article update 2023-09-29.",
+    "basis": "External link only. The cited material is introductory text only. NASA media guidance is a lead for a separate review, with no blanket clearance for the page, logos or third-party works.",
+    "terms": "https://www.nasa.gov/nasa-brand-center/images-and-media/"
+  },
+  {
+    "id": "cite-clarinet",
+    "use": "reference",
+    "license": "citation-only",
+    "credit": "Ivo Alexandre Hummelgen. Caderno Brasileiro de Ensino de Física 13(2), 139–153, 1996. Universidade Federal de Santa Catarina.",
+    "basis": "External link only. The journal footer lists CC BY-NC-ND 4.0. Applicability to this 1996 item is unconfirmed. Do not adapt, translate or redistribute the work. Consult its individual permissions before any reuse."
+  },
+  {
+    "id": "cite-aeb",
+    "use": "reference",
+    "license": "citation-only",
+    "credit": "Petrônio Noronha de Souza (INPE). Satélites e Plataformas Espaciais. Agência Espacial Brasileira, Curso Astronáutica e Ciências do Espaço, edição de 2007.",
+    "basis": "External link only. PDF cover and section checked. No redistribution permission verified for text, illustrations or institutional marks."
+  },
+  {
+    "id": "cite-embrapa",
+    "use": "reference",
+    "license": "citation-only",
+    "credit": "Embrapa Hortaliças. Produção de Mudas de Hortaliças, 2016, p. 116.",
+    "basis": "External link only. Use the citation to the stated passage only. No license to redistribute the book or its figures verified."
+  },
+  {
+    "id": "cite-cues",
+    "use": "reference",
+    "license": "citation-only",
+    "credit": "Anne Caclin, Stephen McAdams, Bennett K. Smith and Suzanne Winsberg. Journal of the Acoustical Society of America 118(1), 471–482, July 2005. DOI 10.1121/1.1929229.",
+    "basis": "External link only. The public abstract supplies the cited observation. Access and rights to the full work or its stimuli are outside this record."
+  },
+  {
+    "id": "cite-esoil",
+    "use": "reference",
+    "license": "citation-only",
+    "credit": "Vasileios K. Oikonomou, Miriam Huerta et al. © 2024 the authors, PNAS 121(2), e2304135120. Online 2023-12-26. DOI 10.1073/pnas.2304135120.",
+    "basis": "External link only. Page 1 of the paper at https://liu.diva-portal.org/smash/get/diva2:1842633/FULLTEXT01.pdf specifies CC BY-NC-ND 4.0. Read the abstract and figure captions through PubMed. No article translation, adaptation, figure or dataset included. The exercise uses original fictional values.",
+    "terms": "https://creativecommons.org/licenses/by-nc-nd/4.0/"
+  },
+  {
+    "id": "cite-dormancy",
+    "use": "reference",
+    "license": "citation-only",
+    "credit": "Leónie Bentsink, Jemma Jowett, Corrie J. Hanhart and Maarten Koornneef. PNAS 103(45), 17042–17047, 2006. DOI 10.1073/pnas.0607877103.",
+    "basis": "External link only. The linked public abstract supports a limited observation. No license verified for adaptation or redistribution of the article."
+  },
+  {
+    "id": "cite-apex",
+    "use": "reference",
+    "license": "citation-only",
+    "credit": "Enrique López-Juez et al. The Plant Cell 20(4), 947–968. © 2008 American Society of Plant Biologists. DOI 10.1105/tpc.107.057075.",
+    "basis": "External link only. Abstract consulted. The article indicates Oxford University Press standard publishing terms. No reuse permission assumed."
+  },
+  {
+    "id": "cite-opening",
+    "use": "reference",
+    "license": "citation-only",
+    "credit": "Jie Dong et al. The Plant Cell 31(5), 1155–1170, May 2019. DOI 10.1105/tpc.18.00803.",
+    "basis": "External link only. Public abstract and the Results discussion of Supplemental Figure 2 at https://academic.oup.com/plcell/article/31/5/1155/5985618 distinguish opening from expansion. No redistribution rights verified."
+  },
+  {
+    "id": "cite-oregon",
+    "use": "reference",
+    "license": "citation-only",
+    "credit": "Oregon State University Extension Service. Vegetative plant parts, EM 9904, January 2008, reviewed by the publisher in 2024.",
+    "basis": "External link only. No redistribution rights verified for text or illustrations."
+  },
+  {
+    "id": "cite-utah",
+    "use": "reference",
+    "license": "citation-only",
+    "credit": "University of Utah, Department of Mathematics. Chapter 2, §2.3, Roots, p. 62.",
+    "basis": "External link only. Undated course PDF in this citation. No reproduction rights verified."
+  },
+  {
+    "id": "cite-anatomy",
+    "use": "reference",
+    "license": "citation-only",
+    "credit": "Penn State Biology 114. Seed Anatomy, Fall 2026 course page.",
+    "basis": "External link only. The course host does not establish reuse rights for the text or diagrams. No redistribution rights verified."
+  },
+  {
+    "id": "cite-missouri",
+    "use": "reference",
+    "license": "citation-only",
+    "credit": "University of Missouri Extension, Germination 101, 2020-06-30.",
+    "basis": "External link only. Bibliographic pointer to the discussion of germination factors. No redistribution rights verified."
+  },
+  {
+    "id": "cite-penn",
+    "use": "reference",
+    "license": "citation-only",
+    "credit": "Penn State Extension, Seed and Seedling Biology, online article.",
+    "basis": "External link only. Use the cited paragraph for terminology only. No redistribution rights verified."
+  },
+  {
+    "id": "cite-wisconsin",
+    "use": "reference",
+    "license": "citation-only",
+    "credit": "Wisconsin Fast Plants, University of Wisconsin–Madison. When to plant Fast Plants? 2026-01-15.",
+    "basis": "External link only. The classroom account is a reference for that program only. No redistribution rights or endorsement implied."
+  },
+  {
+    "id": "cite-nist",
+    "use": "reference",
+    "license": "citation-only",
+    "credit": "National Institute of Standards and Technology. How Do You Measure a Second? 2025-03-04, updated 2026-05-27.",
+    "basis": "External link only. General policies at https://www.nist.gov/copyrights-disclaimers do not establish rights for every component. No copying permission assumed."
+  },
+  {
+    "id": "cite-statistics",
+    "use": "reference",
+    "license": "citation-only",
+    "credit": "NIST/SEMATECH e-Handbook of Statistical Methods, cited online sections.",
+    "basis": "External link only. The handbook is a reference for concepts only. Verify the terms of individual contributions, examples and illustrations before reuse."
+  },
+  {
+    "id": "cite-acoustics",
+    "use": "reference",
+    "license": "citation-only",
+    "credit": "UNSW Sydney, Music Acoustics and Physclips. See the linked pages for authorship and titles.",
+    "basis": "External link only. No permission inferred to reproduce explanatory text, sound, animations or illustrations. The pilot includes no audio or notes from the demonstrations."
+  },
+  {
+    "id": "cite-pickup",
+    "use": "reference",
+    "license": "citation-only",
+    "credit": "Daniel A. Russell, Penn State. Physics of Guitar Pickups, page copyright 2004–2012.",
+    "basis": "External link only. This is a project overview marked work in progress. No reuse rights verified. Consult the separate Magnet Academy explanation for the limited mechanism."
+  },
+  {
+    "id": "cite-magnet",
+    "use": "reference",
+    "license": "citation-only",
+    "credit": "National High Magnetic Field Laboratory, Magnet Academy, Guitar Pickup.",
+    "basis": "External link only. The link is for the explanatory text. No media, demonstration or artwork is embedded or cleared."
+  },
+  {
+    "id": "cite-values",
+    "use": "reference",
+    "license": "citation-only",
+    "credit": "W3C CSS Working Group. CSS Values and Units Module Level 4, Working Draft, 2024-03-12.",
+    "basis": "External link only. The dated header points to the W3C Software and Document License, 2023 version. Any future reuse requires checking its full notices, disclaimers and change conditions. Only a numerical relation is discussed.",
+    "terms": "https://www.w3.org/copyright/software-license-2023/"
+  },
+  {
+    "id": "cite-easing",
+    "use": "reference",
+    "license": "citation-only",
+    "credit": "W3C CSS Working Group. CSS Easing Functions Level 1, Candidate Recommendation Draft, 2023-02-13.",
+    "basis": "External link only. The dated header links the 2015 version of the W3C Software and Document License. Check existing notices, disclaimers and change conditions before considering reuse.",
+    "terms": "https://www.w3.org/copyright/software-license-2015/"
+  }
+]

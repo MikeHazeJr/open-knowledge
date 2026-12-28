@@ -1,0 +1,2284 @@
+[
+  {
+    "target": "catalog",
+    "locale": "pt-BR",
+    "sourceLocale": "en",
+    "sourceRevision": 4,
+    "method": "machine",
+    "editorial": {
+      "revision": 2,
+      "author": "Open Knowledge machine translation draft",
+      "rights": "original",
+      "risk": "standard",
+      "state": "draft"
+    }
+  },
+  {
+    "target": "question:from-seed",
+    "locale": "en",
+    "sourceLocale": "pt-BR",
+    "sourceRevision": 1,
+    "method": "machine",
+    "editorial": {
+      "revision": 1,
+      "author": "Open Knowledge machine translation draft",
+      "rights": "original",
+      "risk": "standard",
+      "state": "draft"
+    }
+  },
+  {
+    "target": "question:two-voices",
+    "locale": "en",
+    "sourceLocale": "pt-BR",
+    "sourceRevision": 1,
+    "method": "machine",
+    "editorial": {
+      "revision": 1,
+      "author": "Open Knowledge machine translation draft",
+      "rights": "original",
+      "risk": "standard",
+      "state": "draft"
+    }
+  },
+  {
+    "target": "question:draw-a-flight",
+    "locale": "pt-BR",
+    "sourceLocale": "en",
+    "sourceRevision": 1,
+    "method": "machine",
+    "editorial": {
+      "revision": 1,
+      "author": "Open Knowledge machine translation draft",
+      "rights": "original",
+      "risk": "standard",
+      "state": "draft"
+    }
+  },
+  {
+    "target": "question:in-between",
+    "locale": "en",
+    "sourceLocale": "pt-BR",
+    "sourceRevision": 1,
+    "method": "machine",
+    "editorial": {
+      "revision": 1,
+      "author": "Open Knowledge machine translation draft",
+      "rights": "original",
+      "risk": "standard",
+      "state": "draft"
+    }
+  },
+  {
+    "target": "question:seed-outline",
+    "locale": "en",
+    "sourceLocale": "pt-BR",
+    "sourceRevision": 2,
+    "method": "machine",
+    "editorial": {
+      "revision": 1,
+      "author": "Open Knowledge machine translation draft",
+      "rights": "original",
+      "risk": "standard",
+      "state": "draft"
+    }
+  },
+  {
+    "target": "question:first-leaves",
+    "locale": "pt-BR",
+    "sourceLocale": "en",
+    "sourceRevision": 2,
+    "method": "machine",
+    "editorial": {
+      "revision": 2,
+      "author": "Open Knowledge machine translation draft",
+      "rights": "original",
+      "risk": "standard",
+      "state": "draft"
+    }
+  },
+  {
+    "target": "question:more-mass",
+    "locale": "en",
+    "sourceLocale": "pt-BR",
+    "sourceRevision": 1,
+    "method": "machine",
+    "editorial": {
+      "revision": 1,
+      "author": "Open Knowledge machine translation draft",
+      "rights": "original",
+      "risk": "standard",
+      "state": "draft"
+    }
+  },
+  {
+    "target": "question:which-root",
+    "locale": "pt-BR",
+    "sourceLocale": "en",
+    "sourceRevision": 2,
+    "method": "machine",
+    "editorial": {
+      "revision": 2,
+      "author": "Open Knowledge machine translation draft",
+      "rights": "original",
+      "risk": "standard",
+      "state": "draft"
+    }
+  },
+  {
+    "target": "question:string-to-signal",
+    "locale": "pt-BR",
+    "sourceLocale": "en",
+    "sourceRevision": 1,
+    "method": "machine",
+    "editorial": {
+      "revision": 1,
+      "author": "Open Knowledge machine translation draft",
+      "rights": "original",
+      "risk": "safety",
+      "state": "draft"
+    }
+  },
+  {
+    "target": "question:higher-note",
+    "locale": "pt-BR",
+    "sourceLocale": "en",
+    "sourceRevision": 1,
+    "method": "machine",
+    "editorial": {
+      "revision": 1,
+      "author": "Open Knowledge machine translation draft",
+      "rights": "original",
+      "risk": "standard",
+      "state": "draft"
+    }
+  },
+  {
+    "target": "question:orbit-or-line",
+    "locale": "en",
+    "sourceLocale": "pt-BR",
+    "sourceRevision": 1,
+    "method": "machine",
+    "editorial": {
+      "revision": 1,
+      "author": "Open Knowledge machine translation draft",
+      "rights": "original",
+      "risk": "standard",
+      "state": "draft"
+    }
+  },
+  {
+    "target": "pathway:looking-for-leaves",
+    "locale": "pt-BR",
+    "sourceLocale": "en",
+    "sourceRevision": 2,
+    "method": "machine",
+    "editorial": {
+      "revision": 1,
+      "author": "Open Knowledge machine translation draft",
+      "rights": "original",
+      "risk": "standard",
+      "state": "draft"
+    }
+  },
+  {
+    "target": "pathway:hearing-a-string",
+    "locale": "en",
+    "sourceLocale": "pt-BR",
+    "sourceRevision": 1,
+    "method": "machine",
+    "editorial": {
+      "revision": 1,
+      "author": "Open Knowledge machine translation draft",
+      "rights": "original",
+      "risk": "safety",
+      "state": "draft"
+    }
+  },
+  {
+    "target": "pathway:drawing-a-flight",
+    "locale": "pt-BR",
+    "sourceLocale": "en",
+    "sourceRevision": 1,
+    "method": "machine",
+    "editorial": {
+      "revision": 1,
+      "author": "Open Knowledge machine translation draft",
+      "rights": "original",
+      "risk": "standard",
+      "state": "draft"
+    }
+  },
+  {
+    "target": "project:leaf-story",
+    "locale": "pt-BR",
+    "sourceLocale": "en",
+    "sourceRevision": 2,
+    "method": "machine",
+    "editorial": {
+      "revision": 1,
+      "author": "Open Knowledge machine translation draft",
+      "rights": "original",
+      "risk": "standard",
+      "state": "draft"
+    }
+  },
+  {
+    "target": "project:tone-portrait",
+    "locale": "en",
+    "sourceLocale": "pt-BR",
+    "sourceRevision": 1,
+    "method": "machine",
+    "editorial": {
+      "revision": 1,
+      "author": "Open Knowledge machine translation draft",
+      "rights": "original",
+      "risk": "safety",
+      "state": "draft"
+    }
+  },
+  {
+    "target": "project:flight-strip",
+    "locale": "en",
+    "sourceLocale": "pt-BR",
+    "sourceRevision": 1,
+    "method": "machine",
+    "editorial": {
+      "revision": 1,
+      "author": "Open Knowledge machine translation draft",
+      "rights": "original",
+      "risk": "standard",
+      "state": "draft"
+    }
+  },
+  {
+    "target": "learning-object:two-notes",
+    "locale": "pt-BR",
+    "sourceLocale": "en",
+    "sourceRevision": 2,
+    "method": "machine",
+    "editorial": {
+      "revision": 1,
+      "author": "Open Knowledge machine translation draft",
+      "rights": "original",
+      "risk": "standard",
+      "state": "draft"
+    }
+  },
+  {
+    "target": "learning-object:two-checks",
+    "locale": "pt-BR",
+    "sourceLocale": "en",
+    "sourceRevision": 2,
+    "method": "machine",
+    "editorial": {
+      "revision": 2,
+      "author": "Open Knowledge machine translation draft",
+      "rights": "original",
+      "risk": "standard",
+      "state": "draft"
+    }
+  },
+  {
+    "target": "learning-object:seedling-stages",
+    "locale": "en",
+    "sourceLocale": "pt-BR",
+    "sourceRevision": 2,
+    "method": "machine",
+    "editorial": {
+      "revision": 1,
+      "author": "Open Knowledge machine translation draft",
+      "rights": "original",
+      "risk": "standard",
+      "state": "draft"
+    }
+  },
+  {
+    "target": "learning-object:stage-cards",
+    "locale": "en",
+    "sourceLocale": "pt-BR",
+    "sourceRevision": 1,
+    "method": "machine",
+    "editorial": {
+      "revision": 1,
+      "author": "Open Knowledge machine translation draft",
+      "rights": "original",
+      "risk": "standard",
+      "state": "draft"
+    }
+  },
+  {
+    "target": "learning-object:stage-data",
+    "locale": "en",
+    "sourceLocale": "pt-BR",
+    "sourceRevision": 1,
+    "method": "machine",
+    "editorial": {
+      "revision": 1,
+      "author": "Open Knowledge machine translation draft",
+      "rights": "original",
+      "risk": "standard",
+      "state": "draft"
+    }
+  },
+  {
+    "target": "learning-object:signal-sketch",
+    "locale": "pt-BR",
+    "sourceLocale": "en",
+    "sourceRevision": 1,
+    "method": "machine",
+    "editorial": {
+      "revision": 1,
+      "author": "Open Knowledge machine translation draft",
+      "rights": "original",
+      "risk": "safety",
+      "state": "draft"
+    }
+  },
+  {
+    "target": "learning-object:signal-map",
+    "locale": "pt-BR",
+    "sourceLocale": "en",
+    "sourceRevision": 1,
+    "method": "machine",
+    "editorial": {
+      "revision": 1,
+      "author": "Open Knowledge machine translation draft",
+      "rights": "original",
+      "risk": "safety",
+      "state": "draft"
+    }
+  },
+  {
+    "target": "learning-object:tone-cards",
+    "locale": "en",
+    "sourceLocale": "pt-BR",
+    "sourceRevision": 1,
+    "method": "machine",
+    "editorial": {
+      "revision": 1,
+      "author": "Open Knowledge machine translation draft",
+      "rights": "original",
+      "risk": "standard",
+      "state": "draft"
+    }
+  },
+  {
+    "target": "learning-object:tone-data",
+    "locale": "en",
+    "sourceLocale": "pt-BR",
+    "sourceRevision": 1,
+    "method": "machine",
+    "editorial": {
+      "revision": 1,
+      "author": "Open Knowledge machine translation draft",
+      "rights": "original",
+      "risk": "standard",
+      "state": "draft"
+    }
+  },
+  {
+    "target": "learning-object:flight-notes",
+    "locale": "pt-BR",
+    "sourceLocale": "en",
+    "sourceRevision": 1,
+    "method": "machine",
+    "editorial": {
+      "revision": 1,
+      "author": "Open Knowledge machine translation draft",
+      "rights": "original",
+      "risk": "standard",
+      "state": "draft"
+    }
+  },
+  {
+    "target": "learning-object:flight-data",
+    "locale": "pt-BR",
+    "sourceLocale": "en",
+    "sourceRevision": 1,
+    "method": "machine",
+    "editorial": {
+      "revision": 1,
+      "author": "Open Knowledge machine translation draft",
+      "rights": "original",
+      "risk": "standard",
+      "state": "draft"
+    }
+  },
+  {
+    "target": "skill:bound-an-event",
+    "locale": "pt-BR",
+    "sourceLocale": "en",
+    "sourceRevision": 2,
+    "method": "machine",
+    "editorial": {
+      "revision": 1,
+      "author": "Open Knowledge machine translation draft",
+      "rights": "original",
+      "risk": "standard",
+      "state": "draft"
+    }
+  },
+  {
+    "target": "skill:compare-outcomes",
+    "locale": "en",
+    "sourceLocale": "pt-BR",
+    "sourceRevision": 1,
+    "method": "machine",
+    "editorial": {
+      "revision": 1,
+      "author": "Open Knowledge machine translation draft",
+      "rights": "original",
+      "risk": "standard",
+      "state": "draft"
+    }
+  },
+  {
+    "target": "skill:trace-a-signal",
+    "locale": "pt-BR",
+    "sourceLocale": "en",
+    "sourceRevision": 1,
+    "method": "machine",
+    "editorial": {
+      "revision": 1,
+      "author": "Open Knowledge machine translation draft",
+      "rights": "original",
+      "risk": "safety",
+      "state": "draft"
+    }
+  },
+  {
+    "target": "skill:compare-timbre",
+    "locale": "en",
+    "sourceLocale": "pt-BR",
+    "sourceRevision": 1,
+    "method": "machine",
+    "editorial": {
+      "revision": 1,
+      "author": "Open Knowledge machine translation draft",
+      "rights": "original",
+      "risk": "standard",
+      "state": "draft"
+    }
+  },
+  {
+    "target": "skill:model-flight",
+    "locale": "en",
+    "sourceLocale": "pt-BR",
+    "sourceRevision": 1,
+    "method": "machine",
+    "editorial": {
+      "revision": 1,
+      "author": "Open Knowledge machine translation draft",
+      "rights": "original",
+      "risk": "standard",
+      "state": "draft"
+    }
+  },
+  {
+    "target": "concept:imbibition",
+    "locale": "pt-BR",
+    "sourceLocale": "en",
+    "sourceRevision": 2,
+    "method": "machine",
+    "editorial": {
+      "revision": 1,
+      "author": "Open Knowledge machine translation draft",
+      "rights": "original",
+      "risk": "standard",
+      "state": "draft"
+    }
+  },
+  {
+    "target": "concept:seed-swelling",
+    "locale": "pt-BR",
+    "sourceLocale": "en",
+    "sourceRevision": 2,
+    "method": "machine",
+    "editorial": {
+      "revision": 1,
+      "author": "Open Knowledge machine translation draft",
+      "rights": "original",
+      "risk": "standard",
+      "state": "draft"
+    }
+  },
+  {
+    "target": "concept:germination",
+    "locale": "en",
+    "sourceLocale": "pt-BR",
+    "sourceRevision": 1,
+    "method": "machine",
+    "editorial": {
+      "revision": 1,
+      "author": "Open Knowledge machine translation draft",
+      "rights": "original",
+      "risk": "standard",
+      "state": "draft"
+    }
+  },
+  {
+    "target": "concept:radicle",
+    "locale": "en",
+    "sourceLocale": "pt-BR",
+    "sourceRevision": 1,
+    "method": "machine",
+    "editorial": {
+      "revision": 1,
+      "author": "Open Knowledge machine translation draft",
+      "rights": "original",
+      "risk": "standard",
+      "state": "draft"
+    }
+  },
+  {
+    "target": "concept:plant-root",
+    "locale": "pt-BR",
+    "sourceLocale": "en",
+    "sourceRevision": 2,
+    "method": "machine",
+    "editorial": {
+      "revision": 2,
+      "author": "Open Knowledge machine translation draft",
+      "rights": "original",
+      "risk": "standard",
+      "state": "draft"
+    }
+  },
+  {
+    "target": "concept:dormancy",
+    "locale": "en",
+    "sourceLocale": "pt-BR",
+    "sourceRevision": 1,
+    "method": "machine",
+    "editorial": {
+      "revision": 1,
+      "author": "Open Knowledge machine translation draft",
+      "rights": "original",
+      "risk": "standard",
+      "state": "draft"
+    }
+  },
+  {
+    "target": "concept:respiration",
+    "locale": "pt-BR",
+    "sourceLocale": "en",
+    "sourceRevision": 1,
+    "method": "machine",
+    "editorial": {
+      "revision": 1,
+      "author": "Open Knowledge machine translation draft",
+      "rights": "original",
+      "risk": "standard",
+      "state": "draft"
+    }
+  },
+  {
+    "target": "concept:hormone-balance",
+    "locale": "en",
+    "sourceLocale": "pt-BR",
+    "sourceRevision": 1,
+    "method": "machine",
+    "editorial": {
+      "revision": 1,
+      "author": "Open Knowledge machine translation draft",
+      "rights": "original",
+      "risk": "standard",
+      "state": "draft"
+    }
+  },
+  {
+    "target": "concept:genetic-variation",
+    "locale": "pt-BR",
+    "sourceLocale": "en",
+    "sourceRevision": 1,
+    "method": "machine",
+    "editorial": {
+      "revision": 1,
+      "author": "Open Knowledge machine translation draft",
+      "rights": "original",
+      "risk": "standard",
+      "state": "draft"
+    }
+  },
+  {
+    "target": "concept:cotyledon",
+    "locale": "pt-BR",
+    "sourceLocale": "en",
+    "sourceRevision": 2,
+    "method": "machine",
+    "editorial": {
+      "revision": 2,
+      "author": "Open Knowledge machine translation draft",
+      "rights": "original",
+      "risk": "standard",
+      "state": "draft"
+    }
+  },
+  {
+    "target": "concept:light-signal",
+    "locale": "en",
+    "sourceLocale": "pt-BR",
+    "sourceRevision": 1,
+    "method": "machine",
+    "editorial": {
+      "revision": 1,
+      "author": "Open Knowledge machine translation draft",
+      "rights": "original",
+      "risk": "standard",
+      "state": "draft"
+    }
+  },
+  {
+    "target": "concept:cotyledon-opening",
+    "locale": "en",
+    "sourceLocale": "pt-BR",
+    "sourceRevision": 1,
+    "method": "machine",
+    "editorial": {
+      "revision": 1,
+      "author": "Open Knowledge machine translation draft",
+      "rights": "original",
+      "risk": "standard",
+      "state": "draft"
+    }
+  },
+  {
+    "target": "concept:shoot-apex",
+    "locale": "pt-BR",
+    "sourceLocale": "en",
+    "sourceRevision": 1,
+    "method": "machine",
+    "editorial": {
+      "revision": 1,
+      "author": "Open Knowledge machine translation draft",
+      "rights": "original",
+      "risk": "standard",
+      "state": "draft"
+    }
+  },
+  {
+    "target": "concept:true-leaf",
+    "locale": "pt-BR",
+    "sourceLocale": "en",
+    "sourceRevision": 2,
+    "method": "machine",
+    "editorial": {
+      "revision": 2,
+      "author": "Open Knowledge machine translation draft",
+      "rights": "original",
+      "risk": "standard",
+      "state": "draft"
+    }
+  },
+  {
+    "target": "concept:developmental-stage",
+    "locale": "en",
+    "sourceLocale": "pt-BR",
+    "sourceRevision": 1,
+    "method": "machine",
+    "editorial": {
+      "revision": 1,
+      "author": "Open Knowledge machine translation draft",
+      "rights": "original",
+      "risk": "standard",
+      "state": "draft"
+    }
+  },
+  {
+    "target": "concept:biomass",
+    "locale": "en",
+    "sourceLocale": "pt-BR",
+    "sourceRevision": 1,
+    "method": "machine",
+    "editorial": {
+      "revision": 1,
+      "author": "Open Knowledge machine translation draft",
+      "rights": "original",
+      "risk": "standard",
+      "state": "draft"
+    }
+  },
+  {
+    "target": "concept:polynomial-root",
+    "locale": "pt-BR",
+    "sourceLocale": "en",
+    "sourceRevision": 2,
+    "method": "machine",
+    "editorial": {
+      "revision": 2,
+      "author": "Open Knowledge machine translation draft",
+      "rights": "original",
+      "risk": "standard",
+      "state": "draft"
+    }
+  },
+  {
+    "target": "concept:time-interval",
+    "locale": "pt-BR",
+    "sourceLocale": "en",
+    "sourceRevision": 2,
+    "method": "machine",
+    "editorial": {
+      "revision": 1,
+      "author": "Open Knowledge machine translation draft",
+      "rights": "original",
+      "risk": "standard",
+      "state": "draft"
+    }
+  },
+  {
+    "target": "concept:observation-window",
+    "locale": "en",
+    "sourceLocale": "pt-BR",
+    "sourceRevision": 1,
+    "method": "machine",
+    "editorial": {
+      "revision": 1,
+      "author": "Open Knowledge machine translation draft",
+      "rights": "original",
+      "risk": "standard",
+      "state": "draft"
+    }
+  },
+  {
+    "target": "concept:comparison-control",
+    "locale": "en",
+    "sourceLocale": "pt-BR",
+    "sourceRevision": 1,
+    "method": "machine",
+    "editorial": {
+      "revision": 1,
+      "author": "Open Knowledge machine translation draft",
+      "rights": "original",
+      "risk": "standard",
+      "state": "draft"
+    }
+  },
+  {
+    "target": "concept:confounding",
+    "locale": "pt-BR",
+    "sourceLocale": "en",
+    "sourceRevision": 1,
+    "method": "machine",
+    "editorial": {
+      "revision": 1,
+      "author": "Open Knowledge machine translation draft",
+      "rights": "original",
+      "risk": "standard",
+      "state": "draft"
+    }
+  },
+  {
+    "target": "concept:sampling-interval",
+    "locale": "en",
+    "sourceLocale": "pt-BR",
+    "sourceRevision": 1,
+    "method": "machine",
+    "editorial": {
+      "revision": 1,
+      "author": "Open Knowledge machine translation draft",
+      "rights": "original",
+      "risk": "standard",
+      "state": "draft"
+    }
+  },
+  {
+    "target": "concept:model-assumption",
+    "locale": "pt-BR",
+    "sourceLocale": "en",
+    "sourceRevision": 1,
+    "method": "machine",
+    "editorial": {
+      "revision": 1,
+      "author": "Open Knowledge machine translation draft",
+      "rights": "original",
+      "risk": "standard",
+      "state": "draft"
+    }
+  },
+  {
+    "target": "concept:pluck",
+    "locale": "en",
+    "sourceLocale": "pt-BR",
+    "sourceRevision": 1,
+    "method": "machine",
+    "editorial": {
+      "revision": 1,
+      "author": "Open Knowledge machine translation draft",
+      "rights": "original",
+      "risk": "standard",
+      "state": "draft"
+    }
+  },
+  {
+    "target": "concept:string-vibration",
+    "locale": "pt-BR",
+    "sourceLocale": "en",
+    "sourceRevision": 1,
+    "method": "machine",
+    "editorial": {
+      "revision": 1,
+      "author": "Open Knowledge machine translation draft",
+      "rights": "original",
+      "risk": "safety",
+      "state": "draft"
+    }
+  },
+  {
+    "target": "concept:standing-wave",
+    "locale": "pt-BR",
+    "sourceLocale": "en",
+    "sourceRevision": 1,
+    "method": "machine",
+    "editorial": {
+      "revision": 1,
+      "author": "Open Knowledge machine translation draft",
+      "rights": "original",
+      "risk": "standard",
+      "state": "draft"
+    }
+  },
+  {
+    "target": "concept:frequency",
+    "locale": "pt-BR",
+    "sourceLocale": "en",
+    "sourceRevision": 1,
+    "method": "machine",
+    "editorial": {
+      "revision": 1,
+      "author": "Open Knowledge machine translation draft",
+      "rights": "original",
+      "risk": "standard",
+      "state": "draft"
+    }
+  },
+  {
+    "target": "concept:period",
+    "locale": "en",
+    "sourceLocale": "pt-BR",
+    "sourceRevision": 1,
+    "method": "machine",
+    "editorial": {
+      "revision": 1,
+      "author": "Open Knowledge machine translation draft",
+      "rights": "original",
+      "risk": "standard",
+      "state": "draft"
+    }
+  },
+  {
+    "target": "concept:harmonic-series",
+    "locale": "en",
+    "sourceLocale": "pt-BR",
+    "sourceRevision": 1,
+    "method": "machine",
+    "editorial": {
+      "revision": 1,
+      "author": "Open Knowledge machine translation draft",
+      "rights": "original",
+      "risk": "standard",
+      "state": "draft"
+    }
+  },
+  {
+    "target": "concept:soundboard-vibration",
+    "locale": "en",
+    "sourceLocale": "pt-BR",
+    "sourceRevision": 1,
+    "method": "machine",
+    "editorial": {
+      "revision": 1,
+      "author": "Open Knowledge machine translation draft",
+      "rights": "original",
+      "risk": "standard",
+      "state": "draft"
+    }
+  },
+  {
+    "target": "concept:magnetic-pickup",
+    "locale": "pt-BR",
+    "sourceLocale": "en",
+    "sourceRevision": 1,
+    "method": "machine",
+    "editorial": {
+      "revision": 1,
+      "author": "Open Knowledge machine translation draft",
+      "rights": "original",
+      "risk": "safety",
+      "state": "draft"
+    }
+  },
+  {
+    "target": "concept:electrical-signal",
+    "locale": "en",
+    "sourceLocale": "pt-BR",
+    "sourceRevision": 1,
+    "method": "machine",
+    "editorial": {
+      "revision": 1,
+      "author": "Open Knowledge machine translation draft",
+      "rights": "original",
+      "risk": "safety",
+      "state": "draft"
+    }
+  },
+  {
+    "target": "concept:pitch",
+    "locale": "en",
+    "sourceLocale": "pt-BR",
+    "sourceRevision": 1,
+    "method": "machine",
+    "editorial": {
+      "revision": 1,
+      "author": "Open Knowledge machine translation draft",
+      "rights": "original",
+      "risk": "standard",
+      "state": "draft"
+    }
+  },
+  {
+    "target": "concept:amplitude",
+    "locale": "pt-BR",
+    "sourceLocale": "en",
+    "sourceRevision": 1,
+    "method": "machine",
+    "editorial": {
+      "revision": 1,
+      "author": "Open Knowledge machine translation draft",
+      "rights": "original",
+      "risk": "standard",
+      "state": "draft"
+    }
+  },
+  {
+    "target": "concept:timbre",
+    "locale": "en",
+    "sourceLocale": "pt-BR",
+    "sourceRevision": 1,
+    "method": "machine",
+    "editorial": {
+      "revision": 1,
+      "author": "Open Knowledge machine translation draft",
+      "rights": "original",
+      "risk": "standard",
+      "state": "draft"
+    }
+  },
+  {
+    "target": "concept:spectrum",
+    "locale": "pt-BR",
+    "sourceLocale": "en",
+    "sourceRevision": 1,
+    "method": "machine",
+    "editorial": {
+      "revision": 1,
+      "author": "Open Knowledge machine translation draft",
+      "rights": "original",
+      "risk": "standard",
+      "state": "draft"
+    }
+  },
+  {
+    "target": "concept:envelope",
+    "locale": "en",
+    "sourceLocale": "pt-BR",
+    "sourceRevision": 1,
+    "method": "machine",
+    "editorial": {
+      "revision": 1,
+      "author": "Open Knowledge machine translation draft",
+      "rights": "original",
+      "risk": "standard",
+      "state": "draft"
+    }
+  },
+  {
+    "target": "concept:position",
+    "locale": "en",
+    "sourceLocale": "pt-BR",
+    "sourceRevision": 1,
+    "method": "machine",
+    "editorial": {
+      "revision": 1,
+      "author": "Open Knowledge machine translation draft",
+      "rights": "original",
+      "risk": "standard",
+      "state": "draft"
+    }
+  },
+  {
+    "target": "concept:displacement",
+    "locale": "pt-BR",
+    "sourceLocale": "en",
+    "sourceRevision": 1,
+    "method": "machine",
+    "editorial": {
+      "revision": 1,
+      "author": "Open Knowledge machine translation draft",
+      "rights": "original",
+      "risk": "standard",
+      "state": "draft"
+    }
+  },
+  {
+    "target": "concept:velocity",
+    "locale": "pt-BR",
+    "sourceLocale": "en",
+    "sourceRevision": 1,
+    "method": "machine",
+    "editorial": {
+      "revision": 1,
+      "author": "Open Knowledge machine translation draft",
+      "rights": "original",
+      "risk": "standard",
+      "state": "draft"
+    }
+  },
+  {
+    "target": "concept:reference-frame",
+    "locale": "en",
+    "sourceLocale": "pt-BR",
+    "sourceRevision": 1,
+    "method": "machine",
+    "editorial": {
+      "revision": 1,
+      "author": "Open Knowledge machine translation draft",
+      "rights": "original",
+      "risk": "standard",
+      "state": "draft"
+    }
+  },
+  {
+    "target": "concept:gravity",
+    "locale": "en",
+    "sourceLocale": "pt-BR",
+    "sourceRevision": 1,
+    "method": "machine",
+    "editorial": {
+      "revision": 1,
+      "author": "Open Knowledge machine translation draft",
+      "rights": "original",
+      "risk": "standard",
+      "state": "draft"
+    }
+  },
+  {
+    "target": "concept:orbit",
+    "locale": "pt-BR",
+    "sourceLocale": "en",
+    "sourceRevision": 1,
+    "method": "machine",
+    "editorial": {
+      "revision": 1,
+      "author": "Open Knowledge machine translation draft",
+      "rights": "original",
+      "risk": "standard",
+      "state": "draft"
+    }
+  },
+  {
+    "target": "concept:keyframe",
+    "locale": "en",
+    "sourceLocale": "pt-BR",
+    "sourceRevision": 1,
+    "method": "machine",
+    "editorial": {
+      "revision": 1,
+      "author": "Open Knowledge machine translation draft",
+      "rights": "original",
+      "risk": "standard",
+      "state": "draft"
+    }
+  },
+  {
+    "target": "concept:interpolation",
+    "locale": "pt-BR",
+    "sourceLocale": "en",
+    "sourceRevision": 1,
+    "method": "machine",
+    "editorial": {
+      "revision": 1,
+      "author": "Open Knowledge machine translation draft",
+      "rights": "original",
+      "risk": "standard",
+      "state": "draft"
+    }
+  },
+  {
+    "target": "concept:frame-sequence",
+    "locale": "en",
+    "sourceLocale": "pt-BR",
+    "sourceRevision": 1,
+    "method": "machine",
+    "editorial": {
+      "revision": 1,
+      "author": "Open Knowledge machine translation draft",
+      "rights": "original",
+      "risk": "standard",
+      "state": "draft"
+    }
+  },
+  {
+    "target": "concept:orientation",
+    "locale": "pt-BR",
+    "sourceLocale": "en",
+    "sourceRevision": 1,
+    "method": "machine",
+    "editorial": {
+      "revision": 1,
+      "author": "Open Knowledge machine translation draft",
+      "rights": "original",
+      "risk": "standard",
+      "state": "draft"
+    }
+  },
+  {
+    "target": "claim:root-functions",
+    "locale": "pt-BR",
+    "sourceLocale": "en",
+    "sourceRevision": 2,
+    "method": "machine",
+    "editorial": {
+      "revision": 1,
+      "author": "Open Knowledge machine translation draft",
+      "rights": "original",
+      "risk": "standard",
+      "state": "draft"
+    }
+  },
+  {
+    "target": "claim:polynomial-zero",
+    "locale": "pt-BR",
+    "sourceLocale": "en",
+    "sourceRevision": 2,
+    "method": "machine",
+    "editorial": {
+      "revision": 1,
+      "author": "Open Knowledge machine translation draft",
+      "rights": "original",
+      "risk": "standard",
+      "state": "draft"
+    }
+  },
+  {
+    "target": "claim:water-swelling",
+    "locale": "pt-BR",
+    "sourceLocale": "en",
+    "sourceRevision": 2,
+    "method": "machine",
+    "editorial": {
+      "revision": 1,
+      "author": "Open Knowledge machine translation draft",
+      "rights": "original",
+      "risk": "standard",
+      "state": "draft"
+    }
+  },
+  {
+    "target": "claim:seed-leaves",
+    "locale": "pt-BR",
+    "sourceLocale": "en",
+    "sourceRevision": 2,
+    "method": "machine",
+    "editorial": {
+      "revision": 1,
+      "author": "Open Knowledge machine translation draft",
+      "rights": "original",
+      "risk": "standard",
+      "state": "draft"
+    }
+  },
+  {
+    "target": "claim:leaf-stages",
+    "locale": "pt-BR",
+    "sourceLocale": "en",
+    "sourceRevision": 2,
+    "method": "machine",
+    "editorial": {
+      "revision": 1,
+      "author": "Open Knowledge machine translation draft",
+      "rights": "original",
+      "risk": "standard",
+      "state": "draft"
+    }
+  },
+  {
+    "target": "claim:seedling-milestones",
+    "locale": "en",
+    "sourceLocale": "pt-BR",
+    "sourceRevision": 2,
+    "method": "machine",
+    "editorial": {
+      "revision": 1,
+      "author": "Open Knowledge machine translation draft",
+      "rights": "original",
+      "risk": "standard",
+      "state": "draft"
+    }
+  },
+  {
+    "target": "claim:germination-boundary",
+    "locale": "pt-BR",
+    "sourceLocale": "en",
+    "sourceRevision": 1,
+    "method": "machine",
+    "editorial": {
+      "revision": 1,
+      "author": "Open Knowledge machine translation draft",
+      "rights": "original",
+      "risk": "standard",
+      "state": "draft"
+    }
+  },
+  {
+    "target": "claim:respiration",
+    "locale": "pt-BR",
+    "sourceLocale": "en",
+    "sourceRevision": 1,
+    "method": "machine",
+    "editorial": {
+      "revision": 1,
+      "author": "Open Knowledge machine translation draft",
+      "rights": "original",
+      "risk": "standard",
+      "state": "draft"
+    }
+  },
+  {
+    "target": "claim:dormancy",
+    "locale": "pt-BR",
+    "sourceLocale": "en",
+    "sourceRevision": 1,
+    "method": "machine",
+    "editorial": {
+      "revision": 1,
+      "author": "Open Knowledge machine translation draft",
+      "rights": "original",
+      "risk": "standard",
+      "state": "draft"
+    }
+  },
+  {
+    "target": "claim:hormone-regulation",
+    "locale": "pt-BR",
+    "sourceLocale": "en",
+    "sourceRevision": 1,
+    "method": "machine",
+    "editorial": {
+      "revision": 1,
+      "author": "Open Knowledge machine translation draft",
+      "rights": "original",
+      "risk": "standard",
+      "state": "draft"
+    }
+  },
+  {
+    "target": "claim:dormancy-variation",
+    "locale": "pt-BR",
+    "sourceLocale": "en",
+    "sourceRevision": 1,
+    "method": "machine",
+    "editorial": {
+      "revision": 1,
+      "author": "Open Knowledge machine translation draft",
+      "rights": "original",
+      "risk": "standard",
+      "state": "draft"
+    }
+  },
+  {
+    "target": "claim:opening",
+    "locale": "pt-BR",
+    "sourceLocale": "en",
+    "sourceRevision": 1,
+    "method": "machine",
+    "editorial": {
+      "revision": 1,
+      "author": "Open Knowledge machine translation draft",
+      "rights": "original",
+      "risk": "standard",
+      "state": "draft"
+    }
+  },
+  {
+    "target": "claim:new-leaf",
+    "locale": "pt-BR",
+    "sourceLocale": "en",
+    "sourceRevision": 1,
+    "method": "machine",
+    "editorial": {
+      "revision": 1,
+      "author": "Open Knowledge machine translation draft",
+      "rights": "original",
+      "risk": "standard",
+      "state": "draft"
+    }
+  },
+  {
+    "target": "claim:barley-mass",
+    "locale": "pt-BR",
+    "sourceLocale": "en",
+    "sourceRevision": 1,
+    "method": "machine",
+    "editorial": {
+      "revision": 1,
+      "author": "Open Knowledge machine translation draft",
+      "rights": "original",
+      "risk": "standard",
+      "state": "draft"
+    }
+  },
+  {
+    "target": "claim:interval",
+    "locale": "pt-BR",
+    "sourceLocale": "en",
+    "sourceRevision": 2,
+    "method": "machine",
+    "editorial": {
+      "revision": 1,
+      "author": "Open Knowledge machine translation draft",
+      "rights": "original",
+      "risk": "standard",
+      "state": "draft"
+    }
+  },
+  {
+    "target": "claim:event-window",
+    "locale": "pt-BR",
+    "sourceLocale": "en",
+    "sourceRevision": 1,
+    "method": "machine",
+    "editorial": {
+      "revision": 1,
+      "author": "Open Knowledge machine translation draft",
+      "rights": "original",
+      "risk": "standard",
+      "state": "draft"
+    }
+  },
+  {
+    "target": "claim:mass-and-stage",
+    "locale": "en",
+    "sourceLocale": "pt-BR",
+    "sourceRevision": 1,
+    "method": "machine",
+    "editorial": {
+      "revision": 1,
+      "author": "Open Knowledge machine translation draft",
+      "rights": "original",
+      "risk": "standard",
+      "state": "draft"
+    }
+  },
+  {
+    "target": "claim:fair-comparison",
+    "locale": "pt-BR",
+    "sourceLocale": "en",
+    "sourceRevision": 1,
+    "method": "machine",
+    "editorial": {
+      "revision": 1,
+      "author": "Open Knowledge machine translation draft",
+      "rights": "original",
+      "risk": "standard",
+      "state": "draft"
+    }
+  },
+  {
+    "target": "claim:string-motion",
+    "locale": "pt-BR",
+    "sourceLocale": "en",
+    "sourceRevision": 1,
+    "method": "machine",
+    "editorial": {
+      "revision": 1,
+      "author": "Open Knowledge machine translation draft",
+      "rights": "original",
+      "risk": "standard",
+      "state": "draft"
+    }
+  },
+  {
+    "target": "claim:cycle-rate",
+    "locale": "pt-BR",
+    "sourceLocale": "en",
+    "sourceRevision": 1,
+    "method": "machine",
+    "editorial": {
+      "revision": 1,
+      "author": "Open Knowledge machine translation draft",
+      "rights": "original",
+      "risk": "standard",
+      "state": "draft"
+    }
+  },
+  {
+    "target": "claim:ideal-harmonics",
+    "locale": "pt-BR",
+    "sourceLocale": "en",
+    "sourceRevision": 1,
+    "method": "machine",
+    "editorial": {
+      "revision": 1,
+      "author": "Open Knowledge machine translation draft",
+      "rights": "original",
+      "risk": "standard",
+      "state": "draft"
+    }
+  },
+  {
+    "target": "claim:acoustic-transfer",
+    "locale": "en",
+    "sourceLocale": "pt-BR",
+    "sourceRevision": 1,
+    "method": "machine",
+    "editorial": {
+      "revision": 1,
+      "author": "Open Knowledge machine translation draft",
+      "rights": "original",
+      "risk": "standard",
+      "state": "draft"
+    }
+  },
+  {
+    "target": "claim:magnetic-conversion",
+    "locale": "pt-BR",
+    "sourceLocale": "en",
+    "sourceRevision": 1,
+    "method": "machine",
+    "editorial": {
+      "revision": 1,
+      "author": "Open Knowledge machine translation draft",
+      "rights": "original",
+      "risk": "safety",
+      "state": "draft"
+    }
+  },
+  {
+    "target": "claim:pitch-cue",
+    "locale": "pt-BR",
+    "sourceLocale": "en",
+    "sourceRevision": 1,
+    "method": "machine",
+    "editorial": {
+      "revision": 1,
+      "author": "Open Knowledge machine translation draft",
+      "rights": "original",
+      "risk": "standard",
+      "state": "draft"
+    }
+  },
+  {
+    "target": "claim:spectral-shape",
+    "locale": "en",
+    "sourceLocale": "pt-BR",
+    "sourceRevision": 1,
+    "method": "machine",
+    "editorial": {
+      "revision": 1,
+      "author": "Open Knowledge machine translation draft",
+      "rights": "original",
+      "risk": "standard",
+      "state": "draft"
+    }
+  },
+  {
+    "target": "claim:timbre-cues",
+    "locale": "pt-BR",
+    "sourceLocale": "en",
+    "sourceRevision": 1,
+    "method": "machine",
+    "editorial": {
+      "revision": 1,
+      "author": "Open Knowledge machine translation draft",
+      "rights": "original",
+      "risk": "standard",
+      "state": "draft"
+    }
+  },
+  {
+    "target": "claim:motion",
+    "locale": "pt-BR",
+    "sourceLocale": "en",
+    "sourceRevision": 1,
+    "method": "machine",
+    "editorial": {
+      "revision": 1,
+      "author": "Open Knowledge machine translation draft",
+      "rights": "original",
+      "risk": "standard",
+      "state": "draft"
+    }
+  },
+  {
+    "target": "claim:view-frame",
+    "locale": "en",
+    "sourceLocale": "pt-BR",
+    "sourceRevision": 1,
+    "method": "machine",
+    "editorial": {
+      "revision": 1,
+      "author": "Open Knowledge machine translation draft",
+      "rights": "original",
+      "risk": "standard",
+      "state": "draft"
+    }
+  },
+  {
+    "target": "claim:orbital-turn",
+    "locale": "pt-BR",
+    "sourceLocale": "en",
+    "sourceRevision": 1,
+    "method": "machine",
+    "editorial": {
+      "revision": 1,
+      "author": "Open Knowledge machine translation draft",
+      "rights": "original",
+      "risk": "standard",
+      "state": "draft"
+    }
+  },
+  {
+    "target": "claim:key-states",
+    "locale": "en",
+    "sourceLocale": "pt-BR",
+    "sourceRevision": 1,
+    "method": "machine",
+    "editorial": {
+      "revision": 1,
+      "author": "Open Knowledge machine translation draft",
+      "rights": "original",
+      "risk": "standard",
+      "state": "draft"
+    }
+  },
+  {
+    "target": "claim:numeric-blend",
+    "locale": "pt-BR",
+    "sourceLocale": "en",
+    "sourceRevision": 1,
+    "method": "machine",
+    "editorial": {
+      "revision": 1,
+      "author": "Open Knowledge machine translation draft",
+      "rights": "original",
+      "risk": "standard",
+      "state": "draft"
+    }
+  },
+  {
+    "target": "claim:hourly-view",
+    "locale": "pt-BR",
+    "sourceLocale": "en",
+    "sourceRevision": 1,
+    "method": "machine",
+    "editorial": {
+      "revision": 1,
+      "author": "Open Knowledge machine translation draft",
+      "rights": "original",
+      "risk": "standard",
+      "state": "draft"
+    }
+  },
+  {
+    "target": "claim:sparse-views",
+    "locale": "pt-BR",
+    "sourceLocale": "en",
+    "sourceRevision": 1,
+    "method": "machine",
+    "editorial": {
+      "revision": 1,
+      "author": "Open Knowledge machine translation draft",
+      "rights": "original",
+      "risk": "standard",
+      "state": "draft"
+    }
+  },
+  {
+    "target": "claim:tuning",
+    "locale": "pt-BR",
+    "sourceLocale": "en",
+    "sourceRevision": 1,
+    "method": "machine",
+    "editorial": {
+      "revision": 1,
+      "author": "Open Knowledge machine translation draft",
+      "rights": "original",
+      "risk": "standard",
+      "state": "draft"
+    }
+  },
+  {
+    "target": "claim:dry-mass",
+    "locale": "en",
+    "sourceLocale": "pt-BR",
+    "sourceRevision": 1,
+    "method": "machine",
+    "editorial": {
+      "revision": 1,
+      "author": "Open Knowledge machine translation draft",
+      "rights": "original",
+      "risk": "standard",
+      "state": "draft"
+    }
+  },
+  {
+    "target": "claim:motion-amplitude",
+    "locale": "pt-BR",
+    "sourceLocale": "en",
+    "sourceRevision": 1,
+    "method": "machine",
+    "editorial": {
+      "revision": 1,
+      "author": "Open Knowledge machine translation draft",
+      "rights": "original",
+      "risk": "standard",
+      "state": "draft"
+    }
+  },
+  {
+    "target": "claim:guitar-analysis",
+    "locale": "en",
+    "sourceLocale": "pt-BR",
+    "sourceRevision": 1,
+    "method": "machine",
+    "editorial": {
+      "revision": 1,
+      "author": "Open Knowledge machine translation draft",
+      "rights": "original",
+      "risk": "standard",
+      "state": "draft"
+    }
+  },
+  {
+    "target": "source:oregon",
+    "locale": "pt-BR",
+    "sourceLocale": "en",
+    "sourceRevision": 2,
+    "method": "machine",
+    "editorial": {
+      "revision": 1,
+      "author": "Open Knowledge machine translation draft",
+      "rights": "original",
+      "risk": "standard",
+      "state": "draft"
+    }
+  },
+  {
+    "target": "source:utah-roots",
+    "locale": "pt-BR",
+    "sourceLocale": "en",
+    "sourceRevision": 2,
+    "method": "machine",
+    "editorial": {
+      "revision": 1,
+      "author": "Open Knowledge machine translation draft",
+      "rights": "original",
+      "risk": "standard",
+      "state": "draft"
+    }
+  },
+  {
+    "target": "source:seed-anatomy",
+    "locale": "pt-BR",
+    "sourceLocale": "en",
+    "sourceRevision": 2,
+    "method": "machine",
+    "editorial": {
+      "revision": 1,
+      "author": "Open Knowledge machine translation draft",
+      "rights": "original",
+      "risk": "standard",
+      "state": "draft"
+    }
+  },
+  {
+    "target": "source:missouri",
+    "locale": "pt-BR",
+    "sourceLocale": "en",
+    "sourceRevision": 2,
+    "method": "machine",
+    "editorial": {
+      "revision": 1,
+      "author": "Open Knowledge machine translation draft",
+      "rights": "original",
+      "risk": "standard",
+      "state": "draft"
+    }
+  },
+  {
+    "target": "source:penn-state",
+    "locale": "pt-BR",
+    "sourceLocale": "en",
+    "sourceRevision": 2,
+    "method": "machine",
+    "editorial": {
+      "revision": 1,
+      "author": "Open Knowledge machine translation draft",
+      "rights": "original",
+      "risk": "standard",
+      "state": "draft"
+    }
+  },
+  {
+    "target": "source:wisconsin",
+    "locale": "pt-BR",
+    "sourceLocale": "en",
+    "sourceRevision": 2,
+    "method": "machine",
+    "editorial": {
+      "revision": 1,
+      "author": "Open Knowledge machine translation draft",
+      "rights": "original",
+      "risk": "standard",
+      "state": "draft"
+    }
+  },
+  {
+    "target": "source:nist",
+    "locale": "pt-BR",
+    "sourceLocale": "en",
+    "sourceRevision": 2,
+    "method": "machine",
+    "editorial": {
+      "revision": 1,
+      "author": "Open Knowledge machine translation draft",
+      "rights": "original",
+      "risk": "standard",
+      "state": "draft"
+    }
+  },
+  {
+    "target": "source:embrapa-hortalicas",
+    "locale": "en",
+    "sourceLocale": "pt-BR",
+    "sourceRevision": 2,
+    "method": "machine",
+    "editorial": {
+      "revision": 1,
+      "author": "Open Knowledge machine translation draft",
+      "rights": "original",
+      "risk": "standard",
+      "state": "draft"
+    }
+  },
+  {
+    "target": "source:tomato-chapter",
+    "locale": "en",
+    "sourceLocale": "pt-BR",
+    "sourceRevision": 1,
+    "method": "machine",
+    "editorial": {
+      "revision": 1,
+      "author": "Open Knowledge machine translation draft",
+      "rights": "original",
+      "risk": "standard",
+      "state": "draft"
+    }
+  },
+  {
+    "target": "source:germination-review",
+    "locale": "pt-BR",
+    "sourceLocale": "en",
+    "sourceRevision": 1,
+    "method": "machine",
+    "editorial": {
+      "revision": 1,
+      "author": "Open Knowledge machine translation draft",
+      "rights": "original",
+      "risk": "standard",
+      "state": "draft"
+    }
+  },
+  {
+    "target": "source:biology-2e",
+    "locale": "pt-BR",
+    "sourceLocale": "en",
+    "sourceRevision": 1,
+    "method": "machine",
+    "editorial": {
+      "revision": 1,
+      "author": "Open Knowledge machine translation draft",
+      "rights": "original",
+      "risk": "standard",
+      "state": "draft"
+    }
+  },
+  {
+    "target": "source:dog1-study",
+    "locale": "pt-BR",
+    "sourceLocale": "en",
+    "sourceRevision": 1,
+    "method": "machine",
+    "editorial": {
+      "revision": 1,
+      "author": "Open Knowledge machine translation draft",
+      "rights": "original",
+      "risk": "standard",
+      "state": "draft"
+    }
+  },
+  {
+    "target": "source:apex-study",
+    "locale": "pt-BR",
+    "sourceLocale": "en",
+    "sourceRevision": 1,
+    "method": "machine",
+    "editorial": {
+      "revision": 1,
+      "author": "Open Knowledge machine translation draft",
+      "rights": "original",
+      "risk": "standard",
+      "state": "draft"
+    }
+  },
+  {
+    "target": "source:esoil",
+    "locale": "pt-BR",
+    "sourceLocale": "en",
+    "sourceRevision": 1,
+    "method": "machine",
+    "editorial": {
+      "revision": 1,
+      "author": "Open Knowledge machine translation draft",
+      "rights": "original",
+      "risk": "standard",
+      "state": "draft"
+    }
+  },
+  {
+    "target": "source:leaf-formation",
+    "locale": "pt-BR",
+    "sourceLocale": "en",
+    "sourceRevision": 1,
+    "method": "machine",
+    "editorial": {
+      "revision": 1,
+      "author": "Open Knowledge machine translation draft",
+      "rights": "original",
+      "risk": "standard",
+      "state": "draft"
+    }
+  },
+  {
+    "target": "source:interval-data",
+    "locale": "pt-BR",
+    "sourceLocale": "en",
+    "sourceRevision": 1,
+    "method": "machine",
+    "editorial": {
+      "revision": 1,
+      "author": "Open Knowledge machine translation draft",
+      "rights": "original",
+      "risk": "standard",
+      "state": "draft"
+    }
+  },
+  {
+    "target": "source:blocking",
+    "locale": "pt-BR",
+    "sourceLocale": "en",
+    "sourceRevision": 1,
+    "method": "machine",
+    "editorial": {
+      "revision": 1,
+      "author": "Open Knowledge machine translation draft",
+      "rights": "original",
+      "risk": "standard",
+      "state": "draft"
+    }
+  },
+  {
+    "target": "source:randomization",
+    "locale": "pt-BR",
+    "sourceLocale": "en",
+    "sourceRevision": 1,
+    "method": "machine",
+    "editorial": {
+      "revision": 1,
+      "author": "Open Knowledge machine translation draft",
+      "rights": "original",
+      "risk": "standard",
+      "state": "draft"
+    }
+  },
+  {
+    "target": "source:strings",
+    "locale": "pt-BR",
+    "sourceLocale": "en",
+    "sourceRevision": 1,
+    "method": "machine",
+    "editorial": {
+      "revision": 1,
+      "author": "Open Knowledge machine translation draft",
+      "rights": "original",
+      "risk": "standard",
+      "state": "draft"
+    }
+  },
+  {
+    "target": "source:guitar",
+    "locale": "pt-BR",
+    "sourceLocale": "en",
+    "sourceRevision": 1,
+    "method": "machine",
+    "editorial": {
+      "revision": 1,
+      "author": "Open Knowledge machine translation draft",
+      "rights": "original",
+      "risk": "standard",
+      "state": "draft"
+    }
+  },
+  {
+    "target": "source:sound",
+    "locale": "pt-BR",
+    "sourceLocale": "en",
+    "sourceRevision": 1,
+    "method": "machine",
+    "editorial": {
+      "revision": 1,
+      "author": "Open Knowledge machine translation draft",
+      "rights": "original",
+      "risk": "standard",
+      "state": "draft"
+    }
+  },
+  {
+    "target": "source:pickups",
+    "locale": "pt-BR",
+    "sourceLocale": "en",
+    "sourceRevision": 1,
+    "method": "machine",
+    "editorial": {
+      "revision": 1,
+      "author": "Open Knowledge machine translation draft",
+      "rights": "original",
+      "risk": "standard",
+      "state": "draft"
+    }
+  },
+  {
+    "target": "source:timbre-study",
+    "locale": "pt-BR",
+    "sourceLocale": "en",
+    "sourceRevision": 1,
+    "method": "machine",
+    "editorial": {
+      "revision": 1,
+      "author": "Open Knowledge machine translation draft",
+      "rights": "original",
+      "risk": "standard",
+      "state": "draft"
+    }
+  },
+  {
+    "target": "source:oscillations",
+    "locale": "pt-BR",
+    "sourceLocale": "en",
+    "sourceRevision": 1,
+    "method": "machine",
+    "editorial": {
+      "revision": 1,
+      "author": "Open Knowledge machine translation draft",
+      "rights": "original",
+      "risk": "standard",
+      "state": "draft"
+    }
+  },
+  {
+    "target": "source:position",
+    "locale": "pt-BR",
+    "sourceLocale": "en",
+    "sourceRevision": 1,
+    "method": "machine",
+    "editorial": {
+      "revision": 1,
+      "author": "Open Knowledge machine translation draft",
+      "rights": "original",
+      "risk": "standard",
+      "state": "draft"
+    }
+  },
+  {
+    "target": "source:satellite",
+    "locale": "pt-BR",
+    "sourceLocale": "en",
+    "sourceRevision": 1,
+    "method": "machine",
+    "editorial": {
+      "revision": 1,
+      "author": "Open Knowledge machine translation draft",
+      "rights": "original",
+      "risk": "standard",
+      "state": "draft"
+    }
+  },
+  {
+    "target": "source:space-place",
+    "locale": "pt-BR",
+    "sourceLocale": "en",
+    "sourceRevision": 1,
+    "method": "machine",
+    "editorial": {
+      "revision": 1,
+      "author": "Open Knowledge machine translation draft",
+      "rights": "original",
+      "risk": "standard",
+      "state": "draft"
+    }
+  },
+  {
+    "target": "source:css-pt",
+    "locale": "en",
+    "sourceLocale": "pt-BR",
+    "sourceRevision": 1,
+    "method": "machine",
+    "editorial": {
+      "revision": 1,
+      "author": "Open Knowledge machine translation draft",
+      "rights": "original",
+      "risk": "standard",
+      "state": "draft"
+    }
+  },
+  {
+    "target": "source:css-en",
+    "locale": "pt-BR",
+    "sourceLocale": "en",
+    "sourceRevision": 1,
+    "method": "machine",
+    "editorial": {
+      "revision": 1,
+      "author": "Open Knowledge machine translation draft",
+      "rights": "original",
+      "risk": "standard",
+      "state": "draft"
+    }
+  },
+  {
+    "target": "source:css-values",
+    "locale": "pt-BR",
+    "sourceLocale": "en",
+    "sourceRevision": 1,
+    "method": "machine",
+    "editorial": {
+      "revision": 1,
+      "author": "Open Knowledge machine translation draft",
+      "rights": "original",
+      "risk": "standard",
+      "state": "draft"
+    }
+  },
+  {
+    "target": "source:cotyledon-study",
+    "locale": "pt-BR",
+    "sourceLocale": "en",
+    "sourceRevision": 1,
+    "method": "machine",
+    "editorial": {
+      "revision": 1,
+      "author": "Open Knowledge machine translation draft",
+      "rights": "original",
+      "risk": "standard",
+      "state": "draft"
+    }
+  },
+  {
+    "target": "source:magnet",
+    "locale": "pt-BR",
+    "sourceLocale": "en",
+    "sourceRevision": 1,
+    "method": "machine",
+    "editorial": {
+      "revision": 1,
+      "author": "Open Knowledge machine translation draft",
+      "rights": "original",
+      "risk": "standard",
+      "state": "draft"
+    }
+  },
+  {
+    "target": "source:css-easing",
+    "locale": "pt-BR",
+    "sourceLocale": "en",
+    "sourceRevision": 1,
+    "method": "machine",
+    "editorial": {
+      "revision": 1,
+      "author": "Open Knowledge machine translation draft",
+      "rights": "original",
+      "risk": "standard",
+      "state": "draft"
+    }
+  },
+  {
+    "target": "source:lunar-series",
+    "locale": "pt-BR",
+    "sourceLocale": "en",
+    "sourceRevision": 1,
+    "method": "machine",
+    "editorial": {
+      "revision": 1,
+      "author": "Open Knowledge machine translation draft",
+      "rights": "original",
+      "risk": "standard",
+      "state": "draft"
+    }
+  },
+  {
+    "target": "source:lunar-south",
+    "locale": "pt-BR",
+    "sourceLocale": "en",
+    "sourceRevision": 1,
+    "method": "machine",
+    "editorial": {
+      "revision": 1,
+      "author": "Open Knowledge machine translation draft",
+      "rights": "original",
+      "risk": "standard",
+      "state": "draft"
+    }
+  },
+  {
+    "target": "source:satellite-pt",
+    "locale": "en",
+    "sourceLocale": "pt-BR",
+    "sourceRevision": 1,
+    "method": "machine",
+    "editorial": {
+      "revision": 1,
+      "author": "Open Knowledge machine translation draft",
+      "rights": "original",
+      "risk": "standard",
+      "state": "draft"
+    }
+  },
+  {
+    "target": "source:relative-motion",
+    "locale": "pt-BR",
+    "sourceLocale": "en",
+    "sourceRevision": 1,
+    "method": "machine",
+    "editorial": {
+      "revision": 1,
+      "author": "Open Knowledge machine translation draft",
+      "rights": "original",
+      "risk": "standard",
+      "state": "draft"
+    }
+  },
+  {
+    "target": "source:phase",
+    "locale": "pt-BR",
+    "sourceLocale": "en",
+    "sourceRevision": 1,
+    "method": "machine",
+    "editorial": {
+      "revision": 1,
+      "author": "Open Knowledge machine translation draft",
+      "rights": "original",
+      "risk": "standard",
+      "state": "draft"
+    }
+  },
+  {
+    "target": "source:circular",
+    "locale": "pt-BR",
+    "sourceLocale": "en",
+    "sourceRevision": 1,
+    "method": "machine",
+    "editorial": {
+      "revision": 1,
+      "author": "Open Knowledge machine translation draft",
+      "rights": "original",
+      "risk": "standard",
+      "state": "draft"
+    }
+  },
+  {
+    "target": "source:plant-signals",
+    "locale": "pt-BR",
+    "sourceLocale": "en",
+    "sourceRevision": 1,
+    "method": "machine",
+    "editorial": {
+      "revision": 1,
+      "author": "Open Knowledge machine translation draft",
+      "rights": "original",
+      "risk": "standard",
+      "state": "draft"
+    }
+  },
+  {
+    "target": "source:plant-body",
+    "locale": "pt-BR",
+    "sourceLocale": "en",
+    "sourceRevision": 1,
+    "method": "machine",
+    "editorial": {
+      "revision": 1,
+      "author": "Open Knowledge machine translation draft",
+      "rights": "original",
+      "risk": "standard",
+      "state": "draft"
+    }
+  },
+  {
+    "target": "source:plant-mass",
+    "locale": "pt-BR",
+    "sourceLocale": "en",
+    "sourceRevision": 1,
+    "method": "machine",
+    "editorial": {
+      "revision": 1,
+      "author": "Open Knowledge machine translation draft",
+      "rights": "original",
+      "risk": "standard",
+      "state": "draft"
+    }
+  },
+  {
+    "target": "source:clarinet",
+    "locale": "en",
+    "sourceLocale": "pt-BR",
+    "sourceRevision": 1,
+    "method": "machine",
+    "editorial": {
+      "revision": 1,
+      "author": "Open Knowledge machine translation draft",
+      "rights": "original",
+      "risk": "standard",
+      "state": "draft"
+    }
+  },
+  {
+    "target": "source:violoes",
+    "locale": "en",
+    "sourceLocale": "pt-BR",
+    "sourceRevision": 1,
+    "method": "machine",
+    "editorial": {
+      "revision": 1,
+      "author": "Open Knowledge machine translation draft",
+      "rights": "original",
+      "risk": "standard",
+      "state": "draft"
+    }
+  },
+  {
+    "target": "source:musical-sound",
+    "locale": "pt-BR",
+    "sourceLocale": "en",
+    "sourceRevision": 1,
+    "method": "machine",
+    "editorial": {
+      "revision": 1,
+      "author": "Open Knowledge machine translation draft",
+      "rights": "original",
+      "risk": "standard",
+      "state": "draft"
+    }
+  }
+]

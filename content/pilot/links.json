@@ -1,0 +1,2002 @@
+[
+  {
+    "from": "concept:imbibition",
+    "type": "causes",
+    "to": "concept:seed-swelling",
+    "claim": "claim:water-swelling",
+    "why": {
+      "en": "Water entering a dry seed can increase its size.",
+      "pt-BR": "A água que entra numa semente seca pode aumentar seu tamanho."
+    }
+  },
+  {
+    "from": "concept:imbibition",
+    "type": "causes",
+    "to": "concept:respiration",
+    "claim": "claim:respiration",
+    "why": {
+      "en": "With oxygen and suitable conditions, water uptake in a non-dormant seed can reactivate aerobic respiration.",
+      "pt-BR": "Com oxigênio e condições adequadas, a entrada de água numa semente sem dormência pode reativar a respiração aeróbia."
+    }
+  },
+  {
+    "from": "concept:imbibition",
+    "type": "association",
+    "to": "concept:germination",
+    "why": {
+      "en": "Water uptake marks the start of the physiological process in this account.",
+      "pt-BR": "A absorção de água marca o começo do processo fisiológico nessa descrição."
+    }
+  },
+  {
+    "from": "concept:germination",
+    "type": "association",
+    "to": "concept:radicle",
+    "why": {
+      "en": "The tip crossing the seed coverings is the visible endpoint used here.",
+      "pt-BR": "A saída da ponta da raiz pelos envoltórios é o marco visível adotado aqui."
+    }
+  },
+  {
+    "from": "concept:germination",
+    "type": "association",
+    "to": "concept:dormancy",
+    "why": {
+      "en": "A seed can remain viable through a favorable period without completing germination.",
+      "pt-BR": "A semente pode permanecer viável durante um período favorável sem completar a germinação."
+    }
+  },
+  {
+    "from": "concept:germination",
+    "type": "association",
+    "to": "concept:respiration",
+    "why": {
+      "en": "Ask where the embryo obtains usable energy before any leaf opens.",
+      "pt-BR": "De onde vem a energia que o embrião pode usar antes da abertura de qualquer folha?"
+    }
+  },
+  {
+    "from": "concept:dormancy",
+    "type": "association",
+    "to": "concept:hormone-balance",
+    "why": {
+      "en": "Compare the tendencies of abscisic acid and gibberellin responses.",
+      "pt-BR": "Compare as tendências das respostas ao ácido abscísico e às giberelinas."
+    }
+  },
+  {
+    "from": "concept:dormancy",
+    "type": "association",
+    "to": "concept:genetic-variation",
+    "why": {
+      "en": "DOG1 in Arabidopsis provides a specific example of one inherited influence.",
+      "pt-BR": "DOG1 em Arabidopsis é um exemplo de uma influência hereditária."
+    }
+  },
+  {
+    "from": "concept:radicle",
+    "type": "association",
+    "to": "concept:plant-root",
+    "why": {
+      "en": "The embryonic root is part of the story of how the root system begins.",
+      "pt-BR": "A raiz embrionária faz parte da história de como começa o sistema radicular."
+    }
+  },
+  {
+    "from": "concept:plant-root",
+    "type": "association",
+    "to": "concept:polynomial-root",
+    "why": {
+      "en": "The same word can name an organ or a value that gives zero. Check the surrounding question.",
+      "pt-BR": "A mesma palavra pode indicar um órgão ou um valor que dá zero. Confira o contexto da pergunta."
+    }
+  },
+  {
+    "from": "concept:polynomial-root",
+    "type": "association",
+    "to": "concept:position",
+    "why": {
+      "en": "A zero of a position polynomial can mark the time a moving dot crosses the origin.",
+      "pt-BR": "Um zero do polinômio da posição pode indicar quando um ponto em movimento passa pela origem."
+    }
+  },
+  {
+    "from": "concept:cotyledon",
+    "type": "soft-foundation",
+    "to": "concept:imbibition",
+    "advisory": true,
+    "why": {
+      "en": "Water uptake helps place the later opening of the pair in a sequence.",
+      "pt-BR": "A entrada de água ajuda a situar na sequência a abertura posterior do par."
+    }
+  },
+  {
+    "from": "concept:true-leaf",
+    "type": "hard-prerequisite",
+    "to": "concept:cotyledon",
+    "advisory": true,
+    "why": {
+      "en": "Recognizing leaves already in the embryo helps distinguish a newly visible blade. Explore either first.",
+      "pt-BR": "Reconhecer as folhas já presentes no embrião ajuda a distinguir uma lâmina nova. Comece por onde quiser."
+    }
+  },
+  {
+    "from": "concept:light-signal",
+    "type": "causes",
+    "to": "concept:cotyledon-opening",
+    "claim": "claim:opening",
+    "why": {
+      "en": "In the studied dark-grown Arabidopsis seedlings, exposure to light prompted opening of the pair.",
+      "pt-BR": "Nas plântulas de Arabidopsis estudadas, que cresceram no escuro, a exposição à luz desencadeou a abertura do par."
+    }
+  },
+  {
+    "from": "concept:cotyledon",
+    "type": "association",
+    "to": "concept:cotyledon-opening",
+    "why": {
+      "en": "Follow the same two leaves as they spread apart.",
+      "pt-BR": "Acompanhe as mesmas duas folhas enquanto se afastam."
+    }
+  },
+  {
+    "from": "concept:light-signal",
+    "type": "association",
+    "to": "concept:shoot-apex",
+    "why": {
+      "en": "The light-response study compared the growing tip with the cotyledons.",
+      "pt-BR": "O estudo da resposta à luz comparou o ápice em crescimento com os cotilédones."
+    }
+  },
+  {
+    "from": "concept:shoot-apex",
+    "type": "association",
+    "to": "concept:true-leaf",
+    "why": {
+      "en": "A new leaf begins as a small primordium near the growing tip.",
+      "pt-BR": "Uma nova folha começa como um pequeno primórdio perto da ponta em crescimento."
+    }
+  },
+  {
+    "from": "concept:cotyledon-opening",
+    "type": "association",
+    "to": "concept:developmental-stage",
+    "why": {
+      "en": "The opening angle offers a visible marker separate from the appearance of a new blade.",
+      "pt-BR": "O ângulo de abertura oferece um marco visível distinto do aparecimento de uma nova lâmina."
+    }
+  },
+  {
+    "from": "concept:true-leaf",
+    "type": "association",
+    "to": "concept:time-interval",
+    "why": {
+      "en": "Two sightings can bound when a new blade first became visible.",
+      "pt-BR": "Duas observações podem delimitar quando uma lâmina nova ficou visível."
+    }
+  },
+  {
+    "from": "concept:true-leaf",
+    "type": "association",
+    "to": "concept:observation-window",
+    "why": {
+      "en": "Identify the last clear view without the new blade and the first reliable view with it.",
+      "pt-BR": "Identifique a última vista nítida sem a nova lâmina e a primeira vista confiável com ela."
+    }
+  },
+  {
+    "from": "concept:developmental-stage",
+    "type": "association",
+    "to": "concept:biomass",
+    "why": {
+      "en": "A feature on a given day and a mass in milligrams answer different questions.",
+      "pt-BR": "Uma característica em certo dia e uma massa em miligramas respondem a perguntas diferentes."
+    }
+  },
+  {
+    "from": "concept:developmental-stage",
+    "type": "association",
+    "to": "concept:observation-window",
+    "why": {
+      "en": "Choose a persistent marker before estimating when it appeared.",
+      "pt-BR": "Escolha um marco persistente antes de estimar quando apareceu."
+    }
+  },
+  {
+    "from": "concept:comparison-control",
+    "type": "association",
+    "to": "concept:confounding",
+    "why": {
+      "en": "A reference group alone cannot separate a condition from a location that always changes with it.",
+      "pt-BR": "Um grupo de referência por si só não separa a condição do local que sempre varia junto com ela."
+    }
+  },
+  {
+    "from": "concept:observation-window",
+    "type": "soft-foundation",
+    "to": "concept:time-interval",
+    "advisory": true,
+    "why": {
+      "en": "Subtract the check times to find the width of a possible window.",
+      "pt-BR": "Subtraia os horários das observações para obter a largura do intervalo possível."
+    }
+  },
+  {
+    "from": "concept:time-interval",
+    "type": "association",
+    "to": "concept:sampling-interval",
+    "why": {
+      "en": "A measurement schedule specifies the duration between observations.",
+      "pt-BR": "O calendário de medidas especifica a duração entre observações."
+    }
+  },
+  {
+    "from": "concept:sampling-interval",
+    "type": "association",
+    "to": "concept:observation-window",
+    "why": {
+      "en": "Closer reliable checks can narrow the window for a lasting change.",
+      "pt-BR": "Observações confiáveis mais próximas podem reduzir o intervalo de uma mudança persistente."
+    }
+  },
+  {
+    "from": "concept:pluck",
+    "type": "causes",
+    "to": "concept:string-vibration",
+    "claim": "claim:string-motion",
+    "why": {
+      "en": "Displacing and releasing the taut string sets the simple model in motion.",
+      "pt-BR": "Afastar a corda esticada e soltá-la inicia o movimento no modelo simples."
+    }
+  },
+  {
+    "from": "concept:string-vibration",
+    "type": "association",
+    "to": "concept:frequency",
+    "why": {
+      "en": "Frequency describes how often a motion repeats. Count cycles per second.",
+      "pt-BR": "A frequência descreve quantas vezes o movimento se repete. Conte ciclos por segundo."
+    }
+  },
+  {
+    "from": "concept:string-vibration",
+    "type": "association",
+    "to": "concept:standing-wave",
+    "why": {
+      "en": "A string can support several patterns with still points along its length.",
+      "pt-BR": "Uma corda pode apresentar vários padrões com pontos parados ao longo do comprimento."
+    }
+  },
+  {
+    "from": "concept:string-vibration",
+    "type": "causes",
+    "to": "concept:soundboard-vibration",
+    "claim": "claim:acoustic-transfer",
+    "why": {
+      "en": "On an acoustic guitar the bridge transmits vibration to the top plate.",
+      "pt-BR": "No violão, o cavalete transmite a vibração ao tampo."
+    }
+  },
+  {
+    "from": "concept:string-vibration",
+    "type": "causes",
+    "to": "concept:electrical-signal",
+    "claim": "claim:magnetic-conversion",
+    "why": {
+      "en": "With a conventional magnetic pickup, motion of a magnetizable string can induce a signal in the coil.",
+      "pt-BR": "Com um captador magnético convencional, o movimento de uma corda magnetizável pode induzir um sinal na bobina."
+    }
+  },
+  {
+    "from": "concept:string-vibration",
+    "type": "association",
+    "to": "concept:magnetic-pickup",
+    "why": {
+      "en": "Explore how a sensor can detect motion without being the source of that motion.",
+      "pt-BR": "Veja como o sensor pode detectar o movimento sem ser sua origem."
+    }
+  },
+  {
+    "from": "concept:magnetic-pickup",
+    "type": "association",
+    "to": "concept:electrical-signal",
+    "why": {
+      "en": "Identify the output of the pickup before tracing the amplifier and speaker.",
+      "pt-BR": "Identifique a saída do captador antes de seguir para o amplificador e o alto-falante."
+    }
+  },
+  {
+    "from": "concept:soundboard-vibration",
+    "type": "association",
+    "to": "concept:magnetic-pickup",
+    "why": {
+      "en": "Compare two routes from a vibrating string to sound in the air.",
+      "pt-BR": "Compare dois caminhos da vibração da corda ao som no ar."
+    }
+  },
+  {
+    "from": "concept:frequency",
+    "type": "association",
+    "to": "concept:period",
+    "why": {
+      "en": "In a repeating motion, doubling the rate halves the time per cycle.",
+      "pt-BR": "Em um movimento repetitivo, dobrar a frequência reduz à metade o tempo por ciclo."
+    }
+  },
+  {
+    "from": "concept:frequency",
+    "type": "association",
+    "to": "concept:pitch",
+    "why": {
+      "en": "Compare a measured rate in hertz with the perceived height of a simple tone.",
+      "pt-BR": "Compare a frequência medida em hertz com a altura percebida de um som simples."
+    }
+  },
+  {
+    "from": "concept:period",
+    "type": "association",
+    "to": "concept:time-interval",
+    "why": {
+      "en": "One complete repeat supplies two events for a duration measurement.",
+      "pt-BR": "Uma repetição completa dá dois marcos para medir uma duração."
+    }
+  },
+  {
+    "from": "concept:period",
+    "type": "association",
+    "to": "concept:sampling-interval",
+    "why": {
+      "en": "One picture per period can hide a moving point by always catching the same phase.",
+      "pt-BR": "Uma foto por período pode esconder o movimento de um ponto ao registrar sempre a mesma fase."
+    }
+  },
+  {
+    "from": "concept:standing-wave",
+    "type": "association",
+    "to": "concept:harmonic-series",
+    "why": {
+      "en": "Fitting whole numbers of half-waves gives the allowed frequencies of the ideal string.",
+      "pt-BR": "Encaixar um número inteiro de meias ondas dá as frequências permitidas na corda ideal."
+    }
+  },
+  {
+    "from": "concept:harmonic-series",
+    "type": "hard-prerequisite",
+    "to": "concept:frequency",
+    "advisory": true,
+    "why": {
+      "en": "Counting cycles helps interpret whole-number multiples in hertz. Both pages open directly.",
+      "pt-BR": "Contar ciclos ajuda a interpretar os múltiplos inteiros em hertz. As duas páginas podem ser abertas diretamente."
+    }
+  },
+  {
+    "from": "concept:harmonic-series",
+    "type": "association",
+    "to": "concept:pitch",
+    "why": {
+      "en": "A doubled fundamental gives an octave in the simple tuning model.",
+      "pt-BR": "Dobrar a fundamental dá uma oitava no modelo simples de afinação."
+    }
+  },
+  {
+    "from": "concept:harmonic-series",
+    "type": "association",
+    "to": "concept:spectrum",
+    "why": {
+      "en": "Compare predicted frequencies with the positions of peaks. Peak heights need more information.",
+      "pt-BR": "Compare as frequências previstas com as posições dos picos. Para saber as alturas dos picos, faltam dados."
+    }
+  },
+  {
+    "from": "concept:standing-wave",
+    "type": "association",
+    "to": "concept:model-assumption",
+    "why": {
+      "en": "Fixed ends and equal wave speed for the different modes make a prediction possible.",
+      "pt-BR": "Pontas fixas e a mesma velocidade de propagação nos vários modos permitem fazer uma previsão."
+    }
+  },
+  {
+    "from": "concept:amplitude",
+    "type": "association",
+    "to": "concept:frequency",
+    "why": {
+      "en": "Compare the size of an excursion with how often it repeats.",
+      "pt-BR": "Compare o tamanho de uma oscilação com a frequência com que ela se repete."
+    }
+  },
+  {
+    "from": "concept:amplitude",
+    "type": "association",
+    "to": "concept:spectrum",
+    "why": {
+      "en": "The bar height reports the amplitude of a component in a chosen window.",
+      "pt-BR": "A altura da barra informa a amplitude de um componente no intervalo escolhido."
+    }
+  },
+  {
+    "from": "concept:amplitude",
+    "type": "association",
+    "to": "concept:envelope",
+    "why": {
+      "en": "Trace an outer edge to show how the overall amplitude changes with time.",
+      "pt-BR": "Trace um contorno externo para mostrar como a amplitude geral muda com o tempo."
+    }
+  },
+  {
+    "from": "concept:timbre",
+    "type": "association",
+    "to": "concept:spectrum",
+    "why": {
+      "en": "The balance of frequency components can help two sounds seem different.",
+      "pt-BR": "O equilíbrio entre os componentes de frequência pode ajudar a distinguir dois sons."
+    }
+  },
+  {
+    "from": "concept:timbre",
+    "type": "association",
+    "to": "concept:envelope",
+    "why": {
+      "en": "Attack time was one clue in judgments about the study’s synthetic sounds.",
+      "pt-BR": "O tempo de ataque foi uma pista nos julgamentos dos sons sintéticos do estudo."
+    }
+  },
+  {
+    "from": "concept:timbre",
+    "type": "association",
+    "to": "concept:pitch",
+    "why": {
+      "en": "Compare sounds at matched pitch to ask what else can differ.",
+      "pt-BR": "Compare sons de mesma altura para descobrir o que mais pode diferir."
+    }
+  },
+  {
+    "from": "concept:envelope",
+    "type": "association",
+    "to": "concept:keyframe",
+    "why": {
+      "en": "Mark a start, a peak and an end to turn an amplitude profile into a visual story.",
+      "pt-BR": "Marque início, pico e fim para transformar o perfil de amplitude em narrativa visual."
+    }
+  },
+  {
+    "from": "concept:position",
+    "type": "association",
+    "to": "concept:displacement",
+    "why": {
+      "en": "The change from one position to another has a sign on the chosen axis.",
+      "pt-BR": "A variação de uma posição para outra tem sinal no eixo escolhido."
+    }
+  },
+  {
+    "from": "concept:position",
+    "type": "association",
+    "to": "concept:reference-frame",
+    "why": {
+      "en": "The same craft can have different coordinates depending on the camera origin.",
+      "pt-BR": "A mesma nave pode ter coordenadas diferentes conforme a origem da câmera."
+    }
+  },
+  {
+    "from": "concept:displacement",
+    "type": "association",
+    "to": "concept:velocity",
+    "why": {
+      "en": "Divide displacement by the duration to find the average velocity.",
+      "pt-BR": "Divida o deslocamento pela duração para obter a velocidade média."
+    }
+  },
+  {
+    "from": "concept:velocity",
+    "type": "association",
+    "to": "concept:time-interval",
+    "why": {
+      "en": "Two positions need a time gap to give an average velocity.",
+      "pt-BR": "É preciso conhecer o tempo entre duas posições para obter a velocidade média."
+    }
+  },
+  {
+    "from": "concept:gravity",
+    "type": "association",
+    "to": "concept:orbit",
+    "why": {
+      "en": "In a circular orbit gravity turns the velocity. The starting speed and direction also matter.",
+      "pt-BR": "Na órbita circular, a gravidade muda a direção da velocidade. A velocidade inicial, inclusive sua direção, também importa."
+    }
+  },
+  {
+    "from": "concept:orbit",
+    "type": "association",
+    "to": "concept:velocity",
+    "why": {
+      "en": "The speed can stay constant while the direction changes around a circle.",
+      "pt-BR": "O módulo da velocidade pode ficar constante enquanto a direção muda no círculo."
+    }
+  },
+  {
+    "from": "concept:orbit",
+    "type": "association",
+    "to": "concept:model-assumption",
+    "why": {
+      "en": "A constant orbital radius gives a check on a proposed drawing rule.",
+      "pt-BR": "Um raio orbital constante fornece um teste para a regra de desenho proposta."
+    }
+  },
+  {
+    "from": "concept:keyframe",
+    "type": "association",
+    "to": "concept:interpolation",
+    "why": {
+      "en": "Choose the endpoints and examine which intermediate values follow from a rule.",
+      "pt-BR": "Escolha os extremos e examine que valores intermediários decorrem da regra."
+    }
+  },
+  {
+    "from": "concept:keyframe",
+    "type": "association",
+    "to": "concept:frame-sequence",
+    "why": {
+      "en": "A chosen state can anchor a whole sequence of drawings.",
+      "pt-BR": "Um estado escolhido pode servir de referência para toda uma sequência de desenhos."
+    }
+  },
+  {
+    "from": "concept:interpolation",
+    "type": "association",
+    "to": "concept:position",
+    "why": {
+      "en": "Between two timed coordinates, choose how to place the missing point.",
+      "pt-BR": "Entre duas coordenadas com instantes marcados, escolha onde colocar o ponto que falta."
+    }
+  },
+  {
+    "from": "concept:interpolation",
+    "type": "association",
+    "to": "concept:model-assumption",
+    "why": {
+      "en": "A linear fill assumes a particular pace. It can disagree with observations.",
+      "pt-BR": "O preenchimento linear supõe um ritmo específico. Ele pode divergir das observações."
+    }
+  },
+  {
+    "from": "concept:frame-sequence",
+    "type": "association",
+    "to": "concept:sampling-interval",
+    "why": {
+      "en": "A caption can distinguish the time between represented events from playback speed.",
+      "pt-BR": "Uma legenda pode distinguir o intervalo entre eventos representados da velocidade de exibição."
+    }
+  },
+  {
+    "from": "concept:frame-sequence",
+    "type": "association",
+    "to": "concept:orientation",
+    "why": {
+      "en": "Name which way is up when showing the same event in different drawings.",
+      "pt-BR": "Diga qual sentido aponta para cima ao mostrar o mesmo evento em desenhos diferentes."
+    }
+  },
+  {
+    "from": "concept:orientation",
+    "type": "association",
+    "to": "concept:reference-frame",
+    "why": {
+      "en": "Changing the viewing direction and moving the origin require different descriptions.",
+      "pt-BR": "Mudar a orientação da vista e deslocar a origem exigem descrições diferentes."
+    }
+  },
+  {
+    "from": "question:from-seed",
+    "type": "association",
+    "to": "concept:germination",
+    "why": {
+      "en": "See where this journey draws the boundary between germination and later development.",
+      "pt-BR": "Veja onde o percurso coloca o limite entre germinação e desenvolvimento posterior."
+    }
+  },
+  {
+    "from": "question:from-seed",
+    "type": "association",
+    "to": "concept:light-signal",
+    "why": {
+      "en": "Separate an environmental cue during germination from the later opening of seed leaves.",
+      "pt-BR": "Distinga um sinal ambiental durante a germinação da abertura posterior dos cotilédones."
+    }
+  },
+  {
+    "from": "question:from-seed",
+    "type": "association",
+    "to": "question:first-leaves",
+    "why": {
+      "en": "Continue from the root’s appearance to a changing pair of seed leaves.",
+      "pt-BR": "Vá da saída da raiz às mudanças no par de cotilédones."
+    }
+  },
+  {
+    "from": "question:from-seed",
+    "type": "association",
+    "to": "question:seed-outline",
+    "why": {
+      "en": "Compare the first two panels without assuming what caused the change.",
+      "pt-BR": "Compare os dois primeiros quadros sem pressupor a causa da mudança."
+    }
+  },
+  {
+    "from": "question:seed-outline",
+    "type": "association",
+    "to": "concept:seed-swelling",
+    "why": {
+      "en": "Distinguish a larger outline from a proposed mechanism.",
+      "pt-BR": "Distinga o contorno maior de um mecanismo proposto."
+    }
+  },
+  {
+    "from": "question:seed-outline",
+    "type": "association",
+    "to": "question:which-root",
+    "why": {
+      "en": "Choose the botanical meaning for the projecting tip, then visit the algebraic meaning.",
+      "pt-BR": "Escolha o sentido botânico para a ponta visível e depois explore o sentido algébrico."
+    }
+  },
+  {
+    "from": "question:which-root",
+    "type": "association",
+    "to": "concept:polynomial-root",
+    "why": {
+      "en": "Try a substitution to identify the algebraic meaning.",
+      "pt-BR": "Faça uma substituição para identificar o sentido algébrico."
+    }
+  },
+  {
+    "from": "question:which-root",
+    "type": "association",
+    "to": "concept:plant-root",
+    "why": {
+      "en": "Identify the structure that can absorb water.",
+      "pt-BR": "Identifique a estrutura capaz de absorver água."
+    }
+  },
+  {
+    "from": "question:first-leaves",
+    "type": "association",
+    "to": "concept:true-leaf",
+    "why": {
+      "en": "Look for a separate blade before declaring that a new leaf is visible.",
+      "pt-BR": "Procure uma lâmina separada antes de afirmar que já se vê uma nova folha."
+    }
+  },
+  {
+    "from": "question:first-leaves",
+    "type": "association",
+    "to": "question:more-mass",
+    "why": {
+      "en": "Would knowing the size of the seedling tell you when this leaf appeared?",
+      "pt-BR": "Saber o tamanho da plântula indicaria quando a folha apareceu?"
+    }
+  },
+  {
+    "from": "question:more-mass",
+    "type": "association",
+    "to": "concept:biomass",
+    "why": {
+      "en": "Match the measure in the barley paper to the question the data answer.",
+      "pt-BR": "Relacione a medida do artigo sobre cevada à pergunta respondida pelos dados."
+    }
+  },
+  {
+    "from": "question:more-mass",
+    "type": "association",
+    "to": "skill:compare-outcomes",
+    "why": {
+      "en": "Challenge a claim by comparing a date with a mass measurement.",
+      "pt-BR": "Teste uma afirmação comparando uma data com uma medida de massa."
+    }
+  },
+  {
+    "from": "question:first-leaves",
+    "type": "association",
+    "to": "skill:bound-an-event",
+    "why": {
+      "en": "Use the last reliable absence as well as the first sighting.",
+      "pt-BR": "Use a última ausência confirmada e também o primeiro registro da presença."
+    }
+  },
+  {
+    "from": "question:two-voices",
+    "type": "association",
+    "to": "concept:timbre",
+    "why": {
+      "en": "Explore why matching pitch still leaves differences to explain.",
+      "pt-BR": "Explore por que, mesmo com alturas iguais, ainda restam diferenças a explicar."
+    }
+  },
+  {
+    "from": "question:two-voices",
+    "type": "association",
+    "to": "question:string-to-signal",
+    "why": {
+      "en": "Trace how a string’s motion can reach the air by two different routes.",
+      "pt-BR": "Siga dois caminhos pelos quais a vibração de uma corda pode chegar ao ar."
+    }
+  },
+  {
+    "from": "question:two-voices",
+    "type": "association",
+    "to": "skill:compare-timbre",
+    "why": {
+      "en": "Choose two sound profiles and explain exactly which clue changes.",
+      "pt-BR": "Escolha dois perfis sonoros e explique qual pista muda."
+    }
+  },
+  {
+    "from": "question:string-to-signal",
+    "type": "association",
+    "to": "concept:string-vibration",
+    "why": {
+      "en": "Begin at the mechanical motion shared by both sketches.",
+      "pt-BR": "Comece pelo movimento mecânico comum aos dois desenhos."
+    }
+  },
+  {
+    "from": "question:string-to-signal",
+    "type": "association",
+    "to": "skill:trace-a-signal",
+    "why": {
+      "en": "Repair a diagram that omits the amplifier.",
+      "pt-BR": "Complete um diagrama em que falta o amplificador."
+    }
+  },
+  {
+    "from": "question:higher-note",
+    "type": "association",
+    "to": "concept:pitch",
+    "why": {
+      "en": "Connect a ratio of two to the interval of an octave.",
+      "pt-BR": "Relacione a razão de dois para um ao intervalo de uma oitava."
+    }
+  },
+  {
+    "from": "question:higher-note",
+    "type": "association",
+    "to": "concept:harmonic-series",
+    "why": {
+      "en": "A second harmonic and another string’s fundamental can coincide.",
+      "pt-BR": "O segundo harmônico de uma corda pode coincidir com a fundamental de outra."
+    }
+  },
+  {
+    "from": "question:higher-note",
+    "type": "association",
+    "to": "question:two-voices",
+    "why": {
+      "en": "Compare changing a fundamental with changing the balance of components.",
+      "pt-BR": "Compare a mudança da fundamental com a mudança do equilíbrio entre componentes."
+    }
+  },
+  {
+    "from": "question:draw-a-flight",
+    "type": "association",
+    "to": "concept:keyframe",
+    "why": {
+      "en": "Place two states on the scene’s clock and choose a rule for the gap.",
+      "pt-BR": "Situe dois estados no relógio da cena e escolha uma regra para a lacuna."
+    }
+  },
+  {
+    "from": "question:draw-a-flight",
+    "type": "association",
+    "to": "skill:model-flight",
+    "why": {
+      "en": "Check a middle position and propose a different timing choice.",
+      "pt-BR": "Confira uma posição no meio e proponha outro ritmo."
+    }
+  },
+  {
+    "from": "question:draw-a-flight",
+    "type": "association",
+    "to": "question:orbit-or-line",
+    "why": {
+      "en": "Test whether a straight drawing could represent a circular path.",
+      "pt-BR": "Teste se uma reta poderia representar uma trajetória circular."
+    }
+  },
+  {
+    "from": "question:orbit-or-line",
+    "type": "association",
+    "to": "concept:orbit",
+    "why": {
+      "en": "A constant radius gives a way to test a proposed midpoint.",
+      "pt-BR": "Um raio constante permite testar o ponto médio proposto."
+    }
+  },
+  {
+    "from": "question:in-between",
+    "type": "association",
+    "to": "concept:sampling-interval",
+    "why": {
+      "en": "Ask which observations are possible between two images.",
+      "pt-BR": "Pergunte o que seria possível observar entre duas imagens."
+    }
+  },
+  {
+    "from": "question:in-between",
+    "type": "association",
+    "to": "question:first-leaves",
+    "why": {
+      "en": "A leaf may stay visible after appearing. A flash can vanish.",
+      "pt-BR": "Uma folha pode continuar visível depois de aparecer. Um clarão pode desaparecer."
+    }
+  },
+  {
+    "from": "question:in-between",
+    "type": "association",
+    "to": "concept:string-vibration",
+    "why": {
+      "en": "Return a moving point to the same phase in each picture.",
+      "pt-BR": "Mostre um ponto em movimento na mesma fase em todas as imagens."
+    }
+  },
+  {
+    "from": "question:in-between",
+    "type": "association",
+    "to": "question:draw-a-flight",
+    "why": {
+      "en": "Give the same endpoints two different middle frames.",
+      "pt-BR": "Use os mesmos extremos e crie dois quadros intermediários diferentes."
+    }
+  },
+  {
+    "from": "concept:observation-window",
+    "type": "application",
+    "to": "skill:bound-an-event",
+    "why": {
+      "en": "State which boundary counts and why the change must persist.",
+      "pt-BR": "Indique qual limite entra no intervalo e por que a mudança precisa persistir."
+    }
+  },
+  {
+    "from": "concept:time-interval",
+    "type": "application",
+    "to": "project:leaf-story",
+    "why": {
+      "en": "Give the two observations a shared clock and label the gap.",
+      "pt-BR": "Use o mesmo relógio nas duas observações e marque o intervalo."
+    }
+  },
+  {
+    "from": "skill:bound-an-event",
+    "type": "application",
+    "to": "learning-object:two-notes",
+    "why": {
+      "en": "Use two sentences to place a leaf event in time.",
+      "pt-BR": "Use duas frases para situar no tempo o aparecimento de uma folha."
+    }
+  },
+  {
+    "from": "skill:bound-an-event",
+    "type": "application",
+    "to": "learning-object:two-checks",
+    "why": {
+      "en": "Test both possible entries for the missing middle day.",
+      "pt-BR": "Teste os dois registros possíveis para o dia intermediário."
+    }
+  },
+  {
+    "from": "skill:bound-an-event",
+    "type": "application",
+    "to": "learning-object:seedling-stages",
+    "why": {
+      "en": "Cover a height in a fictional diary and see what information remains.",
+      "pt-BR": "Cubra a altura no diário fictício e veja o que ainda se pode saber."
+    }
+  },
+  {
+    "from": "learning-object:two-notes",
+    "type": "association",
+    "to": "learning-object:two-checks",
+    "why": {
+      "en": "Choose the notebook or the table for the same two observations.",
+      "pt-BR": "Escolha o caderno ou a tabela para as mesmas duas observações."
+    }
+  },
+  {
+    "from": "learning-object:seedling-stages",
+    "type": "association",
+    "to": "project:leaf-story",
+    "why": {
+      "en": "Turn a pair of entries into captions that identify an unknown time.",
+      "pt-BR": "Transforme duas anotações em legendas que indiquem um instante desconhecido."
+    }
+  },
+  {
+    "from": "skill:bound-an-event",
+    "type": "application",
+    "to": "project:leaf-story",
+    "why": {
+      "en": "Keep observed times separate from two possible invented moments.",
+      "pt-BR": "Separe os horários observados de dois momentos possíveis inventados."
+    }
+  },
+  {
+    "from": "concept:biomass",
+    "type": "application",
+    "to": "skill:compare-outcomes",
+    "why": {
+      "en": "Compare the dry masses on a shared day and read the stage dates separately.",
+      "pt-BR": "Compare massas secas no mesmo dia e leia à parte as datas dos estádios."
+    }
+  },
+  {
+    "from": "concept:comparison-control",
+    "type": "application",
+    "to": "skill:compare-outcomes",
+    "why": {
+      "en": "Name the groups and one possible influence to check.",
+      "pt-BR": "Identifique os grupos e uma possível influência a conferir."
+    }
+  },
+  {
+    "from": "skill:compare-outcomes",
+    "type": "application",
+    "to": "learning-object:stage-data",
+    "why": {
+      "en": "Read each plant’s event bounds in a table and test the heavier-first prediction.",
+      "pt-BR": "Leia na tabela os limites do evento em cada planta e teste a previsão de que a mais pesada veio primeiro."
+    }
+  },
+  {
+    "from": "skill:compare-outcomes",
+    "type": "application",
+    "to": "learning-object:stage-cards",
+    "why": {
+      "en": "Use two written descriptions with exactly the same observations as the table.",
+      "pt-BR": "Use duas descrições por escrito com as mesmas observações da tabela."
+    }
+  },
+  {
+    "from": "learning-object:stage-data",
+    "type": "association",
+    "to": "learning-object:stage-cards",
+    "why": {
+      "en": "Change representation while keeping both fictional plants and dates.",
+      "pt-BR": "Mude de representação mantendo as duas plantas fictícias e as datas."
+    }
+  },
+  {
+    "from": "skill:compare-outcomes",
+    "type": "application",
+    "to": "project:leaf-story",
+    "why": {
+      "en": "Revise the story when the only new clue is a mass measurement.",
+      "pt-BR": "Reveja a história se a única pista nova for uma medida de massa."
+    }
+  },
+  {
+    "from": "concept:magnetic-pickup",
+    "type": "application",
+    "to": "skill:trace-a-signal",
+    "why": {
+      "en": "Mark where motion becomes an electrical signal in one route.",
+      "pt-BR": "Marque onde o movimento gera um sinal elétrico em um dos caminhos."
+    }
+  },
+  {
+    "from": "skill:trace-a-signal",
+    "type": "application",
+    "to": "learning-object:signal-sketch",
+    "why": {
+      "en": "Complete two descriptions of the trip from a pluck to moving air.",
+      "pt-BR": "Complete duas descrições do percurso do dedilhado até o movimento do ar."
+    }
+  },
+  {
+    "from": "skill:trace-a-signal",
+    "type": "application",
+    "to": "learning-object:signal-map",
+    "why": {
+      "en": "Find the missing component with the help of a table.",
+      "pt-BR": "Encontre o componente ausente com a ajuda de uma tabela."
+    }
+  },
+  {
+    "from": "learning-object:signal-sketch",
+    "type": "association",
+    "to": "learning-object:signal-map",
+    "why": {
+      "en": "The words and route codes describe the same missing transfer.",
+      "pt-BR": "As palavras e os códigos de percurso descrevem a mesma transmissão ausente."
+    }
+  },
+  {
+    "from": "skill:trace-a-signal",
+    "type": "application",
+    "to": "project:tone-portrait",
+    "why": {
+      "en": "Give your imagined instrument a plausible path to the air.",
+      "pt-BR": "Crie para o instrumento imaginário um caminho plausível até o ar."
+    }
+  },
+  {
+    "from": "concept:spectrum",
+    "type": "application",
+    "to": "skill:compare-timbre",
+    "why": {
+      "en": "Hold the listed amplitudes fixed to isolate a difference in attack.",
+      "pt-BR": "Mantenha as amplitudes listadas constantes para isolar a diferença no ataque."
+    }
+  },
+  {
+    "from": "skill:compare-timbre",
+    "type": "application",
+    "to": "learning-object:tone-cards",
+    "why": {
+      "en": "Find two useful pairs in the verbal profiles.",
+      "pt-BR": "Encontre dois pares úteis nas descrições dos perfis."
+    }
+  },
+  {
+    "from": "skill:compare-timbre",
+    "type": "application",
+    "to": "learning-object:tone-data",
+    "why": {
+      "en": "Read across rows for matched amplitudes and down the column for matching attacks.",
+      "pt-BR": "Compare as linhas para procurar amplitudes iguais e percorra a coluna para encontrar ataques iguais."
+    }
+  },
+  {
+    "from": "learning-object:tone-data",
+    "type": "association",
+    "to": "learning-object:tone-cards",
+    "why": {
+      "en": "The table and text share the same three fictional sounds.",
+      "pt-BR": "A tabela e o texto usam os mesmos três sons fictícios."
+    }
+  },
+  {
+    "from": "skill:compare-timbre",
+    "type": "application",
+    "to": "project:tone-portrait",
+    "why": {
+      "en": "Change one feature of a new sound and explain what stayed fixed.",
+      "pt-BR": "Mude uma característica de um som inventado e explique o que ficou fixo."
+    }
+  },
+  {
+    "from": "concept:comparison-control",
+    "type": "application",
+    "to": "project:tone-portrait",
+    "why": {
+      "en": "A shared spectrum can serve as a reference when comparing attack times.",
+      "pt-BR": "Um espectro comum pode servir de referência ao comparar tempos de ataque."
+    }
+  },
+  {
+    "from": "concept:interpolation",
+    "type": "application",
+    "to": "skill:model-flight",
+    "why": {
+      "en": "Use the numerical rule to predict where a point will be at a specified time.",
+      "pt-BR": "Use a regra numérica para prever onde estará um ponto em certo instante."
+    }
+  },
+  {
+    "from": "skill:model-flight",
+    "type": "application",
+    "to": "learning-object:flight-notes",
+    "why": {
+      "en": "Reconstruct the five positions from the description of each rule.",
+      "pt-BR": "Reconstrua as cinco posições a partir da descrição de cada regra."
+    }
+  },
+  {
+    "from": "skill:model-flight",
+    "type": "application",
+    "to": "learning-object:flight-data",
+    "why": {
+      "en": "Locate a frame where the two rules give different positions.",
+      "pt-BR": "Encontre um quadro em que as duas regras deem posições diferentes."
+    }
+  },
+  {
+    "from": "learning-object:flight-notes",
+    "type": "association",
+    "to": "learning-object:flight-data",
+    "why": {
+      "en": "Choose the instructions in words or check the corresponding rows.",
+      "pt-BR": "Escolha as instruções em palavras ou confira as linhas correspondentes."
+    }
+  },
+  {
+    "from": "skill:model-flight",
+    "type": "application",
+    "to": "project:flight-strip",
+    "why": {
+      "en": "Create a sequence and describe what your choice of camera changes.",
+      "pt-BR": "Crie uma sequência e descreva o que muda com a escolha da câmera."
+    }
+  },
+  {
+    "from": "concept:reference-frame",
+    "type": "application",
+    "to": "project:flight-strip",
+    "why": {
+      "en": "Use a moving camera to keep a uniformly traveling craft in one place on the page.",
+      "pt-BR": "Use uma câmera móvel para manter na mesma posição da página uma nave em movimento uniforme."
+    }
+  },
+  {
+    "from": "project:leaf-story",
+    "type": "association",
+    "to": "project:tone-portrait",
+    "why": {
+      "en": "Replace a lasting change with a repeating motion and revisit the observation schedule.",
+      "pt-BR": "Troque uma mudança persistente por um movimento que se repete e reveja o intervalo entre observações."
+    }
+  },
+  {
+    "from": "project:tone-portrait",
+    "type": "association",
+    "to": "project:flight-strip",
+    "why": {
+      "en": "Use the same idea of a timed rise to direct an animated point.",
+      "pt-BR": "Use a ideia de uma subida com tempo marcado para dirigir o movimento de um ponto."
+    }
+  },
+  {
+    "from": "project:flight-strip",
+    "type": "association",
+    "to": "project:leaf-story",
+    "why": {
+      "en": "Distinguish an invented middle frame from an unknown observation in a notebook.",
+      "pt-BR": "Distinga um quadro intermediário inventado de uma observação desconhecida no caderno."
+    }
+  },
+  {
+    "from": "pathway:looking-for-leaves",
+    "type": "association",
+    "to": "question:from-seed",
+    "why": {
+      "en": "Start with the seed question, or enter the diary at any step.",
+      "pt-BR": "Comece pela pergunta sobre a semente ou entre no diário em qualquer etapa."
+    }
+  },
+  {
+    "from": "pathway:looking-for-leaves",
+    "type": "association",
+    "to": "project:leaf-story",
+    "why": {
+      "en": "Make a diary that marks what the drawings cannot show.",
+      "pt-BR": "Crie um diário que indique o que os desenhos não mostram."
+    }
+  },
+  {
+    "from": "pathway:hearing-a-string",
+    "type": "association",
+    "to": "question:two-voices",
+    "why": {
+      "en": "Ask what can differ when two sounds share a pitch.",
+      "pt-BR": "Pergunte o que pode mudar quando dois sons têm a mesma altura."
+    }
+  },
+  {
+    "from": "pathway:hearing-a-string",
+    "type": "association",
+    "to": "project:tone-portrait",
+    "why": {
+      "en": "Invent a silent portrait with two contrasting clues.",
+      "pt-BR": "Invente um retrato sem áudio com duas pistas contrastantes."
+    }
+  },
+  {
+    "from": "pathway:drawing-a-flight",
+    "type": "association",
+    "to": "question:draw-a-flight",
+    "why": {
+      "en": "Test two rules against the same starting and ending frames.",
+      "pt-BR": "Teste duas regras para os mesmos quadros inicial e final."
+    }
+  },
+  {
+    "from": "pathway:drawing-a-flight",
+    "type": "association",
+    "to": "project:flight-strip",
+    "why": {
+      "en": "Tell a story with five positions and a chosen viewpoint.",
+      "pt-BR": "Conte uma história com cinco posições e um ponto de vista escolhido."
+    }
+  },
+  {
+    "from": "concept:biomass",
+    "type": "association",
+    "to": "concept:comparison-control",
+    "why": {
+      "en": "Name the reference group, material, time and unit before comparing two dry masses.",
+      "pt-BR": "Identifique o grupo de referência, o material, o momento e a unidade antes de comparar duas massas secas."
+    }
+  },
+  {
+    "from": "concept:confounding",
+    "type": "association",
+    "to": "concept:genetic-variation",
+    "why": {
+      "en": "If two inherited groups always occupy different locations, the comparison cannot separate inheritance from place.",
+      "pt-BR": "Se dois grupos de origens genéticas diferentes sempre ocupam locais distintos, a comparação não separa a herança do efeito do local."
+    }
+  },
+  {
+    "from": "concept:hormone-balance",
+    "type": "association",
+    "to": "concept:germination",
+    "why": {
+      "en": "Consider two opposing regulatory tendencies when asking why a seed may germinate.",
+      "pt-BR": "Considere duas tendências opostas de regulação ao investigar por que uma semente pode germinar."
+    }
+  },
+  {
+    "from": "concept:pluck",
+    "type": "association",
+    "to": "concept:standing-wave",
+    "why": {
+      "en": "A pluck can excite several modes of a string at once.",
+      "pt-BR": "Uma dedilhada pode excitar vários modos de vibração de uma corda ao mesmo tempo."
+    }
+  },
+  {
+    "from": "concept:gravity",
+    "type": "association",
+    "to": "concept:velocity",
+    "why": {
+      "en": "In orbital free fall gravity changes the direction of motion even when speed stays constant.",
+      "pt-BR": "Na queda livre orbital, a gravidade muda a direção do movimento mesmo com o módulo da velocidade constante."
+    }
+  },
+  {
+    "from": "claim:root-functions",
+    "type": "evidence",
+    "to": "source:oregon",
+    "stance": "supports",
+    "locator": "Roots, first paragraph",
+    "why": {
+      "en": "The guide includes both functions in its list.",
+      "pt-BR": "O guia inclui as duas funções na lista."
+    }
+  },
+  {
+    "from": "claim:polynomial-zero",
+    "type": "evidence",
+    "to": "source:utah-roots",
+    "stance": "supports",
+    "locator": "Section 2.3, Roots, definition on printed p. 62 (PDF p. 1)",
+    "why": {
+      "en": "Substitution that yields zero is the defining test.",
+      "pt-BR": "A definição exige que a substituição dê zero."
+    }
+  },
+  {
+    "from": "claim:water-swelling",
+    "type": "evidence",
+    "to": "source:missouri",
+    "stance": "supports",
+    "locator": "Water, second bullet",
+    "why": {
+      "en": "The account links imbibition to swelling.",
+      "pt-BR": "O texto relaciona embebição e inchaço."
+    }
+  },
+  {
+    "from": "claim:seed-leaves",
+    "type": "evidence",
+    "to": "source:seed-anatomy",
+    "stance": "supports",
+    "locator": "Embryo formation, paragraph comparing monocots and dicots",
+    "why": {
+      "en": "The notes place seed leaves in the embryo and give beans as a two-leaf example.",
+      "pt-BR": "As notas situam os cotilédones no embrião e dão o feijão como exemplo com dois."
+    }
+  },
+  {
+    "from": "claim:seed-leaves",
+    "type": "evidence",
+    "to": "source:biology-2e",
+    "stance": "supports",
+    "locator": "§32.2, figures 32.19 and 32.20 and surrounding paragraphs",
+    "why": {
+      "en": "The two cotyledons and the shoot that will bear leaves have distinct places in the account of the embryo.",
+      "pt-BR": "O texto distingue os dois cotilédones da parte embrionária que formará novas folhas."
+    }
+  },
+  {
+    "from": "claim:seed-leaves",
+    "type": "evidence",
+    "to": "source:penn-state",
+    "stance": "qualifies",
+    "locator": "Early Seedling Development, Dicots (Two-seed Leaves)",
+    "why": {
+      "en": "More than one emergence pattern occurs. Seeing both seed leaves above ground is not a general rule.",
+      "pt-BR": "Há mais de uma forma de emergência. Nem sempre se veem os dois cotilédones acima do solo."
+    }
+  },
+  {
+    "from": "claim:leaf-stages",
+    "type": "evidence",
+    "to": "source:wisconsin",
+    "stance": "supports",
+    "locator": "Opening paragraph and Key Life Cycle Events, Early Vegetative Growth",
+    "why": {
+      "en": "The program names cotyledon opening and later emergence of a true leaf separately.",
+      "pt-BR": "O programa identifica separadamente a abertura dos cotilédones e a emergência posterior de uma folha verdadeira."
+    }
+  },
+  {
+    "from": "claim:seedling-milestones",
+    "type": "evidence",
+    "to": "source:embrapa-hortalicas",
+    "stance": "supports",
+    "locator": "Irrigação por estádio de crescimento, primeiro parágrafo, p. 116 (PDF p. 117)",
+    "why": {
+      "en": "The first three stages are specified in the text.",
+      "pt-BR": "O trecho especifica os três primeiros estádios."
+    }
+  },
+  {
+    "from": "claim:germination-boundary",
+    "type": "evidence",
+    "to": "source:germination-review",
+    "stance": "supports",
+    "locator": "§1, first paragraph and paragraph on imbibition",
+    "why": {
+      "en": "The review specifies the initial and final events of germination in the narrow sense.",
+      "pt-BR": "A revisão delimita o início e o fim da germinação em sentido estrito."
+    }
+  },
+  {
+    "from": "claim:germination-boundary",
+    "type": "evidence",
+    "to": "source:tomato-chapter",
+    "stance": "supports",
+    "locator": "Fases 1 a 3, pp. 389–390, em especial a fase 3 na p. 390 (PDF p. 5)",
+    "why": {
+      "en": "The tomato example distinguishes water absorption from a visible radicle.",
+      "pt-BR": "O exemplo do tomate distingue absorção de água e emissão visível da radícula."
+    }
+  },
+  {
+    "from": "claim:germination-boundary",
+    "type": "evidence",
+    "to": "source:biology-2e",
+    "stance": "supports",
+    "locator": "§32.2, figure 32.20 caption",
+    "why": {
+      "en": "The caption identifies the radicle as the embryonic part that forms the root.",
+      "pt-BR": "A legenda identifica a radícula como a parte do embrião que forma a raiz."
+    }
+  },
+  {
+    "from": "claim:respiration",
+    "type": "evidence",
+    "to": "source:germination-review",
+    "stance": "supports",
+    "locator": "§1, paragraph beginning with the intake of water by a non-dormant seed, and the following paragraph",
+    "why": {
+      "en": "The review connects rehydration, renewed respiration, reserve use and elongation of the embryo.",
+      "pt-BR": "A revisão relaciona reidratação, retomada da respiração, uso de reservas e alongamento do embrião."
+    }
+  },
+  {
+    "from": "claim:respiration",
+    "type": "evidence",
+    "to": "source:missouri",
+    "stance": "supports",
+    "locator": "Water, Oxygen and Temperature",
+    "why": {
+      "en": "The account explains the role of oxygen and notes variation in temperature needs.",
+      "pt-BR": "O texto explica a função do oxigênio e a variação nas exigências de temperatura."
+    }
+  },
+  {
+    "from": "claim:respiration",
+    "type": "evidence",
+    "to": "source:tomato-chapter",
+    "stance": "qualifies",
+    "locator": "Discussão inicial das reservas em tomate, pimentão e pepino, p. 387 (PDF p. 2)",
+    "why": {
+      "en": "These examples caution against placing all seed reserves in the cotyledons.",
+      "pt-BR": "Os exemplos mostram por que seria incorreto situar todas as reservas nos cotilédones."
+    }
+  },
+  {
+    "from": "claim:dormancy",
+    "type": "evidence",
+    "to": "source:germination-review",
+    "stance": "supports",
+    "locator": "§1, timing and physiological dormancy, and §2, opening paragraph",
+    "why": {
+      "en": "The review treats genotype and surroundings jointly, including moisture, temperature and light.",
+      "pt-BR": "A revisão considera juntos o genótipo e o ambiente, incluindo umidade, temperatura e luz."
+    }
+  },
+  {
+    "from": "claim:dormancy",
+    "type": "evidence",
+    "to": "source:missouri",
+    "stance": "qualifies",
+    "locator": "Temperature and Light",
+    "why": {
+      "en": "Temperature requirements vary and light can be a germination cue in some species.",
+      "pt-BR": "As exigências de temperatura variam e a luz pode sinalizar a germinação em algumas espécies."
+    }
+  },
+  {
+    "from": "claim:hormone-regulation",
+    "type": "evidence",
+    "to": "source:germination-review",
+    "stance": "supports",
+    "locator": "§2, first two paragraphs on ABA and GAs",
+    "why": {
+      "en": "The review describes opposite roles and variation in their effects across space and time.",
+      "pt-BR": "A revisão descreve papéis opostos e a variação de seus efeitos no espaço e no tempo."
+    }
+  },
+  {
+    "from": "claim:dormancy-variation",
+    "type": "evidence",
+    "to": "source:dog1-study",
+    "stance": "supports",
+    "locator": "Abstract, opening three sentences",
+    "why": {
+      "en": "The researchers place DOG1 among multiple genetic and environmental influences on dormancy.",
+      "pt-BR": "Os autores situam DOG1 entre diversas influências genéticas e ambientais sobre a dormência."
+    }
+  },
+  {
+    "from": "claim:dormancy-variation",
+    "type": "evidence",
+    "to": "source:germination-review",
+    "stance": "qualifies",
+    "locator": "§1, second paragraph and §2, opening paragraph",
+    "why": {
+      "en": "The review adds the environmental context of seed development and germination.",
+      "pt-BR": "A revisão acrescenta o contexto ambiental do desenvolvimento e da germinação da semente."
+    }
+  },
+  {
+    "from": "claim:opening",
+    "type": "evidence",
+    "to": "source:cotyledon-study",
+    "stance": "supports",
+    "locator": "Abstract, final sentences, and Results, discussion of cotyledon opening versus expansion near Supplemental Figure 2",
+    "why": {
+      "en": "The authors distinguish opening from expansion and report light-dependent regulation of opening in Arabidopsis.",
+      "pt-BR": "Os autores distinguem abertura e expansão e descrevem a regulação da abertura pela luz em Arabidopsis."
+    }
+  },
+  {
+    "from": "claim:opening",
+    "type": "evidence",
+    "to": "source:missouri",
+    "stance": "qualifies",
+    "locator": "Light, first bullet",
+    "why": {
+      "en": "This discussion concerns an earlier event. A germination response to light varies by species.",
+      "pt-BR": "O texto trata de um evento anterior. A resposta da germinação à luz varia conforme a espécie."
+    }
+  },
+  {
+    "from": "claim:new-leaf",
+    "type": "evidence",
+    "to": "source:leaf-formation",
+    "stance": "supports",
+    "locator": "Paragraph on founder cells at the periphery of the shoot apical meristem, reference 88",
+    "why": {
+      "en": "The review identifies the site of leaf initiation and early formation of a primordium.",
+      "pt-BR": "A revisão localiza o início da formação da folha e descreve o surgimento do primórdio."
+    }
+  },
+  {
+    "from": "claim:new-leaf",
+    "type": "evidence",
+    "to": "source:apex-study",
+    "stance": "supports",
+    "locator": "Abstract, description of the time course and changes before visible organ growth",
+    "why": {
+      "en": "The study distinguishes the shoot apex from cotyledons and reports early changes in gene activity at the apex.",
+      "pt-BR": "O estudo distingue o ápice caulinar dos cotilédones e relata mudanças precoces na atividade dos genes do ápice."
+    }
+  },
+  {
+    "from": "claim:barley-mass",
+    "type": "evidence",
+    "to": "source:esoil",
+    "stance": "supports",
+    "locator": "Abstract and figure 3E, dry weight at day 15. Compare figure 4C for the mass time series",
+    "why": {
+      "en": "Figure 3E compares group dry masses. Even a series of dry-mass readings is a different outcome from dates of leaf appearance.",
+      "pt-BR": "A figura 3E compara massas secas dos grupos. Mesmo uma série de medidas de massa seca é uma variável diferente das datas de aparecimento das folhas."
+    }
+  },
+  {
+    "from": "claim:interval",
+    "type": "evidence",
+    "to": "source:nist",
+    "stance": "supports",
+    "locator": "The short answer and discussion of the duration between two events",
+    "why": {
+      "en": "The explanation defines an interval in terms of two events.",
+      "pt-BR": "A explicação define o intervalo a partir de dois eventos."
+    }
+  },
+  {
+    "from": "claim:event-window",
+    "type": "evidence",
+    "to": "source:interval-data",
+    "stance": "supports",
+    "locator": "Readout or Interval Data and Multicensored Data",
+    "why": {
+      "en": "The handbook describes an event known only within an interval. The open and closed bounds follow from the stated observation rule.",
+      "pt-BR": "O manual descreve um evento localizado apenas em um intervalo. Os limites aberto e fechado decorrem da regra de observação adotada."
+    }
+  },
+  {
+    "from": "claim:event-window",
+    "type": "evidence",
+    "to": "source:nist",
+    "stance": "supports",
+    "locator": "Discussion of the duration between two events",
+    "why": {
+      "en": "The time between checks gives the width of the possible window.",
+      "pt-BR": "O tempo entre as observações dá a largura do intervalo possível."
+    }
+  },
+  {
+    "from": "claim:mass-and-stage",
+    "type": "evidence",
+    "to": "source:esoil",
+    "stance": "supports",
+    "locator": "Figure 3E, day 15 dry weight, and figure 4C, dry weight over time",
+    "why": {
+      "en": "These panels specify mass and elapsed time. Their axes do not give the date of a first visible leaf.",
+      "pt-BR": "Os painéis especificam massa e tempo decorrido. Seus eixos não informam a data da primeira folha visível."
+    }
+  },
+  {
+    "from": "claim:mass-and-stage",
+    "type": "evidence",
+    "to": "source:embrapa-hortalicas",
+    "stance": "supports",
+    "locator": "Irrigação por estádio de crescimento, p. 116 (PDF p. 117)",
+    "why": {
+      "en": "The stages are defined by changes in plant structures. This is a separate example, without borrowing the barley result.",
+      "pt-BR": "Os estádios são definidos por mudanças em estruturas da planta. É outro exemplo, sem extrapolar o resultado da cevada."
+    }
+  },
+  {
+    "from": "claim:mass-and-stage",
+    "type": "evidence",
+    "to": "source:interval-data",
+    "stance": "supports",
+    "locator": "Readout or Interval Data",
+    "why": {
+      "en": "A timing claim would need information about when an event could have occurred.",
+      "pt-BR": "Uma afirmação sobre o momento do evento exigiria dados que delimitassem quando ele poderia ter ocorrido."
+    }
+  },
+  {
+    "from": "claim:fair-comparison",
+    "type": "evidence",
+    "to": "source:blocking",
+    "stance": "supports",
+    "locator": "Opening discussion of nuisance factors and blocking, then the example of a randomized block design",
+    "why": {
+      "en": "The handbook compares treatments within similar groups. Location plays the role of a block in our invented case.",
+      "pt-BR": "O manual compara tratamentos dentro de grupos semelhantes. No caso inventado, cada local forma um bloco."
+    }
+  },
+  {
+    "from": "claim:fair-comparison",
+    "type": "evidence",
+    "to": "source:randomization",
+    "stance": "supports",
+    "locator": "Opening discussion of randomized order and replication",
+    "why": {
+      "en": "The design example distinguishes randomization from repeated experimental runs.",
+      "pt-BR": "O exemplo distingue o sorteio da ordem e a repetição de ensaios."
+    }
+  },
+  {
+    "from": "claim:string-motion",
+    "type": "evidence",
+    "to": "source:strings",
+    "stance": "supports",
+    "locator": "Plucked strings, then Travelling waves and standing waves",
+    "why": {
+      "en": "The text traces the release, reflection and superposition of waves.",
+      "pt-BR": "O texto acompanha o que ocorre ao soltar a corda, a reflexão e a superposição das ondas."
+    }
+  },
+  {
+    "from": "claim:cycle-rate",
+    "type": "evidence",
+    "to": "source:oscillations",
+    "stance": "supports",
+    "locator": "§15.1, Period and Frequency in Oscillations, opening definitions and reciprocal relation",
+    "why": {
+      "en": "The section gives the units and the reciprocal relation. Frequency describes the repetition.",
+      "pt-BR": "A seção apresenta as unidades e a relação inversa. A frequência descreve a repetição."
+    }
+  },
+  {
+    "from": "claim:ideal-harmonics",
+    "type": "evidence",
+    "to": "source:strings",
+    "stance": "supports",
+    "locator": "Harmonics and modes, derivation of the first and nth modes and discussion of finite bending stiffness",
+    "why": {
+      "en": "The integer ratio follows from the permitted wavelengths and common wave speed. The author discusses the effect of stiffness.",
+      "pt-BR": "A razão inteira decorre dos comprimentos de onda admitidos e da velocidade comum. O autor discute o efeito da rigidez."
+    }
+  },
+  {
+    "from": "claim:acoustic-transfer",
+    "type": "evidence",
+    "to": "source:guitar",
+    "stance": "supports",
+    "locator": "The strings, final paragraph, then The body and The air inside",
+    "why": {
+      "en": "The discussion follows the transfer through the saddle and bridge to a larger vibrating surface and air.",
+      "pt-BR": "O texto acompanha a transmissão pelo rastilho e pelo cavalete até uma superfície vibrante maior e o ar."
+    }
+  },
+  {
+    "from": "claim:magnetic-conversion",
+    "type": "evidence",
+    "to": "source:pickups",
+    "stance": "supports",
+    "locator": "Physics of Guitar Pickups, opening two paragraphs",
+    "why": {
+      "en": "The account distinguishes electrical sensing from acoustic radiation and names other pickup mechanisms.",
+      "pt-BR": "O texto distingue a captação elétrica da emissão acústica e apresenta outros mecanismos de captação."
+    }
+  },
+  {
+    "from": "claim:magnetic-conversion",
+    "type": "evidence",
+    "to": "source:magnet",
+    "stance": "supports",
+    "locator": "Guitar Pickup, numbered explanation, items 1–4",
+    "why": {
+      "en": "The model identifies the coil, magnet and magnetizable string in the signal path.",
+      "pt-BR": "O modelo identifica bobina, ímã e corda magnetizável no caminho do sinal."
+    }
+  },
+  {
+    "from": "claim:pitch-cue",
+    "type": "evidence",
+    "to": "source:sound",
+    "stance": "supports",
+    "locator": "Frequency and pitch, discussion of frequency doubling",
+    "why": {
+      "en": "The examples connect rising frequency with pitch and doubling with an octave, with caveats about loudness.",
+      "pt-BR": "Os exemplos relacionam aumento de frequência e altura, e o dobro de frequência e a oitava, com ressalvas sobre o volume percebido."
+    }
+  },
+  {
+    "from": "claim:spectral-shape",
+    "type": "evidence",
+    "to": "source:sound",
+    "stance": "supports",
+    "locator": "Envelope, spectrum and timbre, comparison of starts and distribution of amplitude by frequency",
+    "why": {
+      "en": "The text separates the timing of a sound’s rise from its frequency components.",
+      "pt-BR": "O texto distingue a evolução do início do som de seus componentes de frequência."
+    }
+  },
+  {
+    "from": "claim:spectral-shape",
+    "type": "evidence",
+    "to": "source:strings",
+    "stance": "qualifies",
+    "locator": "Travelling waves and standing waves, discussion of waves adding at fixed ends",
+    "why": {
+      "en": "How waves align matters for how they combine. Our amplitude tables leave this detail open.",
+      "pt-BR": "O alinhamento das ondas importa na superposição. As tabelas de amplitude deixam esse detalhe em aberto."
+    }
+  },
+  {
+    "from": "claim:timbre-cues",
+    "type": "evidence",
+    "to": "source:timbre-study",
+    "stance": "supports",
+    "locator": "Abstract, matched tones, dissimilarity judgments and results",
+    "why": {
+      "en": "The study reports the use of attack time, spectral centroid and fine structure in the controlled judgments.",
+      "pt-BR": "O estudo relata o uso do tempo de ataque, do centroide espectral e da estrutura fina do espectro nos julgamentos controlados."
+    }
+  },
+  {
+    "from": "claim:timbre-cues",
+    "type": "evidence",
+    "to": "source:sound",
+    "stance": "supports",
+    "locator": "Envelope, spectrum and timbre, instrument comparisons",
+    "why": {
+      "en": "The educational examples illustrate changes in the start of a sound and the balance of its components.",
+      "pt-BR": "Os exemplos didáticos mostram diferenças no início do som e no equilíbrio dos componentes."
+    }
+  },
+  {
+    "from": "claim:motion",
+    "type": "evidence",
+    "to": "source:position",
+    "stance": "supports",
+    "locator": "§3.1, Position, Displacement and Average Velocity definitions",
+    "why": {
+      "en": "The text sets a reference and relates signed change in position to duration.",
+      "pt-BR": "O texto fixa uma referência e relaciona a variação da posição, com sinal, à duração."
+    }
+  },
+  {
+    "from": "claim:view-frame",
+    "type": "evidence",
+    "to": "source:position",
+    "stance": "supports",
+    "locator": "§3.1, Position, opening examples and coordinate system",
+    "why": {
+      "en": "A position has meaning relative to a chosen origin. Subtraction expresses the offset from a new origin.",
+      "pt-BR": "A posição depende da origem escolhida. A subtração expressa a distância com sinal até a nova origem."
+    }
+  },
+  {
+    "from": "claim:view-frame",
+    "type": "evidence",
+    "to": "source:relative-motion",
+    "stance": "supports",
+    "locator": "Chapter 4 Summary, §4.5 Relative Motion in One and Two Dimensions",
+    "why": {
+      "en": "Comparing descriptions requires specifying which observer is moving relative to which frame.",
+      "pt-BR": "Para comparar descrições, é preciso especificar o movimento do observador em relação a cada referencial."
+    }
+  },
+  {
+    "from": "claim:orbital-turn",
+    "type": "evidence",
+    "to": "source:satellite",
+    "stance": "supports",
+    "locator": "§13.4, derivation accompanying figure 13.12 and discussion of free fall around figure 13.13",
+    "why": {
+      "en": "Gravity alone supplies the inward acceleration of the circular model.",
+      "pt-BR": "No modelo circular, a gravidade sozinha fornece a aceleração para o centro."
+    }
+  },
+  {
+    "from": "claim:orbital-turn",
+    "type": "evidence",
+    "to": "source:satellite-pt",
+    "stance": "supports",
+    "locator": "Como funcionam os satélites, Movimento orbital e atitude, parágrafos iniciais (PDF p. 7)",
+    "why": {
+      "en": "The Brazilian account explicitly links gravity, velocity and continued free fall.",
+      "pt-BR": "O texto brasileiro relaciona gravidade, velocidade e queda livre contínua."
+    }
+  },
+  {
+    "from": "claim:orbital-turn",
+    "type": "evidence",
+    "to": "source:space-place",
+    "stance": "qualifies",
+    "locator": "How Do Objects Stay in Orbit?, first paragraph",
+    "why": {
+      "en": "Use the straight-line thought experiment only. Forward motion is not a second force canceling gravity.",
+      "pt-BR": "Use apenas o exemplo mental da trajetória reta. O movimento para a frente não é uma segunda força que anula a gravidade."
+    }
+  },
+  {
+    "from": "claim:key-states",
+    "type": "evidence",
+    "to": "source:css-pt",
+    "stance": "supports",
+    "locator": "Introdução e Definindo a sequência de animação usando keyframes",
+    "why": {
+      "en": "The Brazilian guide explains how to choose states over a sequence.",
+      "pt-BR": "O guia em português do Brasil explica como escolher estados ao longo da sequência."
+    }
+  },
+  {
+    "from": "claim:key-states",
+    "type": "evidence",
+    "to": "source:css-en",
+    "stance": "supports",
+    "locator": "Introduction and Defining an animation sequence using keyframes",
+    "why": {
+      "en": "The English guide identifies start, end and optional intermediate states.",
+      "pt-BR": "O guia em inglês identifica início, fim e estados intermediários opcionais."
+    }
+  },
+  {
+    "from": "claim:numeric-blend",
+    "type": "evidence",
+    "to": "source:css-values",
+    "stance": "supports",
+    "locator": "Working Draft, §§3 and 5.3, interpolation of real numbers",
+    "why": {
+      "en": "Rearranging the weighted sum gives the initial value plus a fraction of the change.",
+      "pt-BR": "Reorganizar a soma ponderada dá o valor inicial mais uma fração da variação."
+    }
+  },
+  {
+    "from": "claim:numeric-blend",
+    "type": "evidence",
+    "to": "source:css-easing",
+    "stance": "supports",
+    "locator": "Candidate Recommendation Draft, §§2.1 and 2.3, linear and step easing",
+    "why": {
+      "en": "Linear timing preserves the progress fraction. Steps illustrate an alternative with jumps.",
+      "pt-BR": "O avanço linear preserva a fração do percurso. Os degraus exemplificam outra opção, com saltos."
+    }
+  },
+  {
+    "from": "claim:hourly-view",
+    "type": "evidence",
+    "to": "source:lunar-series",
+    "stance": "supports",
+    "locator": "Dial-A-Moon, paragraph beginning with the archived animation, and 2026 sequence caption",
+    "why": {
+      "en": "NASA specifies a geocentric view with an hourly interval.",
+      "pt-BR": "A NASA especifica a vista geocêntrica com intervalo de uma hora."
+    }
+  },
+  {
+    "from": "claim:hourly-view",
+    "type": "evidence",
+    "to": "source:lunar-south",
+    "stance": "supports",
+    "locator": "Dial-A-Moon, first 2026 sequence caption ending with South is up",
+    "why": {
+      "en": "The caption makes an orientation choice explicit for the same subject and interval.",
+      "pt-BR": "A legenda explicita a orientação para o mesmo tema e intervalo."
+    }
+  },
+  {
+    "from": "claim:sparse-views",
+    "type": "evidence",
+    "to": "source:oscillations",
+    "stance": "supports",
+    "locator": "§15.1, Period and Frequency in Oscillations",
+    "why": {
+      "en": "By the definition of a cycle, the state repeats after a period. The same-phase example is a deduction.",
+      "pt-BR": "Pela definição de ciclo, o estado se repete após um período. O exemplo da mesma fase é uma dedução."
+    }
+  },
+  {
+    "from": "claim:sparse-views",
+    "type": "evidence",
+    "to": "source:css-easing",
+    "stance": "supports",
+    "locator": "§§2.1 and 2.3, linear and step easing",
+    "why": {
+      "en": "Two rules with the same endpoints can give different values partway through. This constructs a counterexample to a unique reconstruction.",
+      "pt-BR": "Duas regras com extremos iguais podem dar valores intermediários distintos. É um contraexemplo à reconstrução única."
+    }
+  },
+  {
+    "from": "claim:spectral-shape",
+    "type": "evidence",
+    "to": "source:phase",
+    "stance": "supports",
+    "locator": "§16.5, comparison of equal waves with phase differences of zero and 180 degrees",
+    "why": {
+      "en": "The same component amplitudes with different relative phases can yield different sums.",
+      "pt-BR": "As mesmas amplitudes, com fases relativas diferentes, podem produzir somas diferentes."
+    }
+  },
+  {
+    "from": "claim:orbital-turn",
+    "type": "evidence",
+    "to": "source:circular",
+    "stance": "supports",
+    "locator": "§4.4, figure 4.18 and discussion of centripetal acceleration",
+    "why": {
+      "en": "The change in a velocity vector at constant speed points inward in the limit of a short interval.",
+      "pt-BR": "Com rapidez constante, a variação do vetor velocidade aponta para o centro no limite de um intervalo curto."
+    }
+  },
+  {
+    "from": "claim:tuning",
+    "type": "evidence",
+    "to": "source:strings",
+    "stance": "supports",
+    "locator": "Harmonics and modes, formula for the fundamental and discussion of effective length",
+    "why": {
+      "en": "The lowest frequency is wave speed divided by twice the vibrating length. The ratio follows directly.",
+      "pt-BR": "A frequência mais baixa é a velocidade de propagação dividida pelo dobro do comprimento vibrante. A razão decorre da fórmula."
+    }
+  },
+  {
+    "from": "claim:hormone-regulation",
+    "type": "evidence",
+    "to": "source:plant-signals",
+    "stance": "supports",
+    "locator": "§30.6, opening discussion of plant hormones as chemical messengers",
+    "why": {
+      "en": "The introductory account identifies plant hormones as chemical messengers.",
+      "pt-BR": "A introdução identifica os hormônios vegetais como mensageiros químicos."
+    }
+  },
+  {
+    "from": "claim:new-leaf",
+    "type": "evidence",
+    "to": "source:plant-body",
+    "stance": "supports",
+    "locator": "§30.1, discussion of meristematic tissue and apical meristems",
+    "why": {
+      "en": "The section locates cell division at growing tips. The specialist review explains initiation of a leaf.",
+      "pt-BR": "A seção localiza a divisão celular nas pontas em crescimento. A revisão especializada explica o início da formação da folha."
+    }
+  },
+  {
+    "from": "claim:dry-mass",
+    "type": "evidence",
+    "to": "source:plant-mass",
+    "stance": "supports",
+    "locator": "§31.1, paragraph on dry weight accompanying figure 31.3",
+    "why": {
+      "en": "The text explicitly excludes water from dry weight.",
+      "pt-BR": "O texto exclui explicitamente a água da massa seca."
+    }
+  },
+  {
+    "from": "claim:dry-mass",
+    "type": "evidence",
+    "to": "source:esoil",
+    "stance": "supports",
+    "locator": "Figure 3E, plant, shoot and main root",
+    "why": {
+      "en": "The study labels which material each measurement concerns.",
+      "pt-BR": "O estudo identifica o material de cada medida."
+    }
+  },
+  {
+    "from": "claim:motion-amplitude",
+    "type": "evidence",
+    "to": "source:oscillations",
+    "stance": "supports",
+    "locator": "§15.1, definition of amplitude accompanying figure 15.3",
+    "why": {
+      "en": "The chapter distinguishes equilibrium and maximum displacement.",
+      "pt-BR": "O capítulo distingue o equilíbrio e o afastamento máximo."
+    }
+  },
+  {
+    "from": "claim:timbre-cues",
+    "type": "evidence",
+    "to": "source:clarinet",
+    "stance": "qualifies",
+    "locator": "Discussão das amplitudes relativas dos harmônicos e do timbre (PDF p. 6)",
+    "why": {
+      "en": "The clarinet account emphasizes the harmonic mixture. The listening experiment also examined the time of the attack.",
+      "pt-BR": "O texto sobre clarinete destaca a combinação dos harmônicos. O experimento de escuta examinou também o tempo do ataque."
+    }
+  },
+  {
+    "from": "claim:timbre-cues",
+    "type": "evidence",
+    "to": "source:musical-sound",
+    "stance": "qualifies",
+    "locator": "§17.5, discussion immediately before figure 17.27",
+    "why": {
+      "en": "The violin and guitar illustrate how sound boxes can shape the mix of components. This example is distinct from the listening experiment.",
+      "pt-BR": "O violino e o violão ilustram como as caixas de ressonância podem influir na mistura de componentes. Esse exemplo é distinto do experimento de escuta."
+    }
+  },
+  {
+    "from": "claim:guitar-analysis",
+    "type": "evidence",
+    "to": "source:violoes",
+    "stance": "supports",
+    "locator": "Resumo, descrição do registro da resposta ao impulso e da análise em frequência",
+    "why": {
+      "en": "The authors describe time recording and frequency analysis of the response. They state their own comparison criteria.",
+      "pt-BR": "Os autores descrevem o registro da resposta no tempo e sua análise em frequência. Eles apresentam seus próprios critérios de comparação."
+    }
+  }
+]
