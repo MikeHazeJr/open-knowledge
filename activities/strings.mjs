@@ -26,6 +26,10 @@ const labels = {
   within: ['Explore this page', 'Explore esta página'],
   language: ['Language', 'Idioma'],
   currentLanguage: ['Current language', 'Idioma atual'],
+  freshLanguage: [
+    'In this browser, switching languages opens a fresh copy with the initial model settings.',
+    'Neste navegador, mudar de idioma abre uma nova cópia com os valores iniciais dos modelos.',
+  ],
   testEdition: ['Test edition', 'Edição de teste'],
   pageTitle: ['Field notes & sound', 'Caderno de campo e som'],
   lab: ['Activity workshop', 'Oficina de atividades'],

@@ -9,7 +9,7 @@ export function localNarrator(voices, lang) {
   return lang === 'en' ? local.find(voice => /^en-/i.test(voice.lang)) : undefined
 }
 
-export function connectPlayer(root, stringPath) {
+export function connectPlayer(root, stringPath, chapter = 0) {
   const doc = root.ownerDocument
   const win = doc.defaultView
   const controls = root.querySelector('[data-player-controls]')
@@ -24,7 +24,7 @@ export function connectPlayer(root, stringPath) {
   const textOnly = root.closest('[data-lab]').querySelector('[data-text]')
   const reduced = win.matchMedia('(prefers-reduced-motion: reduce)')
   let synth, voice
-  let index = 0, state = 'start', elapsed = 0, began = 0
+  let index = chapter, state = 'start', elapsed = 0, began = 0
   let timer, animation, speaking
   let generation = 0
 

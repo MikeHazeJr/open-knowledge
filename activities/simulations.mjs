@@ -234,20 +234,22 @@ export function compareInstants(changes, first, second, lang) {
     : 'Both instants fit. These checks cannot distinguish them. What extra observation could help?'
 }
 
-function practice(root) {
+function practice(root, trial) {
   const panel = root.querySelector('[data-practice]')
   if (!panel) return null
   const choices = [...panel.querySelectorAll('select')]
   const response = panel.querySelector('[role="status"]')
   const button = panel.querySelector('button')
-  let state, compared = false
+  let state
+  choices.forEach((choice, i) => { choice.value = trial.times?.[i] ?? '' })
   function compare() {
-    compared = true
+    trial.compared = true
     const [first, second] = choices.map(choice => choice.value === '' ? null : Number(choice.value))
     response.textContent = compareInstants(state, first, second, root.lang)
   }
   function revise() {
-    if (compared) compare()
+    trial.times = choices.map(choice => choice.value)
+    if (trial.compared) compare()
   }
   button.addEventListener('click', compare)
   choices.forEach(choice => choice.addEventListener('change', revise))
@@ -257,7 +259,8 @@ function practice(root) {
       state = settings
       if (reset) {
         choices.forEach(choice => { choice.value = '' })
-        compared = false
+        trial.times = []
+        trial.compared = false
         response.textContent = ''
       } else revise()
     },
@@ -272,9 +275,13 @@ function practice(root) {
 // selects expose all values to keyboard, switch and pointer users alike.
 let groupNumber = 0
 export function connectSimulation(root) {
+  return attachSimulation(root, {})
+}
+
+function attachSimulation(root, trial) {
   const model = root.dataset.simulation
   const fields = controls[model]
-  const task = practice(root)
+  const task = practice(root, trial)
   const inputs = fields.map(({ key }) => {
     const element = root.querySelector(`[data-input="${key}"]`)
     if (element.matches('fieldset')) {
@@ -284,21 +291,28 @@ export function connectSimulation(root) {
     return element
   })
   const reset = root.querySelector('[data-reset]')
-  let previous
-  function update(restoring) {
+  function update(action) {
+    const restoring = action === 'reset'
     const state = {}
     fields.forEach(({ key, values, initial }, index) => {
       const input = inputs[index]
+      const value = restoring ? initial : trial.current?.[key] ?? initial
       if (input.matches('fieldset')) {
-        if (restoring) input.querySelector('input[checked]').checked = true
+        if (action !== 'change') {
+          for (const choice of input.querySelectorAll('input')) choice.checked = choice.value === value
+        }
         state[key] = input.querySelector('input:checked').value
       } else {
-        if (restoring) input.value = String(initial)
+        if (action !== 'change') input.value = String(value)
         state[key] = values.find(v => String(v) === input.value)
       }
     })
-    const view = simulationView(model, state, root.lang, restoring ? undefined : previous)
-    previous = state
+    // Changing edition is neither an adjustment nor a reset. Recompute
+    // even the last cause and effect in the requested language.
+    if (action === 'change') trial.before = trial.current
+    if (restoring) trial.before = undefined
+    trial.current = state
+    const view = simulationView(model, state, root.lang, trial.before)
     task?.update(state, restoring)
     for (const element of root.querySelectorAll('[data-value]')) {
       element.textContent = view.values[element.dataset.value]
@@ -315,15 +329,46 @@ export function connectSimulation(root) {
     })
     root.querySelector('[data-restored]').hidden = !restoring
   }
-  const refresh = () => update(false)
-  const restore = () => update(true)
+  const refresh = () => update('change')
+  const restore = () => update('reset')
   inputs.forEach(input => input.addEventListener('change', refresh))
   reset.addEventListener('click', restore)
   root.querySelector('[data-live-controls]').hidden = false
-  refresh()
+  update('mount')
   return () => {
     inputs.forEach(input => input.removeEventListener('change', refresh))
     reset.removeEventListener('click', restore)
     task?.destroy()
+  }
+}
+
+// Keep a single trial private to this mount. Only renderers for the same
+// lesson and revision can share it. No serialized answers or host callbacks.
+export function connectLesson(root, connectPlayer) {
+  const trial = {}
+  let detachControls, detachPlayer
+  function attach(chapter) {
+    detachControls = attachSimulation(root.querySelector('[data-simulation]'), trial)
+    detachPlayer = connectPlayer(root.querySelector('[data-player]'), stringPath, chapter)
+  }
+  function detach() {
+    detachPlayer()
+    detachControls()
+  }
+  attach(0)
+  return {
+    translate(next) {
+      if (next.dataset.lab !== root.dataset.lab) throw new TypeError('Expected the same lesson')
+      // The paired editions have the same ordered chapters and disclosures.
+      // Stop sound and movement. The translated chapter waits for Play.
+      const chapter = [...root.querySelectorAll('[data-chapter]')].findIndex(el => el.hasAttribute('aria-current'))
+      const open = [...root.querySelectorAll('details')].map(el => el.open)
+      next.querySelectorAll('details').forEach((el, i) => { el.open = open[i] })
+      next.querySelector('[data-text]').checked = root.querySelector('[data-text]').checked
+      detach()
+      root = next
+      attach(Math.max(0, chapter))
+    },
+    destroy: detach,
   }
 }

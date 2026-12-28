@@ -85,7 +85,7 @@ development tool and uses its unchanged example and reader files. It runs
 in offline Chromium. The generated bundle exists only in memory. No studio
 source, dependency, learner file or generated distribution belongs in M4.
 
-The M6 proposal at `85c27dc4d4c234f7242056d9f81d872518c5750c` offers ten
+The M6 proposal at `c7dab0fdf16ff560b46f4c9fed45ab0faee4750e` offers ten
 overlapping controls. The `activityKeys` export maps its `activity.*` keys
 to local keys in `activityStrings[lang]`. The mapped suffixes are `reset`,
 `hint`, `feedback`, `data`, `caption`, `captions`, `transcript`, `description`,
@@ -94,21 +94,25 @@ charge of the eventual shared wording. The shared caption, pause and resume
 actions have matching wording in both launch languages. Keep the longer
 reset and description labels specific to these models. The inspection pages
 show the current language in words and flag the Arabic test edition.
-When the language changes, the inspection host preserves the linked passage.
-It does not transfer model settings or practice responses to another file.
-
-From this checkout, with `M6` set to a trusted local checkout of that revision,
-run these optional checks. They read the other lane without writing its sources.
+From the integrated checkout, use the real reader mount, pilot and
+accessibility checks. These commands leave the supplied inputs intact.
 
 ```sh
-PYTHONPATH="$M6" python3 -m activities.tests.inclusion
-PYTHONPATH="$M6" python3 -m accessibility.check_activity activities
-PYTHONPATH="$M6" python3 -m accessibility.check_activity activities --require-native
+work=$(mktemp -d)
+python3 -m activities.preview "$work/workshop"
+python3 -m reader.tests.check_activity activities
+python3 -m reader.tests.check_editions
+python3 -m knowledge check content/pilot
+python3 -m unittest discover -s content/pilot/checks -v
+python3 -m accessibility.check_workshop "$work/workshop"
+python3 -m activities.tests.inclusion
+python3 -m accessibility.check_activity activities
+python3 -m accessibility.check_activity activities --require-native
 ```
 
-The [first check](tests/inclusion.py) inventories visible parts on each of
+The [inclusion check](tests/inclusion.py) inventories visible parts on each of
 four chapters of both example lessons in both launch languages. It uses
-M6's `required_parts`, `visible_parts` and `check_rendered`. The other two
+M6's `required_parts`, `visible_parts` and `check_rendered`. The final two
 inspect the actual catalog table in the generic component. Expect the
 last command to exit 1 on the M1 fixture. Its pt-BR table still references
 the English skill label and criterion. This is an outstanding content gap.
@@ -137,6 +141,9 @@ import { mountExampleLab } from './activities/labs.mjs'
 const example = { notes, table, project, skill }
 const observations = mountExampleLab(first, { model: 'interval', example, locale: 'pt-BR' })
 const waves = mountExampleLab(second, { model: 'string', locale: 'pt-BR' })
+// Resolve the same four observation pages in English as englishExample.
+observations.setLocale('en', englishExample)
+waves.setLocale('en')
 // On leaving this local inspection view
 observations.destroy()
 waves.destroy()
@@ -153,11 +160,87 @@ remains independent.
 The separate physics draft has no production record binding. M3 should
 propose a scoped objective and source-backed claims before one is assigned.
 
+Use `setLocale(locale, example)` on the same inspection mount to change the
+active language. It returns true on success. It returns false for an
+unsupported language, a destroyed view or a missing or mismatched requested
+edition of the observation table. Validation of a changed source throws before
+replacing the existing lesson. The string exercise needs only the locale.
+The embedded view preserves focus on the corresponding control when it owns
+focus. The standalone workshop restores the active passage heading or term.
+
 The [static host](preview.py) puts fixed controller code and style in each
 inspection page, with content hashes and relative links to data and the
 M1 proof. Only the user can open an external reading link. The companion
-data pages contain no scripts. No history APIs or learner snapshots enter
-the build. Keep these inspection copies out of M6's public downloads.
+data pages contain no scripts. Keep these inspection copies out of M6's
+public downloads.
+
+## Language switch and model checks
+
+Scope is limited to `activities/` on integrated base
+`3e9ac2e5549fc0544bdc1b75c2d01d14fa8f07b4`. Reproduce a switch with a
+non-default model setting in each direction, then compare the active
+controls, cause, translated result, diagram, long description and selected
+table row. The original workshop returned day 5.5 to day 5 and 1 m to 0.5 m.
+
+- Each launch file includes the other workshop as compressed inert markup.
+  The [build test](tests/test_contract.py) checks it byte for byte against
+  the separately inspected body. The build keeps the existing page budget,
+  local links, script and style hashes, and script-free tables. Browsers
+  without the gzip API show a localized notice before opening a fresh trial
+  through the static links.
+- A [lesson controller](simulations.mjs) keeps the current inputs and the
+  preceding adjustment in the active document. It recalculates the effect,
+  optional comparison, selected row and description from the numbers in the
+  new language. Each reset clears only that trial. On switching, narration
+  and movement stop and the translated chapter waits for an explicit start.
+- The [workshop controller](preview-controls.mjs) uses public edition and
+  passage information for browser navigation. No inputs, answers or results
+  go into addresses, history state, storage, logs or requests. Local file
+  restrictions may leave the original filename in the address bar. If
+  history writes fail, the on-page language controls remain usable.
+- The [geometry check](tests/figures.mjs) tests both static string curves
+  at all four modes and lengths, including fixed ends, nodes and extrema.
+  With at least 24 segments per half-wave the interpolation error is bounded
+  by `44 × (π / 24)² / 8` plus coordinate rounding, within 0.1 drawing unit.
+  The live model still uses 96 segments across the string.
+
+The [browser tests](tests/test_language_state.py) use the ordinary build
+and direct local mounts. They include keyboard navigation, touch emulation,
+blocked storage, restricted history, Back and Forward, still chapters,
+explicit reset and a new load. The integrated M6 check reports retained
+inputs on all four switches. The local mount also checks every setting after
+translation against the script-free tables and M6's independent equations.
+
+The [cross-browser walkthrough](tests/check_switch.py) uses the reader's
+focus check and loopback mirror. Each run gets exactly one document per
+width. It switches languages while offline at 1200 and 320 CSS pixels with
+storage refused and motion reduced. Firefox 153 and WebKit 26.5 initially
+returned focus to a heading outside the viewport on Back. Firefox also
+cleared the language on Forward during fragment navigation. The workshop
+now scrolls to the actual heading and reapplies the public language after
+updating the fragment. Both checks passed in those engines and Chromium 156.
+The narrow pass emulates touch, with mobile mode in WebKit and Chromium.
+
+| Test case | Observed in English and Brazilian Portuguese |
+| --- | --- |
+| Day 4.5, visible leaf | After day 4 through day 4.5 inclusive, width 0.5 day. The two proposed instants 4.25 and 4.5 both fit. |
+| Day 5.5, absent leaf | After day 5.5 through day 6 inclusive, width 0.5 day. An unsubmitted choice stays unsubmitted. |
+| Mode 1 at 40 N and 4 g/m | From 0.5 m to 1 m, frequency drops from 100 Hz to 50 Hz and period rises from 10 ms to 20 ms. Reset restores 100 Hz. |
+| Mode 4 at 0.25 m, 160 N and 1 g/m | 3,200 Hz with a period of 0.3125 ms displayed to three decimals. Brazilian Portuguese displays `3.200 Hz` and `0,313 ms`. |
+
+The nine observation rows agree exactly. For 320 string rows in each
+direction M6 allows half the last displayed place plus floating-point noise
+(`0.000500000001` absolute tolerance). The localized rows also match their
+static equivalents exactly. These checks use fictitious settings.
+
+At this base the M3 proposal for `question:higher-note/check` assumes
+200 m/s and includes 2 m. The workshop's default wave speed is 100 m/s
+and its length choices span 0.25 m through 1 m. Keep those cases separate
+until M3 reconciles the reference and both lanes retest it. The pilot's
+observation table can use the ordinary v1 component. Its revision and draft
+status exclude it from the fixed M1 example. Neither route grants review
+or distribution permission. Physical-device, assistive-technology, language,
+subject and rights reviews are still outstanding.
 
 ## Future catalog proposal for the integration owner
 

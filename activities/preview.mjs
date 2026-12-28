@@ -1,6 +1,7 @@
 // Internal static host. Run through python3 -m activities.preview.
 import { createHash } from 'node:crypto'
 import { readFileSync } from 'node:fs'
+import { gzipSync } from 'node:zlib'
 import { html } from './html.mjs'
 import { labCard, lesson, settingText, resultTable, inputChoices } from './labs.mjs'
 import { objectCard, projectCard, controlNotice } from './objects.mjs'
@@ -12,7 +13,8 @@ const asset = path => readFileSync(new URL(path, import.meta.url), 'utf8')
 const style = asset('activities.css') + asset('preview.css')
 // Only fixed import-free code goes inside the module. No catalog fields are
 // serialized into scripts. The same functions back the browser mount.
-const script = asset('simulations.mjs') + asset('player.mjs') + asset('preview-controls.mjs')
+const script = (asset('simulations.mjs') + asset('player.mjs') + asset('preview-controls.mjs'))
+  .replace(/^ +/gm, '')
 if (/<\/script/i.test(script) || /<\/style/i.test(style)) throw new Error('Unexpected embedded closing tag')
 const hash = value => createHash('sha256').update(value).digest('base64')
 const editions = {
@@ -21,7 +23,7 @@ const editions = {
   ar: ['ar.html', 'العربية', 'rtl'],
 }
 
-function shell(locale, title, body, interactive) {
+function shell(locale, title, body, interactive, companion = '') {
   const { lang } = languageFor(locale)
   const rules = "default-src 'none'; base-uri 'none'; form-action 'none'; style-src 'sha256-" + hash(style) + "'"
     + (interactive ? "; script-src 'sha256-" + hash(script) + "'" : '')
@@ -33,7 +35,7 @@ function shell(locale, title, body, interactive) {
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="Content-Security-Policy" content="${rules}">
 <title lang="${lang}">Open Knowledge · ${title}</title>`
-  return String(start) + '<style>' + style + '</style></head><body>' + String(body)
+  return String(start) + '<style>' + style + '</style></head><body>' + String(body) + companion
     + (interactive ? '<script type="module">' + script + '</script>' : '') + '</body></html>\n'
 }
 
@@ -44,7 +46,8 @@ function languages({ requested, lang, ui }, target = '', data = false) {
     interval: ui.timeline, string: ui.string, sources: ui.sources,
   }
   const label = target ? ui.language + ' · ' + contexts[target] : ui.language
-  return html`<nav class="ok-languages" lang="${lang}" dir="ltr" aria-label="${label}">
+  return html`<nav class="ok-languages" lang="${lang}" dir="ltr" aria-label="${label}"
+    ${target && !data && html`data-section="${target}"`}>
     ${Object.entries(editions).map(([tag, [filename, name, dir]]) => {
       const href = (data ? 'data-' + tag + '.html' : filename) + (target ? '#' + target : '')
       return html`<a href="${href}" lang="${tag}" hreflang="${tag}" dir="${dir}"
@@ -61,6 +64,7 @@ function top(strings, data = false) {
       <p data-current-language>${strings.ui.currentLanguage} · <bdi lang="${strings.requested}" dir="${dir}">${name}</bdi>
         ${strings.requested === 'ar' && html` · ${strings.ui.testEdition}`}</p>
       ${languages(strings, '', data)}
+      ${!data && strings.requested === strings.lang && html`<p id="fresh-copy" class="ok-note" hidden>${strings.ui.freshLanguage}</p>`}
       ${controlNotice(strings)}
     </header>`
 }
@@ -150,7 +154,7 @@ function workshop(locale, { example, catalogFile, sources }) {
       ${navigation(strings, 'sources')}
     </footer>
   </div>`
-  return shell(locale, ui.pageTitle, body, true)
+  return String(body).replace(/\n +/g, '\n')
 }
 
 function resultIndex(model, copy, lang) {
@@ -222,8 +226,13 @@ function dataEdition(locale) {
 
 const pages = JSON.parse(readFileSync(0, 'utf8'))
 const files = {}
+const workshops = Object.fromEntries(Object.keys(editions).map(locale => [locale, workshop(locale, pages[locale])]))
 for (const [locale, [filename]] of Object.entries(editions)) {
-  files[filename] = workshop(locale, pages[locale])
+  // Bundle the exact other launch edition as inert markup. No request,
+  // learner state or executable code is needed to supply the translation.
+  const other = { en: 'pt-BR', 'pt-BR': 'en' }[locale]
+  const companion = other ? html`<template data-edition="${other}">${gzipSync(workshops[other], { level: 9 }).toString('base64')}</template>` : ''
+  files[filename] = shell(locale, languageFor(locale).ui.pageTitle, workshops[locale], true, companion)
   files['data-' + locale + '.html'] = dataEdition(locale)
 }
 process.stdout.write(JSON.stringify(files))

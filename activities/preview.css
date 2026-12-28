@@ -16,7 +16,14 @@ body { margin: 0 }
 .ok-top [data-current-language] { font-size: .93rem; color: var(--muted) }
 .ok-top [data-current-language] bdi { color: var(--ink); font-weight: 650 }
 .ok-brand::before { content: ""; display: inline-block; width: .73em; height: .73em; margin-inline-end: .38em; background: var(--pine); border-radius: .8em 0 .8em 0 }
-.ok-languages a { padding-block: .38em; font-size: .92rem }
+.ok-languages a {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: 2.75rem;
+  min-inline-size: 2.75rem;
+  padding-block: .38em;
+  font-size: .92rem;
+}
 .ok-languages a[aria-current="page"] { text-decoration: none; color: var(--ink); font-weight: 800 }
 .ok-shell h1 { font-size: clamp(2.45rem, 6.7cqi, 4.6rem); letter-spacing: -.04em; line-height: 1.04; margin-block-end: 1.1rem }
 .ok-intro { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.6rem; align-items: center }

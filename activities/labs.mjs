@@ -8,7 +8,7 @@ import { hints } from './objects.mjs'
 import { fill, languageFor } from './strings.mjs'
 import { leafPair, modelFigure } from './figures.mjs'
 import { connectPlayer } from './player.mjs'
-import { controls, connectSimulation, numberText, possibleDays, simulationView, stringPath } from './simulations.mjs'
+import { controls, connectLesson, numberText, possibleDays, simulationView } from './simulations.mjs'
 
 export function lesson(model, lang) {
   if (model === 'interval') return observationLesson[lang]
@@ -248,14 +248,28 @@ export function labCard({ model, locale, example }, { dataLink } = {}) {
 }
 
 export function mountExampleLab(container, options) {
-  const root = insert(container, labCard(options))
-  const detachControls = connectSimulation(root.querySelector('[data-simulation]'))
-  const detachPlayer = connectPlayer(root.querySelector('[data-player]'), stringPath)
+  const { model } = options
+  let root = insert(container, labCard(options))
+  let session = connectLesson(root, connectPlayer)
   return {
+    setLocale(locale, example) {
+      if (!session || !['en', 'pt-BR'].includes(locale)) return false
+      if (model === 'interval' && example?.table?.label?.requested !== locale) return false
+      // Validate the new pages before disturbing the current lesson.
+      const fragment = labCard({ model, locale, example })
+      const controls = 'select, input, button, summary'
+      const index = [...root.querySelectorAll(controls)].indexOf(container.ownerDocument.activeElement)
+      const next = insert(container, fragment)
+      session.translate(next)
+      root = next
+      if (index >= 0) root.querySelectorAll(controls)[index]?.focus()
+      return true
+    },
     destroy() {
-      detachPlayer()
-      detachControls()
-      root.remove()
+      session?.destroy()
+      session = null
+      root?.remove()
+      root = null
     },
   }
 }

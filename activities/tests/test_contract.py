@@ -1,5 +1,7 @@
 """Check the ordinary build, its public boundaries and the proposed v1 failures."""
 
+import base64
+import gzip
 import json
 import re
 import subprocess
@@ -103,6 +105,21 @@ class InspectionBuild(unittest.TestCase):
                 self.assertIn(url.path or path, self.documents)
                 if url.fragment:
                     self.assertIn(url.fragment, self.documents[url.path or path].ids, (path, target))
+
+    def test_inert_language_copy_is_exactly_the_other_checked_workshop(self):
+        files = {"en": "index.html", "pt-BR": "pt-BR.html"}
+        for lang, filename in files.items():
+            other = "en" if lang == "pt-BR" else "pt-BR"
+            source = (self.directory / filename).read_bytes()
+            other_page = (self.directory / files[other]).read_bytes()
+            copies = re.findall(rb'<template data-edition="([^"]+)">([^<]+)</template>', source)
+            self.assertEqual(len(copies), 1)
+            tag, payload = copies[0]
+            self.assertEqual(tag.decode(), other)
+            body = other_page.split(b'<body>', 1)[1].split(b'<template data-edition=', 1)[0]
+            self.assertNotIn(b"<script", body)
+            self.assertEqual(gzip.decompress(base64.b64decode(payload, validate=True)), body)
+        self.assertNotIn(b"<template", (self.directory / "ar.html").read_bytes())
 
     def test_all_visuals_have_draft_metadata_and_no_media_dependencies(self):
         expected = Counter({"seedling-pair": 2, "event-window": 4, "string-modes": 5,
