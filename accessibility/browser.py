@@ -20,17 +20,23 @@ def launch(playwright):
 
 
 class LocalFiles:
-    """Serve only exact in-memory assets below a nested path with the network disabled."""
+    """Serve only the in-memory fixture and confirm offline state before interaction."""
 
-    def __init__(self, browser, files, *, width=320, scripts=False, touch=False, state=None, delay_ms=0):
+    def __init__(self, browser, files, *, width=320, scripts=False, touch=False, state=None, delay_ms=0,
+                 offline_after_load=False):
+        # Some engines reject even intercepted documents in offline mode.
+        # Their cold load still uses only the closed route below. Switch off
+        # connectivity before the first interaction on every new page.
+        self.offline_after_load = offline_after_load
         self.context = browser.new_context(
-            offline=True, java_script_enabled=scripts, service_workers="block",
+            offline=not offline_after_load, java_script_enabled=scripts, service_workers="block",
             storage_state=state, reduced_motion="reduce", has_touch=touch,
             viewport={"width": width, "height": 760},
         )
         self.files = files
         self.delay_ms = delay_ms
         self.requests, self.errors = [], []
+        self.online_at_load = []
         self.page = self.context.new_page()
         self.page.set_default_timeout(15000)
         self.context.route("**/*", self._respond)
@@ -54,7 +60,20 @@ class LocalFiles:
         route.fulfill(body=data, content_type=content_type)
 
     def open(self, name, fragment=""):
-        self.page.goto(ORIGIN + PREFIX + name + ("#" + fragment if fragment else ""))
+        if self.offline_after_load:
+            self.context.set_offline(False)
+        try:
+            self.page.goto(ORIGIN + PREFIX + name + ("#" + fragment if fragment else ""))
+            online = self.page.evaluate("navigator.onLine")
+            # Chromium 151 can report online in a new document even when
+            # transport is offline. Repeating set_offline(True) has no effect.
+            # Keep the closed route in place throughout the transition.
+            if online and not self.offline_after_load:
+                self.context.set_offline(False)
+        finally:
+            self.context.set_offline(True)
+        self.page.wait_for_function("navigator.onLine === false")
+        self.online_at_load.append(online)
         return self.page
 
     def block_storage(self):

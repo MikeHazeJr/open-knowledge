@@ -106,9 +106,10 @@ def check_alternatives(model, lang):
     return result, selected.locator("bdi").all_inner_texts()
 
 
-def written_paths(page, lang):
+def written_paths(page, lang, *, emit=print):
     """Check the complete static alternative and every answer disclosure without page scripts."""
     labels = controls(lang).labels
+    counts = {"captionTranscriptPairs": 0, "feedbackChoices": 0, "hints": 0, "solutions": 0}
     for name, choices in (("interval", 9), ("string", 8)):
         lab = page.locator(f"[data-lab={name}]")
         expect(lab).to_have_attribute("lang", lang)
@@ -123,12 +124,14 @@ def written_paths(page, lang):
         for index in range(4):
             frame, entry = frames.nth(index), entries.nth(index)
             expect(frame.get_by_role("img")).to_have_accessible_name(re.compile(r"\S"))
+            expect(frame.locator("svg desc")).to_have_text(re.compile(r"\S"))
             expect(entry).to_be_visible()
             for selector in ("[data-caption]", ".ok-scene"):
                 text = frame.locator(selector)
                 expect(text).to_be_visible()
                 expect(text).to_have_text(re.compile(r"\S"))
                 expect(entry).to_contain_text(text.inner_text())
+            counts["captionTranscriptPairs"] += 1
         answers = lab.locator("[data-exercise] details")
         expect(answers).to_have_count(choices)
         for answer in answers.all():
@@ -138,17 +141,22 @@ def written_paths(page, lang):
             expect(note.locator(".ok-sr")).to_contain_text(labels["activity.feedback"])
             if not note.inner_text().removeprefix(labels["activity.feedback"] + ".").strip():
                 raise AssertionError("Missing feedback")
+            counts["feedbackChoices"] += 1
         worked = lab.locator("[data-solution]").locator("..")
         hints = worked.locator("details:not([data-solution])")
         expect(hints).to_have_count(3)
         for hint in hints.all():
             hint.locator("summary").press("Space")
             expect(hint.locator("p")).to_have_text(re.compile(r"\S"))
+            counts["hints"] += 1
         worked.locator("[data-solution] summary").press("Space")
         expect(worked.locator("[data-solution] li").first).to_be_visible()
+        counts["solutions"] += 1
         # Reject an embedded fallback even when the surrounding lab uses the right language.
         expect(lab.locator(f'[lang]:not([lang="{lang}"]):not([lang="zxx"])')).to_have_count(0)
-    print(f"{lang} · 8 caption and transcript pairs, 17 feedback choices, 6 hints and 2 solutions")
+    emit(f"{lang} · {counts['captionTranscriptPairs']} caption and transcript pairs, "
+         f"{counts['feedbackChoices']} feedback choices, {counts['hints']} hints and {counts['solutions']} solutions")
+    return counts
 
 
 def silent_player(page, name, lang):
@@ -183,8 +191,14 @@ def silent_player(page, name, lang):
     lab.locator("[data-text]").press("Space")
 
 
-def workshop(local, lang, name):
-    page = local.open(PAGES[lang], name + "-model")
+def workshop(local, lang, name, *, follow_link=False):
+    if follow_link:
+        # A second language detour in the same document exercises a different
+        # history path from a fresh page at the same fragment.
+        page = local.page
+        page.locator(f'#{name} a[href="#{name}-model"]').press("Enter")
+    else:
+        page = local.open(PAGES[lang], name + "-model")
     selection(page, lang)
     length, day, reset, _ = CONTROLS[lang]
     string = name == "string"
@@ -255,15 +269,26 @@ def workshop(local, lang, name):
     after = model.get_by_role("combobox", name=CONTROLS[target][0 if string else 1], exact=True).input_value()
     page.go_back()
     expect(page.locator("html")).to_have_attribute("lang", lang)
-    expect(page.locator(":target")).to_have_id(name + "-model")
-    expect(page.locator(":focus")).to_have_id(name + "-model")
-    return before, after
+    heading = name + "-model"
+    expect(page.locator(":focus")).to_have_id(heading)
+    # Replacing a translated section can leave the URL, :target and the
+    # focused element out of sync. Sample after layout, without refocusing.
+    back = page.evaluate("""async id => {
+      await document.fonts.ready;
+      for (let i = 0; i < 3; i++) await new Promise(requestAnimationFrame);
+      const focus = document.activeElement, rect = focus.getBoundingClientRect();
+      return {fragment: location.hash === '#' + id,
+              target: document.querySelector(':target')?.id === id,
+              visibleFocus: focus.id === id && rect.height > 0 && rect.top >= 0 && rect.bottom <= innerHeight};
+    }""", heading)
+    return before, after, back
 
 
-def check_workshop(browser, directory):
+def check_workshop(browser, directory, *, emit=print, offline_after_load=False, collect=False):
+    results = {}
     names = [*PAGES.values(), "ar.html", *(f"data-{lang}.html" for lang in LAUNCH)]
     files = {name: (directory / name).read_bytes() for name in names}
-    local = LocalFiles(browser, files)
+    local = LocalFiles(browser, files, offline_after_load=offline_after_load)
     try:
         selection(local.open("ar.html", "string-model"), "ar")
         for lang in LAUNCH:
@@ -273,19 +298,25 @@ def check_workshop(browser, directory):
             for model in ("string", "interval"):
                 expect(page.locator(f'#{model} a[href="{PAGES[lang]}#{model}-model"]')).to_be_visible()
             count = data_sheets(page, lang)
-            print(f"{lang} · {count} independently checked data rows with scripts disabled")
-            written_paths(local.open(PAGES[lang]), lang)
+            emit(f"{lang} · {count} independently checked data rows with scripts disabled")
+            written = written_paths(local.open(PAGES[lang]), lang, emit=emit)
+            results[lang] = {**written, "scriptFreeRows": count, "retainedOnSwitch": {}, "back": {}}
     finally:
         local.close()
-    local = LocalFiles(browser, files, scripts=True, touch=True)
+    local = LocalFiles(browser, files, scripts=True, touch=True, offline_after_load=offline_after_load)
     try:
         local.block_storage()
         for lang, model in product(LAUNCH, ("interval", "string")):
-            before, after = workshop(local, lang, model)
+            before, after, back = workshop(local, lang, model, follow_link=model == "string")
+            if not collect and not all(back.values()):
+                raise AssertionError(f"{lang} {model} Back failure: {back}")
             state = "retained" if before == after else f"changed from {before} to {after}"
-            print(f"{lang} · {model} · keyboard, reset, alternatives and passage passed · setting {state} on switch")
+            emit(f"{lang} · {model} · keyboard, reset, alternatives and passage passed · setting {state} on switch")
+            results[lang]["retainedOnSwitch"][model] = before == after
+            results[lang]["back"][model] = back
     finally:
         local.close()
+    return results
 
 
 if __name__ == "__main__":
