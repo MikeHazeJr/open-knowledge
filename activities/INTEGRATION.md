@@ -16,7 +16,7 @@ import { mountActivity } from './activities/index.mjs'
 const view = mountActivity(container, {
   page, locale, skill, project,
   onNavigate(target, { returnTo }) { reader.open(target, { returnTo }) },
-  onProject(target, { returnTo }) { studio.open(target, { returnTo }) },
+  onProject(target, { returnTo }) { return studio.onProject(target, { returnTo }) },
 })
 // When leaving this page
 view.destroy()
@@ -64,6 +64,26 @@ false, throws or rejects while the activity is still mounted, the canonical
 project opens via `onNavigate` or its fragment. Successful project callbacks
 need no return value. M5 owns any follow-up discussion of saving, resuming
 or deleting a project. The control never passes learner answers.
+
+At M5 revision `d7d2f3155cc121113faddbc35fbeb34debce25fe`, set the studio's
+current passage and edition via its initial context or a successful
+`studio.passage({ target, locale, reason: 'context' })` call. A different
+current passage makes the studio decline the project. Return its boolean
+result to the activity so the host can open the guest project instead.
+Only one component should handle the fallback.
+
+For the optional [project test](tests/studio.py), use a trusted local copy
+of that M5 revision with `M5` set to its repository root. Use the M5 setup
+and build in that directory first. Then run this command in the M4 checkout.
+
+```sh
+python3 -m activities.tests.studio "$M5/studio"
+```
+
+The temporary test host bundles both source entry points with M5's locked
+development tool and uses its unchanged example and reader files. It runs
+in offline Chromium. The generated bundle exists only in memory. No studio
+source, dependency, learner file or generated distribution belongs in M4.
 
 The M6 proposal at `85c27dc4d4c234f7242056d9f81d872518c5750c` offers ten
 overlapping controls. The `activityKeys` export maps its `activity.*` keys
