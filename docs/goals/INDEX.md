@@ -440,6 +440,33 @@ reader and offline builder refused both unpublished catalogs. The new
 bilingual planning labels still require qualified review. No M8 material
 entered the catalog. Earned credit remains 18 of 220 provisional WP.
 
+### Motion studies for private inspection
+
+[5fa119a](https://github.com/MikeHazeJr/open-knowledge/commit/5fa119a911ca2b4a4004a6d6e71a1fd883579c5e)
+landed in [97d32b7](https://github.com/MikeHazeJr/open-knowledge/commit/97d32b73f89da432f752726d02d76c0959124f3a)
+after independent technical review. The [motion workshop](../../activities/MOTION.md)
+compares steady and eased animation timing and models a mechanical bird.
+At 3 seconds the two positions were 11 m and 12.125 m. At 30° and 150°
+the bird was 2 cm right of centre while its pin was at different heights.
+Each language has 18 readings. At a width of 320 CSS pixels in Chromium,
+all four direct model links and all eight returns from pilot passages kept
+the selected language, exact fragment and visible focus with storage refused.
+
+[Hosted verification](https://github.com/MikeHazeJr/open-knowledge/actions/runs/52412031579)
+passed 84 shared tests. Locally, all 26 Node tests passed. Chromium 151
+and WebKit 26.5 each passed seven motion checks and two existing workshop
+checks. Chromium opened the motion studies offline. WebKit loaded the
+local copy before switching offline. Both engines passed checks for keyboard
+and emulated touch input, independent resets, focus after switching languages,
+reduced motion and script-free tables. The guest reader and offline packer
+rejected the draft pilot without producing files.
+
+The studies remain separate from the reader. The motion studies section of
+the [asset record](../../activities/ASSETS.md) lists the original illustrations
+and draft translations. Language, subject and rights reviews remain open.
+Physical devices, assistive technology and consented learner checks remain
+open. M4 earns no points. The total remains 18 of 220 provisional WP.
+
 ### Remaining integration checks
 
 - Check cold WebKit startup and linked offline returns. Verify direct files
