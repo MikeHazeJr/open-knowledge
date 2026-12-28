@@ -101,7 +101,10 @@ current, independently reviewed version of every proposed lesson and activity
 before publication. Include UI, instructions, model output, worked examples,
 feedback, alternatives, captions, transcripts and credits. Show incomplete
 drafts only during inspection. A visible fallback in the v1 reader preserves
-access and does not satisfy launch coverage.
+access and does not satisfy launch coverage. Keep the last valid publication
+available at every depth unless withdrawn. M4 has no approved publication
+to exercise that transition. The negative checks in this lane work only
+on temporary copies of the draft.
 
 ## Example-only integration
 

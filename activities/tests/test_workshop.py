@@ -176,6 +176,56 @@ class Workshop(unittest.TestCase):
         expect(second).to_have_value("")
         self.assertEqual(page.evaluate("stateAccess"), 0)
 
+    def test_predict_change_and_reset_both_models_in_text_mode_in_both_editions(self):
+        for name, shorter, start, narrow, decimal, direction in [
+            ("index.html", "0.25 m", "After the day 4", "0.5 days", "5.5", "Down from 100 Hz"),
+            ("pt-BR.html", "0,25 m", "Depois da observação do dia 4", "0,5 dia", "5,5", "Caiu de 100 Hz"),
+        ]:
+            with self.subTest(name=name):
+                page = self.open(name + "#interval-predict", init=NO_STATE)
+                expect(page.locator(":focus")).to_have_id("interval-predict")
+                book = page.locator("#interval")
+                book.locator("[data-text]").press("Space")
+                expect(book.locator("svg:visible")).to_have_count(0)
+                prediction = book.locator("[data-exercise=predict] details").nth(1)
+                prediction.locator("summary").press("Space")
+                expect(prediction.locator("p")).to_contain_text(decimal)
+                model = book.locator("[data-simulation]")
+                result = model.locator(".ok-result[role=status]")
+                expect(result).to_contain_text(start)
+                model.locator("[data-input=day]").press("End")
+                page.keyboard.press("Tab")
+                page.keyboard.press("ArrowDown")
+                expect(result).to_contain_text(narrow)
+                expect(model.locator("[aria-current=true] td bdi")).to_have_text([decimal, "6", narrow.split()[0]])
+                model.locator("[data-reset]").press("Enter")
+                expect(model.locator("[aria-current=true] td bdi")).to_have_text(["4", "6", "2"])
+                expect(result).to_contain_text(start)
+
+                page.locator('.ok-choices a[href="#string"]').press("Enter")
+                book = page.locator("#string")
+                book.locator("[data-text]").press("Space")
+                expect(book.locator("svg:visible")).to_have_count(0)
+                model = book.locator("[data-simulation]")
+                result = model.get_by_role("status")
+                expect(result).to_contain_text("100 Hz")
+                model.locator("[data-input=length]").press("End")
+                expect(result).to_contain_text("50 Hz")
+                expect(result).to_contain_text("20 ms")
+                expect(result).to_contain_text(direction)
+                expect(model.locator("[aria-current=true] bdi")).to_have_text(["1", "2", "50", "20"])
+                expect(model.locator("[data-input=tension]")).to_have_value("40")
+                expect(model.locator("[data-input=density]")).to_have_value("4")
+                model.locator("[data-reset]").press("Space")
+                expect(result).to_contain_text("100 Hz")
+                expect(model.locator("[aria-current=true] bdi")).to_have_text(["1", "1", "100", "10"])
+                model.locator("[data-assumptions] summary").press("Space")
+                limits = model.locator("[data-ranges]")
+                for value in (shorter, "1 m", "10 N", "160 N", "1 g/m", "8 g/m"):
+                    expect(limits).to_contain_text(value)
+                self.assertEqual(page.evaluate("stateAccess"), 0)
+                page.context.close()
+
     def test_brazilian_model_recall_compare_and_hints_by_keyboard(self):
         page = self.open("pt-BR.html#string", init=NO_STATE)
         lab = page.locator('[data-lab="string"]')
@@ -352,6 +402,25 @@ class Workshop(unittest.TestCase):
                 expect(page.locator(":focus")).to_have_id("string-model")
                 self.assertEqual(page.evaluate("stateAccess"), 0)
                 page.context.close()
+
+    def test_language_change_back_and_cold_reopen_within_activity(self):
+        for fragment in ["interval-model", "string-worked"]:
+            with self.subTest(fragment=fragment):
+                page = self.open("index.html#" + fragment, init=NO_STATE)
+                expect(page.locator(":focus")).to_have_id(fragment)
+                page.locator('[data-switch][hreflang="pt-BR"]').press("Enter")
+                page.wait_for_url(ORIGIN + "pt-BR.html#" + fragment)
+                expect(page.locator(":focus")).to_have_id(fragment)
+                expect(page.locator("[data-current-language] bdi")).to_have_text("Português do Brasil")
+                self.assertEqual(page.evaluate("stateAccess"), 0)
+                page.go_back()
+                expect(page.locator(":focus")).to_have_id(fragment)
+                expect(page.locator("[data-current-language] bdi")).to_have_text("English")
+                page.context.close()
+                fresh = self.open("pt-BR.html#" + fragment, init=NO_STATE)
+                expect(fresh.locator(":focus")).to_have_id(fragment)
+                self.assertEqual(fresh.evaluate("stateAccess"), 0)
+                fresh.context.close()
 
     def test_static_language_navigation_and_arabic_table_direction(self):
         page = self.open("ar.html#" + CHECKS, scripts=False)

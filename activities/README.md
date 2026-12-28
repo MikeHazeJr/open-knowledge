@@ -36,13 +36,15 @@ rights clearance.
 | `#project:leaf-story` | Read the original creative brief. Open either project hint in any order |
 | `#interval-explain` | Try a two-voice notebook. Distinguish recorded observations from guesses. In the second example decide whether 2.5 cm can date the appearance of a leaf |
 | `#string-chapters` | Start on any chapter, play, pause, jump and replay. Read the entire transcript. Narration appears only if a matching on-device voice is available |
-| `#string-model` | Halve the initial length to 0.25 m. The first mode doubles from 100 to 200 Hz. Compare the supports and period with the original second mode. Reset, open the tension and mass controls and quadruple the tension |
+| `#string-model` | Double the initial length to 1 m. The first mode drops from 100 to 50 Hz. Reset and try 0.25 m. The frequency rises to 200 Hz. Compare the supports and period with the original second mode. Reset, open the tension and mass controls and quadruple the tension |
 | `#string-worked` | Open any of the three hints or read the whole calculation. Check the period and revise your prediction |
 | `#string-explain` | Compare a spoken explanation, drawing or calculation with a worked case. Try the fixed-rate camera question |
 | `#sources` | Follow the observation evidence into the inspection catalog. External reading needs a connection |
 
 The two models have a text-and-data switch. Native controls work with a
-keyboard and touch. With scripts off the worked calculations, feedback,
+keyboard and touch. Open the assumptions to inspect every allowed value,
+what stays fixed, how to calculate the result and where the model fails.
+With scripts off the worked calculations, feedback,
 static chapter illustrations and descriptions remain available. The
 `data-*.html` editions are script-free, with all nine observation settings
 and 320 string settings. Use the length and tension index to find a table.

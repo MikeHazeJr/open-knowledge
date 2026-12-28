@@ -2,7 +2,7 @@
 import { createHash } from 'node:crypto'
 import { readFileSync } from 'node:fs'
 import { html } from './html.mjs'
-import { labCard, lesson, settingText, resultTable } from './labs.mjs'
+import { labCard, lesson, settingText, resultTable, inputChoices } from './labs.mjs'
 import { objectCard, projectCard, controlNotice } from './objects.mjs'
 import { leafPair } from './figures.mjs'
 import { controls, simulationView } from './simulations.mjs'
@@ -190,6 +190,7 @@ function dataEdition(locale) {
         return html`<section id="${model}" class="ok-book" tabindex="-1">
           <h2>${copy.title}</h2>
           <p>${copy.assumptions}</p>
+          ${inputChoices(model, copy, strings)}
           <p>${copy.manual}</p>
           ${copy.columnKey && html`<p class="ok-small-key">${copy.columnKey}</p>`}
           <p><a href="${home}#${model}-model">${ui.back} · ${copy.title}</a></p>

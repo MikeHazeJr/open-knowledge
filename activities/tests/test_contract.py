@@ -12,7 +12,9 @@ from pathlib import Path
 from urllib.parse import urlsplit
 
 from knowledge import bundle
-from knowledge.formats import encode
+from knowledge.formats import Invalid, encode
+from knowledge.reader import Reader
+from activities.language_review import issues
 
 ROOT = Path(__file__).resolve().parents[2]
 
@@ -149,3 +151,20 @@ class InspectionBuild(unittest.TestCase):
         self.assertFalse(caption["needsLanguage"])
         self.assertEqual((caption["lang"], caption["method"], caption["review"]), ("pt-BR", "machine", "draft"))
         self.assertFalse(any("text" in r or "author" in r for r in en + br))
+
+    def test_changed_source_and_missing_rights_do_not_qualify_as_localization(self):
+        target = "learning-object:two-checks"
+        package = bundle.load()
+        stored = bundle.export(package)
+        record = next(item for item in package["records"] if item["id"] == target)
+        # Change only the original. The unreviewed Brazilian translation now
+        # belongs to an older revision and its text must not be counted.
+        record["label"]["en"] += " (revised)"
+        record["editorial"]["revision"] += 1
+        rows = issues(Reader(package, preview=True), [target], "pt-BR")
+        self.assertTrue(rows and all(row["needsLanguage"] and row["lang"] == "en" for row in rows))
+        self.assertTrue(all(row["sourceRevision"] == 2 for row in rows))
+        del record["editorial"]["rights"]
+        with self.assertRaisesRegex(Invalid, "rights"):
+            Reader(package, preview=True)
+        self.assertEqual(stored, bundle.export(bundle.load()))

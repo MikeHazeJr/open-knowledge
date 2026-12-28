@@ -67,6 +67,10 @@ const labels = {
   ],
   model: ['Try the model', 'Explore o modelo'],
   assumptions: ['Assumptions and limits', 'Hipóteses e limites'],
+  inputChoices: [
+    'The model calculates results for the choices below. Changing one input keeps the others fixed.',
+    'O modelo calcula os resultados para as opções abaixo. Quando você muda um valor, os demais permanecem iguais.',
+  ],
   parameters: ['Model settings', 'Ajustes do modelo'],
   reset: ['Reset model', 'Restaurar valores iniciais'],
   restored: ['Initial settings restored.', 'Valores iniciais restaurados.'],

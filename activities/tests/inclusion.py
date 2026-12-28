@@ -43,6 +43,7 @@ def inventory(model):
         raise AssertionError("M6 components and M4 selectors disagree")
 
     extra = {
+        "inputChoices": "[data-ranges]",
         "textRoute": "header .ok-text", "play": "[data-play]", "reset": "[data-reset]",
         "manual": "[data-assumptions] p:last-child", "prompt": ".ok-project > p:first-of-type",
         "rubric": ".ok-project > details:first-of-type p", "transfer": ".ok-project > p:last-of-type",

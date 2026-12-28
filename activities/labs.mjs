@@ -84,6 +84,15 @@ export function settingText(value, unit, copy, lang) {
   return numberText(value, lang) + (unit ? ' ' + unit : '')
 }
 
+export function inputChoices(model, copy, { lang, ui }) {
+  return html`<div class="ok-ranges" data-ranges>
+    ${ui.inputChoices}
+    <ul>${controls[model].map(({ key, values, unit }) => html`<li>
+      <strong>${copy.controls[key]}</strong> · ${values.map(v => settingText(v, unit, copy, lang)).join(' · ')}
+    </li>`)}</ul>
+  </div>`
+}
+
 export function resultTable(caption, copy, rows) {
   const compact = copy.columnShort || [copy.columns[0], 'λ (m)', 'f (Hz)', 'P (ms)']
   const columns = copy.columns.map((text, i) => {
@@ -154,6 +163,7 @@ function simulation(model, copy, { lang, ui, prefix }, dataLink) {
       <summary>${ui.assumptions}</summary>
       <p>${copy.assumptions}</p>
       <p>${copy.instructions}</p>
+      ${inputChoices(model, copy, { lang, ui })}
       <p>${copy.manual}</p>
     </details>
     ${copy.practice && html`<fieldset class="ok-practice" data-practice hidden>

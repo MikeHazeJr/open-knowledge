@@ -6,18 +6,19 @@ import { labCard, lesson } from '../labs.mjs'
 import { localNarrator } from '../player.mjs'
 import { controls, stringModes } from '../simulations.mjs'
 
-test('both lesson languages cover the same actions, reasoning and chapters', () => {
-  function compare(en, br) {
-    if (typeof en === 'string') {
-      assert.ok(en.trim() && typeof br === 'string' && br.trim())
-      const tokens = text => (text.match(/\{\w+\}/g) ?? []).sort()
-      assert.deepEqual(tokens(br), tokens(en), en)
-      return
-    }
-    if (typeof en !== 'object') return assert.equal(en, br)
-    assert.deepEqual(Object.keys(en), Object.keys(br))
-    for (const key of Object.keys(en)) compare(en[key], br[key])
+function compare(en, br, path = 'lesson') {
+  if (typeof en === 'string') {
+    assert.ok(en.trim() && typeof br === 'string' && br.trim(), path)
+    const placeholders = text => (text.match(/\{\w+\}/g) ?? []).sort()
+    assert.deepEqual(placeholders(br), placeholders(en), path)
+    return
   }
+  if (typeof en !== 'object') return assert.equal(en, br, path)
+  assert.deepEqual(Object.keys(en), Object.keys(br), path)
+  for (const key of Object.keys(en)) compare(en[key], br[key], path + '/' + key)
+}
+
+test('both lesson languages cover the same actions, reasoning and chapters', () => {
   compare(activityStrings.en, activityStrings['pt-BR'])
   for (const model of ['interval', 'string']) {
     const en = lesson(model, 'en')
@@ -55,6 +56,23 @@ test('both lesson languages cover the same actions, reasoning and chapters', () 
   }
   for (const ui of Object.values(activityStrings)) {
     for (const key of Object.values(activityKeys)) assert.ok(ui[key]?.trim())
+  }
+})
+
+test('one missing Brazilian caption, alternative or feedback is detected independently', () => {
+  for (const model of ['interval', 'string']) {
+    const en = lesson(model, 'en')
+    const br = lesson(model, 'pt-BR')
+    for (const [path, remove] of [
+      ['chapters/1', copy => { delete copy.chapters[1].caption }],
+      ['chapters/3/visual', copy => { copy.chapters[3].visual = ' ' }],
+      ['predict/answers/2/1', copy => { copy.predict.answers[2][1] = '' }],
+    ]) {
+      const changed = structuredClone(br)
+      remove(changed)
+      assert.throws(() => compare(en, changed), new RegExp(path))
+      compare(en, br)
+    }
   }
 })
 

@@ -2,7 +2,10 @@ import assert from 'node:assert/strict'
 import { test } from 'node:test'
 import { compareInstants, controls, interval, possibleDays, stringModes, simulationView, stringPath } from '../simulations.mjs'
 
-const close = (x, y) => assert.ok(Math.abs(x - y) < 1e-9, `${x} != ${y}`)
+// Calculations use binary64. Allow absolute round-off far below one displayed
+// unit. Printed numbers may differ by half of the third decimal place.
+const epsilon = 1e-9
+const close = (x, y) => assert.ok(Math.abs(x - y) < epsilon, `${x} != ${y}`)
 
 test('all nine fictional check scenarios narrow the correct side of the window', () => {
   let count = 0
@@ -47,7 +50,7 @@ test('all 320 string settings conserve wave speed and period identities, includi
       close(result.frequency / mode, result.rows[0].frequency)
       assert.equal(result.nodes, mode + 1)
       const { rows, selected, plot } = simulationView('string', input, 'en')
-      assert.ok(Math.abs(Number(rows[selected][2].replaceAll(',', '')) - result.frequency) <= 0.00051)
+      assert.ok(Math.abs(Number(rows[selected][2].replaceAll(',', '')) - result.frequency) <= 0.0005 + epsilon)
       assert.equal(Object.values(plot).filter(node => node.visibility === 'visible').length, mode + 1)
       const { x1, x2 } = plot.baseline
       close(x2 - x1, length * 344)
@@ -68,6 +71,27 @@ test('all 320 string settings conserve wave speed and period identities, includi
   for (const settings of [{ length: 0.25 }, { tension: 160 }, { density: 1 }, { mode: 2 }]) {
     close(stringModes(settings).frequency, 200)
   }
+})
+
+test('reference string doubles in length at fixed tension and mass per metre, with exact limits', () => {
+  // 40 N divided by 0.004 kg/m gives a squared speed of 10,000 m²/s².
+  // Half a metre in mode 1 spans half a wave. A metre spans half a longer wave.
+  const start = stringModes()
+  const doubled = stringModes({ length: 1 })
+  assert.equal(doubled.speed, 100)
+  assert.equal(doubled.frequency, 50)
+  assert.equal(doubled.frequency / start.frequency, 0.5)
+  assert.equal(doubled.period, 20)
+  assert.equal(doubled.wavelength, 2)
+  assert.deepEqual(stringModes(), start)
+  // Lowest frequency. At 10 N and 8 g/m the wave speed is 25√2 m/s.
+  const low = stringModes({ length: 1, tension: 10, density: 8, mode: 1 })
+  close(low.frequency, 12.5 * Math.SQRT2)
+  close(low.period, 40 * Math.SQRT2)
+  // Highest frequency. Four half-wavelengths fill 0.25 m at 400 m/s.
+  const high = stringModes({ length: 0.25, tension: 160, density: 1, mode: 4 })
+  close(high.frequency, 3200)
+  close(high.period, 0.3125)
 })
 
 test('standing modes have all expected stationary nodes and opposite extrema at every length', () => {

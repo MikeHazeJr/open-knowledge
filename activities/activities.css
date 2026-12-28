@@ -248,6 +248,8 @@
 .ok-activity .ok-adjust label:last-child select { margin-block-end: 0 }
 .ok-activity [data-simulation=string] [data-value=reason] { display: block; color: var(--muted) }
 .ok-activity [data-assumptions] { margin-block-end: 1rem }
+.ok-activity .ok-ranges { margin-block: 1rem; max-inline-size: 68ch }
+.ok-activity .ok-ranges :is(ul, li) { margin-block-start: .4em }
 .ok-activity .ok-project { padding: clamp(1rem, 3cqi, 2rem); border-radius: .75rem; background: var(--soft) }
 @container (min-width: 45rem) {
   .ok-activity .ok-pair { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2rem }
