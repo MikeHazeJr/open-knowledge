@@ -1,0 +1,46 @@
+/* Portable reading improvements applied only to the offline copy. */
+.offline { display: flex; flex-wrap: wrap; gap: .4rem 1rem }
+.offline a, .versions a { padding-block: .55rem; min-block-size: 1.6rem }
+details, details[open] { box-sizing: border-box }
+summary { padding-block: .32rem }
+summary:focus, a:focus { scroll-margin-block: 1.5rem }
+.print-glossary { display: none }
+.online { font-weight: 650 }
+.language-status small { display: block }
+.versions [aria-current] { font-weight: 750; padding-block: .55rem }
+.nearby { display: inline-block; padding-block: .55rem; min-block-size: 1.6rem }
+article h2 { margin-block-end: .25rem }
+footer { border-top: 2px solid #005955; padding-top: 1rem }
+footer li { margin-block: .75rem }
+@media (prefers-reduced-motion: reduce) {
+  * { scroll-behavior: auto; animation: none; transition: none }
+}
+@media (forced-colors: active) {
+  :focus, :target { outline-color: Highlight }
+}
+@media print {
+  body { max-width: none; padding: 0; background: white; color: black; font-size: 11pt }
+  .offline, .versions, nav, .alias, .hint, .online, .nearby, header a, details > a,
+  header p:last-child, article p:has(> a:only-child[href^="#"][href*="/"]) { display: none }
+  :target, :focus { outline: none }
+  article { padding-block: .25rem }
+  h2, h3, caption { break-after: avoid }
+  table, dl div, footer li { break-inside: avoid }
+  a, summary { color: black; text-decoration: none }
+  summary, dt { font-weight: bold; padding: 0 }
+  details, details[open], summary { display: inline; padding: 0; background: white }
+  details::details-content { display: none }
+  details p { display: none }
+  .print-glossary { display: block }
+  dd { margin-inline-start: 1rem; margin-block-end: .6rem }
+  time { white-space: nowrap }
+  a[rel="noreferrer"]::after {
+    content: attr(href);
+    display: block;
+    direction: ltr;
+    unicode-bidi: isolate;
+    font-family: monospace;
+    font-size: 10pt;
+    overflow-wrap: anywhere;
+  }
+}
