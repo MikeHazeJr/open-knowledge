@@ -27,19 +27,22 @@ sets a limit or offers a comparison.
 | `question:draw-a-flight` and `question:orbit-or-line` | Check the W3C dated drafts for numerical interpolation and timing. Verify free fall against AEB p. 7 and section 13.4 of University Physics Volume 1. The Space Place reference is limited to its falling-object thought experiment. | A camera change is a force, momentum cancels gravity, or straight interpolation predicts a circular orbit. |
 | `question:in-between` | Compare the NASA SVS 2026 hourly view and the first 2026 south-up caption. Check each item’s year. Some adjacent entries on the south-up page refer to 2025. | The orientation change describes a physical flip, all sampled views show everything between frames, or a silent slideshow is required. |
 
-The fictional comparison makes the counterexample checkable. On day 9,
-A has 48 mg and B has 36 mg of dry mass. First visibility lies in (5, 6]
-for A and (3, 4] for B, assuming reliable checks and persistent visibility.
-Every time in B’s window precedes every time in A’s window. Swapping
-only the masses leaves the order intact. A single observed difference does
-not explain cause. Ask for independent comparisons within comparable settings.
+With only the day 9 dry masses in `question:more-mass/compare`, several
+histories fit. The fictional cards supply additional observations. Plant 101
+has 48 mg and plant 102 has 36 mg of dry mass. Assuming reliable checks and
+persistent visibility, the first true leaf appeared in (5, 6] for plant 101
+and (3, 4] for plant 102. Every time in the second window precedes every
+time in the first. Swapping only the masses leaves this order intact.
+Investigate causes with independent comparisons in comparable settings.
 
-No exemplo fictício, A tem 48 mg e B tem 36 mg de massa seca no dia 9.
-A folha de B já estava visível no dia 4. Na planta A, a folha ainda não aparecia no dia 5.
-Com observações nítidas e visibilidade contínua, a folha de B apareceu antes.
-Trocar apenas os valores de massa não muda essa ordem. Para investigar a
-causa da diferença, seria preciso comparar plantas independentes em condições
-comparáveis.
+Se só conhecermos as massas secas do dia 9, várias histórias serão possíveis.
+As fichas fictícias trazem outras observações. A planta 101 tem 48 mg e a
+planta 102 tem 36 mg de massa seca. Na planta 102, a primeira folha verdadeira
+já estava visível no dia 4. Na planta 101, ainda não aparecia no dia 5.
+Com observações confiáveis e visibilidade contínua, a folha da planta 102
+apareceu antes. Trocar apenas os valores de massa não muda essa ordem. Para
+investigar a causa da diferença, seria preciso comparar plantas independentes
+em condições comparáveis.
 
 ## Rights and reference selection
 
@@ -60,8 +63,10 @@ A linked work's license and the pilot's use of that work are separate decisions.
   instructions in the ledger. Older downloads may have different terms.
   [Open Textbook Library discovery](https://open.umn.edu/opentextbooks/discovery)
   concerns catalog metadata. It cannot grant textbook rights.
-- The eSoil paper directs readers to CC BY-NC-ND 4.0. Only a finding and its
-  limits are discussed in original language here. The MDN pages have distinct
+- The [PNAS article](https://www.pnas.org/doi/10.1073/pnas.2304135120)
+  identifies CC BY-NC-ND 4.0. Check the evidence and access notes in
+  [the integrated pilot review](CORRECTIONS.md). Only a finding and its
+  limits are discussed in original wording here. The MDN pages have distinct
   revision dates. Check prose terms separately from code. W3C snapshots and
   NASA media have their own terms. No logos or third-party assets are included.
   A journal-wide notice alone does not establish reuse rights for an older

@@ -1022,7 +1022,7 @@
         },
         "body": {
           "en": [
-            "Suppose A has 48 mg and B has 36 mg of dry mass on day 9. Both could have shown their first leaf on day 5. B might even have shown it first. What observation could distinguish those histories? Name the ",
+            "Suppose all you know is the dry mass on day 9. Plant 101 had 48 mg and plant 102 had 36 mg. Both could have shown their first true leaf on day 5. Plant 102 might even have shown it first. What observations could distinguish those histories? Name the ",
             {
               "anchor": "marker",
               "text": "stage",
@@ -1032,7 +1032,7 @@
             " and give the last reliable absence and first confirmed presence for each plant."
           ],
           "pt-BR": [
-            "Suponha que A tenha 48 mg e B tenha 36 mg de massa seca no dia 9. As duas poderiam ter mostrado a primeira folha no dia 5. B poderia até ter sido a primeira. Que observação distinguiria as histórias? Defina o ",
+            "Imagine que você só saiba a massa seca no dia 9. A planta 101 tinha 48 mg e a planta 102, 36 mg. Nas duas, a primeira folha verdadeira poderia ter aparecido no dia 5. Na planta 102, ela poderia até ter aparecido antes. Que observações permitiriam distinguir essas histórias? Defina o ",
             {
               "anchor": "marker",
               "text": "estádio",
@@ -1102,7 +1102,7 @@
       }
     ],
     "editorial": {
-      "revision": 1,
+      "revision": 2,
       "author": "Open Knowledge AI-assisted pilot draft",
       "rights": "original",
       "risk": "standard",
@@ -1477,24 +1477,24 @@
         },
         "body": {
           "en": [
-            "Imagine an ideal uniform string fixed at both ends. Keep tension and mass per unit length constant, with an invented wave speed of 200 m/s. Start at 1 m. Predict the ",
+            "Imagine an ideal uniform string fixed at both ends. Choose mode 1 and a vibrating length of 0.5 m. Keep the tension at 40 N and the mass per unit length at 4 g/m. The wave speed stays at 100 m/s. Predict the ",
             {
               "anchor": "model",
               "text": "fundamental frequency",
               "target": "concept:harmonic-series",
               "level": "deeper"
             },
-            " for lengths of 0.5 m and 2 m. Use the lowest mode each time. Which choice takes longer to complete one cycle? Return to 1 m to check your starting value."
+            " if you halve the length to 0.25 m or double it to 1 m. Which choice takes longer to complete one cycle? Return to 0.5 m to check your starting value."
           ],
           "pt-BR": [
-            "Imagine uma corda ideal e uniforme, fixa nas duas pontas. Mantenha a tensão e a massa por unidade de comprimento constantes. Adote uma velocidade de propagação fictícia de 200 m/s. Comece com 1 m. Preveja a ",
+            "Imagine uma corda ideal e uniforme, fixa nas duas pontas. Escolha o modo 1 e um comprimento vibrante de 0,5 m. Mantenha a tensão em 40 N e a massa por unidade de comprimento em 4 g/m. A onda se propaga a 100 m/s. Preveja a ",
             {
               "anchor": "model",
               "text": "frequência fundamental",
               "target": "concept:harmonic-series",
               "level": "deeper"
             },
-            " para 0,5 m e 2 m. Use sempre o modo mais grave. Em qual caso um ciclo demora mais? Volte a 1 m e confira o valor inicial."
+            " se você reduzir o comprimento à metade, para 0,25 m, ou dobrá-lo, para 1 m. Em qual caso um ciclo demora mais? Volte a 0,5 m e confira o valor inicial."
           ]
         }
       },
@@ -1506,10 +1506,10 @@
         },
         "body": {
           "en": [
-            "At 1 m a wave travels 2 m on a round trip in 10 ms. That gives 100 Hz. At 0.5 m the trip takes 5 ms, giving 200 Hz. At 2 m it takes 20 ms, giving 50 Hz. Doubling length halves the frequency. Returning to 1 m restores 100 Hz. If you predicted the opposite, compare the distances traveled at the same speed. Real string stiffness and changes in tension can affect the result."
+            "In mode 1, one round trip takes one cycle. The wave travels twice the vibrating length. With 0.5 m of string it travels 1 m at 100 m/s in 10 ms, giving 100 Hz. At 0.25 m the trip takes 5 ms, giving 200 Hz. At 1 m it takes 20 ms, giving 50 Hz. Doubling the length halves the frequency. Returning to 0.5 m restores 100 Hz. If you predicted the opposite, compare the distances at the same speed. Real string stiffness and changes in tension can affect the result."
           ],
           "pt-BR": [
-            "Com 1 m de corda, a onda percorre 2 m na ida e volta em 10 ms. Isso dá 100 Hz. Com 0,5 m, o percurso leva 5 ms, o que dá 200 Hz. Com 2 m, leva 20 ms, o que dá 50 Hz. Dobrar o comprimento reduz a frequência à metade. Ao voltar a 1 m, obtemos de novo 100 Hz. Se você previu o contrário, compare as distâncias percorridas à mesma velocidade. A rigidez de uma corda real e as variações de tensão podem alterar o resultado."
+            "No modo 1, a duração de uma ida e volta é a de um ciclo. A onda percorre o dobro do comprimento vibrante. Com 0,5 m de corda, ela percorre 1 m a 100 m/s em 10 ms, o que dá 100 Hz. Com 0,25 m, o percurso leva 5 ms, o que dá 200 Hz. Com 1 m, leva 20 ms, o que dá 50 Hz. Dobrar o comprimento reduz a frequência à metade. Ao voltar a 0,5 m, obtemos de novo 100 Hz. Se você previu o contrário, compare as distâncias percorridas à mesma velocidade. A rigidez de uma corda real e as variações de tensão podem alterar o resultado."
           ]
         }
       },
@@ -1528,7 +1528,7 @@
               "target": "concept:harmonic-series",
               "level": "deeper"
             },
-            " on the original string is also 200 Hz. It has a node halfway along. A half-length string at the same wave speed has a fundamental of 200 Hz. The frequency alone cannot tell you which string or mode produced it."
+            " on the 0.5 m string is also 200 Hz. In mode 2 a point halfway along the string stays still. That point is a node. Compare it with the 0.25 m string in mode 1 at the same wave speed. Its fundamental is 200 Hz, with nodes only at the ends. Frequency alone cannot tell you which length or mode produced it."
           ],
           "pt-BR": [
             "O segundo ",
@@ -1538,13 +1538,13 @@
               "target": "concept:harmonic-series",
               "level": "deeper"
             },
-            " da corda original também é de 200 Hz e tem um nó no meio. Com a mesma velocidade de propagação, a corda de metade do comprimento tem fundamental de 200 Hz. A frequência sozinha não identifica a corda nem o modo que a produziu."
+            " da corda de 0,5 m também tem frequência de 200 Hz. No modo 2, o ponto central da corda fica parado. Esse ponto é um nó. Compare com a corda de 0,25 m no modo 1, mantendo a mesma velocidade de propagação. A frequência fundamental é de 200 Hz e os únicos nós ficam nas pontas. Só pela frequência não dá para saber qual era o comprimento da corda nem em que modo ela vibrava."
           ]
         }
       }
     ],
     "editorial": {
-      "revision": 1,
+      "revision": 2,
       "author": "Open Knowledge AI-assisted pilot draft",
       "rights": "original",
       "risk": "standard",
@@ -2865,7 +2865,7 @@
         },
         "body": {
           "en": [
-            "Card A gives 48 mg on day 9, no true leaf on day 5 and one on day 6. Card B gives 36 mg on day 9, none on day 3 and one on day 4. Identify the larger ",
+            "The card for plant 101 shows 48 mg on day 9, no true leaf on day 5 and one on day 6. The card for plant 102 shows 36 mg on day 9, none on day 3 and one on day 4. Identify the larger ",
             {
               "anchor": "mass",
               "text": "mass",
@@ -2875,7 +2875,7 @@
             " and the earlier window. Name a comparison you would want before explaining why."
           ],
           "pt-BR": [
-            "A ficha A registra 48 mg no dia 9, nenhuma folha verdadeira no dia 5 e uma no dia 6. A ficha B registra 36 mg no dia 9, nenhuma no dia 3 e uma no dia 4. Identifique a maior ",
+            "A ficha da planta 101 registra 48 mg no dia 9, nenhuma folha verdadeira no dia 5 e uma no dia 6. A ficha da planta 102 registra 36 mg no dia 9, nenhuma no dia 3 e uma no dia 4. Identifique a maior ",
             {
               "anchor": "mass",
               "text": "massa",
@@ -2894,16 +2894,16 @@
         },
         "body": {
           "en": [
-            "A is heavier by 12 mg. B showed the leaf after day 3 and by day 4, before A’s window after day 5 and by day 6. These two plants do not establish a cause. Ask for independent plants compared within the same locations. Swap only the masses and explain why the order holds."
+            "Plant 101 has 12 mg more dry mass. On plant 102 the leaf appeared after the day 3 check and by the day 4 check. On plant 101 it appeared after the day 5 check and by the day 6 check. These two plants alone cannot explain why. Ask for comparisons of independent plants within each location. Swap only the masses and explain why the order holds."
           ],
           "pt-BR": [
-            "A planta A tem 12 mg a mais. Em B, a folha apareceu entre as observações dos dias 3 e 4. Em A, apareceu entre as dos dias 5 e 6. Em cada caso, inclua o segundo limite e exclua o primeiro. Duas plantas não bastam para identificar a causa. Peça comparações com várias plantas independentes em cada local. Troque só as massas e explique por que a ordem de aparecimento permanece."
+            "A planta 101 tem 12 mg a mais de massa seca. Na planta 102, a folha apareceu entre as observações dos dias 3 e 4. Na planta 101, apareceu entre as dos dias 5 e 6. Em cada caso, inclua o segundo limite e exclua o primeiro. Duas plantas não bastam para identificar a causa. Peça comparações com várias plantas independentes em cada local. Troque só as massas e explique por que a ordem de aparecimento permanece."
           ]
         }
       }
     ],
     "editorial": {
-      "revision": 1,
+      "revision": 2,
       "author": "Open Knowledge AI-assisted pilot draft",
       "rights": "original",
       "risk": "standard",
@@ -2943,13 +2943,13 @@
       "kind": "table",
       "origin": "fictional",
       "caption": {
-        "en": "Fictional seedlings. The last absence and first presence refer to one true leaf",
-        "pt-BR": "Plântulas fictícias. A última ausência e a primeira presença se referem a uma folha verdadeira"
+        "en": "Codes 101 and 102 identify the two fictional seedlings on the cards. Both checks refer to the first true leaf.",
+        "pt-BR": "Os códigos 101 e 102 identificam as duas plântulas fictícias das fichas. As duas observações se referem à primeira folha verdadeira."
       },
       "columns": [
         {
-          "en": "Plant",
-          "pt-BR": "Planta"
+          "en": "Plant code",
+          "pt-BR": "Código da planta"
         },
         {
           "en": "Day 9 dry mass (mg)",
@@ -2966,13 +2966,13 @@
       ],
       "rows": [
         [
-          "A",
+          "101",
           "48",
           "5",
           "6"
         ],
         [
-          "B",
+          "102",
           "36",
           "3",
           "4"
@@ -3017,16 +3017,16 @@
         },
         "body": {
           "en": [
-            "B’s window, after day 3 and by day 4, ends before A’s window, after day 5 and by day 6. A has 48 mg against B’s 36 mg. Swapping masses reverses the size ranking only. Ask for independent comparisons within each location before explaining a difference."
+            "On plant 102 the leaf appeared after the day 3 check and by the day 4 check. On plant 101 it appeared after the day 5 check and by the day 6 check. Plant 102 reached the stage first, even though plant 101 had 48 mg of dry mass and plant 102 had 36 mg. Swapping masses changes only which plant had more dry mass. Ask for independent comparisons within each location before explaining the difference."
           ],
           "pt-BR": [
-            "Em B, a folha já aparecia no dia 4. Na planta A, ainda não aparecia no dia 5. Portanto, B chegou primeiro ao estádio, embora A tivesse 48 mg e B, 36 mg. Trocar as massas muda apenas qual planta tinha maior massa seca. Antes de explicar a diferença, peça comparações independentes dentro de cada local."
+            "Na planta 102, a folha apareceu depois da observação do dia 3 e já estava visível no dia 4. Na planta 101, ainda não aparecia no dia 5 e já estava visível no dia 6. A planta 102 chegou primeiro ao estádio, embora a planta 101 tivesse 48 mg de massa seca e a planta 102, 36 mg. Trocar as massas muda apenas qual planta tinha maior massa seca. Antes de explicar a diferença, peça comparações independentes em cada local."
           ]
         }
       }
     ],
     "editorial": {
-      "revision": 1,
+      "revision": 2,
       "author": "Open Knowledge AI-assisted pilot draft",
       "rights": "original",
       "risk": "standard",
@@ -3072,7 +3072,7 @@
         },
         "body": {
           "en": [
-            "Both diagrams start with a pluck and a vibrating string. A continues through bridge, soundboard and air. B shows a ",
+            "Both diagrams start with a pluck and a vibrating string. Route 201 continues through the bridge, soundboard and air. Route 202 shows a ",
             {
               "anchor": "sensor",
               "text": "magnetic pickup",
@@ -3082,7 +3082,7 @@
             ", a gap, then a loudspeaker and air. Fill the gap and place a tag reading 100 Hz beside a motion in each diagram."
           ],
           "pt-BR": [
-            "Os dois diagramas começam com uma corda dedilhada que vibra. A segue pelo cavalete, tampo e ar. B mostra um ",
+            "Os dois diagramas começam com uma corda dedilhada que vibra. O caminho 201 passa pelo cavalete, pelo tampo e pelo ar. O caminho 202 mostra um ",
             {
               "anchor": "sensor",
               "text": "captador magnético",
@@ -3101,16 +3101,16 @@
         },
         "body": {
           "en": [
-            "In A the bridge transmits vibration to the soundboard, which moves air. In B motion of a magnetizable string produces an electrical signal in the pickup. An amplifier drives the speaker. In both, 100 Hz can describe a repeating string motion of 100 cycles each second. It is a label, never a missing component."
+            "In route 201 the bridge transmits vibration to the soundboard, which moves air. In route 202 the motion of a magnetizable string produces an electrical signal in the pickup. An amplifier drives the loudspeaker. On either route, 100 Hz can describe a string motion that repeats 100 times each second. Use that label for a rate. Fill the gap with a component."
           ],
           "pt-BR": [
-            "Em A, o cavalete transmite a vibração ao tampo, que movimenta o ar. Em B, o movimento de uma corda magnetizável produz um sinal elétrico no captador. Um amplificador aciona o alto-falante. Nos dois, 100 Hz pode descrever uma vibração de 100 ciclos por segundo. É uma indicação de medida, nunca uma peça que falta."
+            "No caminho 201, o cavalete transmite a vibração ao tampo, que movimenta o ar. No caminho 202, o movimento de uma corda magnetizável produz um sinal elétrico no captador. Um amplificador aciona o alto-falante. Nos dois caminhos, 100 Hz pode indicar que a corda vibra 100 vezes por segundo. Use essa medida para indicar a frequência. Na lacuna, coloque um componente."
           ]
         }
       }
     ],
     "editorial": {
-      "revision": 1,
+      "revision": 2,
       "author": "Open Knowledge AI-assisted pilot draft",
       "rights": "original",
       "risk": "safety",
@@ -3125,8 +3125,8 @@
       "pt-BR": "Mapa numerado de sinais"
     },
     "summary": {
-      "en": "Use the numbers below as positions along two imagined paths. A and B both begin with a pluck and end with moving air.",
-      "pt-BR": "Use os números como posições em dois caminhos imaginados. A e B começam com o dedilhado e terminam com o ar em movimento."
+      "en": "Both imagined routes start with a pluck and end with moving air. Read each row from left to right. A dash marks the end of the shorter route. The question mark stands for a missing component.",
+      "pt-BR": "Os dois caminhos imaginários começam com o dedilhado e terminam com o ar em movimento. Leia cada linha da esquerda para a direita. O traço marca o fim do caminho mais curto. A interrogação indica que falta um componente."
     },
     "domains": [
       "physical-science",
@@ -3148,13 +3148,13 @@
       "kind": "table",
       "origin": "fictional",
       "caption": {
-        "en": "Fictional route codes, read each row from left to right using the key in the prompt",
-        "pt-BR": "Códigos fictícios de percurso. Leia cada linha da esquerda para a direita com a legenda do enunciado"
+        "en": "Route 201 goes through the soundboard. Route 202 uses a magnetic pickup. Codes 1 to 7 identify parts of each route.",
+        "pt-BR": "O caminho 201 passa pelo tampo. O caminho 202 usa um captador magnético. Os códigos de 1 a 7 identificam as partes de cada caminho."
       },
       "columns": [
         {
-          "en": "Route",
-          "pt-BR": "Caminho"
+          "en": "Route code",
+          "pt-BR": "Código do caminho"
         },
         {
           "en": "First",
@@ -3179,7 +3179,7 @@
       ],
       "rows": [
         [
-          "A",
+          "201",
           "1",
           "2",
           "3",
@@ -3187,7 +3187,7 @@
           "—"
         ],
         [
-          "B",
+          "202",
           "1",
           "4",
           "?",
@@ -3205,14 +3205,14 @@
         },
         "body": {
           "en": [
-            "Choice 1 means a vibrating string, 2 a bridge, 3 a soundboard, 4 a ",
+            "Code 1 means a vibrating string, 2 a bridge, 3 a soundboard, 4 a ",
             {
               "anchor": "pickup",
               "text": "magnetic pickup",
               "target": "concept:magnetic-pickup",
               "level": "idea"
             },
-            ", 5 an amplifier, 6 a loudspeaker and 7 air. A dash ends a shorter row. Replace the question mark. Where would you write 100 Hz, and what would it count?"
+            ", 5 an amplifier, 6 a loudspeaker and 7 air. Which code belongs in the gap on route 202? Where would you write 100 Hz on each route, and what would it count?"
           ],
           "pt-BR": [
             "O código 1 indica corda vibrando, 2 cavalete, 3 tampo, 4 ",
@@ -3222,7 +3222,7 @@
               "target": "concept:magnetic-pickup",
               "level": "idea"
             },
-            ", 5 amplificador, 6 alto-falante e 7 ar. O traço encerra a linha mais curta. Substitua a interrogação. Onde escreveria 100 Hz e o que contaria?"
+            ", 5 amplificador, 6 alto-falante e 7 ar. Qual código falta no caminho 202? Onde você escreveria 100 Hz em cada caminho? O que essa medida indica?"
           ]
         }
       },
@@ -3234,16 +3234,16 @@
         },
         "body": {
           "en": [
-            "A goes from string to bridge to soundboard to air. B needs 5. With a compatible string, the pickup converts motion to an electrical signal and the amplifier drives the loudspeaker, which moves air. Put 100 Hz beside 1 for a model with 100 cycles per second. The number describes frequency."
+            "Route 201 goes from string to bridge to soundboard to air. Route 202 needs code 5 for the amplifier. With a compatible string, the pickup converts motion to an electrical signal and the amplifier drives the loudspeaker, which moves air. Put 100 Hz beside code 1 on both routes if the string vibrates 100 times per second."
           ],
           "pt-BR": [
-            "A vai da corda ao cavalete, ao tampo e ao ar. B precisa do 5. Com uma corda compatível, o captador converte movimento em sinal elétrico e o amplificador aciona o alto-falante, que movimenta o ar. Ponha 100 Hz junto ao 1 se o modelo tiver 100 ciclos por segundo. O número descreve a frequência."
+            "O caminho 201 vai da corda ao cavalete, ao tampo e ao ar. No caminho 202 falta o código 5, que indica o amplificador. Com uma corda compatível, o captador converte o movimento em sinal elétrico e o amplificador aciona o alto-falante, que movimenta o ar. Nos dois caminhos, escreva 100 Hz junto ao código 1 se a corda vibrar 100 vezes por segundo."
           ]
         }
       }
     ],
     "editorial": {
-      "revision": 1,
+      "revision": 2,
       "author": "Open Knowledge AI-assisted pilot draft",
       "rights": "original",
       "risk": "safety",
@@ -3289,7 +3289,7 @@
         },
         "body": {
           "en": [
-            "A has relative amplitudes 6, 3, 1 and an attack of 10 ms. B has 6, 1, 3 and 30 ms. C has 6, 3, 1 and 30 ms. Which pair differs only in ",
+            "Profile 301 has relative amplitudes of 6, 3, 1 and an attack of 10 ms. Profile 302 has 6, 1, 3 and 30 ms. Profile 303 has 6, 3, 1 and 30 ms. Which pair differs only in ",
             {
               "anchor": "attack",
               "text": "attack",
@@ -3306,7 +3306,7 @@
             "? Describe the change without naming an instrument."
           ],
           "pt-BR": [
-            "O perfil A tem amplitudes relativas de 6, 3 e 1 e ataque de 10 ms. Em B, os valores são 6, 1 e 3, com ataque de 30 ms. Em C, são 6, 3 e 1, com ataque de 30 ms. Considerando essas características, qual par difere só no ",
+            "O perfil 301 tem amplitudes relativas de 6, 3 e 1 e ataque de 10 ms. No perfil 302, os valores são 6, 1 e 3, com ataque de 30 ms. No perfil 303, são 6, 3 e 1, com ataque de 30 ms. Considerando essas características, qual par difere só no ",
             {
               "anchor": "attack",
               "text": "ataque",
@@ -3332,16 +3332,16 @@
         },
         "body": {
           "en": [
-            "A and C share all three bars but C takes 20 ms longer to reach the peak. B and C share 30 ms but reverse the last two bar heights. If you chose A and B, cover one column and check what still differs. The portraits alone do not establish what a listener hears."
+            "Profiles 301 and 303 share all three bar heights. Profile 303 takes 20 ms longer to reach the peak. Profiles 302 and 303 share a 30 ms attack but reverse the last two bar heights. If you chose 301 and 302, cover one column and check what still differs. The portraits alone cannot establish what a listener hears."
           ],
           "pt-BR": [
-            "A e C têm as mesmas três amplitudes, mas C leva 20 ms a mais para chegar ao pico. B e C têm ataque de 30 ms e trocam entre si os valores das duas últimas amplitudes. Se escolheu A e B, cubra uma coluna e veja o que ainda muda. Só os retratos não determinam o que alguém ouve."
+            "Os perfis 301 e 303 têm as mesmas três amplitudes. O perfil 303 leva 20 ms a mais para chegar ao pico. Nos perfis 302 e 303, o ataque dura 30 ms e os valores das duas últimas amplitudes trocam de lugar. Se você escolheu os perfis 301 e 302, cubra uma coluna e veja o que ainda muda. Só os retratos não determinam o que alguém ouve."
           ]
         }
       }
     ],
     "editorial": {
-      "revision": 1,
+      "revision": 2,
       "author": "Open Knowledge AI-assisted pilot draft",
       "rights": "original",
       "risk": "standard",
@@ -3379,13 +3379,13 @@
       "kind": "table",
       "origin": "fictional",
       "caption": {
-        "en": "Fictional profiles. Relative amplitudes share one scale. No audio is needed.",
-        "pt-BR": "Perfis fictícios com amplitudes relativas na mesma escala. A atividade dispensa áudio."
+        "en": "Codes 301, 302 and 303 identify three fictional sounds. The next three columns give their relative amplitudes on one scale. No audio is needed.",
+        "pt-BR": "Os códigos 301, 302 e 303 identificam três sons fictícios. As três colunas seguintes mostram as amplitudes relativas na mesma escala. A atividade dispensa áudio."
       },
       "columns": [
         {
-          "en": "Profile",
-          "pt-BR": "Perfil"
+          "en": "Profile code",
+          "pt-BR": "Código do perfil"
         },
         {
           "en": "100 Hz (relative)",
@@ -3406,21 +3406,21 @@
       ],
       "rows": [
         [
-          "A",
+          "301",
           "6",
           "3",
           "1",
           "10"
         ],
         [
-          "B",
+          "302",
           "6",
           "1",
           "3",
           "30"
         ],
         [
-          "C",
+          "303",
           "6",
           "3",
           "1",
@@ -3466,16 +3466,16 @@
         },
         "body": {
           "en": [
-            "A and C have relative amplitudes 6, 3, 1. C’s attack lasts 30 ms against 10 ms for A. B and C both take 30 ms but B is stronger at 300 Hz and weaker at 200 Hz. Comparing only A and B changes both clues. A listening judgment is still missing."
+            "Profiles 301 and 303 have relative amplitudes of 6, 3, 1. The attack takes 10 ms for profile 301 and 30 ms for profile 303. Profiles 302 and 303 both take 30 ms, but profile 302 is stronger at 300 Hz and weaker at 200 Hz. Comparing only 301 and 302 changes both clues. A listening judgment is still missing."
           ],
           "pt-BR": [
-            "A e C têm amplitudes relativas de 6, 3 e 1. O ataque de C dura 30 ms e o de A, 10 ms. B e C levam 30 ms, mas B tem maior amplitude em 300 Hz e menor em 200 Hz. De A para B mudam as duas pistas. Ainda falta o julgamento de quem ouve."
+            "Os perfis 301 e 303 têm amplitudes relativas de 6, 3 e 1. O ataque dura 10 ms no perfil 301 e 30 ms no perfil 303. Nos perfis 302 e 303, o ataque dura 30 ms, mas o perfil 302 tem maior amplitude em 300 Hz e menor em 200 Hz. Do perfil 301 para o 302 mudam as duas pistas. Ainda falta o julgamento de quem ouve."
           ]
         }
       }
     ],
     "editorial": {
-      "revision": 1,
+      "revision": 2,
       "author": "Open Knowledge AI-assisted pilot draft",
       "rights": "original",
       "risk": "standard",
@@ -9813,8 +9813,8 @@
       "pt-BR": "eSoil, um suporte bioeletrônico de baixa potência que favorece o crescimento de plântulas"
     },
     "summary": {
-      "en": "Public abstract and figure captions, 2024 issue. Use the reported dry mass of barley at day 15 to ask which outcome was measured. This is an evidence-reading exercise only. External text in English. Opening the link requires a connection.",
-      "pt-BR": "Resumo e legendas de acesso público, edição de 2024. Use a massa seca de cevada relatada no 15º dia para identificar o que foi medido. A proposta é apenas interpretar a evidência. Texto externo em inglês. Para abrir o link, é preciso conexão."
+      "en": "In the 2024 issue, figure 3E shows barley dry mass on day 15 and figure 4C shows dry mass over time. Could either tell you when the first leaf appeared? Use these figures to practice reading evidence. Find the paper at PNAS by DOI 10.1073/pnas.2304135120. External text in English. Opening the link requires a connection.",
+      "pt-BR": "Na edição de 2024, a figura 3E mostra a massa seca da cevada no 15º dia e a figura 4C mostra a massa seca ao longo do tempo. Alguma delas informa quando a primeira folha apareceu? Use as figuras para praticar a leitura de evidências. Para localizar o artigo na revista PNAS, use o DOI 10.1073/pnas.2304135120. Texto externo em inglês. Para abrir o link, é preciso conexão."
     },
     "publisher": "Proceedings of the National Academy of Sciences",
     "url": "https://pubmed.ncbi.nlm.nih.gov/38147542/",
@@ -9822,7 +9822,7 @@
     "checked": "2026-12-28",
     "locatorRights": "cite-esoil",
     "editorial": {
-      "revision": 1,
+      "revision": 2,
       "author": "Open Knowledge AI-assisted pilot draft",
       "rights": "original",
       "risk": "standard",

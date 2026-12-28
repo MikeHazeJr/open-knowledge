@@ -114,6 +114,21 @@ class EditionChecks(TestCase):
                     "nodes => nodes.map(n => n.getAttribute('href'))")
                 self.assertCountEqual(remote, sources)
                 for row in self.catalog["records"]:
+                    if row["id"] == "source:esoil":
+                        article = page.locator('h2[id="source:esoil"]').locator("..")
+                        expect(article).to_contain_text(row["summary"][lang])
+                    if row["id"] in {
+                        "question:higher-note", "question:more-mass",
+                        "learning-object:stage-cards", "learning-object:stage-data",
+                        "learning-object:signal-sketch", "learning-object:signal-map",
+                        "learning-object:tone-cards", "learning-object:tone-data",
+                    }:
+                        for level in row["levels"]:
+                            target = row["id"] + "/" + level["id"]
+                            body = page.locator(f'h3[id="{target}"] + div')
+                            for run in level["body"][lang]:
+                                if isinstance(run, str) and run.strip():
+                                    expect(body).to_contain_text(run.strip())
                     rep = row.get("representation", {})
                     if rep.get("kind") == "table":
                         article = page.locator(f'h2[id="{row["id"]}"]').locator("..")

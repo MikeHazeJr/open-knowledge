@@ -41,46 +41,52 @@ alone, sound-only distinctions, tracking, required answers and scores.
 | Concept and existing inputs | One change to try | Expected outcome and equivalent text |
 | --- | --- | --- |
 | `skill:bound-an-event` with `learning-object:two-checks` and `learning-object:two-notes` | Select one day 5 status. Use **Absent / Ausente**, **Visible / Visível** or **Unclear / Sem nitidez**. Begin with day 4 absent and day 6 visible. | Last reliable absence excluded, first reliable presence included. Absent gives (5, 6], visible gives (4, 5], unclear restores (4, 6]. Announce “After day 4 and by day 6” or “Depois do dia 4 e até o dia 6, inclusive” for unclear. State the persistence assumption. Show changed limits in a sentence and a table. |
-| `skill:compare-timbre` with `learning-object:tone-data` and `learning-object:tone-cards` | Switch between rows A, B and C, keeping frequency labels in hertz. Mark the two rows being compared. | A and C share 6, 3, 1 and differ by 20 ms in attack. B and C share a 30 ms attack and swap amplitudes at 200 and 300 Hz. Read the numbers and changes aloud on request. Leave perceived quality an open question. No audio is necessary. |
+| `skill:compare-timbre` with `learning-object:tone-data` and `learning-object:tone-cards` | Switch between profiles 301, 302 and 303, keeping frequency labels in hertz. Mark the two rows being compared. | Profiles 301 and 303 share 6, 3, 1 and differ by 20 ms in attack. Profiles 302 and 303 share a 30 ms attack and swap amplitudes at 200 and 300 Hz. Read the numbers and changes aloud on request. Leave perceived quality an open question. No audio is necessary. |
 | `skill:model-flight` with `learning-object:flight-data` and `learning-object:flight-notes` | Step through integer seconds 0 to 4. Choose **Steady / Uniforme** or **Pause / Pausa**. As a separate choice move the camera right at 3 m/s from 0. | Fixed view A gives 2, 5, 8, 11, 14 m. B gives 2, 2, 2, 8, 14 m. Subtract 3t m from each position for the moving view with t in seconds. A then stays at 2 m and B gives 2, −1, −4, −1, 2 m. Display the clock, position, units, reference frame and equivalent list. Label the drawing as a timing choice. It cannot predict an orbit. |
 
-### Ideal string reference for a simulation
+### Ideal string reference for the workshop
 
-Use `question:higher-note/change` and `question:higher-note/check`. The
-[UNSW string model](https://www.phys.unsw.edu.au/jw/strings.html) is
-`source:strings` via `claim:ideal-harmonics` and `claim:tuning`. Keep a
-uniform, perfectly flexible string fixed at both ends, with unchanged tension
-and mass per unit length. Take a fictional speed of 200 m/s. Vary **only**
-the vibrating length L. A round trip spans 2L. The period is 2L divided by
-speed. The fundamental frequency is its reciprocal. A learner can predict a
-direction of change, halve or double L and see the inverse relation. Changing
-mode, material or tension would be another experiment. This example cannot
-predict exact real-string behavior or a listener’s perception.
+Use `question:higher-note/change` and `question:higher-note/check` with the
+[workshop model](../../activities/simulations.mjs). The [UNSW string
+model](https://www.phys.unsw.edu.au/jw/strings.html) is `source:strings` via
+`claim:ideal-harmonics` and `claim:tuning`. Assume an ideal uniform, flexible
+string fixed at both ends. At 40 N tension and 4 g/m (0.004 kg/m) the wave
+speed is √(40 / 0.004) = 100 m/s. Choose mode 1. Vary only the vibrating
+length L. One round trip spans 2L and takes 2L / 100 seconds for L in metres.
+The fundamental frequency in hertz is the reciprocal of that time.
 
 | Choice · Escolha | Length · Comprimento | Period · Período | Fundamental frequency · Frequência fundamental |
 | --- | --- | --- | --- |
-| Initial · Inicial | 1 m | 10 ms | 100 Hz |
-| Lower limit · Limite inferior | 0.5 m / 0,5 m | 5 ms | 200 Hz |
-| Upper limit · Limite superior | 2 m | 20 ms | 50 Hz |
-| Reset · Recomeçar | 1 m | 10 ms | 100 Hz |
+| Initial · Inicial | 0.5 m / 0,5 m | 10 ms | 100 Hz |
+| Halve · Reduzir à metade | 0.25 m / 0,25 m | 5 ms | 200 Hz |
+| Double the initial length · Dobrar o comprimento inicial | 1 m | 20 ms | 50 Hz |
+| Reset · Recomeçar | 0.5 m / 0,5 m | 10 ms | 100 Hz |
 
-Use just these three length choices. All expected results are exact for
-these inputs. Compare displayed numbers with zero tolerance in these units.
-A text result should name both the change and the quantity held fixed.
-For example, “At the same wave speed, doubling the length from 1 m to 2 m
-halves the frequency from 100 Hz to 50 Hz.” In Portuguese, “Com a mesma
-velocidade de propagação, dobrar o comprimento de 1 m para 2 m reduz a
-frequência de 100 Hz para 50 Hz.” Reset must restore the original result,
-including the equivalent text and table. Reject unsupported choices without
-changing the last valid comparison. Use “Choose one of the three lengths”
-or “Escolha um dos três comprimentos”. These are draft strings for review.
+Compare each limit to the initial length, returning to the initial value
+between trials. The workshop also offers 0.75 m. One metre is the longest
+selectable length. A wave goes twice that far on a round trip at this limit.
+Compare each exact reading with the result text and table. Reset should
+restore the initial controls and values.
+
+“At the same wave speed, doubling the length from 0.5 m to 1 m halves the
+frequency from 100 Hz to 50 Hz.” In Portuguese, “Com a mesma velocidade de
+propagação, dobrar o comprimento de 0,5 m para 1 m reduz a frequência de
+100 Hz para 50 Hz.”
+
+For a separate investigation try `question:higher-note/deeper`. Compare
+mode 2 at 0.5 m with mode 1 at 0.25 m. Both give 200 Hz, but only the longer
+string has a stationary point in the middle. Count three nodes versus two,
+including both fixed ends. Real strings and listener judgments need their
+own evidence. The [pilot check](checks/string-workshop.mjs) reads the
+localized draft and runs the actual model and table output. The activity
+remains separate from the pilot catalog.
 
 The event window uses `claim:event-window` with `source:interval-data`,
 applied to a persistent visible change. The tone case uses
 `claim:spectral-shape` and `claim:timbre-cues`. The positions use
 `claim:numeric-blend` with `source:css-values` and the moving frame uses
 `claim:view-frame` with `source:relative-motion`. All three are discrete
-examples. Reset day 5 to unclear and the tone portrait to A. For flight start
+examples. Reset day 5 to unclear and the tone portrait to 301. For flight start
 at 0 s with the camera fixed and the steady rule. Compare the listed numbers
 exactly. Keep units intact and distinguish model values from observations.
 

@@ -1,5 +1,9 @@
 # M3 checkpoint evidence
 
+This record covers the earlier pilot at catalog revision 4. See the
+[integrated checks for revision 5](CORRECTIONS.md) for the updated tables,
+workshop comparison and publisher check.
+
 **Draft for independent review.** No human approvals, learner results,
 publication, distribution permission or work points are claimed.
 
