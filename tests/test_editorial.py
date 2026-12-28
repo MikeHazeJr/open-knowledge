@@ -1,5 +1,7 @@
 import unittest
+from unicodedata import normalize
 
+from knowledge.bundle import export
 from knowledge.catalog import validate
 from knowledge.formats import Invalid
 from knowledge.reader import Reader
@@ -162,3 +164,62 @@ class EditorialTests(unittest.TestCase):
         rep["origin"] = "experiment"
         with self.assertRaises(Invalid):
             validate(p)
+
+    def test_review_identities_are_compared_independently_of_unicode_encoding(self):
+        for target in ("catalog", "source:nist", "translation"):
+            for spelling in ("AUTORIA FICTÍCIA", "Autoria  fictícia", "Auto\u200bria fictícia"):
+                with self.subTest(target=target, spelling=spelling):
+                    p = synthetic_public()
+                    entry = p["editorial"]
+                    if target == "translation":
+                        entry = next(t["editorial"] for t in p["translations"]
+                                     if t["target"] == "concept:cotyledon" and t["locale"] == "pt-BR")
+                    elif target != "catalog":
+                        entry = record(p, target)["editorial"]
+                    entry["author"] = "Autoria fictícia"
+                    entry["approval"]["reviewer"] = normalize("NFD", spelling)
+                    with self.assertRaisesRegex(Invalid, "independent reviewer"):
+                        export(p)
+
+    def test_required_text_cannot_consist_only_of_nonprinting_characters(self):
+        for field in ("author", "reviewer", "basis", "qualification", "languageQualification",
+                      "credit", "changes", "locator", "label"):
+            with self.subTest(field=field):
+                p = synthetic_public()
+                entry = p["translations"][0]["editorial"]
+                if field == "author":
+                    container = entry
+                elif field in {"credit", "changes"}:
+                    container = p["rights"][0]
+                    container.update(use="adaptation", original="https://example.org/test", changes="Example")
+                elif field == "locator":
+                    container = edge(p, "evidence")
+                elif field == "label":
+                    container = p["records"][0]["label"]
+                    field = "en"
+                else:
+                    container = entry["approval"]
+                container[field] = " \u200b\u2066\u2069\u0301 "
+                with self.assertRaisesRegex(Invalid, "visible"):
+                    export(p)
+
+    def test_review_dates_cover_the_actual_evidence_and_final_selection(self):
+        for target in ("claim:interval", "concept:time-interval", "translation", "catalog"):
+            with self.subTest(target=target):
+                p = synthetic_public()
+                if target == "catalog":
+                    entry = p["editorial"]
+                elif target == "translation":
+                    entry = next(t for t in p["translations"] if t["target"] == "concept:time-interval")["editorial"]
+                else:
+                    entry = record(p, target)["editorial"]
+                entry["approval"]["date"] = "2020-01-01"
+                with self.assertRaisesRegex(Invalid, "postdates"):
+                    export(p)
+        for mode in ("draft", "published"):
+            with self.subTest(package=mode):
+                p = synthetic_public()
+                p["mode"] = mode
+                record(p, "concept:time-interval")["editorial"]["approval"]["date"] = "2026-12-29"
+                with self.assertRaisesRegex(Invalid, "postdates package approval"):
+                    export(p)

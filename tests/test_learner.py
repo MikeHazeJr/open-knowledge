@@ -73,6 +73,24 @@ class PrivateTests(unittest.TestCase):
                 with self.assertRaises(Invalid):
                     learner.export(state)
 
+    def test_private_evidence_needs_content_but_preserves_scripts_and_multiline_notes(self):
+        sample = {"target": FIRST, "at": NOW, "activity": "create",
+                  "criterion": "Explique seu desenho", "evidence": "جذر\nRaiz"}
+        valid = {**learner.empty(), "demonstrations": [sample]}
+        self.assertEqual(learner.restore(learner.export(valid)), valid)
+        for marker in ("\u200b", "\u2066\u2069", "\u0301", "\u2800", "\u3164"):
+            for group, entry in (
+                ("selfReports", {"target": FIRST, "at": NOW, "reflection": marker}),
+                ("demonstrations", {**sample, "criterion": marker}),
+                ("demonstrations", {**sample, "evidence": marker}),
+            ):
+                with self.subTest(group=group, marker=marker):
+                    state = {**learner.empty(), group: [entry]}
+                    with self.assertRaisesRegex(Invalid, "^invalid private text$"):
+                        learner.export(state)
+                    with self.assertRaisesRegex(Invalid, "^invalid private state$"):
+                        learner.restore(encode(state))
+
     def test_private_restore_errors_do_not_echo_content_or_accept_profiling(self):
         for field in ("account", "grade", "credential", "learningStyle", "access", "mastery"):
             with self.subTest(field=field):

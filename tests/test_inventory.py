@@ -9,6 +9,7 @@ from pathlib import Path
 
 from knowledge import bundle, inventory
 from knowledge.formats import ROOT, Invalid, decode, encode
+from knowledge.reader import Reader
 from tests.support import cli, fixture, record, synthetic_public
 
 
@@ -66,6 +67,23 @@ class InventoryTests(unittest.TestCase):
         self.assertEqual(counts["draft"], len(self.plan["evidence"]))
         self.assertGreater(counts["planned"], counts["draft"])
         self.assertEqual((counts["reviewed"], counts["published"]), (0, 0))
+
+    def test_localized_label_edits_and_reordering_keep_subject_and_evidence_ids(self):
+        before = inventory.report(self.plan, self.catalog)
+        plan = deepcopy(self.plan)
+        plan["revision"] += 1
+        for field in ("subdomains", "clusters"):
+            plan[field].reverse()
+            for row in plan[field]:
+                row["label"]["pt-BR"] += " (exemplo)"
+        after = inventory.report(plan, self.catalog)
+        self.assertEqual(after["totals"], before["totals"])
+        for field in ("subdomains", "clusters"):
+            def facts(report):
+                return {r["id"]: {k: value for k, value in r.items() if k != "label"}
+                        for r in report[field]}
+            self.assertEqual(facts(after), facts(before))
+            self.assertTrue(all(row["label"]["pt-BR"].endswith(" (exemplo)") for row in after[field]))
 
     def test_all_curriculum_proposals_have_a_durable_cluster_and_live_topic_links(self):
         path = ROOT / "docs/curriculum.md"
@@ -127,6 +145,31 @@ class InventoryTests(unittest.TestCase):
         result = inventory.report(self.plan, p)
         self.assertEqual(linked(result, "question:first-leaves/compare", "pt-BR")["status"], "draft")
         self.assertEqual(linked(result, "question:first-leaves/compare", "en")["status"], "reviewed")
+
+    def test_invalid_reviews_cannot_earn_coverage_or_open_as_published_knowledge(self):
+        good = synthetic_public()
+        full = inventory.report(self.plan, good)
+        self.assertTrue(any(s["status"] == "published" and "claim:interval" in s["claims"]
+                            for s in slots(full)))
+        for case, reason in (("old claim", "postdates"), ("old package", "postdates"),
+                             ("blank qualification", "visible"), ("same reviewer", "independent")):
+            with self.subTest(case=case):
+                p = deepcopy(good)
+                translated = next(t["editorial"] for t in p["translations"]
+                                  if t["target"] == "concept:cotyledon" and t["locale"] == "pt-BR")
+                if case == "old claim":
+                    record(p, "claim:interval")["editorial"]["approval"]["date"] = "2020-01-01"
+                elif case == "old package":
+                    p["editorial"]["approval"]["date"] = "2019-01-01"
+                elif case == "blank qualification":
+                    translated["approval"]["languageQualification"] = "\u200b"
+                else:
+                    translated["author"] = "Autoria fictícia"
+                    translated["approval"]["reviewer"] = "Autoria ficti\u0301cia"
+                with self.subTest(surface="coverage"), self.assertRaisesRegex(Invalid, reason):
+                    inventory.report(self.plan, p)
+                with self.subTest(surface="guest"), self.assertRaisesRegex(Invalid, reason):
+                    Reader(p)
 
     def test_rejects_planning_conflicts_and_unearned_credit(self):
         for name, mutate, reason in (

@@ -1,6 +1,6 @@
 """Opt-in local data only. No catalog, identity, network or automatic disk access."""
 
-from .formats import Invalid, check_instant, check_schema, decode, encode
+from .formats import Invalid, check_instant, check_schema, decode, encode, has_text
 
 
 def empty():
@@ -15,6 +15,9 @@ def validate(state):
     for key in ("visits", "selfReports", "demonstrations"):
         for event in state[key]:
             check_instant(event["at"])
+            for field in ("reflection", "criterion", "evidence"):
+                if field in event and not has_text(event[field]):
+                    raise Invalid("invalid private text")
     # Refuse invalid Unicode instead of silently replacing it on export.
     try:
         encode(state)

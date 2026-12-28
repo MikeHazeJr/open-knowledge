@@ -111,6 +111,22 @@ cross-record consistency. Use contributor role names or public pseudonyms.
 Keep sensitive identity, qualification checks and permissions in restricted
 review records outside the catalog. Use only public-safe summaries in the file.
 
+Compare contributor and reviewer names after Unicode compatibility
+normalization, case folding, whitespace normalization and removal of formatting
+controls. Preserve the original spelling in the catalog. This detects some
+self-approvals, including canonically equivalent spellings. It cannot establish
+that two different names belong to different people. Confirm independence and
+competence separately. Required text must contain more than invisible controls
+or isolated marks.
+
+Date the decision after checking the evidence. A source approval must cover
+its check date. A claim, a learning record using it and their translations must
+cover the latest check of the cited sources, including qualifying or conflicting
+evidence. A package approval must cover the selected reviews, even for a draft
+being checked for review readiness. Same-day
+checks are allowed. Dates only establish relative order in the supplied
+records. An editor still has to verify the actual review dates and freshness.
+
 | Step | Responsible role and evidence |
 | --- | --- |
 | `draft` | Author checks originality, sources, rights, risk and alternatives. Record AI assistance. Run `python3 -m knowledge check` |
@@ -178,7 +194,9 @@ package it for public use yet.
   not distribute if the format cannot express the necessary rights.
 - `citation-only` covers a bibliographic pointer, never a grant to copy the
   linked work. A source's `locatorRights` refers to that entry. Its original
-  descriptive text has separate authored rights. Require per-asset provenance,
+  descriptive text has separate authored rights. Changing the citation basis
+  requires checking the source, its dependent claims, learning records and
+  translations again. Require per-asset provenance,
   accessibility alternatives and clearance before admitting media in M4.
 - No open posting, student uploads, unmoderated contact or public learner data.
   Stage submissions privately. Check consent, plagiarism, rights, bias, harmful

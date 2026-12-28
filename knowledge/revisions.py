@@ -84,6 +84,9 @@ def _dependents(package, changed):
     for edge in package["links"]:
         if edge["type"] == "evidence":
             reverse[edge["to"]].add(edge["from"])
+    for item in package["translations"]:
+        target = item["target"]
+        reverse[target].add(target + "@" + item["locale"])
     result = set()
     pending = list(changed)
     while pending:
@@ -118,17 +121,18 @@ def compare(previous, candidate):
                 raise Invalid(f"{key}: changed material needs a new revision")
             changed.add(key)
 
-    # An unchanged passage can still depend on a corrected claim or source.
-    affected = _dependents(candidate, changed)
+    # A changed permission affects both authored material and references.
+    # Trace their dependents just as with a correction to the wording.
+    before, after = _index(previous["rights"]), _index(candidate["rights"])
+    rights_changed = {r for r in before.keys() | after.keys() if before.get(r) != after.get(r)}
+    credits = {key for key, (_, review) in new.items() if review["rights"] in rights_changed}
+    credits.update(row["id"] for row in candidate["records"] if row.get("locatorRights") in rights_changed)
+    affected = (credits - changed) | _dependents(candidate, changed | credits)
+
     # The final assembly has its own decision, independent of individual
     # approvals. Re-check it even for edits to just one language edition.
     if changed and "catalog" not in changed:
         affected.add("catalog")
-    before, after = _index(previous["rights"]), _index(candidate["rights"])
-    rights_changed = {r for r in before.keys() | after.keys() if before.get(r) != after.get(r)}
-    for key, (_, review) in new.items():
-        if review["rights"] in rights_changed and key not in changed:
-            affected.add(key)
     for key in sorted(affected & old.keys()):
         _, was = old[key]
         _, now = new[key]

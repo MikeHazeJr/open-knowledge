@@ -38,6 +38,10 @@ Check local documentation and goal records. Test packaging, navigation and inval
 - 2026-12-28, browser verification. Native history traversal sometimes left focus on the body in two Chromium versions. Keep explicit returns and a highlighted target without scripts. Include one optional focus-only script in linked editions. Test both paths without a network.
 - 2026-12-28, integration. Rebuild from the original main for the public repository. Retain the M1 criteria and estimates. Keep personal details and internal process material outside the public tree. No release.
 
+- 2026-12-28, audit follow-up. Repeat the interchange and offline checks after the shared editorial changes. Keep the review draft and its human qualification scenarios local.
+
+- 2026-12-28, handoff. Name the resolved activity fields explicitly. The two prompts come from lesson bodies. Hints belong to the linked project.
+
 ## Evidence log
 
 2026-12-28. Ran the CLI, browser and bundle tests. In disposable copies omitting the last exported record or removing a language switch broke the corresponding round-trip or edition check. Tested a fresh restore and byte comparison. The initial snapshot comparison exposed order-dependent label traversal. Sorting relation keys fixed that false difference and the CLI regression passed.
@@ -47,6 +51,10 @@ Check local documentation and goal records. Test packaging, navigation and inval
 2026-12-28. At 024c461, `make verify` passed all 76 tests with clean status before and after. Ran the full suite in a clean Python 3.12 environment with the hash-pinned wheels and Playwright Chromium headless shell. Replayed the documented commands from an archive and compared both exports. Scratch checks caught both a dropped record and omitted language links.
 
 2026-12-28. The public CI run `52213078776` at e8b2a25 passed the pinned tool installation, project checks and test suite without private inputs or saved artifacts. The integration guide names proposed first files for each lane. Checked both proposed activity routes against their exported skill ID.
+
+2026-12-28. At f0388a8 the independent reviewer compared the restored editable values with the original six files, including language and review metadata. The public CI run `52213307468` verified that revision. In an isolated copy the stricter editorial validation preserved the original portable example byte for byte. The CLI rejected invalid decisions on check, guest read, coverage and export.
+
+2026-12-28. Read both activity routes from a freshly exported example with the guest API in explicit preview mode. The body, representation type, shared skill, table caption, headings, row lengths, project references and hints matched the handoff under each of the four language requests. This checks reference resolution, including fallback. Human language review remains open.
 
 ## Audit
 

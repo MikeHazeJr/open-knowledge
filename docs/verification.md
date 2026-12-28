@@ -12,13 +12,21 @@ with fictional metadata.
 
 | Check | What to inspect |
 | --- | --- |
-| [Guest](../tests/test_reader.py) and [local data](../tests/test_learner.py) | Enumerate canonical IDs, aliases, depths and terms. Open the last step first. Remove advisory links for every route across nine language requests. Compare content before and after clearing visits. Reject unusable private state independently |
+| [Guest](../tests/test_reader.py) and [local data](../tests/test_learner.py) | Enumerate canonical IDs, aliases, depths and terms. Open the last step first. Remove advisory links for every route across nine language requests. Check each inline definition, deeper destination and exact return in each request. Compare content before and after clearing visits. Reject unusable private state independently |
 | [Language](../tests/test_languages.py) | Check composed and combining accents, mixed-case regional tags, homonyms, visible fallback, stale language metadata and an original lesson before and after adding English |
 | [Offline browser](../tests/test_browser.py) | Load the CLI output through an in-memory document route in offline Chromium. Use keyboard disclosures, follow a definition, return twice to the exact occurrences without scripts, and check the target after two Back actions. Check automatic Back focus separately with the linked editions’ local script enabled. Test language, direction and accessible names at 320 CSS pixels |
 | [Browser locale adapter](../knowledge/intl.mjs) | A separate offline test enables scripts only for this optional module. Check dates, decimal separators, units and vocabulary matches with the browser's locale data |
-| [Graph](../tests/test_graph.py) and [inventory](../tests/test_inventory.py) | Try malformed relationships, unsupported causation, missing IDs, structural cycles, extra domains and inconsistent planning evidence. Compare the linked subject map against every proposal |
-| [Editorial](../tests/test_editorial.py) and [revisions](../tests/test_revisions.py) | Change a source, translated wording, rights, approval or stable alias. Inspect refusals and affected reviews. A valid JSON structure cannot prove a citation supports a statement |
+| [Graph](../tests/test_graph.py) and [inventory](../tests/test_inventory.py) | Try malformed relationships, unsupported causation, missing IDs, structural cycles, extra domains and inconsistent planning evidence. Compare the linked subject map against every proposal. Rename Brazilian cluster and subdomain labels, reorder the plan and compare IDs, references and evidence |
+| [Editorial](../tests/test_editorial.py) and [revisions](../tests/test_revisions.py) | Change a source, translated wording, citation rights, approval or stable alias. Try a canonically equivalent reviewer name, an invisible qualification and an approval before the evidence check. Inspect refusals and affected reviews. A valid JSON structure cannot prove a citation supports a statement |
 | [Portability](../tests/test_bundle.py) | Restore the six source files in a fresh directory, re-export and compare bytes. Check language fragments and switch links against local edition files. Verify a broken history file cannot change guest reading or the export |
+
+For a manual cycle check, use a disposable copy of the example. In
+`links.json`, keep the hard recommendation from `concept:true-leaf` to
+`concept:cotyledon`. Add a second copy with those endpoints reversed and
+the same advisory flag. Running `python3 -m knowledge check` on the copy
+must report a hard prerequisite cycle. Changing only the new edge to
+`soft-foundation` should make that check pass. Neither edge can restrict
+what a visitor reads.
 
 After verification, `git status --porcelain` should print nothing. The tests
 use temporary paths. The walkthrough writes to ignored `dist/` directories.

@@ -4,6 +4,7 @@ import json
 from datetime import datetime
 from functools import cache
 from pathlib import Path
+from unicodedata import category
 
 from jsonschema import Draft202012Validator, FormatChecker
 
@@ -12,6 +13,11 @@ ROOT = Path(__file__).resolve().parents[1]
 
 class Invalid(ValueError):
     """Input violates a portable format."""
+
+
+def has_text(value):
+    """A visible base, punctuation or symbol. Keep all original Unicode text."""
+    return any(category(c)[0] in "LNPS" and c not in "\u115f\u1160\u2800\u3164\uffa0" for c in value)
 
 
 def _mapping(pairs):

@@ -25,6 +25,9 @@ The manifest cannot override a part. Ignore adjacent files, including local hist
 A bundle contains the same JSON values, with UTF-8 strings, lexically sorted object
 keys, compact separators, retained array order and one final LF. Duplicate object
 keys, non-integer numbers and unknown fields fail. Table cells are strings.
+Required text needs a letter, number, punctuation mark or symbol. Combining
+marks and script-specific formatting may accompany it. Catalog fields reject
+control characters. Never normalize the stored text for search or comparison.
 No timestamp, build path, locale of the host or private data enters the export.
 `unpack` restores those values to a new directory. It does not preserve whitespace
 or original object key ordering.
@@ -185,8 +188,10 @@ assert learner.resume(cleared) is None
   and offer to find that module. Never silently substitute a different lesson.
 - `visits` record exposure only. `selfReports` store a reflection.
   `demonstrations` require an explanation, application or creation, a criterion
-  and actual evidence supplied by the learner. These notes are private, unverified
-  observations. No automatic promotion, grading, credentials or content locks.
+  and actual evidence supplied by the learner. Notes may span lines and scripts.
+  Whitespace, combining marks or invisible controls alone do not count as
+  evidence. These notes remain private and unverified. No automatic promotion,
+  grading, credentials or content locks.
 - Set `recordHistory` false to pause. `forget(state, target)` removes a record or
   passage and its descendants from history. `forget(state)` removes all visits.
   To reset everything replace the snapshot with `empty()` and erase its stored
@@ -215,8 +220,10 @@ originals from translations like `concept:plant-root@pt-BR`. It rejects
 unversioned edits, decreasing revisions and changed destinations, including
 lost records, aliases, levels, domain and lens keys, and inline term mappings.
 A changed edition requires a fresh package decision even if the independent
-translator review was already renewed. Use an explicit
-migration or withdrawal process for breaks. A direct comparison checks
+translator review was already renewed. A change in either authored rights
+or citation rights affects each referencing item and flows through claim,
+record, term and translation references. Use an explicit migration or
+withdrawal process for breaks. A direct comparison checks
 the supplied snapshots only. M7 must retain prior releases and decisions.
 
 Reject unsupported versions. Add a versioned schema, ID-preserving migration,

@@ -146,3 +146,29 @@ class RevisionTests(unittest.TestCase):
             path.write_bytes(export(self.after))
             result = cli("compare", "content/example", path, succeeds=False)
             self.assertIn(b"changed material", result.stderr)
+
+    def test_citation_permissions_affect_every_referencing_source_and_its_dependents(self):
+        def correct_ledger(p):
+            p["rights"][1]["basis"] += " Example correction."
+            p["editorial"]["revision"] += 1
+            for item in p["translations"]:
+                if item["target"] == "catalog":
+                    item["sourceRevision"] += 1
+                    item["editorial"]["revision"] += 1
+            for row in [p, *[t for t in p["translations"] if t["target"] == "catalog"]]:
+                edit = row["editorial"]
+                if "approval" in edit:
+                    edit["approval"]["revision"] = edit["revision"]
+
+        correct_ledger(self.after)
+        affected = set(compare(self.before, self.after)["reviewImpact"])
+        sources = {row["id"] for row in self.after["records"] if row.get("locatorRights") == "citation"}
+        self.assertTrue(sources)
+        self.assertTrue(sources <= affected)
+        self.assertTrue({"claim:interval", "concept:time-interval", "project:leaf-story",
+                         "learning-object:two-checks@pt-BR"} <= affected)
+        prior = synthetic_public()
+        changed = deepcopy(prior)
+        correct_ledger(changed)
+        with self.assertRaisesRegex(Invalid, "unchanged approval on affected material"):
+            compare(prior, changed)

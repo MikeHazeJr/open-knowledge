@@ -65,6 +65,13 @@ class GuestTests(unittest.TestCase):
                     self.assertEqual(page["target"], canonical)
                     page["links"] = [link for link in page["links"] if not link.get("advisory")]
                     self.assertEqual(page, other.read(name, locale))
+                    for level in page["levels"]:
+                        for term in level["body"]:
+                            if isinstance(term, dict) and "returnTo" in term:
+                                deep = other.read(term["target"], locale)
+                                self.assertEqual(deep["summary"], term["definition"])
+                                back = other.read(term["returnTo"], locale)
+                                self.assertEqual(back["levels"], [level])
 
     def test_vocabulary_has_definition_exact_destination_and_return_context(self):
         checked = 0

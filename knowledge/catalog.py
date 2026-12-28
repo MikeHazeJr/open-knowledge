@@ -1,9 +1,10 @@
 """Validate the closed catalog schema and the semantics spanning multiple records."""
 
 from graphlib import CycleError, TopologicalSorter
+from unicodedata import category
 
 from .editorial import check_editorial
-from .formats import Invalid, check_schema, encode
+from .formats import Invalid, check_schema, encode, has_text
 from .languages import check_languages
 
 LEARNING = {"concept", "question", "skill", "learning-object", "project", "pathway"}
@@ -50,8 +51,13 @@ def _check_text(obj):
         for key, value in obj.items():
             _check_text(key)
             _check_text(value)
-    elif isinstance(obj, str) and any(ord(c) < 32 for c in obj):
-        raise Invalid("control characters are not allowed in catalog text or identifiers")
+    elif isinstance(obj, str):
+        if any(category(c) == "Cc" for c in obj):
+            raise Invalid("control characters are not allowed in catalog text or identifiers")
+        # Keep combining marks and joining controls in multilingual text. A
+        # control or mark alone cannot stand in for a label or qualification.
+        if not has_text(obj):
+            raise Invalid("expected visible text")
 
 
 def _check_body(records, levels, record):

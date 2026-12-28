@@ -1,5 +1,6 @@
 """Machine-checkable publication requirements, separate from the reader."""
 
+from unicodedata import category, normalize
 from urllib.parse import urlsplit
 
 from .formats import Invalid
@@ -14,6 +15,12 @@ def _check_url(value, where):
     url = urlsplit(value)
     if not url.hostname or url.username is not None or "\\" in value or url.port == 0:
         raise Invalid(f"{where}: expected an HTTPS citation without credentials")
+
+
+def _identity(name):
+    """A conservative conflict check. Preserve authored spelling in the catalog."""
+    text = "".join(c for c in name if category(c) != "Cf")
+    return " ".join(normalize("NFKC", text).casefold().split())
 
 
 def _check_review(entry, where, rights, published):
@@ -31,7 +38,7 @@ def _check_review(entry, where, rights, published):
         raise Invalid(f"{where}: expected integer approval revision")
     if approval["revision"] != entry["revision"]:
         raise Invalid(f"{where}: stale approval")
-    if approval["reviewer"].strip().casefold() == entry["author"].strip().casefold():
+    if _identity(approval["reviewer"]) == _identity(entry["author"]):
         raise Invalid(f"{where}: independent reviewer required")
     role = approval["role"]
     if entry["risk"] == "medical" and role != "clinician":
@@ -40,6 +47,32 @@ def _check_review(entry, where, rights, published):
         raise Invalid(f"{where}: specialist review required")
     if role != "editor" and "qualification" not in approval:
         raise Invalid(f"{where}: reviewer qualification required")
+
+
+def _check_decision_dates(package, records):
+    """Require approval to cover the cited evidence, without consulting a system clock."""
+    checked = {key: row["checked"] for key, row in records.items() if key.startswith("source:")}
+    for link in package["links"]:
+        if link["type"] == "evidence":
+            claim = link["from"]
+            checked[claim] = max(checked.get(claim, ""), checked[link["to"]])
+    for key, row in records.items():
+        if "claims" in row:
+            checked[key] = max(checked[claim] for claim in row["claims"])
+    checked["catalog"] = max(checked.values(), default="")
+    decisions = [(k, k, row["editorial"]) for k, row in records.items()]
+    decisions.extend((t["target"], t["target"] + "@" + t["locale"], t["editorial"])
+                     for t in package["translations"])
+    decisions.append(("catalog", "catalog", package["editorial"]))
+    final_review = package["editorial"].get("approval")
+    for target, name, entry in decisions:
+        if entry["state"] != "approved":
+            continue
+        signed = entry["approval"]["date"]
+        if checked[target] > signed:
+            raise Invalid(f"{name}: evidence check postdates approval")
+        if final_review and signed > final_review["date"]:
+            raise Invalid(f"{name}: individual review postdates package approval")
 
 
 def check_editorial(package, records, rights):
@@ -72,8 +105,6 @@ def check_editorial(package, records, rights):
                 raise Invalid(f"{key}: reference rights required")
             if record.get("issued", "") > record["checked"]:
                 raise Invalid(f"{key}: source checked before issue")
-            if entry["state"] == "approved" and record["checked"] > entry["approval"]["date"]:
-                raise Invalid(f"{key}: source check postdates approval")
 
     # A source approval never approves its translations, or vice versa.
     for item in package["translations"]:
@@ -91,3 +122,5 @@ def check_editorial(package, records, rights):
                 raise Invalid(f"{where}: stale translation")
             if "languageQualification" not in entry["approval"]:
                 raise Invalid(f"{where}: language qualification required")
+
+    _check_decision_dates(package, records)

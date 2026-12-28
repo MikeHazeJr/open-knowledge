@@ -12,10 +12,10 @@ Let a question lead across subjects through meaningful, inspectable relationship
 
 - [x] M1.2 Define ten initial domain families and interdisciplinary lenses, with causal, hard prerequisite, soft foundation, application, association and evidence links. Validate dangling links, duplicate IDs and hard prerequisite cycles. Both kinds of prerequisite are advisory only. (4) **Evidence** — CatalogTests exercised the taxonomy, typed edge rules, reference checks and advisory semantics.
 - [x] Seed ten extensible domain families and crosscutting lenses. Allow multiple memberships and new families without a schema rewrite. **Evidence** — test_example_coverage_and_open_taxonomy verified the ten IDs, several memberships and new domain and lens entries.
-- [x] Check directed edge semantics and claims. Detect unknown references, duplicate identities and hard cycles. Allow valid soft cycles and preserve open navigation. **Evidence** — test_hard_cycles_fail_soft_and_mixed_cycles_pass and test_longer_hard_cycle_and_self_link distinguish hard cycles from valid detours. GuestTests compares every route with and without advice.
+- [x] Check directed edge semantics and claims. Detect unknown references, duplicate identities and hard cycles. Allow valid soft cycles and preserve open navigation. **Evidence** — test_hard_cycles_fail_soft_and_mixed_cycles_pass and test_longer_hard_cycle_and_self_link distinguish hard cycles from valid detours. GuestTests compares every route with and without advice. The same test compares the returned level after every term detour.
 - [x] Localize domain, lens and relationship labels and link reasons. Resolve homonyms by ID and domain across languages without duplicating graph identities. **Evidence** — LanguageTests compares the complete domain, lens and relation vocabularies and checks actual localized and fallback explanations.
 - [x] Present Brazilian Portuguese domain and relation names and both meanings of “raiz” with localized context. **Evidence** — Both “raiz” results have their own Portuguese domain, target and definition. The CLI and the optional browser search each return both senses.
-- [x] Track stable subdomain and cluster IDs across the ten families in an evolving curriculum inventory. Include the requested subject areas, multiple depths and representations, English and Brazilian Portuguese, plus typed, localized one-hop connections for later network exploration. **Evidence** — InventoryTests checks subdomain and cluster membership, all ten families, each planned language and depth. NetworkTests compares paged localized neighbors to every actual edge.
+- [x] Track stable subdomain and cluster IDs across the ten families in an evolving curriculum inventory. Include the requested subject areas, multiple depths and representations, English and Brazilian Portuguese, plus typed, localized one-hop connections for later network exploration. **Evidence** — InventoryTests checks subdomain and cluster membership, all ten families, each planned language and depth. NetworkTests compares paged localized neighbors to every actual edge. A label and ordering regression compares IDs and all recorded evidence.
 
 ## Verification
 
@@ -36,6 +36,8 @@ Name the initial domains and lenses, define the direction and meaning of each li
 - 2026-12-28, project decision. Connect the curriculum proposals to stable subdomain and cluster keys. Multiple desired depths, forms and language editions track opportunities, without promising coverage. The reader exposes one bounded neighborhood for M2.
 - 2026-12-28, integration. Rebuild from the original main for the public repository. Retain the M1 criteria and estimates. Keep personal details and internal process material outside the public tree. No release.
 
+- 2026-12-28, audit follow-up. Clarify the manual cycle exercise by retaining the first hard edge and adding a reverse edge. Repeat independent review after the shared validation changes.
+
 ## Evidence log
 
 2026-12-28. Ran the graph, guest, inventory and neighborhood tests. Disabling cycle detection, duplicate checking, reference resolution or incoming direction in separate disposable copies failed the corresponding assertion. Treating empty slots as published failed the inventory check. Each proposed cluster maps to a stable inventory key.
@@ -43,6 +45,10 @@ Name the initial domains and lenses, define the direction and meaning of each li
 2026-12-28. Checked the inventory and bilingual topic links with InventoryTests. The example report currently has only planned and draft material. The map and its structured plan share proposal keys. RevisionTests rejects dropping a domain or lens key even after retargeting every membership.
 
 2026-12-28. At 024c461, `make verify` passed all 76 tests with clean status before and after. The real example has 31 records and 14 typed links. The derived report for 63 clusters under 47 overlapping subdomains counts 765 planned combinations and 15 draft combinations. These are 9 English and 6 Brazilian Portuguese drafts. No reviewed or published material.
+
+2026-12-28. At f0388a8 the independent review accepted the graph. After the shared validator changes, ran GuestTests and InventoryTests in a disposable copy. The nine-language comparison now checks each embedded definition against its destination and returns to the original level without advice. Reordering the plan and changing Brazilian labels kept subject, cluster and evidence keys intact. In a disposable example, adding the reverse hard edge to the existing recommendation made `python3 -m knowledge check` report the two-concept cycle. Changing the added edge to a soft foundation passed.
+
+2026-12-28. In a disposable copy deriving a cluster ID from the Portuguese label failed the new reordering and label regression in InventoryTests.
 
 ## Audit
 

@@ -79,9 +79,11 @@ with no framework or hosting commitment.
   evidence separately for integration. Never copy a synthetic approval.
 - **M4** can start in `activities/interval.mjs` and
   `activities/tests/interval.mjs`. Compare `learning-object:two-notes/reason`
-  with `learning-object:two-checks/predict` for the same skill. Read the
-  representation, objective, task, optional hints and table headers from the
-  resolved record. Build the activity as an enhancement of accessible text.
+  with `learning-object:two-checks/predict`. In each resolved page, take the
+  prompt from `levels[0].body` and check that `details.objective` points to
+  `skill:bound-an-event`. Read the table caption, columns and rows from
+  `details.representation` when its kind is `table`. Resolve `project:leaf-story`
+  separately for `details.hints`. Keep a complete text route available.
 - **M6** can own `accessibility/reader-checks.md`, `locales/pt-BR.json`
   and `offline/edition-checks.md`. Compare English, pt-BR and Arabic routes
   with the generated editions. Coordinate UI keys with M2 and M4 before
