@@ -14,7 +14,7 @@ class Catalog(Browser):
     def setUp(self):
         self.context = self.browser.new_context(offline=True)
         self.addCleanup(self.context.close)
-        self.tab = self.context.new_page()
+        self.tab = self.new_page(self.context)
         for module in ('routes', 'search', 'activity'):
             body = base64.b64encode((LANE / f'{module}.mjs').read_bytes() + f'\n//# sourceURL={module}.mjs'.encode()).decode()
             self.tab.evaluate('async url => Object.assign(window, await import(url)) && true',

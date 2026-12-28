@@ -1,12 +1,37 @@
 // Discovery shares one index across the home entrance, full results and
 // reference library. Search terms stay in the current document.
+function searchHint(u, input, full, short) {
+  const label = u.el('label', {class: 'search-prompt', for: input.id, hidden: true}, full);
+  const samples = [full, short].map(text => u.el('span', {}, text));
+  // The home grid and the full-width library allocate different space at
+  // the same viewport width. Measure the actual type, including user spacing.
+  u.defer(() => {
+    function fit() {
+      const css = getComputedStyle(input);
+      const width = input.clientWidth - parseFloat(css.paddingLeft) - parseFloat(css.paddingRight);
+      const hint = samples.find(sample => Math.ceil(sample.getBoundingClientRect().width) + 2 <= width);
+      // At high magnification even the short hint can be too long. Let
+      // the full prompt wrap above the field. Never replace the input.
+      label.hidden = Boolean(hint);
+      input.placeholder = hint?.textContent || '';
+    }
+    fit();
+    if (typeof ResizeObserver === 'undefined') {
+      window.addEventListener('resize', fit);
+      return () => window.removeEventListener('resize', fit);
+    }
+    const observer = new ResizeObserver(fit);
+    for (const element of [input, ...samples]) observer.observe(element);
+    return () => observer.disconnect();
+  });
+  return [label, u.el('span', {class: 'hint-samples', 'aria-hidden': 'true'}, samples)];
+}
+
 function searchBox(u, {suggest = false, update, submit, placeholder}) {
   const {el, frame, t, link, icon, button, lookup, go, focus, title, view, type, announce, number} = u;
   const input = el('input', {
     id: 'search', type: 'search', autocomplete: 'off', autocapitalize: 'off', autocorrect: 'off',
     spellcheck: 'false', enterkeyhint: 'search', dir: 'auto', maxlength: 300,
-    placeholder: matchMedia('(max-width: 33rem)').matches ?
-      t(frame.section === 'references' ? 'shortRefs' : 'shortSearch') : placeholder,
     'aria-label': placeholder, value: frame.filters.query || '',
   });
   const list = el('div', {id: 'suggestions', class: 'suggestions', hidden: true});
@@ -17,7 +42,8 @@ function searchBox(u, {suggest = false, update, submit, placeholder}) {
       if (submit) submit();
       else go('~search', {origin: input, query: input.value.trim(), focusId: 'results-count'});
     },
-  }, el('div', {class: 'search-box'}, icon('search'), input,
+  }, searchHint(u, input, placeholder, t(frame.section === 'references' ? 'shortRefs' : 'shortSearch')),
+  el('div', {class: 'search-box'}, icon('search'), input,
     el('button', {type: 'submit', class: 'primary', id: 'submit'},
       t('search'), icon('next', 'flip'))), suggest && list);
   function refresh() {
@@ -91,7 +117,18 @@ export function atlasHome(u) {
   const concepts = records.filter(row => row.id.startsWith('concept:'))
     .map(row => view.title(row.id)).filter(item => !item.label.fallback);
   const featured = questions.length ? questions : records.slice(0, 3).map(row => view.read(row.id));
-  const suggestions = [...new Set(concepts.map(item => item.label.text))].slice(0, 3);
+  // Let each featured question suggest a term, before filling spare
+  // places in catalog order. A catalog may group all its plants first.
+  const suggestions = new Map();
+  for (const question of questions.slice(0, 3)) {
+    const topic = question.details.about.map(view.title)
+      .find(item => !item.label.fallback && !suggestions.has(item.label.text));
+    if (topic) suggestions.set(topic.label.text, topic.label);
+  }
+  for (const {label} of concepts) {
+    if (suggestions.size === 3) break;
+    if (!suggestions.has(label.text)) suggestions.set(label.text, label);
+  }
   const subjects = subjectCounts(u);
   const path = records.find(row => row.id.startsWith('pathway:'));
   return el('div', {class: 'home'},
@@ -100,9 +137,9 @@ export function atlasHome(u) {
         el('p', {class: 'eyebrow'}, t('eyebrow')),
         heading('heading', t('hero')), el('p', {class: 'intro'}, t('intro')),
         searchBox(u, {suggest: true, placeholder: t('searchHint')}),
-        suggestions.length && el('div', {class: 'try'}, t('try'),
-          suggestions.map((text, i) => u.button('try-' + i, 'tag',
-            event => u.go('~search', {query: text, origin: event.currentTarget}), text))) || null),
+        suggestions.size && el('div', {class: 'try'}, t('try'),
+          [...suggestions.values()].map((label, i) => u.button('try-' + i, 'tag',
+            event => u.go('~search', {query: label.text, origin: event.currentTarget}), field(label, true)))) || null),
       atlasPlate())),
     el('div', {class: 'shell discover'},
       el('section', {class: 'question-section'},
@@ -113,10 +150,10 @@ export function atlasHome(u) {
           featured.slice(0, 3).map((item, i) =>
             link(item.id, {class: 'question-card', id: 'featured-' + item.id},
               el('span', {class: 'stamp stamp-' + i, 'aria-hidden': 'true'},
-                u.domainGlyph(item.domains.at(i % item.domains.length)?.id)),
+                u.domainGlyph(item.domains[0]?.id)),
               el('span', {class: 'question-text'},
                 el('span', {class: 'small-label'},
-                  item.domains.length ? field(item.domains[i % item.domains.length], true) : type(item.id)),
+                  item.domains.length ? field(item.domains[0], true) : type(item.id)),
                 el('strong', {}, field(item.label, true)), status(item.label)),
               icon('next', 'flip'))))),
       subjects.length ? el('section', {class: 'subject-section'},

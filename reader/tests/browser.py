@@ -10,7 +10,7 @@ from copy import deepcopy
 from pathlib import Path
 from urllib.parse import urlsplit
 
-from playwright.sync_api import expect, sync_playwright
+from playwright.sync_api import Expect, sync_playwright
 
 from knowledge.bundle import export
 from knowledge.languages import _fields
@@ -18,6 +18,11 @@ from tests.support import synthetic_public
 
 ROOT = Path(__file__).resolve().parents[2]
 LANE = ROOT / 'reader'
+
+# Match the shared browser suite's ceilings, without changing Playwright's
+# global expectations for other suites. An assertion still fails on timeout.
+expect = Expect()
+expect.set_options(timeout=30_000)
 
 
 class Browser(unittest.TestCase):
@@ -33,6 +38,26 @@ class Browser(unittest.TestCase):
         browser_type = getattr(playwright, cls.engine)
         cls.browser = browser_type.launch(executable_path=executable, headless=True, timeout=120000)
         cls.addClassCleanup(cls.browser.close)
+
+    def new_page(self, context):
+        context.set_default_timeout(60_000)
+        return context.new_page()
+
+    def set_offline(self, page, offline):
+        page.context.set_offline(offline)
+        # A delayed browser event can outlive set_offline. Listen to the
+        # document without overriding navigator or polling via string eval.
+        actual = page.evaluate("""offline => {
+          if (navigator.onLine === !offline) return navigator.onLine;
+          return new Promise(resolve => {
+            const timer = setTimeout(() => resolve(navigator.onLine), 30000);
+            addEventListener(offline ? 'offline' : 'online', () => {
+              clearTimeout(timer);
+              resolve(navigator.onLine);
+            }, {once: true});
+          });
+        }""", offline)
+        self.assertEqual(actual, not offline)
 
     def focused(self, page, key):
         active = page.locator(':focus')
@@ -119,19 +144,15 @@ def build_files(package=None):
                 for path in output.rglob('*') if path.is_file()}
 
 
-class Guest(Browser):
-    @classmethod
-    def setUpClass(cls):
-        super().setUpClass()
-        cls.package = bilingual()
-        cls.files = build_files(cls.package)
+class LocalMirror(Browser):
+    """Serve only the supplied in-memory files in an isolated context."""
 
     def open(self, path='', *, mobile=False, width=None, storage='absent', setup='', files=None,
              scripts=True, locale='', no_graph=False, offline=True, reduced=False, expected_error=None):
         context = self.browser.new_context(
             viewport={'width': width or (390 if mobile else 1366), 'height': 805 if mobile else 900},
             offline=offline, is_mobile=mobile, has_touch=mobile, java_script_enabled=scripts,
-            timezone_id='America/Sao_Paulo', locale='pt-BR',
+            timezone_id='America/Sao_Paulo', locale='pt-BR', service_workers='block',
             reduced_motion='reduce' if reduced else 'no-preference')
         self.addCleanup(context.close)
         if storage == 'refused':
@@ -149,8 +170,7 @@ class Guest(Browser):
             context.add_init_script(setup)
         if no_graph:
             context.add_init_script("Object.defineProperty(window, 'SVGSVGElement', {value:undefined})")
-        page = context.new_page()
-        page.set_default_timeout(6000)
+        page = self.new_page(context)
         errors = []
         page.on('pageerror', lambda error: errors.append(error.message))
         self.addCleanup(self.assertEqual, errors, [])
@@ -161,14 +181,15 @@ class Guest(Browser):
         def respond(route):
             url = route.request.url
             name = urlsplit(url).path.removeprefix('/portable/edition/')
-            if not url.startswith(MIRROR) or name not in source:
+            if route.request.method != 'GET' or not url.startswith(MIRROR) or name not in source:
                 unexpected.append(url)
                 route.abort()
                 return
             requests.append(url)
-            route.fulfill(content_type='text/html;charset=utf-8', body=source[name])
+            types = {'.html': 'text/html', '.css': 'text/css', '.mjs': 'text/javascript', '.json': 'application/json'}
+            route.fulfill(content_type=types[Path(name).suffix] + ';charset=utf-8', body=source[name])
 
-        page.route('**/*', respond)
+        context.route('**/*', respond)
         self.addCleanup(self.assertEqual, unexpected, [])
         page.goto(DOCUMENT + ('?lang=' + locale if locale else '') + ('#' + path if path else ''))
         if scripts:
@@ -176,3 +197,11 @@ class Guest(Browser):
             self.assertEqual(page.locator('#app').get_attribute('data-error'), expected_error)
         self.requests = requests
         return page
+
+
+class Guest(LocalMirror):
+    @classmethod
+    def setUpClass(cls):
+        super().setUpClass()
+        cls.package = bilingual()
+        cls.files = build_files(cls.package)

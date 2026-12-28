@@ -8,9 +8,9 @@ export function attachActivity(host, container, page, {catalog, view, go, lang, 
   function onNavigate(target, {returnTo} = {}) {
     const link = view.read(target);
     const source = view.read(returnTo || page.target);
-    // Only an inline term in this learning object should establish a
-    // vocabulary detour. Other activity links return to the prompt.
-    const term = source.id === page.id && source.levels[0]?.body.some(
+    // The optional project card also contains terms. Verify the precise
+    // occurrence and destination against this mount's two source records.
+    const term = (source.id === page.id || source.id === projectId) && source.levels[0]?.body.some(
       run => run.returnTo === source.target && run.target === link.target);
     if (frame) frame.activityFocus = term ? source.target : page.target;
     go(link.target, term ? {returnTo: source.target} : {origin: {id: page.target}});

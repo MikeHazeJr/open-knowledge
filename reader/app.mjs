@@ -90,7 +90,8 @@ export function startAtlas({mountActivity} = {}) {
       }
     }
     if (target?.closest('.visual[hidden]')) {
-      target = document.getElementById(id.replace(/^map-/, 'list-')) || document.getElementById('list-title');
+      target = document.getElementById(target.dataset.alternate || id.replace(/^map-/, 'list-')) ||
+        document.getElementById('list-title');
       if (target.closest('.visual[hidden]')) target = document.getElementById('list-title');
     }
     if (!target || target.closest('[hidden]')) target = document.querySelector('main h1');
@@ -107,15 +108,25 @@ export function startAtlas({mountActivity} = {}) {
     status.dir = locale.uiDir;
     status.replaceChildren(...items.flat(Infinity).filter(Boolean));
   }
+  function readingPosition(frame) {
+    // Shift+Tab crosses the entry's topic and depth links on the way to
+    // the header. Crossing a link doesn't select a different passage.
+    // Following it still records the actual origin in remember().
+    const previous = document.getElementById(frame.lastContent);
+    if (frame.page && previous?.closest('.article > .meta, .article > .depths')) return frame.path;
+    return frame.lastContent;
+  }
   function remember(origin, returnTo) {
     const frame = frames[position];
     if (!frame) return;
     frame.y = scrollY;
     const inTrail = origin?.closest?.('.trail, .return-link');
-    frame.focus = returnTo || (!inTrail && origin?.id) || frame.lastContent || frame.focus;
+    frame.focus = returnTo || (!inTrail && origin?.id) || readingPosition(frame) || frame.focus;
     if (returnTo) {
       frame.openTerm = null;
-      replace(returnTo);
+      // A project term may be displayed inside a learning object. Keep
+      // the host passage in history and its embedded occurrence in focus.
+      if (returnTo.startsWith(frame.page + '/')) replace(returnTo);
     }
   }
   function go(path, options = {}) {
@@ -175,7 +186,7 @@ export function startAtlas({mountActivity} = {}) {
 
   function setLanguage(tag, anchor) {
     const frame = frames[position];
-    const focusId = anchor || frame.lastContent || frame.page && frame.path || 'heading';
+    const focusId = anchor || readingPosition(frame) || frame.page && frame.path || 'heading';
     if (frame.page && focusId.startsWith(frame.page + '/')) frame.path = focusId;
     frame.y = scrollY;
     explicit = true;
@@ -243,7 +254,8 @@ export function startAtlas({mountActivity} = {}) {
     const frame = frames[position];
     if (target.closest('#activity')) {
       const anchor = target.closest('[data-passage]')?.dataset.passage;
-      if (anchor && (anchor === frame.page || anchor.startsWith(frame.page + '/'))) {
+      const owner = anchor?.split('/')[0];
+      if (owner === frame.page || (owner?.startsWith('project:') && catalog.usedBy.get(frame.page)?.includes(owner))) {
         frame.activityFocus = frame.lastContent = anchor;
       }
     } else if (target.id) {

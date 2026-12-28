@@ -5,9 +5,7 @@ import gzip
 import sys
 import unittest
 
-from playwright.sync_api import expect
-
-from reader.tests.browser import Browser, build_files
+from reader.tests.browser import Browser, build_files, expect
 from reader.tests.measure import local_copy
 
 
@@ -35,7 +33,7 @@ class Engines(Browser):
                 }});
               }
             """)
-            p = context.new_page()
+            p = self.new_page(context)
             errors = []
             resources = []
             p.on('pageerror', lambda error: errors.append(error.message))
@@ -74,6 +72,13 @@ class Engines(Browser):
             p.locator('#map-expand-0-1').click()
             for selector in ('.graph-card[data-edge]', '.connection[data-edge]'):
                 expect(p.locator(selector)).to_have_count(3)
+            self.tab_to(p, 'map-why-0-1-0')
+            p.keyboard.press('Enter')
+            self.focused(p, 'map-reason')
+            expect(p.locator('#map-explanation')).to_contain_text('Por que se conectam')
+            expect(p.locator('#map-fact-0-1-0')).to_have_attribute('data-route', 'project:leaf-story')
+            p.keyboard.press('Escape')
+            self.focused(p, 'map-why-0-1-0')
             p.locator('#show-map').click()
             p.locator('#list-link-0-1').click()
             self.focused(p, 'concept:time-interval')

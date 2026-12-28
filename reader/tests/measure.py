@@ -8,11 +8,9 @@ from contextlib import contextmanager
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from urllib.parse import urlsplit
 
-from playwright.sync_api import expect
-
 from knowledge import bundle
 from knowledge.reader import Reader
-from reader.tests.browser import Browser, build_files
+from reader.tests.browser import Browser, build_files, expect
 
 
 @contextmanager
@@ -67,8 +65,7 @@ class Mirror(Browser):
             viewport={'width': 390 if mobile else 1366, 'height': 844 if mobile else 900},
             is_mobile=mobile, has_touch=mobile, service_workers='block')
         self.addCleanup(context.close)
-        page = context.new_page()
-        page.set_default_timeout(8000)
+        page = self.new_page(context)
         requests = []
         page.on('request', lambda request: requests.append(request.resource_type))
         errors = []

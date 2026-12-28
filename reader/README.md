@@ -51,20 +51,28 @@ A successful build cannot certify language quality, rights or release approval.
   Go straight to any listed depth. Select the underlined term “true leaf”,
   read the definition, then explore its explanation. Follow “seed leaves”
   from there. Switch the passage to Português do Brasil. Use Back twice to
-  revisit the exact terms or use the explicit return links.
+  revisit the exact terms or use the explicit return links. With a keyboard,
+  Shift+Tab back through the subject and depth links to the header. Using
+  Back, Forward or Language there keeps the selected passage.
 - In **Concept map**, choose a center. Expand a branch with +, follow the
   linked title, or recenter from the list. Drag or use the arrow keys on
   the map to pan. Pinch, use the controls or press + and − to zoom.
-  Press 0 to fit. Reset closes the branches. All displayed relationships
-  also appear as text with their direction, rationale and supporting links.
+  Press 0 to fit. Select a relationship label to see the subjects, reason
+  and any supporting links. Press Escape inside the explanation or choose
+  **Back to map** to return to that label. Reset closes the branches.
+  The connection list also gives the direction and details of each link.
   “List only” keeps the diagram hidden as you continue in this tab.
 - Choose **Pathways** and start with the last step. Follow the project to
   its observations or return to any other step. The steps reference the same
-  records as search and the map.
+  records as search and the map. A shared step keeps the pathway you chose.
+- At a wide table, focus its region and use the arrow keys, or swipe across
+  the columns. **Read each row as text** pairs each value with its column
+  heading. It stays open when you switch languages.
 - In **References**, search a title, concept or publisher. Filter by
   subject, the language of the catalog title and summary, or link format.
   Expand the explanation for the source's role and locator. Each citation
-  links back to its claim. The language, rights and edition of an external
+  links back to its claim. A translated reference shows the original entry
+  title below the summary. The language, rights and edition of an external
   work can differ from the catalog entry.
 
 ## Shareable locations
@@ -121,6 +129,15 @@ python3 -m reader.tests.check_browsers firefox
 python3 -m reader.tests.check_browsers webkit
 ```
 
-See [goals and evidence](GOALS.md) for observed results and remaining human
-checks. See [integration notes](INTEGRATION.md) for the optional checks
-against the activity and inclusion modules.
+For the integrated checkout with the draft pilot, activities and accessibility
+modules, run the additional inspection from the repository root.
+
+```sh
+python3 -m unittest -v reader.tests.check_activity reader.tests.check_editions reader.tests.check_pilot
+```
+
+The [inspection](tests/check_pilot.py) checks that a guest build refuses the
+pilot, then uses an unpublished, in-memory example to exercise the actual
+records and their review warnings. It writes no pilot edition. See the
+[integrated checks](VERIFICATION.md), [original scope](GOALS.md) and
+[interfaces](INTEGRATION.md) for results and remaining human checks.

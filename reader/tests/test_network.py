@@ -2,10 +2,8 @@
 
 import unittest
 
-from playwright.sync_api import expect
-
 from knowledge.reader import Reader
-from reader.tests.browser import Guest, bilingual, build_files
+from reader.tests.browser import Guest, bilingual, build_files, expect
 
 
 class Network(Guest):
@@ -64,9 +62,15 @@ class Network(Guest):
         key('-')
         key('0')
         self.tab_to(p, 'map-expand-0-1')
+        for area in ['map', 'list']:
+            expect(p.locator(f'#{area}-expand-0-1')).to_have_accessible_name(
+                'Expand connections for Time interval · Mathematics and reasoning')
         key('Enter')
         self.focused(p, 'map-expand-0-1')
         expect(p.locator(':focus')).to_have_attribute('aria-expanded', 'true')
+        for area in ['map', 'list']:
+            expect(p.locator(f'#{area}-expand-0-1')).to_have_accessible_name(
+                'Collapse connections for Time interval · Mathematics and reasoning')
         rows = self.edges(p)
         self.assertEqual(rows[-1], ['project:leaf-story', 'application', 'outgoing', 'project:leaf-story'])
         key('Tab')
@@ -117,6 +121,59 @@ class Network(Guest):
         self.focused(p, 'list-link-0-0')
         expect(p.locator('.visual')).to_be_hidden()
         self.layout(p)
+
+    def test_keyboard_relationship_label_explains_the_claim_and_restores_focus(self):
+        p = self.open('~map/concept:seed-swelling/observe', storage='refused', reduced=True)
+        press = p.keyboard.press
+        self.tab_to(p, 'map-why-0-0')
+        label = p.locator('#map-why-0-0')
+        camera = p.locator('.diagram').get_attribute('style')
+        expect(label).to_have_attribute('aria-expanded', 'false')
+        press('Enter')
+        self.focused(p, 'map-reason')
+        expect(label).to_have_attribute('aria-expanded', 'true')
+        note = p.locator('#map-explanation')
+        expect(note).to_contain_text(label.get_attribute('title'))
+        expect(note.locator('.edge-claim')).to_have_attribute('data-route', 'claim:water-swelling')
+        self.tab_to(p, 'map-claim-0-0')
+        press('Enter')
+        self.focused(p, 'claim:water-swelling')
+        p.go_back()
+        self.focused(p, 'map-claim-0-0')
+        press('Escape')
+        self.focused(p, 'map-why-0-0')
+        expect(label).to_have_attribute('aria-expanded', 'false')
+        expect(note).to_be_hidden()
+        self.assertEqual(p.locator('.diagram').get_attribute('style'), camera)
+        press('Space')
+        p.locator('#language').select_option('pt-BR')
+        expect(note).to_contain_text('Por que se conectam')
+        expect(note).to_contain_text(label.get_attribute('title'))
+        self.tab_to(p, 'map-return')
+        press('Enter')
+        self.focused(p, 'map-why-0-0')
+        self.layout(p)
+        self.assertEqual(len(self.requests), 1)
+        self.assertEqual(p.evaluate('storageAccess'), [])
+
+    def test_touch_relationship_exposes_locator_and_returns_in_list_only_mode(self):
+        p = self.open('~map/claim:water-swelling', mobile=True, width=320, storage='refused')
+        p.locator('#map-why-0-0').tap()
+        self.focused(p, 'map-reason')
+        expect(p.locator('#map-explanation .evidence')).to_contain_text('Water, second bullet')
+        p.locator('#map-fact-0-0').tap()
+        self.focused(p, 'source:missouri')
+        p.locator('#show-map').tap()
+        p.go_back()
+        self.focused(p, 'list-link-0-0')
+        expect(p.locator('#map-explanation')).to_be_hidden()
+        expect(p.locator('.connection .evidence')).to_contain_text('Water, second bullet')
+        p.locator('#show-map').tap()
+        p.locator('#map-return').tap()
+        self.focused(p, 'map-why-0-0')
+        self.layout(p)
+        self.assertEqual(len(self.requests), 1)
+        self.assertEqual(p.evaluate('storageAccess'), [])
 
     def test_no_graph_uses_ordered_list_claim_evidence_source_and_return(self):
         p = self.open('~map/concept:seed-swelling/observe', no_graph=True, mobile=True, width=320)

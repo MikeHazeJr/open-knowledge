@@ -1,5 +1,9 @@
 # Reader interfaces for integration review
 
+See the [integrated checks](VERIFICATION.md) for the follow-up at main
+`3e9ac2e5549fc0544bdc1b75c2d01d14fa8f07b4`. The original scope and
+contract proposals follow.
+
 The M2 lane adds only `reader/` on accepted base
 `1422ee06655041d7c6c023522f31c4341f6bd27b`. It follows the later
 [ownership and reference checks](https://github.com/MikeHazeJr/open-knowledge/blob/6afe5c5e1614d8519e10d9e140feff2eff729e93/docs/integration.md)
@@ -52,6 +56,14 @@ decisions.
   that path with `~map/`. Search filters use the same IDs. The browser holds
   no approval override, alternate source registry, domain inventory,
   activity answer or journal.
+- [Map labels](network.mjs) are buttons. Their explanations and the linear
+  list show the authored direction, relationship, all subjects on the
+  linked entry, reason and any advisory, claim or source locator. A
+  compact node shows only the first subject. A single explanation can
+  stay open through Back and language changes. In list-only mode, returning
+  from a claim or destination focuses the corresponding list link.
+  `reader.inspectEdge` explains how to open a relationship and
+  `reader.backToMap` returns focus to that same label.
 
 ## M3 and M7 references
 
@@ -62,7 +74,10 @@ facets. A question comparing both meanings of “root” should not assign its
 algebra citation to botany. The display keeps the authored stance, locator,
 reason, publisher, issue date when known, check date and separate pointer
 rights. A URL suffix labels the link format only. A title or summary language
-never certifies the linked work's language. No linked work is copied.
+never certifies the linked work's language. For a translated source,
+`reader.originalTitle` labels the catalog's original title from
+`label[sourceLocale]`. It keeps its authored language and direction, separate
+from the chosen heading. No linked work is copied.
 
 For an eventual music route, ask M3 for one reviewed neighborhood and
 source trail per mechanism. The following are **inspection criteria** for
@@ -128,7 +143,7 @@ make an incompatible revision appear valid.
 
 ## M4 activities and M5
 
-The production build ends with `launchAtlas()`. The optional combined
+The standalone build ends with `launchAtlas()`. The optional combined
 entry point is `launchAtlas({mountActivity})` with M4's reviewed module
 and scoped styles included by the integration build. Recompute script
 hashes and repeat offline checks for such a bundle. No runtime URL,
@@ -142,6 +157,15 @@ restores a matching `data-passage` and calls `destroy` on exit. The regular
 passage and table remain available if mounting fails. The [optional test](tests/check_activity.py)
 mounts a trusted checkout in a distinct in-memory browser harness. It
 does not modify the standalone artifact.
+
+- A project term embedded in an activity keeps the host passage in browser
+  history. The current tab remembers the exact project occurrence for focus
+  after Back or a language change. The return link also has a direct
+  fragment for the canonical occurrence in the project.
+- Reader table styles are scoped to the native table region. M4 controls
+  its own header backgrounds. The native disclosure `reader.tableText`
+  uses the same English and Brazilian Portuguese action as M4. Opening it
+  renders each row using the resolved headings and literal v1 values.
 
 ```sh
 python3 -m reader.tests.check_activity PATH_TO_TRUSTED_ACTIVITIES_DIRECTORY
@@ -204,3 +228,9 @@ or media alternatives. Before considering a real edition, supply a full
 independent inventory, trigger every outcome and remove a Brazilian feedback
 variant as a negative check. Rerun offline using the exact combined build
 and perform the [human checks](../docs/verification.md).
+
+The [pilot inspection](tests/check_pilot.py) uses the M6 route and
+connection checks on the actual integrated draft. It opens every map
+explanation and separately reads the linear list for both languages.
+It also checks the draft's own feedback passages and the mounted M4
+instructions. The shared release gate continues to reject these records.
