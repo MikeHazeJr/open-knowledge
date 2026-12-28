@@ -39,14 +39,20 @@ function linkPassage(target) {
 }
 
 function syncPassage(hash = location.hash) {
+  // A native fragment link can start a new entry with automatic scroll
+  // restoration. Keep Back from scrolling to its language menu.
+  if (companion) {
+    try { history.scrollRestoration = 'manual' } catch { /* Optional. */ }
+  }
   const target = document.getElementById(hash.slice(1))
   linkPassage(target)
   if (!target) return
   target.focus({ preventScroll: true })
   target.scrollIntoView({ block: 'start' })
+  return target
 }
 
-function showEdition(lang, hash) {
+function showEdition(lang) {
   if (lang !== workshop.lang && editions.has(lang)) {
     const next = editions.get(lang).cloneNode(true)
     const terms = workshop.querySelectorAll('.ok-term[open] > summary[id]')
@@ -64,8 +70,6 @@ function showEdition(lang, hash) {
       lessons.get(root.dataset.lab).translate(root)
     }
   }
-  syncPassage(hash)
-  if (!hash) document.getElementById('top').focus()
 }
 
 if (companion) {
@@ -78,12 +82,22 @@ if (companion) {
     }
   })
   let writable = true
-  // Back should reveal the translated passage. Restoring the old scroll
-  // offset can leave the focused heading offscreen at the language menu.
-  try { history.scrollRestoration = 'manual' } catch { /* Optional. */ }
   function remember(edition, hash) {
     try { history.replaceState({ edition }, '', hash || location.href) }
     catch { /* A working history is optional. */ }
+  }
+  function visit(lang, hash) {
+    showEdition(lang)
+    const target = syncPassage(hash)
+    if (!hash) document.getElementById('top').focus()
+    // Swapping editions replaces the :target node. WebKit can also keep
+    // the previous target on a same-language traversal. Reapply only a
+    // missing target so a resulting popstate never repeats the navigation.
+    if (target && !target.matches(':target')) {
+      location.replace(hash)
+      // Firefox can clear the entry's language during fragment navigation.
+      if (writable) remember(lang, hash)
+    }
   }
   // Follow a direct interaction even without a fragment. Simply tabbing
   // through other chapters and prompts to reach a link keeps the passage.
@@ -114,17 +128,11 @@ if (companion) {
         catch { writable = false }
       }
     }
-    showEdition(lang, hash)
-    // Reapply the fragment so :target names the new heading. Firefox can
-    // clear the navigation entry's language during this step.
-    if (hash) {
-      location.replace(hash)
-      if (writable) remember(lang, hash)
-    }
+    visit(lang, hash)
   })
   addEventListener('popstate', event => {
     const lang = event.state?.edition
-    if (writable && editions.has(lang) && lang !== workshop.lang) showEdition(lang, location.hash)
+    if (writable && editions.has(lang)) visit(lang, location.hash)
   })
 }
 
