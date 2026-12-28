@@ -1,9 +1,9 @@
-# M1 handoff
+# Integration and ownership
 
-Start from the [goal index](goals/INDEX.md) for the audited revision, status,
-work points and limitations. Use the matching commit of all files below. Only
-the integration owner changes the shared formats, reference code and fixture.
-Later lanes are proposals and have no assigned owners in M1.
+The common starting point for M2–M7 is the accepted M1 `main` revision
+`1422ee06655041d7c6c023522f31c4341f6bd27b`. It records the independent G1
+approval at `d9068ff`. The [goal index](goals/INDEX.md) tracks decisions,
+evidence and earned work points. Assigning a lane earns no points.
 
 ## Inputs and outputs
 
@@ -43,29 +43,29 @@ Measure transfer and storage costs on real devices. Resolve the permanent
 domain, hosting, access logs and retention, update policy and licenses separately.
 No procurement, deployment or publication has taken place.
 
-## Proposed independent lanes after G1 approval
+## File ownership
 
-| Lane | Proposed ownership | First shared check |
+One integration owner maintains `knowledge/`, `schemas/`, `content/example/`,
+`content/inventory.json`, root `tests/`, `tools/`, shared documentation,
+`docs/goals/`, `MILESTONES.md`, dependencies, the build and CI. Only that
+owner integrates changes into `main`. Each lane owns its directory or
+directories below, including its own tests. Use the same v1 inputs throughout.
+
+| Lane | Owned paths and responsibilities | First shared check |
 | --- | --- | --- |
 | M2 reader | `reader/`, guest routes, result list, search and navigation | Consume v1 bundles in a fixture-only preview. Start at any depth in a fresh session, find both roots with domain context, follow and return by keyboard and screen reader. Repeat with absent, refused and corrupt storage. Use the same typed edges for a primary interactive network and the equivalent linear list. Preserve focused context, language and return anchors on Back |
 | M3 pilot | `content/pilot/`, scoped claims, sources and guided projects | Use new editorial inputs, reuse permanent IDs for the same meaning and run `check`. Compare seed stages with time and mass measures. Test transfer to music/physics and technology/art. Use original English and pt-BR writing as appropriate. Collect review and actual learner evidence separately |
 | M4 activities | `activities/`, accessible renderers and future media proposals | Render the two learning objects for `skill:bound-an-event` and preserve both the table and text route. Propose versions for simulations, captions, transcripts, rights and downloads before adding fields. Test activities and feedback in English and Brazilian Portuguese |
+| M5 studio | `studio/`, private journal design and fictional snapshot tests | Exercise optional history, search, resume, export, recovery and deletion independently. Keep visits, self-reports and demonstrated skills separate. Connect the studio only after M2 and M4 expose usable interfaces |
 | M6 inclusion | `accessibility/`, `locales/`, `offline/`, shared acceptance scenarios | Start alongside M2–M4 using v1 language maps, typed return paths and deterministic bundles. Check original and translated English and pt-BR with fluent speakers, Arabic mixed-script examples, fallback and translated anchors, then keyboard, assistive technology, low bandwidth and offline updates on combined builds |
 | M7 editorial | `authoring/`, source inspection, permissions, correction and moderation workflow | Exercise negative cases from `tests/test_editorial.py`. Verify actual credentials privately, version source and language approvals independently and keep preview data out of public ingestion |
 
-M5 follows usable M2 and M4 interfaces. It owns the eventual journal UI and
-storage, rich local search, recovery and deletion. Reading must finish even if
-that subsystem is unavailable. M6 and M2 share the cold-link and focus tests.
-M8 expansion and M9 qualification remain separate. No follow-on work is
-authorized by this document.
+M2 owns reader behavior. M6 checks it independently and owns shared interface
+translations. M3 proposes coverage changes with evidence. The integrator updates
+the inventory. M8 expansion and M9 qualification retain their
+[roadmap dependencies](../MILESTONES.md#parallelization-and-integration).
 
 ## Suggested first files
-
-After G1 approval, fetch the integrated `main`, record its full revision once
-and branch every lane from that same revision. The [goal index](goals/INDEX.md)
-identifies the separately audited integration commit. Confirm that its tested
-contracts match the selected base. The following are proposed new files,
-with no framework or hosting commitment.
 
 - **M2** can start in `reader/index.html`, `reader/routes.mjs` and
   `reader/tests/guest.mjs`. Consume the exported `catalog.json` with the
@@ -84,7 +84,11 @@ with no framework or hosting commitment.
   `skill:bound-an-event`. Read the table caption, columns and rows from
   `details.representation` when its kind is `table`. Resolve `project:leaf-story`
   separately for `details.hints`. Keep a complete text route available.
-- **M6** can own `accessibility/reader-checks.md`, `locales/pt-BR.json`
+- **M5** can start in `studio/design.md` and `studio/tests/test_snapshot.py`.
+  Use [learner v1](../schemas/learner.schema.json) and
+  [the local API](../knowledge/learner.py) unchanged. Propose migrations
+  separately. Reading must work without a studio or valid local data.
+- **M6** can own `accessibility/reader-checks.md`, `locales/en.json`, `locales/pt-BR.json`
   and `offline/edition-checks.md`. Compare English, pt-BR and Arabic routes
   with the generated editions. Coordinate UI keys with M2 and M4 before
   adding strings. Keep real participant notes and review credentials private.
@@ -94,10 +98,32 @@ with no framework or hosting commitment.
   with proposed corrections. Require independent approval and a separate
   authorization to distribute. Never expose an editor preview to a guest.
 
-Keep `knowledge/`, `schemas/`, `content/example/`, `content/inventory.json`,
-`tests/`, `docs/goals/`, `MILESTONES.md`, the build and CI under one integration
-owner. A lane can propose changes with a minimal failing example and its own
-compatibility check. Avoid simultaneous edits to shared contracts or status.
+## Shared acceptance checks
+
+**Navigation.** Start with a question on both phone and desktop. Move between
+search, reading, a term, its network or list, an activity and a source.
+Make the current location and next choices clear. Return twice without losing
+the query, selected meaning, passage, language, scroll position or visible
+focus. Repeat by touch, keyboard and screen reader, including zoom and reduced
+motion. Try English and Brazilian Portuguese with storage blocked. Check a
+slow connection and an offline copy. No progress, account or prior visit may
+be necessary. Record observed delays, broken transitions and untested devices.
+
+**Visual aids and references.** M3 selects useful free references for each
+pilot, including primary sources, public information and open textbooks.
+M2 makes this library reachable from the relevant concepts. Show the title,
+language, edition when known, relevant section and why the reference helps.
+Distinguish supporting evidence from optional further reading. M4 supplies
+original or cleared visuals with equivalent explanations or data tables.
+M6 checks these routes in both launch languages. Verify that the reader
+flags links that need a connection and the core explanation works offline.
+
+M7 checks provenance, revision, credit and [rights](editorial.md#rights-privacy-and-contribution)
+for each source and component. A work can be free to read and still require
+permission to reuse. Use a citation and link when copying rights are unclear.
+Verify the specific license, permission or public-domain basis before adapting,
+translating or bundling any text or image. Propose extensions separately if v1
+cannot describe an item. Do not create a second source registry or imply approval.
 
 ## Network acceptance example for M2
 
@@ -123,17 +149,20 @@ Create and review a scoped claim for each causal edge before including it.
 
 ## Integration procedure
 
-1. Fetch the latest `main`. Verify the M1 gate and the exact base before
-   creating branches. Record one owner per lane. Do not edit other lanes or
-   generate a parallel schema. Preserve intervening work.
+1. Verify the common base above. Each lane hands off its exact
+   commit, changed paths, entry point, commands, results, open issues and any
+   required interfaces. Include public-safe evidence for each affected goal.
+   Fetch current `main` and preserve intervening work.
 2. Bring any cross-lane schema request to one integration owner with a minimal
    example, migration and rollback, old-reader behavior and failing test. Agree
    a new version before any producer or consumer switches. Keep local data and
    content migrations independent.
-3. Integrate approved contract changes first, then small compatible producers
-   and consumers. Re-run `make verify`, affected lane checks and the guest,
+3. Integrate one change at a time, starting with approved contracts, then
+   compatible producers and consumers. Re-run `make verify`, affected lane checks and the guest,
    accessibility and editorial scenarios on the combined revision. Re-audit
-   affected goals when behavior changes. Review all changes as public source.
+   affected goals when behavior changes. Review all commits and attribution
+   as public source before pushing. A lane push alone may have no
+   [CI run](verification.md#public-ci-boundary).
 4. Document exact tested revisions and unresolved issues in the shared Goals
    workflow. No automated releases or deployments. Distribution requires a
    separate owner decision after content, safety, rights and launch review.

@@ -26,4 +26,7 @@ The evolving curriculum inventory is a planning artifact. It earns no credit for
 Use the [project agreements](PROJECT.md), the [verification guide](../verification.md)
 and each goal’s evidence. Only an independent reviewer can approve a pushed
 candidate. The four sub-goals carry M1's provisional points. G1 checks that
-they work together. Future lanes wait for that verdict.
+they work together. G1 passed. Use the [integration record](../integration.md#file-ownership)
+for the common base and the M2–M7 ownership boundaries. The
+[shared checks](../integration.md#shared-acceptance-checks) apply when those
+lanes come together.

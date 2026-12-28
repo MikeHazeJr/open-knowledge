@@ -123,6 +123,8 @@ After the pilot demonstrates the content model, expand the reviewed catalog usin
 
 ## Parallelization and integration
 
+Use the [integration record](docs/integration.md#file-ownership) for the common base and file ownership. Apply the [shared checks](docs/integration.md#shared-acceptance-checks) to navigation across views, accessible visual aids and a reference library of free sources and open textbooks. Preserve a learner’s place when moving between them. Verify reuse rights separately for every work and illustration.
+
 1. M1 first: agree on contracts, IDs, sample data, interfaces, integration and review protocols. Do not have different sessions invent competing schemas.
 2. Once contracts are frozen, M2 (reader), M3 (content pilot), M4 (media/activity runtime), and M7 (authoring/review) can begin independently using fixtures and coordinated shared contracts. M6 accessibility/localization work starts alongside these, not afterward; offline integration follows stable content/reader formats.
 3. M5 can design notebook and project records early, then attach to M2 and M4 once their interfaces are usable. M8 domain expansion starts after the M3 editorial validation, with independent domain researchers/reviewers and one integration owner.

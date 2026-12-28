@@ -42,8 +42,9 @@ describes repeatable entry points and the remaining human work.
   Treat Brazilian Portuguese as a launch language in its own right.
 - Maintain a growing curriculum plan and a portable guest catalog. Keep
   deployment, hosting and licensing decisions separate from development.
-- Only the M1 contract is in scope. The public repository contains original
-  project examples and technical evidence. Keep private process tools, raw
+- Build on the accepted M1 contracts within the assigned
+  [ownership boundaries](../integration.md#file-ownership). The public repository
+  contains original project examples and technical evidence. Keep private process tools, raw
   feedback, real names, unapproved submissions, credentials, private data and
   internal review drafts out of commits, CI, bundles and distribution.
 - Local review notes under `docs/releases/drafts/` are for internal checks
