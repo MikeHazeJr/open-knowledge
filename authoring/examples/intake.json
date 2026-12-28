@@ -1,0 +1,140 @@
+[
+  {
+    "kind": "book",
+    "title": "Biology 2e",
+    "edition": "Second edition, online preface",
+    "identifier": "ISBN 9781947172517 · OTL 167",
+    "publisher": "OpenStax",
+    "locale": "en",
+    "url": "https://openstax.org/books/biology-2e/pages/preface",
+    "credit": "OpenStax, Biology 2e, Rice University. Check the individual author list and publisher credit in this preface.",
+    "metadata": {
+      "source": "https://open.umn.edu/opentextbooks/textbooks/biology-2e",
+      "license": "CC0-1.0",
+      "evidence": "https://open.umn.edu/opentextbooks/discovery"
+    },
+    "rights": {
+      "license": "CC-BY-NC-SA-4.0",
+      "terms": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "evidence": "https://openstax.org/books/biology-2e/pages/preface",
+      "locator": "Preface, About OpenStax Resources and the redistribution notice",
+      "exceptions": "The OTL record lists Attribution. The current publisher page specifies NC and SA as well. Review each component and publisher notices about AI use, printing and trademarks. Link only.",
+      "checked": "2026-12-28"
+    }
+  },
+  {
+    "kind": "book",
+    "title": "College Physics 2e",
+    "edition": "Second edition, online preface",
+    "identifier": "OpenStax college-physics-2e",
+    "publisher": "OpenStax",
+    "locale": "en",
+    "url": "https://openstax.org/books/college-physics-2e/pages/preface",
+    "credit": "OpenStax and content contributors, College Physics 2e, Rice University",
+    "metadata": {
+      "source": "https://openstax.org/books/college-physics-2e/pages/preface",
+      "license": "citation-only",
+      "evidence": "https://openstax.org/books/college-physics-2e/pages/preface"
+    },
+    "rights": {
+      "license": "CC-BY-NC-SA-4.0",
+      "terms": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "evidence": "https://openstax.org/books/college-physics-2e/pages/preface",
+      "locator": "Preface, About OpenStax Resources and the art attribution guidance",
+      "exceptions": "Check individual art credits and publisher conditions. No grant for trademarks, other editions or third-party components. Link only.",
+      "checked": "2026-12-28"
+    }
+  },
+  {
+    "kind": "chapter",
+    "title": "Produção de sementes e mudas florestais",
+    "edition": "Recuperação ambiental da Mata Atlântica, 3ª edição revista e ampliada, 2016, cap. 12, pp. 170–182",
+    "identifier": "ISBN 9788574554402 · 8xvf4 · 12",
+    "publisher": "Editus",
+    "locale": "pt-BR",
+    "url": "https://books.scielo.org/id/8xvf4/pdf/almeida-9788574554402-12.pdf",
+    "credit": "Produção de sementes e mudas florestais, Editus, 2016, via SciELO Livros. Conferir a autoria na ficha da primeira página.",
+    "metadata": {
+      "source": "https://books.scielo.org/id/8xvf4/pdf/almeida-9788574554402-12.pdf",
+      "license": "citation-only",
+      "evidence": "https://books.scielo.org/id/8xvf4/pdf/almeida-9788574554402-12.pdf"
+    },
+    "rights": {
+      "license": "CC-BY-4.0",
+      "terms": "https://creativecommons.org/licenses/by/4.0/",
+      "evidence": "https://books.scielo.org/id/8xvf4/pdf/almeida-9788574554402-12.pdf",
+      "locator": "Chapter PDF, first page, trilingual rights statement",
+      "exceptions": "The chapter excludes specially marked content. Check each proposed passage and illustration separately.",
+      "checked": "2026-12-28"
+    }
+  },
+  {
+    "kind": "article",
+    "title": "Cordel: As plantas nossas e de todo o mundo",
+    "edition": "eduCAPES, documento 2 do registro 601014",
+    "identifier": "eduCAPES 601014/2",
+    "publisher": "Universidade Federal de São Carlos",
+    "locale": "pt-BR",
+    "url": "https://educapes.capes.gov.br/bitstream/capes/601014/2/Cordel_As%20plantas_nossas_e_de_todo_mundo.pdf",
+    "credit": "Cordel: As plantas nossas e de todo o mundo, UFSCar, via eduCAPES. Conferir os créditos do texto e das ilustrações no documento.",
+    "metadata": {
+      "source": "https://educapes.capes.gov.br/bitstream/capes/601014/2/Cordel_As%20plantas_nossas_e_de_todo_mundo.pdf",
+      "license": "citation-only",
+      "evidence": "https://educapes.capes.gov.br/bitstream/capes/601014/2/Cordel_As%20plantas_nossas_e_de_todo_mundo.pdf"
+    },
+    "rights": {
+      "license": "CC-BY-NC-4.0",
+      "terms": "https://creativecommons.org/licenses/by-nc/4.0/",
+      "evidence": "https://educapes.capes.gov.br/bitstream/capes/601014/2/Cordel_As%20plantas_nossas_e_de_todo_mundo.pdf",
+      "locator": "PDF, notice on the text pages, including page 3",
+      "exceptions": "The work specifies noncommercial use. Check individual components and consent before any reuse. Link only.",
+      "checked": "2026-12-28"
+    }
+  },
+  {
+    "kind": "model",
+    "title": "Command Module, Apollo 11",
+    "edition": "Smithsonian 3D, d8c6457e-4ebc-11ea-b77f-2e728ce88125",
+    "identifier": "nasm_A19700102000 · A19700102000",
+    "publisher": "Smithsonian National Air and Space Museum",
+    "locale": "en",
+    "url": "https://3d.si.edu/object/3d/command-module-apollo-11:d8c6457e-4ebc-11ea-b77f-2e728ce88125",
+    "credit": "Smithsonian National Air and Space Museum, Command Module, Apollo 11, A19700102000, transfer from NASA",
+    "metadata": {
+      "source": "https://3d.si.edu/object/3d/command-module-apollo-11:d8c6457e-4ebc-11ea-b77f-2e728ce88125",
+      "license": "citation-only",
+      "evidence": "https://3d.si.edu/object/3d/command-module-apollo-11:d8c6457e-4ebc-11ea-b77f-2e728ce88125"
+    },
+    "rights": {
+      "license": "CC0-1.0",
+      "terms": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "evidence": "https://3d.si.edu/object/3d/command-module-apollo-11:d8c6457e-4ebc-11ea-b77f-2e728ce88125",
+      "locator": "Restrictions & Rights and the usage statement for the identified 3D model",
+      "exceptions": "Check the exact model file, third-party marks and other rights. Do not extend the notice to adjacent images or imply endorsement.",
+      "checked": "2026-12-28"
+    }
+  },
+  {
+    "kind": "image",
+    "title": "Navy Bean Seed to Seedling Germination.jpg",
+    "edition": "Commons file revision 2021-02-01 15:55 UTC, 2290 × 1635",
+    "identifier": "Commons File:Navy Bean Seed to Seedling Germination.jpg",
+    "publisher": "Wikimedia Commons",
+    "locale": "en",
+    "url": "https://commons.wikimedia.org/wiki/File:Navy_Bean_Seed_to_Seedling_Germination.jpg",
+    "credit": "Navy Bean Seed to Seedling Germination.jpg, via Wikimedia Commons. Check the photographer credit in the file summary.",
+    "metadata": {
+      "source": "https://commons.wikimedia.org/wiki/File:Navy_Bean_Seed_to_Seedling_Germination.jpg",
+      "license": "citation-only",
+      "evidence": "https://commons.wikimedia.org/wiki/File:Navy_Bean_Seed_to_Seedling_Germination.jpg"
+    },
+    "rights": {
+      "license": "CC-BY-SA-4.0",
+      "terms": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "evidence": "https://commons.wikimedia.org/wiki/File:Navy_Bean_Seed_to_Seedling_Germination.jpg",
+      "locator": "File description, Summary, Licensing and File history",
+      "exceptions": "The file has ShareAlike terms. The page footer and structured data do not license the photograph. Link only.",
+      "checked": "2026-12-28"
+    }
+  }
+]
