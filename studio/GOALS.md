@@ -37,3 +37,65 @@ See the [entry point](README.md) and [interface proposal](design.md).
 - The integration owner must retest the exact combined revision and obtain
   independent review. No human trials, rights clearance, distribution,
   moderation, synchronization or public posting are part of this proposal.
+
+## Verification receipt
+
+2026-12-28 · Implementation `d6d350a58d34c929106a009485eebd99c14d1845`.
+A fresh detached checkout used Python 3.12.14, jsonschema 4.26.0,
+Playwright 1.62.0, headless Chromium 156.0.8078.79, Node 24.22.3 and
+npm 11.19.1. The locked packages were already cached.
+
+```sh
+npm --prefix studio ci --offline --ignore-scripts --no-audit --no-fund
+npm --prefix studio test
+make verify
+git status --porcelain
+```
+
+The studio passed 19 Node tests and 19 Python tests, including 12 offline
+browser journeys. The shared suite passed 83 tests. Its project and catalog
+checks covered six goal records, 256 links, 31 records and 14 relationships.
+Both commands left the checkout clean. All 32 local links in the studio
+documentation were checked separately.
+
+- **Portability.** In addition to boundary cases, 160 deterministic
+  fictional learner files round-tripped byte for byte between the Python
+  and JavaScript implementations. The two visible-text checks agreed for
+  all 1,114,112 Unicode code points. Tests reject duplicate keys, invalid UTF-8,
+  malformed instants, blank or invisible evidence and proposed extra fields.
+  Browser downloads restored the learner file and notebook independently.
+  Corrupt storage, unavailable storage, failed writes, changed copies and
+  deletion failures were exercised separately.
+- **Guest equivalence.** The isolated adapter exercised 57 canonical
+  destinations in each of four editions, including 19 levels and seven
+  inline anchors. The built M1 proof retained all 98 IDs including aliases
+  per edition before saving, with storage attached and after erasure.
+  Separate checks on the generated example resolved 392 direct requests,
+  64 term detours and returns, 20 pathway-step reads, 576 same-file links
+  and 684 cross-edition links. With storage refused, two keyboard detours
+  and Back returned to the selected Portuguese term with visible focus.
+  Closing the guest tab preserved the studio query, language, focus
+  and scroll.
+- **Access and layout.** Chromium checked 320, 375, 768 and 1280 CSS pixels,
+  a simulated touch path with doubled root text, reduced motion and forced
+  colors, English and pt-BR controls, local dates in São Paulo, accentless
+  search, Arabic text direction and identified fallback. The selected
+  axe-core rules reported no violations on the tested views. These results
+  cannot certify accessibility or the language drafts.
+- **Scale and build.** The 1,000-visit case searches the whole list and
+  presents 12 entries at once. The clean and working builds matched byte
+  for byte across 11 generated files totaling 824,706 bytes. The original
+  50,924-byte example catalog was unchanged.
+- **Search timing.** A separate offline Chromium check used 1,000 visits
+  alternating between two terms at one fictional instant. Reusing comparisons
+  within a search reduced the median time for `algebra` from 80 to 24 ms
+  at 375 CSS pixels and from 65 to 24 ms at 1280. Each median covers
+  five runs including layout. The baseline was `5949da5`.
+  All 720 search result comparisons matched across four editions, three
+  record groups, three subject filters and 20 queries. These observations
+  give no performance guarantee for different histories or devices.
+- **Limits.** Managed Chromium refused direct `file:` navigation. All
+  browser checks used an in-memory route with networking off. M1 example
+  pages and callback fixtures were used throughout. Neither a real M2/M4
+  integration nor a published learning journey was exercised. No release,
+  deployment, participation or rights decision is implied.
