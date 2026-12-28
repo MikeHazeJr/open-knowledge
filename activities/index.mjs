@@ -1,7 +1,7 @@
 import { insert } from './html.mjs'
 import { objectCard } from './objects.mjs'
 
-export { activityStrings } from './strings.mjs'
+export { activityKeys, activityStrings } from './strings.mjs'
 
 // This entry point has no access to the example labs or to a private store.
 // The host owns routes and may call focus() after Back or a locale switch.
@@ -13,10 +13,32 @@ export function mountActivity(container, { page, locale, skill, project, onNavig
         || event.shiftKey || event.altKey) return
     const link = event.target.closest('a[data-target]')
     if (!link || !root.contains(link)) return
-    const open = link.hasAttribute('data-project') ? onProject ?? onNavigate : onNavigate
-    if (typeof open !== 'function') return
+    const target = link.dataset.target
+    const returnTo = link.dataset.return
+    if (!link.hasAttribute('data-project') || typeof onProject !== 'function') {
+      if (typeof onNavigate !== 'function') return
+      event.preventDefault()
+      onNavigate(target, { returnTo })
+      return
+    }
+    // If a studio cannot start, the canonical project is still readable.
+    // Ignore late failures after a host has moved to a different view.
+    function readProject() {
+      if (!root.isConnected) return
+      if (typeof onNavigate === 'function') onNavigate(target, { returnTo })
+      else root.ownerDocument.defaultView.location.hash = target
+    }
     event.preventDefault()
-    open(link.dataset.target, { returnTo: link.dataset.return })
+    let result
+    try {
+      result = onProject(target, { returnTo })
+    } catch {
+      readProject()
+      return
+    }
+    Promise.resolve(result).then(value => {
+      if (value === false) readProject()
+    }, readProject)
   }
 
   root.addEventListener('click', route)

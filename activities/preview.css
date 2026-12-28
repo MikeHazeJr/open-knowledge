@@ -1,0 +1,54 @@
+/* The inspection host owns the outer page. The reader imports only activities.css. */
+html { background: #fffefa }
+body { margin: 0 }
+.ok-shell { max-inline-size: 76rem; margin-inline: auto; padding: 0 clamp(1rem, 5vw, 3.5rem) 3rem }
+.ok-shell .ok-skip:not(:focus) { position: absolute; clip-path: inset(50%) }
+.ok-shell .ok-skip:focus { display: inline-block; margin: 1rem }
+.ok-top, .ok-nav, .ok-languages, .ok-index, .ok-choices {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: .5rem 1rem;
+}
+.ok-top, .ok-nav { justify-content: space-between; padding-block: 1rem }
+.ok-top { border-block-end: 1px solid var(--line); margin-block-end: 1.8rem }
+.ok-brand { font: 700 1.55rem/1.2 Georgia, serif; letter-spacing: -.035em; color: var(--pine) }
+.ok-brand::before { content: ""; display: inline-block; width: .73em; height: .73em; margin-inline-end: .38em; background: var(--pine); border-radius: .8em 0 .8em 0 }
+.ok-languages a { padding-block: .38em; font-size: .92rem }
+.ok-languages a[aria-current="page"] { text-decoration: none; color: var(--ink); font-weight: 800 }
+.ok-shell h1 { font-size: clamp(2.45rem, 6.7cqi, 4.6rem); letter-spacing: -.04em; line-height: 1.04; margin-block-end: 1.1rem }
+.ok-intro { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.6rem; align-items: center }
+.ok-intro p { font-size: clamp(1.08rem, 2cqi, 1.25rem); color: var(--muted) }
+.ok-intro .ok-graphic { background: transparent }
+.ok-intro figure { background: #f5f7eb; border-radius: 1rem; padding: 1rem }
+.ok-intro figcaption { font-size: .91rem; color: var(--muted); margin-block-start: 1rem }
+.ok-choices { margin-block-start: 1.3rem; gap: .65rem }
+.ok-choices a { padding: .7rem 1rem; border-radius: .6rem; text-decoration: none; border: 1px solid var(--pine) }
+.ok-intro .ok-choices a:first-child { color: white; background: var(--pine) }
+.ok-choices a:hover { text-decoration: underline }
+.ok-index { border-block: 1px solid var(--line); margin-block: 2rem; padding-block: .75rem; gap: .4rem 1.5rem }
+.ok-index a { padding-block: .4rem }
+.ok-activity .ok-records { margin-block-start: 2rem }
+.ok-record-pair { display: grid; gap: 1rem; grid-template-columns: minmax(0, 1fr); margin-block: 1.35rem }
+.ok-activity .ok-record { padding: clamp(.9rem, 2.7cqi, 1.7rem); border: 1px solid var(--line); border-radius: 1rem }
+.ok-record .ok-object h2 { font-size: 1.45rem }
+.ok-record > a { display: block; margin-block: 1rem }
+.ok-record .ok-object + a { margin-block-end: .7rem }
+.ok-shell .ok-book, .ok-shell footer { padding-block: 2rem; border-block-start: 2px solid var(--pine); margin-block-start: 2rem }
+.ok-book .ok-nav, .ok-shell footer .ok-nav { margin-block-start: 1.5rem }
+.ok-book > table { margin-block: 1.7rem }
+.ok-shell .ok-object .ok-note { font-size: .84rem }
+@container (min-width: 53rem) {
+  .ok-intro { grid-template-columns: minmax(0, 11fr) minmax(0, 10fr); gap: 3rem }
+  .ok-record-pair { grid-template-columns: repeat(2, minmax(0,1fr)) }
+  .ok-record-pair .ok-record:last-child { grid-column: 1 / -1 }
+}
+@media print {
+  .ok-shell { padding: 0; max-inline-size: none }
+  .ok-shell :is(nav,.ok-nav,.ok-choices,.ok-skip) { display: none }
+  .ok-book { break-before: page }
+}
+
+.ok-directory .ok-choices strong { min-inline-size: 4.5rem }
+.ok-directory .ok-choices a { background: var(--paper) }
+.ok-directory + h3, .ok-book h3[id^="values-"] { margin-block-start: 1.55rem }

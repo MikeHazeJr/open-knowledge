@@ -2,6 +2,10 @@
 // revisions and translation review. No preference is read from a device.
 const labels = {
   fallback: ['Requested {requested}. Showing {lang}.', 'Idioma solicitado {requested}. Texto em {lang}.'],
+  lessonFallback: [
+    'For this {requested} request, the lesson, controls and narration are in {lang}.',
+    'Nesta solicitação em {requested}, a atividade, os controles e a narração estão em {lang}.',
+  ],
   controls: ['Controls in {lang} for this {requested} view.', 'Controles em {lang} nesta versão em {requested}.'],
   draft: ['Draft for review', 'Rascunho para revisão'],
   machine: ['Unreviewed translation', 'Tradução sem revisão'],
@@ -29,8 +33,16 @@ const labels = {
     'O que duas observações nos dizem? Explore a questão em texto ou em uma tabela e faça um teste com um modelo. Comece por onde quiser.',
   ],
   catalog: ['Read the full example catalog', 'Ler o catálogo de exemplos completo'],
+  depth: ['Open this example in the catalog', 'Abrir este exemplo no catálogo'],
+  examples: ['Observation records', 'Registros de observação'],
+  labIndex: ['Choose a model', 'Escolha um modelo'],
+  noScript: ['All combinations are listed in the data edition.', 'A versão em dados traz todas as combinações.'],
+  allData: ['All settings and results', 'Todos os ajustes e resultados'],
   textRoute: ['Use text and data only', 'Usar apenas texto e dados'],
   long: ['Detailed description', 'Descrição detalhada'],
+  feedback: ['Feedback', 'Comentário sobre a resposta'],
+  data: ['Data table', 'Tabela de dados'],
+  captions: ['Captions', 'Legendas'],
   caption: ['Caption', 'Legenda'],
   play: ['Play chapters', 'Reproduzir capítulos'],
   pause: ['Pause', 'Pausar'],
@@ -64,6 +76,20 @@ const labels = {
     'Abra uma resposta para ver a explicação. Você pode experimentar outra a qualquer momento.',
   ],
   sources: ['Sources and credits', 'Fontes e créditos'],
+  evidence: ['Background for the fictional checks', 'Contexto das observações fictícias'],
+  reading: ['Read about the string model', 'Saiba mais sobre o modelo da corda'],
+  connection: [
+    'The English sources below need a connection to read in full. The observation records and all activities work offline.',
+    'As fontes em inglês abaixo exigem conexão para a leitura completa. Os registros de observação e todas as atividades funcionam sem internet.',
+  ],
+  stringReference: [
+    'See how the speed depends on tension and mass per length.',
+    'Veja como a velocidade depende da tensão e da massa por comprimento.',
+  ],
+  modesReference: [
+    'Compare fixed ends, nodes and wavelengths in the ideal model.',
+    'Compare as pontas fixas, os nós e os comprimentos de onda no modelo ideal.',
+  ],
   original: [
     'Original AI-assisted diagrams, scripts and examples. Rights pending. References are for reading only.',
     'Diagramas, roteiros e exemplos originais com auxílio de IA. Direitos pendentes. Referências apenas para consulta.',
@@ -79,6 +105,15 @@ const labels = {
 function edition(index) {
   return Object.freeze(Object.fromEntries(Object.entries(labels).map(([key, row]) => [key, row[index]])))
 }
+
+// Proposed overlap with the shared UI keys. Keep local wording until the
+// owner accepts the shared controls. Other keys belong to the examples.
+export const activityKeys = Object.freeze({
+  'activity.reset': 'reset', 'activity.hint': 'hint', 'activity.feedback': 'feedback',
+  'activity.data': 'data', 'activity.caption': 'caption', 'activity.captions': 'captions',
+  'activity.transcript': 'transcript', 'activity.description': 'long',
+  'activity.pause': 'pause', 'activity.resume': 'resume',
+})
 
 export const activityStrings = Object.freeze({ en: edition(0), 'pt-BR': edition(1) })
 

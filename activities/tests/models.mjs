@@ -1,0 +1,114 @@
+import assert from 'node:assert/strict'
+import { test } from 'node:test'
+import { compareInstants, controls, interval, possibleDays, stringModes, simulationView, stringPath } from '../simulations.mjs'
+
+const close = (x, y) => assert.ok(Math.abs(x - y) < 1e-9, `${x} != ${y}`)
+
+test('all nine fictional check scenarios narrow the correct side of the window', () => {
+  let count = 0
+  for (const day of [4.5, 5, 5.5]) {
+    for (const finding of ['unknown', 'absent', 'present']) {
+      count++
+      const state = { day, finding }
+      const result = interval(state)
+      const { lower, upper, width } = result
+      assert.ok(lower < upper && lower >= 4 && upper <= 6)
+      assert.equal(width, upper - lower)
+      // Exhaust a separate set of candidate times including both endpoints.
+      for (let t = 3.75; t <= 6.25; t += 0.125) {
+        const consistent = t > 4 && t <= 6 && (finding === 'unknown' || (t <= day) === (finding === 'present'))
+        assert.equal(t > lower && t <= upper, consistent)
+      }
+      const { plot, rows, selected, values } = simulationView('interval', state, 'en')
+      assert.deepEqual(rows[selected].slice(1), [lower, upper, width].map(String))
+      assert.equal(plot.start.cx, 40 + 160 * (lower - 4))
+      assert.equal(plot.end.cx, 360 - 160 * (6 - upper))
+      assert.equal(plot.band.width, plot.end.cx - plot.start.cx)
+      assert.equal(plot.band.x, plot.start.cx)
+      assert.ok(values.description.includes('excluded') && values.description.includes('included'))
+    }
+  }
+  assert.equal(count, 9)
+  assert.deepEqual(interval().rows.map(r => r.width), [2, 1, 1])
+})
+
+test('all 320 string settings conserve wave speed and period identities, including after formatting', () => {
+  let count = 0
+  const [lengths, tensions, densities, modes] = controls.string.map(field => field.values)
+  for (const length of lengths) for (const tension of tensions) {
+    for (const density of densities) for (const mode of modes) {
+      const input = { length, tension, density, mode }
+      const result = stringModes(input)
+      assert.deepEqual(result, stringModes(input))
+      close(result.speed ** 2 * density, 1000 * tension)
+      close(result.period * result.frequency, 1000)
+      close(result.wavelength * result.frequency, result.speed)
+      close(result.wavelength / 2 * mode, length)
+      close(result.frequency / mode, result.rows[0].frequency)
+      assert.equal(result.nodes, mode + 1)
+      const { rows, selected, plot } = simulationView('string', input, 'en')
+      assert.ok(Math.abs(Number(rows[selected][2].replaceAll(',', '')) - result.frequency) <= 0.00051)
+      assert.equal(Object.values(plot).filter(node => node.visibility === 'visible').length, mode + 1)
+      assert.equal(plot.node0.cx, 28)
+      assert.equal(plot['node' + mode].cx, 372)
+      count++
+    }
+  }
+  assert.equal(count, 320)
+  close(stringModes().speed, 100)
+  close(stringModes().frequency, 100)
+  for (const settings of [{ length: 0.25 }, { tension: 160 }, { density: 1 }, { mode: 2 }]) {
+    close(stringModes(settings).frequency, 200)
+  }
+})
+
+test('standing modes have all expected stationary nodes and opposite extrema', () => {
+  for (let mode = 1; mode <= 4; mode++) {
+    const points = phase => stringPath(mode, phase).slice(1).split('L').map(p => p.split(',').map(Number))
+    const a = points(0)
+    const b = points(Math.PI)
+    const rest = points(Math.PI / 2)
+    assert.equal(a.length, 97)
+    for (let i = 0; i <= 96; i++) {
+      close(rest[i][1], 84)
+      close(a[i][1] + b[i][1], 168)
+      assert.equal(a[i][1] === 84, (i * mode) % 96 === 0)
+    }
+  }
+})
+
+test('Brazilian results retain decimal comma and numeric precision is independent of UI', () => {
+  const pt = simulationView('interval', { day: 4.5, finding: 'present' }, 'pt-BR')
+  assert.match(pt.values.bounds, /dia 4,5/)
+  assert.deepEqual(pt.rows[2].slice(1), ['4', '4,5', '0,5'])
+  assert.equal(simulationView('string', {}, 'pt-BR').rows[2][1], '0,333')
+  assert.equal(simulationView('string', {}, 'en').rows[2][1], '0.333')
+})
+
+test('reject out-of-range values, unknown keys and units hidden inside strings', () => {
+  for (const bad of [{ day: 4 }, { day: 6 }, { finding: 'yes' }, { timing: 5 }]) {
+    assert.throws(() => interval(bad), RangeError)
+  }
+  for (const bad of [
+    { length: 0 }, { tension: -1 }, { density: '4 g/m' }, { length: '0,5' },
+    { density: NaN }, { mode: Infinity }, { mode: 1.5 }, { unknown: 10 },
+  ]) {
+    assert.throws(() => stringModes(bad), RangeError)
+  }
+  assert.throws(() => simulationView('other', {}, 'en'), RangeError)
+  assert.throws(() => stringPath(0), RangeError)
+})
+
+test('all 900 time pairs use the current check and distinct plausible instants', () => {
+  let checked = 0
+  for (const day of [4.5, 5, 5.5]) for (const finding of ['unknown', 'absent', 'present']) {
+    for (const first of possibleDays) for (const second of possibleDays) {
+      const fits = t => t > 4 && t <= 6 && (finding === 'unknown' || (t <= day) === (finding === 'present'))
+      const response = compareInstants({ day, finding }, first, second, 'en')
+      assert.equal(response.startsWith('Both instants fit'), first !== second && fits(first) && fits(second))
+      checked++
+    }
+  }
+  assert.equal(checked, 900)
+  assert.throws(() => compareInstants({}, '5', 6, 'en'), RangeError)
+})

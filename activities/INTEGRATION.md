@@ -48,3 +48,91 @@ view.destroy()
 Only the integration owner changes shared contracts, CI and milestone records.
 Test the exact combined revision again after integration. No other lane has to
 adopt the inspection host.
+
+## Focus and optional services
+
+Call `view.focus(target)` after mounting to restore a canonical heading or
+term. It returns false for a missing passage and does not move focus to a
+substitute. A host can keep its own DOM IDs. The mount marks elements with
+`data-passage` and queries only its own subtree. The standalone host uses
+the same renderer with canonical IDs. Preserve M2's selected query, language,
+scroll position, focused term and network state in M2 on a detour.
+Use `view.destroy()` on departure. Repeating it is safe.
+
+Omit `onProject` to use normal reading. If a supplied callback returns
+false, throws or rejects while the activity is still mounted, the canonical
+project opens via `onNavigate` or its fragment. Successful project callbacks
+need no return value. M5 owns any follow-up discussion of saving, resuming
+or deleting a project. The control never passes learner answers.
+
+The M6 proposal at `7d398300ae4ed50e9fe58ddfe58160e3eb41653c` offers ten
+overlapping controls. The `activityKeys` export maps its `activity.*` keys
+to local keys in `activityStrings[lang]`. The mapped suffixes are `reset`,
+`hint`, `feedback`, `data`, `caption`, `captions`, `transcript`, `description`,
+`pause` and `resume`. Descriptions use the local key `long`. Keep M6 in
+charge of the eventual shared wording. Localized scripts, explanatory
+feedback, units and figure descriptions require a separate content review.
+
+## Example-only integration
+
+Do not expose the [inspection lessons](labs.mjs) to a guest. M2 can inspect
+them separately in a local test build. Use explicit imports there.
+
+```js
+import { mountExampleLab } from './activities/labs.mjs'
+
+const example = { notes, table, project, skill }
+const observations = mountExampleLab(first, { model: 'interval', example, locale: 'pt-BR' })
+const waves = mountExampleLab(second, { model: 'string', locale: 'pt-BR' })
+// On leaving this local inspection view
+observations.destroy()
+waves.destroy()
+```
+
+Use `Reader.read()` for each field of `example` with the exact four targets
+exported in [windowPaths](interval.mjs). Supply the same requested edition
+for all four. The first example verifies mode, revision, objective, project
+and table cells. If the data change, stop using that worked example and
+review its calculations. The generic v1 component remains independent.
+The separate physics draft has no production record binding. M3 should
+propose a scoped objective and source-backed claims before one is assigned.
+
+The [static host](preview.py) puts fixed controller code and style in each
+inspection page, with content hashes and relative links to data and the
+M1 proof. Only the user can open an external reading link. The companion
+data pages contain no scripts. No history APIs or learner snapshots enter
+the build. Keep these inspection copies out of M6's public downloads.
+
+## Future catalog proposal for the integration owner
+
+No wire change is required for this branch. In a future catalog revision,
+consider optional enhancements attached to the existing learning object.
+Retain the original v1 text or fictional table and all of its anchors as a
+complete fallback. These fragments illustrate the request for discussion.
+They are invalid in v1.
+
+| Addition | Minimal example or requirement |
+| --- | --- |
+| Simulation | `"simulation": {"model":"event-window","revision":1}`. Resolve a reviewed model and parameter set through an allowlist. Pin units, ranges, assumptions, equation revision, accessible table, manual method, test vectors and localized control names. Never execute code from content |
+| Media | `"media": {"chapters":[{"caption":{"en":"Example"}}]}` demonstrates the failing field. A complete proposal needs stable chapter keys, ordered start and end times in integer milliseconds, localized titles, narration language, captions, transcript, audio description or descriptive transcript, labeled stills and long descriptions |
+| Rights | Reference a reviewed ledger item and exact revision for every original, adaptation, translated script, illustration, recorded performance and embedded component. Carry credits and notices with each representation. If fields are inadequate, hold that representation for further review |
+| Download | `"downloads":[{"type":"text/html"}]` demonstrates the failing field. Require approved local files only, media type, byte count, content digest, language, dependency and rights manifest, accessible base edition and withdrawal or update instructions |
+
+The [negative CLI check](tests/test_contract.py) inserts those three minimal
+examples independently into a temporary copy. All fail catalog v1 validation.
+The [consumer check](tests/interval.mjs) also rejects an unsupported
+representation kind and mismatched rows.
+
+1. Have the integration owner agree a version, validation rules, controlled
+   renderer IDs and review dependencies first. Keep the learner format intact.
+2. Migrate by retaining IDs, field languages, level anchors, rights and
+   translation revisions. Existing records need no enhancement. Support
+   lossless round trips and explicit v1 rejection of the new version.
+3. Require ordinary guest access to the base lesson with media missing,
+   unsupported or disabled. Recheck derivatives and translated alternatives
+   on every source, parameter, script or rights change. Verify digest,
+   timings, selection, direction, captions, attribution and accessible
+   equivalence before distribution.
+4. For rollback retain the last independently approved, non-withdrawn v1
+   package, including its original rights and metadata. Do not downgrade by
+   stripping fields from a new package. Recheck deep links on both versions.
