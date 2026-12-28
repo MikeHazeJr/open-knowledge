@@ -7,10 +7,12 @@ on the same frozen build. A skipped, unsupported or unobserved case cannot pass.
 
 ### iPhone first
 
-Use a physical iPhone in portrait with Safari, the integrated regular reader,
-a fresh disposable profile, connectivity on, no saved state, history off and
-Reduce Motion on. Start in pt-BR. Record iOS, Safari, text setting, viewport
-and enabled voices. Use fictional work only. Follow I1–I10 in order.
+Use a physical iPhone in portrait with Safari and the integrated regular
+reader. Start online in a fresh disposable profile with no saved state.
+Keep Studio visit recording and browser-copy saving off. Leave Safari’s
+native tab history available for the two Forward actions in I9.
+Enable Reduce Motion and start in pt-BR. Record iOS, Safari, text setting,
+viewport and enabled voices. Use fictional work only. Follow I1–I10 in order.
 
 Run twice, independently. First tap with VoiceOver off. Then use VoiceOver,
 swiping to move, double-tapping to activate and using the native picker or

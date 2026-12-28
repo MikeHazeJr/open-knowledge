@@ -8,8 +8,8 @@ recruit, collect data, distribute drafts or launch.
 
 ## First run
 
-1. Wait for the regular reader to include Studio and the paired lesson.
-   Freeze one private build, record its exact commit and package digest, then
+1. Freeze one private build that includes both Studio and the paired
+   lesson in the regular reader. Record its exact commit and package digest, then
    start with the [physical iPhone route](matrix.md#iphone-first).
    A separate example, a proposed hook or a missing control leaves the case open.
 2. Run the [combined checks](matrix.md) on that same build. Before any learner
@@ -63,7 +63,7 @@ its stated build and fixture.
 | `python3 -m studio.atlas --hooks` and `git apply --check` on its output | The proposal applied cleanly in a dry run. The [earlier Studio receipt](../docs/goals/INDEX.md#studio-in-the-atlas-example) covers [b8ac1d4](https://github.com/MikeHazeJr/open-knowledge/commit/b8ac1d4d782ee88b230a4056358844aaa54a3f10) and an example host only. |
 | `python3 -m authoring coverage --catalog content/pilot --require-complete` and `python3 -m knowledge coverage --json` | Strict review exited 1. Each language has 163 unreviewed targets despite complete fields. The separate inventory reports 765 planned and 15 draft entries, zero reviewed or published. |
 
-### Private route rehearsal and open focus finding for M2
+### Private route rehearsal at the planning snapshot
 
 In a separate Playwright rehearsal, Chromium 151 and WebKit 26.5 loaded
 the private paired build at 390 × 844 with touch emulation, reduced motion,
@@ -73,9 +73,20 @@ request total per engine. Switching retained 50 Hz, chapter three and its
 transcript. Both returns landed on the intended targets. Forward and reopening
 kept the trial. Studio was absent.
 
-**Mid-passage enlargement needs investigation.** At the I1 term with default
+**Mid-passage enlargement failed at that snapshot.** At the I1 term with default
 text, wait for fonts, then set the root font size to 200% without moving
 focus. After 1.2 seconds the focused term's top moved from 24 to 2,740 CSS
 pixels in WebKit while the document stayed 390 pixels wide. Tab then Shift+Tab
 brought it back. Chromium kept it visible at 647 pixels. Repeat I2 on actual
 Safari. A CSS override cannot establish iOS text or VoiceOver behavior.
+
+## Later technical checks
+
+The [standard reader](../reader/README.md#include-studio) now offers Studio.
+The [paired draft](../reader/WORKSHOP.md) still runs separately. The
+[moved pilot inspection](../offline/edition-checks.md#reopen-the-pilot-with-its-string-workshop)
+checked that draft in Chromium. In WebKit, loaded pages worked offline,
+but cold navigation failed before a response and the linked return remains
+unverified. The [enlargement fix](../docs/goals/INDEX.md#live-enlargement-in-the-reader)
+passed emulated checks only. The [M3 packet](../content/pilot/review-packet/README.md)
+lists the outstanding editorial work. All 36 cases remain open.

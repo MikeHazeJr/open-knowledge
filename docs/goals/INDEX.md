@@ -259,12 +259,55 @@ offline. WebKit rejected the in-memory navigation before load when started
 offline. Its check passed with offline status confirmed after document load
 and before interaction. M2 remains open at zero WP.
 
+### Moved pilot and string workshop
+
+M6 [7784647](https://github.com/MikeHazeJr/open-knowledge/commit/77846477bd2ec9d5eeb512a78d63e1ac0d865bbd)
+landed in [5d9a0af](https://github.com/MikeHazeJr/open-knowledge/commit/5d9a0af6f41eb2c5a31ec0a6228a10b809b54a1f).
+[CI](https://github.com/MikeHazeJr/open-knowledge/actions/runs/52370913033)
+passed 83 shared tests. All 19 focused checks passed. The [private inspection](../../offline/edition-checks.md)
+rebuilt the 384,086-byte pilot text ZIP byte for byte and checked 6,872 links.
+The 11-file temporary copy paired catalog revision 5 with the pinned workshop
+at 13 addresses per language. Media stayed out of the ZIP. Both ordinary
+builders refused the draft.
+
+Integration reproduced the Chromium 151 journeys from cold and loaded
+contexts. The independent review also covered 156. Version 151 needed
+the offline transition before interaction.
+Both languages retained the 50 Hz trial and focus through returns with zero
+storage attempts. A fresh start restored 100 Hz. The script-free pages matched
+640 calculated rows and eight caption and transcript pairs.
+In the independent review WebKit 26.5 failed before its first cold response.
+Loaded pages worked offline
+but the linked offline return remains unverified. Managed policy blocked the
+direct-file probe in the original check. Integration did not repeat it.
+
+### Editorial and qualification planning
+
+M3 [188f40e](https://github.com/MikeHazeJr/open-knowledge/commit/188f40ed220f530fb2b0ecf63272d4afd7a6cbef)
+landed in [715d439](https://github.com/MikeHazeJr/open-knowledge/commit/715d439c20fd79087a816fbcb515a025bb5a911a).
+[CI](https://github.com/MikeHazeJr/open-knowledge/actions/runs/52371166116)
+passed 83 shared tests. Five [packet checks](../../content/pilot/review-packet/README.md)
+passed and 992 local links resolved. The index maps 163 targets in two
+languages to 730 planned checks. Ten safety targets need specialists in
+both languages. Original rights and 45 source-use decisions remain open.
+The packet records no approvals and leaves the pilot and inventory unchanged.
+
+M9 [7c1064e](https://github.com/MikeHazeJr/open-knowledge/commit/7c1064e45a24ec35a83b8fe619699646b7610e8a)
+landed in [1e22768](https://github.com/MikeHazeJr/open-knowledge/commit/1e22768767fa9b52f9524c484b61ca9ade649fa5).
+[CI](https://github.com/MikeHazeJr/open-knowledge/actions/runs/52371347972)
+passed 83 shared tests.
+The [plan validator](../../qualification/README.md) checked 36 case definitions
+and separate touch and VoiceOver instructions. All cases remain open.
+These technical and planning checkpoints earn no additional WP.
+
 ### Remaining integration checks
 
-- Repeat live enlargement on physical Safari with system text settings and
-  VoiceOver. Verify offline startup and direct file access separately.
-- Compare a future offline pilot edition with the same lesson and media
-  revisions. The existing text ZIP contains the separate example only.
+- Check cold WebKit startup and linked offline returns. Verify direct files
+  where authorized. Repeat live enlargement on physical Safari with system
+  text settings and VoiceOver.
+- Test Studio and the paired lesson together on one frozen reader build.
+  Compare download size, edition coverage, update and recovery behavior
+  against an authorized package before distribution.
 - Keep technical checks separate from qualified language, subject and safety
   review, item permissions, real-device and assistive-technology checks and
   a consented learner study. M8 drafts remain outside this integration.
