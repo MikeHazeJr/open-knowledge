@@ -22,6 +22,7 @@ python3 -m offline plan --preview
 python3 -m offline pack "$work/reading.zip" --preview
 python3 -m offline verify "$work/reading.zip" --preview
 python3 -m offline restore "$work/reading.zip" "$work/edition" --preview
+python3 -m offline verify-copy "$work/edition" --preview
 python3 -m knowledge check "$work/edition/catalog.json"
 python3 -m knowledge read --catalog "$work/edition/catalog.json" --preview --locale pt-BR learning-object:seedling-stages/compare/folha
 ```
@@ -46,6 +47,74 @@ python3 -m knowledge read --catalog "$work/edition/catalog.json" --preview --loc
    depth, return and language before adopting the new copy. Keep the old directory intact.
    A failed write can leave a partial **new** file or directory. Verify again with a fresh
    destination. Do not assume printed or disconnected copies can be recalled.
+
+## Check an update and recover from an interruption
+
+Keep the prior folder, ZIP and trusted source until the replacement works.
+If you use [Studio](../studio/README.md#privacy-and-portability), export
+`records.learner.json` and `notebook.md` to a separate private location.
+Both are unencrypted. Reading a module never needs these files. Restoring
+a module does not import them, start recording or move a browser profile.
+
+For a local exercise, continue in the same shell after **Try it**. The next
+source is the bilingual draft of the example. Stop at the first failure.
+Review the plan for coverage and space for the ZIP **and** its extracted
+files, in addition to the previous copy.
+
+```sh
+previous="$work/edition/catalog.json"
+source=content/example/bilingual
+python3 -m offline plan --catalog "$source" --previous "$previous" --preview
+python3 -m offline pack "$work/edição local.zip" --catalog "$source" --previous "$previous" --preview
+python3 -m offline verify "$work/edição local.zip" --catalog "$source" --previous "$previous" --preview
+python3 -m offline restore "$work/edição local.zip" "$work/updated" --catalog "$source" --previous "$previous" --preview
+python3 -m offline verify-copy "$work/updated" --catalog "$source" --previous "$previous" --preview
+```
+
+`restore` reads back every generated file before reporting success.
+After a move, run `verify-copy` with the new path and the same trusted
+source and build. It reads only the expected files. It leaves extra files
+alone and cannot certify the folder for sharing. Use the original source
+for comparison, even if the copy contains its own `catalog.json`.
+
+| If this happens | What to do |
+| --- | --- |
+| ZIP missing, incomplete or for a different revision | Keep using the prior edition. Get a complete matching archive or rebuild it at a fresh path. Run `verify` before restoring. |
+| Disk fills or `verify-copy` fails | Leave the partial folder alone. Free enough space and repeat `restore` and `verify-copy` with an unused directory. Do not mix files from two revisions. |
+| Compatibility check fails | Keep the prior copy. Reconcile revision history and stable addresses with the editor before retrying. |
+
+To recover the original example independently in the same shell, use a new
+folder. This does not install an older revision over a newer one.
+
+```sh
+python3 -m offline restore "$work/reading.zip" "$work/recovered" --preview
+python3 -m offline verify-copy "$work/recovered" --preview
+python3 -m knowledge read --catalog "$work/recovered/catalog.json" --preview --locale pt-BR learning-object:seedling-stages/compare/folha
+```
+
+**Se a cópia falhar**, continue usando a edição anterior. Confira o arquivo
+ZIP e o espaço disponível. Restaure a edição em uma pasta nova e verifique
+os arquivos com `verify-copy`. Guarde as duas exportações do Estúdio em
+outro local privado.
+
+### Rehearse the pilot revision change
+
+```sh
+CHROMIUM_PATH="" python3 -m accessibility.check_offline_recovery --preview
+CHROMIUM_PATH="" python3 -m unittest -v accessibility.test_offline_recovery
+```
+
+The [diagnostic](../accessibility/check_offline_recovery.py) labels a
+synthetic update in both languages, keeps draft decisions and rejects
+the old workshop pairing. It saves an already generated text ZIP from a
+keyboard-operated test link in offline Chromium, moves and renames the
+archive, and compares it with a trusted rebuild. It checks a stopped
+transfer, a partial folder, recovery of both revisions and the same passage
+from a fictional learner export. Notebook bytes are opaque. The diagnostic
+deletes its own temporary copies and prints only aggregate fixture results.
+The [tests](../accessibility/test_offline_recovery.py) also simulate a full
+disk. The browser uses an in-memory Blob. Hosted delivery, direct file
+opening, Studio import and physical storage limits need separate evidence.
 
 ## What is checked
 

@@ -52,6 +52,17 @@ class Edition:
             if stream.read(len(expected) + 1) != expected:
                 raise Invalid("archive differs from this build and catalog")
 
+    def verify_copy(self, directory):
+        """Check just the generated files, even after a move. Never scan for local notes."""
+        root = Path(directory)
+        for name, expected in self.files.items():
+            path = root / name
+            if not path.is_file() or path.is_symlink():
+                raise Invalid("incomplete edition. Restore to a new directory.")
+            with path.open("rb") as stream:
+                if stream.read(len(expected) + 1) != expected:
+                    raise Invalid("edition differs from this build and catalog. Restore to a new directory.")
+
     def restore(self, archive, destination):
         self.verify(archive)
         root = Path(destination)
@@ -59,6 +70,7 @@ class Edition:
         for name, data in self.files.items():
             with (root / name).open("xb") as target:
                 target.write(data)
+        self.verify_copy(root)
 
 
 def _reading(data, guide):
