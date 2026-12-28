@@ -1,0 +1,236 @@
+{
+  "domains": [
+    {
+      "id": "math-reasoning",
+      "label": {
+        "en": "Mathematics and reasoning",
+        "es": "Matemáticas y razonamiento",
+        "pt-BR": "Matemática e raciocínio",
+        "ar": "الرياضيات والاستدلال"
+      },
+      "scope": {
+        "en": "Number, logic, patterns, measurement, probability and data.",
+        "pt-BR": "Números, lógica, padrões, medidas, probabilidade e dados."
+      }
+    },
+    {
+      "id": "physical-science",
+      "label": {
+        "en": "Physical and Earth sciences",
+        "es": "Ciencias físicas y de la Tierra",
+        "pt-BR": "Ciências físicas e da Terra",
+        "ar": "العلوم الفيزيائية وعلوم الأرض"
+      },
+      "scope": {
+        "en": "Physics, chemistry, Earth systems, astronomy and observable phenomena.",
+        "pt-BR": "Física, química, sistemas terrestres, astronomia e fenômenos observáveis."
+      }
+    },
+    {
+      "id": "theoretical-science",
+      "label": {
+        "en": "Theoretical sciences",
+        "es": "Ciencias teóricas",
+        "pt-BR": "Ciências teóricas",
+        "ar": "العلوم النظرية"
+      },
+      "scope": {
+        "en": "Models, derivations, testable predictions and clearly identified speculative ideas.",
+        "pt-BR": "Modelos, deduções, previsões que podem ser testadas e ideias especulativas identificadas como tais."
+      }
+    },
+    {
+      "id": "life-science",
+      "label": {"en": "Life sciences", "es": "Ciencias de la vida", "pt-BR": "Ciências da vida", "ar": "علوم الحياة"},
+      "scope": {
+        "en": "Cells, DNA, genetics, development, evolution and ecology.",
+        "pt-BR": "Células, DNA, genética, desenvolvimento, evolução e ecologia."
+      }
+    },
+    {
+      "id": "plants",
+      "label": {
+        "en": "Botany and horticulture",
+        "es": "Botánica y horticultura",
+        "pt-BR": "Botânica e horticultura",
+        "ar": "علم النبات والبستنة"
+      },
+      "scope": {
+        "en": "Plants, their structures, development, environments and cultivation.",
+        "pt-BR": "As plantas, suas estruturas, seu desenvolvimento, os ambientes em que vivem e seu cultivo."
+      }
+    },
+    {
+      "id": "medicine-health",
+      "label": {"en": "Medicine and health", "es": "Medicina y salud", "pt-BR": "Medicina e saúde", "ar": "الطب والصحة"},
+      "scope": {
+        "en": "Health literacy, evidence and human health. Clinical review required before publication.",
+        "pt-BR": "Como compreender informações e avaliar evidências sobre a saúde humana. O conteúdo exige revisão clínica antes da publicação."
+      }
+    },
+    {
+      "id": "technology-engineering",
+      "label": {
+        "en": "Technology and engineering",
+        "es": "Tecnología e ingeniería",
+        "pt-BR": "Tecnologia e engenharia",
+        "ar": "التكنولوجيا والهندسة"
+      },
+      "scope": {
+        "en": "Computing, design, materials, systems, making and simulation.",
+        "pt-BR": "Computação, elaboração de projetos, materiais, sistemas, construção e simulação."
+      }
+    },
+    {
+      "id": "arts-media",
+      "label": {
+        "en": "Arts and creative production",
+        "es": "Artes y producción creativa",
+        "pt-BR": "Artes e produção criativa",
+        "ar": "الفنون والإنتاج الإبداعي"
+      },
+      "scope": {
+        "en": "Visual arts, craft, storytelling, performance, entertainment and media production.",
+        "pt-BR": "Artes visuais, artesanato, narrativas, artes cênicas, entretenimento e produção de mídia."
+      }
+    },
+    {
+      "id": "music",
+      "label": {"en": "Music and sound", "es": "Música y sonido", "pt-BR": "Música e som", "ar": "الموسيقى والصوت"},
+      "scope": {
+        "en": "Listening, composition, instruments, acoustics and musical cultures.",
+        "pt-BR": "Escuta, composição, instrumentos, acústica e culturas musicais."
+      }
+    },
+    {
+      "id": "people",
+      "label": {
+        "en": "People, cultures and everyday skills",
+        "es": "Personas, culturas y habilidades cotidianas",
+        "pt-BR": "Pessoas, culturas e habilidades do dia a dia",
+        "ar": "الناس والثقافات والمهارات اليومية"
+      },
+      "scope": {
+        "en": "History, society, philosophy, language, communication and practical skills.",
+        "pt-BR": "História, sociedade, filosofia, linguagem, comunicação e habilidades práticas."
+      }
+    }
+  ],
+  "lenses": [
+    {
+      "id": "patterns",
+      "label": {"en": "Patterns", "es": "Patrones", "pt-BR": "Padrões", "ar": "الأنماط"},
+      "scope": {"en": "What repeats? What differs?", "pt-BR": "O que se repete? O que é diferente?"}
+    },
+    {
+      "id": "causation",
+      "label": {"en": "Cause and effect", "es": "Causa y efecto", "pt-BR": "Causa e efeito", "ar": "السبب والنتيجة"},
+      "scope": {
+        "en": "What mechanism and evidence connect these events?",
+        "pt-BR": "Que mecanismo liga esses acontecimentos? Que evidências sustentam essa ligação?"
+      }
+    },
+    {
+      "id": "scale",
+      "label": {
+        "en": "Scale and measurement",
+        "es": "Escala y medición",
+        "pt-BR": "Escala e medição",
+        "ar": "المقياس والقياس"
+      },
+      "scope": {
+        "en": "Which unit, interval and precision fit the question?",
+        "pt-BR": "Que unidade, intervalo e grau de precisão são adequados à pergunta?"
+      }
+    },
+    {
+      "id": "systems",
+      "label": {
+        "en": "Systems and models",
+        "es": "Sistemas y modelos",
+        "pt-BR": "Sistemas e modelos",
+        "ar": "الأنظمة والنماذج"
+      },
+      "scope": {
+        "en": "Where are the boundaries? Which assumptions matter?",
+        "pt-BR": "Onde estão os limites do sistema? Que hipóteses fazem diferença?"
+      }
+    },
+    {
+      "id": "flows",
+      "label": {"en": "Matter and energy", "es": "Materia y energía", "pt-BR": "Matéria e energia", "ar": "المادة والطاقة"},
+      "scope": {
+        "en": "What enters, leaves or changes form?",
+        "pt-BR": "O que entra, o que sai e o que se transforma?"
+      }
+    },
+    {
+      "id": "form",
+      "label": {
+        "en": "Structure and function",
+        "es": "Estructura y función",
+        "pt-BR": "Estrutura e função",
+        "ar": "البنية والوظيفة"
+      },
+      "scope": {
+        "en": "How does the arrangement affect what is possible?",
+        "pt-BR": "Como a disposição das partes influencia o que é possível fazer?"
+      }
+    },
+    {
+      "id": "change",
+      "label": {
+        "en": "Stability and change",
+        "es": "Estabilidad y cambio",
+        "pt-BR": "Estabilidade e mudança",
+        "ar": "الثبات والتغير"
+      },
+      "scope": {
+        "en": "What changes, when, and relative to which starting point?",
+        "pt-BR": "O que muda, quando e em relação a que ponto de partida?"
+      }
+    },
+    {
+      "id": "evidence",
+      "label": {
+        "en": "Evidence and uncertainty",
+        "es": "Evidencia e incertidumbre",
+        "pt-BR": "Evidências e incerteza",
+        "ar": "الأدلة وعدم اليقين"
+      },
+      "scope": {
+        "en": "Which conclusions do these observations support? What remains unknown?",
+        "pt-BR": "Que conclusões as observações sustentam? O que ainda não sabemos?"
+      }
+    },
+    {
+      "id": "perspective",
+      "label": {
+        "en": "Perspective and ethics",
+        "es": "Perspectiva y ética",
+        "pt-BR": "Perspectiva e ética",
+        "ar": "وجهات النظر والأخلاق"
+      },
+      "scope": {
+        "en": "Whose experience is represented? Who may be affected?",
+        "pt-BR": "De quem são as experiências retratadas? Quem pode ser afetado?"
+      }
+    },
+    {
+      "id": "design",
+      "label": {"en": "Creative design", "es": "Diseño creativo", "pt-BR": "Design criativo", "ar": "التصميم الإبداعي"},
+      "scope": {
+        "en": "What might you make, compare or revise?",
+        "pt-BR": "O que você poderia criar, comparar ou rever?"
+      }
+    }
+  ],
+  "relations": {
+    "hard-prerequisite": {"en": "Recommended background", "es": "Base recomendada", "pt-BR": "Base recomendada", "ar": "خلفية موصى بها"},
+    "soft-foundation": {"en": "Helpful background", "es": "Base útil", "pt-BR": "Base útil", "ar": "خلفية مفيدة"},
+    "association": {"en": "Related to", "es": "Se relaciona con", "pt-BR": "Tem relação com", "ar": "يرتبط بـ"},
+    "causes": {"en": "Can cause", "es": "Puede causar", "pt-BR": "Pode causar", "ar": "قد يؤدي إلى"},
+    "application": {"en": "Applied in", "es": "Se aplica en", "pt-BR": "Aplica-se em", "ar": "يُطبَّق في"},
+    "evidence": {"en": "Evidence from", "es": "Evidencia de", "pt-BR": "Evidências de", "ar": "دليل من"}
+  }
+}
