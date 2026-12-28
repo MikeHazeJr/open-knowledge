@@ -3,6 +3,28 @@
 **Status** · Optional Atlas interface for technical review. No M5 acceptance
 or work points claimed.
 
+## Import after local archive recovery
+
+The [recovery check](tests/test_recovery.py) starts from
+`74873f7004105633549d84f2e6b64ef4cd6455d8`. After [setup](README.md#run-the-checks)
+and `npm --prefix studio run build`, run
+`python3 -m unittest -v studio.tests.test_recovery` from the project root.
+
+The [offline rehearsal](../accessibility/check_offline_recovery.py) rejects
+an interrupted update and an incomplete folder. It preserves revision 5,
+restores its backup separately and verifies synthetic revision 6 alongside it.
+Both archives contain only the eight reading files. The test pairs the
+restored revision 5 text with the matching private Studio and workshop in
+memory. Revision 6 remains text only. Draft and rights checks still apply.
+
+Offline Chromium 156.0.8078.79 imported two fictional pairs of files in
+both English and Brazilian Portuguese with browser storage refused. One pair
+came from Studio downloads and one from the rehearsal. Each confirmed import
+kept the selected language. Bookmarks and Resume returned keyboard focus to
+their exact targets. Both files re-exported byte for byte with recording still
+paused. A written note retained the 50 Hz result. The new document opened
+the model at 100 Hz. These are automated checks with mobile emulation.
+
 ## Private workshop inspection
 
 The [combined check](../reader/WORKSHOP.md#include-studio) starts from
