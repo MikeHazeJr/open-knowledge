@@ -122,6 +122,25 @@ class Journeys(Guest):
         self.assertEqual(p.evaluate('storageAccess'), [])
         self.assertEqual(len(self.requests), 1)
 
+    def test_return_from_depth_in_same_record_then_outer_occurrence(self):
+        package = bilingual()
+        concept = record(package, 'concept:true-leaf')
+        inner = MIDDLE + '/closer'
+        for lang, body in concept['levels'][0]['body'].items():
+            body.extend([' · ', {'text': concept['label'][lang], 'anchor': 'closer',
+                                 'target': concept['id'], 'level': 'limits'}])
+        p = self.open(START, files=build_files(package), storage='refused')
+        for anchor, target in [(START, MIDDLE), (inner, 'concept:true-leaf/limits')]:
+            element(p, anchor).click()
+            element(p, 'dive-' + anchor).click()
+            self.focused(p, target)
+        p.locator('#language').select_option('pt-BR')
+        for anchor in (inner, START):
+            p.locator('#return-term').click()
+            self.focused(p, anchor)
+            self.assertEqual(p.url.split('#')[1], anchor)
+        self.assertEqual(p.evaluate('storageAccess'), [])
+
     def test_repeated_term_after_translation_reorder_and_literal_markup(self):
         package = bilingual()
         question = record(package, 'question:first-leaves')
@@ -212,6 +231,7 @@ class Journeys(Guest):
         self.tab_to(p, anchor)
         expect(p.locator(':focus')).to_have_accessible_name(re.compile('root definition.*Botany'))
         press('Space')
+        expect(element(p, 'meaning-' + anchor)).to_have_accessible_name(re.compile('root definition.*Botany'))
         expect(p.locator('.meaning-text:visible')).to_contain_text('take up water')
         press('Escape')
         self.focused(p, anchor)
@@ -311,7 +331,7 @@ class Journeys(Guest):
         anchor = ROOTS + '/algebra'
         p = self.open(anchor, locale='PT-br', width=320, mobile=True, files=build_files())
         self.focused(p, anchor)
-        expect(p.locator(':focus')).to_have_accessible_name(re.compile('raiz.*Matemática'))
+        expect(p.locator(':focus')).to_have_accessible_name(re.compile('raiz definição.*Matemática'))
         p.keyboard.press('Enter')
         self.tab_to(p, 'language-' + anchor)
         p.keyboard.press('Home')
@@ -335,6 +355,9 @@ class Journeys(Guest):
         self.focused(p, 'learning-object:seedling-stages/compare/folha')
         self.assertIn('Português do Brasil', p.locator('#announce').inner_text())
         expect(p.locator('#announce bdi[lang="pt-BR"]')).to_have_text('Português do Brasil')
+        heading = p.locator('.passage h2')
+        expect(heading).to_have_accessible_name('O que as anotações mostram?')
+        expect(heading).to_have_accessible_description('Translation unavailable for English. Showing Português do Brasil.')
         self.layout(p)
 
     def test_optional_pathway_last_step_first_and_reusable_activity(self):

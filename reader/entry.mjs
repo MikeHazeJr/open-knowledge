@@ -4,13 +4,18 @@ function termControl(u, level, term, notices) {
   const id = term.returnTo;
   const meaning = 'meaning-' + id;
   const opened = frame.openTerm === id;
-  const toggle = button(id, 'term', () => show(panel.hidden), term.text,
-    screen(' ', t('definition'), ' · ', field(term.domains[0], true), occurrence(term, level)));
+  const word = el('span', {id: 'word-' + id}, term.text);
+  const sense = screen(t('definition'), ' · ', field(term.domains[0], true), occurrence(term, level));
+  sense.id = 'sense-' + id;
+  const toggle = button(id, 'term', () => show(panel.hidden), word, sense);
+  const name = word.id + ' ' + sense.id;
+  // Distinct name references preserve word boundaries across language runs.
+  toggle.setAttribute('aria-labelledby', name);
   toggle.setAttribute('aria-expanded', String(opened));
   toggle.setAttribute('aria-controls', meaning);
   if (notices) toggle.setAttribute('aria-describedby', notices);
   const panel = el('span', {class: 'definition', id: meaning, ...controls, hidden: !opened,
-    role: 'group', 'aria-labelledby': id},
+    role: 'group', 'aria-labelledby': name},
     el('strong', {}, title(term.id)),
     el('span', {class: 'meaning-text'}, field(term.definition)),
     el('span', {class: 'definition-actions'},
@@ -68,8 +73,11 @@ function passage(u, level) {
   const machine = level.method.startsWith('machine') && level.review !== 'approved' &&
     el('small', {id: 'machine-' + level.target, class: 'fallback', ...controls}, t('machine'));
   const notices = [missing?.id, machine?.id].filter(Boolean).join(' ') || null;
+  // A shared fallback is announced as the heading description and shown below it.
+  const label = missing && level.label.lang === level.lang ?
+    {...level.label, fallback: false} : level.label;
   return el('section', {class: 'passage', 'aria-labelledby': level.target},
-    el('h2', {id: level.target, tabindex: -1, 'aria-describedby': notices}, field(level.label)),
+    el('h2', {id: level.target, tabindex: -1, 'aria-describedby': notices}, field(label)),
     missing, machine,
     hasTerms && el('p', {class: 'term-help'}, t('termHint')),
     el('p', {class: 'prose', lang: level.lang, dir: level.dir},

@@ -122,12 +122,17 @@ export function startAtlas({mountActivity} = {}) {
     remember(options.origin, options.returnTo);
     const current = frames[position];
     const next = route(path, options);
-    if (options.returnTo) next.fromTerm = options.returnTo;
-    if (next.page && current?.page === next.page) {
-      next.pathId ||= current.pathId;
-      next.fromTerm ||= current.fromTerm;
+    const samePage = next.page && current?.page === next.page;
+    if (samePage) next.pathId ||= current.pathId;
+    if (options.returnTo) {
+      // A term may lead to another depth in its own record. Save this
+      // occurrence before inheriting any outer return from that record.
+      next.fromTerm = options.returnTo;
+      next.fromIndex = position;
+    } else if (samePage) {
+      next.fromTerm = current.fromTerm;
       next.fromIndex = current.fromIndex;
-    } else if (next.fromTerm) next.fromIndex = position;
+    }
     frames.splice(++position, Infinity, next);
     write('pushState');
     paint({focusId: options.focusId});

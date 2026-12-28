@@ -70,7 +70,7 @@ export function createUI(context) {
     const machine = meta.method?.startsWith('machine') && meta.review !== 'approved';
     return el('span', {class: 'field'},
       el('bdi', {lang: meta.lang, dir: meta.dir}, meta.text,
-        machine && el('sup', {class: 'unreviewed', title: t('machine'), ...controls}, '\u2060*')),
+        machine && el('sup', {class: 'unreviewed', title: t('machine'), 'aria-hidden': 'true', ...controls}, '\u2060*')),
       fallback(meta, compact));
   }
   function status(meta) {
