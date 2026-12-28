@@ -42,7 +42,7 @@ class SimulationTests(unittest.TestCase):
         expect(panel.locator(".language strong")).to_have_text(WORDS[lang]["name"])
         expect(page.locator("nav [aria-pressed=true]")).to_have_text(WORDS[lang]["name"])
         inventory = required_parts(navigation=["language"], examples=["start"], figures=["grid"],
-                                   simulations=["grid"])
+                                   simulations=["grid"], separate_model_text=True)
         check_rendered(inventory, visible_parts(panel), locale=lang,
                        selected=page.locator("nav [aria-pressed=true]").get_attribute("lang"),
                        destination="grid", actual_destination=page.evaluate("location.hash.slice(1)"))
@@ -57,7 +57,8 @@ class SimulationTests(unittest.TestCase):
                 panel.get_by_label(WORDS[lang]["rows"], exact=True).select_option(str(rows))
                 for cols in VALUES:
                     panel.get_by_label(WORDS[lang]["columns"], exact=True).select_option(str(cols))
-                    count = rows * cols
+                    # Independently count individual cells instead of repeating the model formula.
+                    count = sum(1 for _ in range(rows) for _ in range(cols))
                     actual = panel.evaluate("""el => [
                         el.querySelector('output').innerText,
                         el.querySelectorAll('.tiles span').length,
@@ -82,6 +83,7 @@ class SimulationTests(unittest.TestCase):
             key("Tab")
         expect(page.locator(":focus")).to_have_accessible_name("Columns")
         key("ArrowDown")
+        expect(page.locator("output:visible")).to_have_text("4 columns and 2 rows make 8 squares.")
         key("Tab")
         expect(page.locator(":focus")).to_have_accessible_name("Rows")
         key("ArrowDown")
@@ -99,6 +101,9 @@ class SimulationTests(unittest.TestCase):
         # A stale caption in a different language cannot count as a complete rendered view.
         panel.locator("figcaption").evaluate("n => n.lang = 'en'")
         with self.assertRaisesRegex(Invalid, "figure/grid/caption"):
+            self.assert_parts(page, "pt-BR")
+        panel.locator("figcaption").evaluate("n => n.remove()")
+        with self.assertRaisesRegex(Invalid, "figure/grid/caption: missing text"):
             self.assert_parts(page, "pt-BR")
 
     def test_script_free_data_covers_every_pair_without_hidden_controls(self):

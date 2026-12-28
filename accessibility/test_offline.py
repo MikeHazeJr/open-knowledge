@@ -27,6 +27,10 @@ class OfflineTests(unittest.TestCase):
         target = "learning-object:seedling-stages/compare/folha"
         result = cli("knowledge", "read", target, success=False)
         self.assertIn(b"unpublished", result.stderr)
+        for command in ("accessibility.publication", "accessibility.check_reader"):
+            result = cli(command, success=False)
+            self.assertIn(b"unpublished", result.stderr)
+            self.assertFalse(result.stdout)
         with TemporaryDirectory() as temp:
             path = Path(temp) / "edition.zip"
             for args in [("plan",), ("inspect", path), ("pack", path)]:
@@ -37,6 +41,10 @@ class OfflineTests(unittest.TestCase):
             catalog = Path(temp) / "catalog.json"
             catalog.write_bytes(self.edition.files["catalog.json"])
             cli("knowledge", "check", catalog)
+            path.write_bytes(b"not an edition")
+            refusal = cli("accessibility.check_reader", "--archive", path, "--preview", success=False)
+            self.assertIn(b"archive differs", refusal.stderr)
+            self.assertEqual(path.read_bytes(), b"not an edition")
             data = cli("knowledge", "read", "--locale", "pt-BR", "--catalog", catalog, "--preview", target)
             self.assertEqual(decode(data.stdout), Reader(self.catalog, preview=True).read(target, "pt-BR"))
 

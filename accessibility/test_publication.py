@@ -22,11 +22,14 @@ class PublicationTests(unittest.TestCase):
         self.assertEqual(report, catalog_checks(self.catalog))
         self.assertFalse(report["catalogReadyForRenderedChecks"])
         self.assertEqual(len(report["originalsNeedingLanguageReview"]), 32)
+        self.assertEqual(report["rightsPending"], ["original"])
         self.assertEqual(report["required"], ["en", "pt-BR"])
         self.assertEqual(report["testOnly"], ["ar", "es"])
         self.assertEqual((report["lessonRecords"], report["depths"]), (16, 19))
         for lang, count, gaps in (("en", 13, 2), ("pt-BR", 99, 10)):
             item = report["languages"][lang]
+            self.assertEqual(len(item["editions"]), 19)
+            self.assertTrue(all(version["locale"] == lang for version in item["editions"]))
             self.assertEqual(len(item["missing"]), count)
             self.assertEqual(len(item["lessonsWithTextGaps"]), gaps)
             self.assertTrue(item["matchingUI"])
@@ -35,6 +38,7 @@ class PublicationTests(unittest.TestCase):
         self.assertIn([target, "levels/compare/body"], report["languages"]["en"]["missing"])
         self.assertNotIn(target, report["languages"]["pt-BR"]["lessonsWithTextGaps"])
         self.assertIn(target, report["languages"]["pt-BR"]["needsLanguageReview"])
+        self.assertIn([target, "pt-BR"], report["languages"]["en"]["vocabularyFallback"])
         self.assertTrue(Reader(self.catalog, preview=True).read(target, "en")["label"]["fallback"])
 
     def test_additional_official_language_is_additive_and_needs_every_depth(self):
@@ -62,13 +66,37 @@ class PublicationTests(unittest.TestCase):
         self.assertIn(["concept:cotyledon", "label"], info["unavailable"])
         self.assertIn([table["id"], "rows/0/0", None, "unlocalized"], info["checkEmbeddedText"])
 
+    def test_source_change_and_missing_rights_fail_independently_of_guest_resolution(self):
+        # Unapproved test material stays in local preview. No approval record is created.
+        original = Reader(self.catalog, preview=True)
+        target = "concept:cotyledon/inside"
+        before = original.read(target, "pt-BR")
+        changed = deepcopy(self.catalog)
+        source = next(r for r in changed["records"] if r["id"] == "concept:cotyledon")
+        source["summary"]["en"] += " (draft revision)"
+        source["editorial"]["revision"] += 1
+        self.assertTrue(Reader(changed, preview=True).read(target, "pt-BR")["label"]["fallback"])
+        info = catalog_checks(changed)["languages"]["pt-BR"]
+        self.assertIn(["concept:cotyledon", "summary"], info["unavailable"])
+        entry = next(row for row in info["editions"] if row["target"] == target)
+        self.assertEqual((entry["sourceRevision"], entry["basedOnRevision"], entry["editionRevision"]), (2, 1, 1))
+        missing = deepcopy(self.catalog)
+        missing["rights"] = [r for r in missing["rights"] if r["id"] != "original"]
+        with self.assertRaisesRegex(Invalid, "rights"):
+            Reader(missing, preview=True)
+        self.assertEqual(original.read(target, "pt-BR"), before)
+        self.assertFalse(before["label"]["fallback"])
+
     def test_missing_even_one_component_fails_and_visible_fallback_never_counts(self):
         required = required_parts(navigation=["skip", "language", "back"], examples=["first"],
+                                  terms=["leaf"], vocabulary=["first"], hints=["first"], feedback=["retry"],
                                   activities=["prediction"], figures=["counts"], videos=["walkthrough"],
-                                  simulations=["grid"])
+                                  simulations=["grid"], separate_model_text=True)
         self.assertIn("video/walkthrough/captions", required)
         self.assertIn("figure/counts/description", required)
         self.assertIn("activity/prediction/feedback", required)
+        self.assertIn("simulation/grid/prediction", required)
+        self.assertIn("simulation/grid/model", required)
         # Arbitrary test strings exercise structural assertions only. They carry no approvals.
         seen = {key: {"text": "Teste", "lang": "pt-BR", "fallback": False} for key in required}
         def check(data, selected="pt-BR", target="example/compare"):
@@ -119,3 +147,8 @@ class PublicationTests(unittest.TestCase):
         del data["pt-BR", table]
         with self.assertRaisesRegex(Invalid, "missing or unexpected"):
             check_matrix(self.catalog, inventory, data)
+
+    def test_shared_activity_slots_are_stable_when_model_text_is_combined(self):
+        parts = required_parts(navigation=["model"], simulations=["string"])
+        self.assertEqual({item.split("/")[-1] for item in parts if item.startswith("simulation/")},
+                         {"instructions", "controls", "result", "description", "data"})

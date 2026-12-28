@@ -14,7 +14,7 @@ from locales import LAUNCH, controls, dictionaries
 TABLE = "learning-object:two-checks/predict"
 TERM = "learning-object:seedling-stages/compare/folha"
 MOUNT = """async options => {
-    const { mountActivity, activityStrings } = await import('./activities/index.mjs');
+    const { mountActivity, activityStrings, activityKeys } = await import('./activities/index.mjs');
     window.activity?.destroy();
     window.opened = [];
     window.activity = mountActivity(document.querySelector('main'), {
@@ -22,8 +22,24 @@ MOUNT = """async options => {
       onNavigate: (target, details) => window.opened.push([target, details]),
     });
     if (!window.activity.focus()) throw new Error('Requested passage cannot receive focus');
-    return activityStrings;
+    return [activityStrings, activityKeys ?? null];
 }"""
+
+
+def check_keys(labels, keys, tables):
+    """Check the shared intent of each action while retaining model-specific labels."""
+    if labels["en"].keys() != labels["pt-BR"].keys():
+        raise AssertionError("Activity control languages have diverged")
+    for lang in LAUNCH:
+        proposed = controls(lang, tables).labels
+        if keys is not None:  # Early M4 previews expose only activityStrings.
+            shared = {key: "long" if key == "activity.description" else key.split(".")[1]
+                      for key in proposed if key.startswith("activity.")}
+            if keys != shared or any(not labels[lang].get(key, "").strip() for key in shared.values()):
+                raise AssertionError("Missing or mismatched activity control mapping for " + lang)
+        for key in ("pause", "resume", "caption"):
+            if proposed["activity." + key] != labels[lang][key]:
+                raise AssertionError("Check the shared control wording for " + key)
 
 
 def check_activity(browser, source):
@@ -49,17 +65,13 @@ def check_activity(browser, source):
     try:
         page = local.open("entry.html")
         for lang in ("en", "pt-BR", "ar", "pt-PT"):
-            labels = page.evaluate(MOUNT, options(TABLE, lang))
+            labels, keys = page.evaluate(MOUNT, options(TABLE, lang))
+            check_keys(labels, keys, tables)
             ui = lang if lang in ("en", "pt-BR") else "en"
             expect(page.locator(".ok-activity")).to_have_attribute("lang", ui)
             expect(page.locator(":focus")).to_have_attribute("data-passage", TABLE)
             if lang != ui:
                 expect(page.locator(".ok-activity > .ok-note").first).to_contain_text(lang)
-            if labels["en"].keys() != labels["pt-BR"].keys():
-                raise AssertionError("Activity control languages have diverged")
-            for key in ("pause", "resume", "caption"):
-                if controls(ui, tables).labels["activity." + key] != labels[ui][key]:
-                    raise AssertionError("Check the shared control wording for " + key)
             expect(page.get_by_role("rowheader")).to_have_text(["4", "6"])
             expect(page.get_by_role("cell")).to_have_text(["2", "0", "2", "1"])
             expect(page.locator(".ok-data summary")).to_have_text(labels[ui]["tableText"])
@@ -101,16 +113,16 @@ def check_activity(browser, source):
             expect(page.locator(".ok-term > div")).to_be_hidden()
             disclosure.tap()
             expect(page.locator(".ok-term > div")).to_be_visible()
-        enlarge(page)
         for target in (TABLE, TERM):
             page.evaluate(MOUNT, options(target, "pt-BR"))
+            enlarge(page)
             measure()
         page.evaluate("window.activity.destroy()")
         expect(page.locator("main")).to_be_empty()
         if page.evaluate("localStorage.length + sessionStorage.length") or page.context.cookies():
             raise AssertionError("Unexpected local persistence")
         inline = sorted({round(h, 1) for m in measurements for _, _, h in m["inline"]})
-        return len(labels["en"]), min(m["lowestText"] for m in measurements), inline, gaps
+        return len(labels["en"]), len(keys or {}), min(m["lowestText"] for m in measurements), inline, gaps
     finally:
         local.close()
 
@@ -123,8 +135,9 @@ if __name__ == "__main__":
     with sync_playwright() as playwright:
         browser = launch(playwright)
         try:
-            keys, ratio, inline, gaps = check_activity(browser, args.directory)
+            keys, mapped, ratio, inline, gaps = check_activity(browser, args.directory)
             print(f"M4 component · {keys} keys in both editions · lowest measured text ratio {ratio:.2f} to 1")
+            print(f"Shared controls mapped · {mapped}")
             print(f"Inline terms under 24 CSS pixels · measured heights {inline}")
             for gap in gaps:
                 print("Publication gap · " + gap)

@@ -57,6 +57,13 @@ class LocalFiles:
         self.page.goto(ORIGIN + PREFIX + name + ("#" + fragment if fragment else ""))
         return self.page
 
+    def block_storage(self):
+        self.context.add_init_script("""
+            for (const key of ['localStorage', 'sessionStorage', 'indexedDB']) {
+              Object.defineProperty(window, key, {get() { throw new DOMException('Blocked', 'SecurityError'); }});
+            }
+        """)
+
     def close(self):
         self.context.close()
         if self.errors:
@@ -78,17 +85,25 @@ def surface(page, *, targets="button, summary", graphics=None, focus=False, redu
 
 
 def enlarge(page):
-    """Exercise twice the root type size plus the four WCAG text-spacing overrides."""
-    page.evaluate("""css => {
-        const style = document.createElement('style');
-        style.textContent = css;
-        document.head.append(style);
-    }""", """
-        html { font-size: 200% !important }
-        * { line-height: 1.5 !important; letter-spacing: .12em !important;
-            word-spacing: .16em !important }
-        p { margin-block-end: 2em !important }
-    """)
+    """Apply user-style overrides to the current DOM after mounting. Verify the actual size."""
+    applied = page.evaluate("""() => {
+        const root = document.documentElement;
+        root.style.setProperty('font-size', '200%', 'important');
+        for (const el of document.querySelectorAll('*')) {
+            el.style.setProperty('line-height', '1.5', 'important');
+            el.style.setProperty('letter-spacing', '.12em', 'important');
+            el.style.setProperty('word-spacing', '.16em', 'important');
+            if (el.localName === 'p') el.style.setProperty('margin-block-end', '2em', 'important');
+        }
+        const css = getComputedStyle(root);
+        const near = (actual, expected) => Math.abs(parseFloat(actual) - expected) < .02;
+        const para = document.querySelector('p');
+        const p = para && getComputedStyle(para);
+        return css.fontSize === '32px' && near(css.lineHeight, 48) && near(css.letterSpacing, 3.84) &&
+            near(css.wordSpacing, 5.12) && (!p || near(p.marginBlockEnd, 2 * parseFloat(p.fontSize)));
+    }""")
+    if not applied:
+        raise AssertionError("Unverified type enlargement or text spacing")
 
 
 def guide_connections(page):

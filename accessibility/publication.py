@@ -26,6 +26,7 @@ def catalog_checks(package, *, additional=()):
     results = {}
     for lang in languages:
         absent, unavailable, mixed, unreviewed = [], [], [], []
+        versions, vocabulary = [], []
         for key, field, values in fields:
             if lang not in values:
                 absent.append([key, field])
@@ -44,6 +45,21 @@ def catalog_checks(package, *, additional=()):
                 entry = decision["editorial"]
                 if entry["state"] != "approved" or not entry.get("approval", {}).get("languageQualification"):
                     unreviewed.append(key)
+            for level in row.get("levels", []):
+                source_revision = row["editorial"]["revision"]
+                versions.append({
+                    "target": key + "/" + level["id"], "locale": lang,
+                    "original": row["sourceLocale"], "sourceRevision": source_revision,
+                    "basedOnRevision": decision.get("sourceRevision", source_revision) if decision else None,
+                    "editionRevision": decision["editorial"]["revision"] if decision else None,
+                    "method": decision.get("method", "original") if decision else None,
+                    "rights": decision["editorial"]["rights"] if decision else None,
+                    "state": decision["editorial"]["state"] if decision else "missing",
+                })
+            if row.get("vocabulary"):
+                meta, words = selector.select(key, row["vocabulary"], lang)
+                if words and meta["fallback"]:
+                    vocabulary.append([key, meta["lang"]])
             # v1 table cells are literal strings. Require an editorial decision for
             # shared words instead of silently treating them as localized fields.
             for i, data in enumerate(row.get("representation", {}).get("rows", [])):
@@ -58,14 +74,17 @@ def catalog_checks(package, *, additional=()):
             "matchingUI": bool(declared and not exact_ui.fallback and exact_ui.direction == declared["dir"]),
             "missing": absent, "unavailable": unavailable, "checkEmbeddedText": mixed,
             "needsLanguageReview": unreviewed,
+            "vocabularyFallback": vocabulary, "editions": versions,
             "lessonsWithTextGaps": sorted(set(lessons) & wrong_text),
         }
     originals = sorted(key for key, row in owners.items()
                        if row["editorial"]["state"] != "approved"
                        or not row["editorial"].get("approval", {}).get("languageQualification"))
-    ready = not originals and package["mode"] == "published" and package["defaultLocale"] == "en" and all(
+    pending = sorted(item["id"] for item in package["rights"] if item["license"] == "pending")
+    ready = not (originals or pending) and package["mode"] == "published" and package["defaultLocale"] == "en" and all(
         result["declared"] and result["matchingUI"] and not any(
-            result[key] for key in ("missing", "unavailable", "checkEmbeddedText", "needsLanguageReview")
+            result[key] for key in ("missing", "unavailable", "checkEmbeddedText", "needsLanguageReview",
+                                    "vocabularyFallback")
         ) for result in results.values()
     )
     return {
@@ -73,27 +92,37 @@ def catalog_checks(package, *, additional=()):
         "required": list(languages), "testOnly": sorted(set(package["locales"]) - set(languages)),
         "lessonRecords": len(lessons), "depths": sum(lessons.values()),
         "requiredFields": len(fields), "languages": results, "catalogReadyForRenderedChecks": ready,
-        "originalsNeedingLanguageReview": originals,
+        "originalsNeedingLanguageReview": originals, "rightsPending": pending,
         "pendingOutsideCatalog": ["rendered lesson inventory", "UI and media language review",
                                   "fluent speaker and assistive technology qualification"],
     }
 
 
 def required_parts(*, navigation, examples=(), activities=(), figures=(), tables=(), videos=(),
-                   audio=(), simulations=()):
+                   audio=(), simulations=(), terms=(), vocabulary=(), hints=(), feedback=(),
+                   separate_model_text=False):
     """Build transient assertions from the independent lesson inventory, never the observed DOM."""
     if not navigation:
         raise Invalid("supply every expected navigation control")
     parts = {"title", "heading", "body"}
+    # Some hosts combine their prediction and model in the instructions and description.
+    # Keep the existing shared slots and check separately rendered text when provided.
+    simulation_parts = ("instructions", "controls", "result", "description", "data")
+    if separate_model_text:
+        simulation_parts += ("prediction", "model")
     for kind, ids, components in (
         ("navigation", navigation, ("name",)),
+        ("term", terms, ("name", "definition")),
+        ("vocabulary", vocabulary, ("text",)),
+        ("hint", hints, ("text",)),
+        ("feedback", feedback, ("text",)),
         ("example", examples, ("text",)),
         ("activity", activities, ("instructions", "controls", "feedback")),
         ("figure", figures, ("caption", "description")),
         ("table", tables, ("caption", "headers", "data")),
         ("video", videos, ("controls", "captions", "transcript", "description")),
         ("audio", audio, ("controls", "transcript")),
-        ("simulation", simulations, ("instructions", "controls", "result", "description", "data")),
+        ("simulation", simulations, simulation_parts),
     ):
         for key in ids:
             if not key:

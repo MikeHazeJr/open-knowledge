@@ -30,6 +30,8 @@ python3 -m accessibility.check_activity activities
 
 This exercises the real component entry point and its scoped dictionaries. It reads
 the M1 example independently. It does not introduce a cross-lane build dependency.
+See [native editions](native-editions.md) for the portable reader and both workshop
+models, including independent calculations with page scripts disabled.
 
 ## Paths and expected results
 

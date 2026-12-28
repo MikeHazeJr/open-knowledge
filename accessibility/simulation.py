@@ -11,9 +11,11 @@ VALUES = range(2, 7)
 # Original test wording for the two launch languages. No review or distribution decision.
 WORDS = {
     "en": {
-        "name": "English", "title": "A grid of squares", "heading": "Rows and columns",
+        "name": "English", "title": "A grid of squares", "heading": "What changes when you add one column?",
         "body": "The number of squares in a rectangle is the number of rows times the number of columns.",
         "example": "Start with two rows of three squares each. That gives six squares.",
+        "prediction": "Keep two rows. Before changing from three columns to four, predict the new total.",
+        "model": "This model counts equal squares without gaps or overlaps. It allows 2 to 6 whole rows and columns. Each result is an exact count of squares in a simulated grid.",
         "instructions": "Choose the number of columns and rows. Find the same pair in the table.",
         "columns": "Columns", "rows": "Rows", "caption": "Squares in the rectangle",
         "description": "Each small square counts once. Read across for columns and down for rows.",
@@ -22,9 +24,11 @@ WORDS = {
         "axes": "Rows ↓ · Columns →", "draft": "Test example · unreviewed",
     },
     "pt-BR": {
-        "name": "Português do Brasil", "title": "Uma grade de quadrados", "heading": "Linhas e colunas",
+        "name": "Português do Brasil", "title": "Uma grade de quadrados", "heading": "O que muda ao acrescentar uma coluna?",
         "body": "Para contar os quadrados de um retângulo, multiplique o número de linhas pelo número de colunas.",
         "example": "Comece com duas linhas de três quadrados cada. Ao todo, são seis quadrados.",
+        "prediction": "Mantenha duas linhas. Antes de passar de três para quatro colunas, tente prever o novo total.",
+        "model": "O modelo usa quadrados iguais, sem espaços nem sobreposições. Escolha de 2 a 6 linhas e de 2 a 6 colunas inteiras. O resultado indica quantos quadrados há na grade simulada.",
         "instructions": "Escolha quantas colunas e linhas desenhar. Encontre a mesma combinação na tabela.",
         "columns": "Colunas", "rows": "Linhas", "caption": "Quadrados no retângulo",
         "description": "Cada quadrado conta uma vez. As colunas vão da esquerda para a direita e as linhas, de cima para baixo.",
@@ -52,6 +56,7 @@ def panel(lang):
   <h2 data-slot="heading">{words["heading"]}</h2>
   <p data-slot="body">{words["body"]}</p>
   <p data-slot="example/start/text">{words["example"]}</p>
+  <p data-slot="simulation/grid/prediction"><strong>{words["prediction"]}</strong></p>
   <div class="layout"><div>
     <p data-slot="simulation/grid/instructions" class="interactive" hidden>{words["instructions"]}</p>
     <div data-slot="simulation/grid/controls" class="interactive controls" hidden>
@@ -76,6 +81,7 @@ def panel(lang):
       <thead><tr><th scope="col">{words["rows"]}</th>{header}</tr></thead>
       <tbody>{"".join(body)}</tbody>
     </table>
+    <p data-slot="simulation/grid/model">{words["model"]}</p>
   </div></div>
 </section>"""
 

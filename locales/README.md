@@ -19,9 +19,12 @@ integration owner accepts a shared key set. No M2 or M4 imports are required her
 - **M2** can use `reader.skip`, `reader.search`, `reader.language`, `reader.connections`,
   `reader.graph`, `reader.list`, `reader.return` and `reader.fallback`. Append the actual autonym
   with its own language and direction after the fallback notice. Show domain context for homonyms.
-- **M4** exposes scoped `activityStrings` from its component entry point. The
-  [component check](../accessibility/check_activity.py) compares `activity.caption`,
-  `activity.pause` and `activity.resume` against those shared actions in both launch languages.
+- **M4** exposes scoped `activityStrings` from its component entry point.
+  The [workshop revision](https://github.com/MikeHazeJr/open-knowledge/commit/642b58ac927d113fadaed6f13833e1a1c2625986)
+  exports `activityKeys` for all ten shared actions. Remove the `activity.` prefix for local
+  keys except `activity.description`, which maps to `long`. The
+  [component check](../accessibility/check_activity.py) verifies the exported mapping and
+  compares `activity.caption`, `activity.pause` and `activity.resume` in both launch languages.
   Keep M4's more specific `reset`, `hint`, `tableText`, `long` and `transcript` labels
   and its placeholder messages scoped to their actual interactions. A reset of model parameters
   differs from starting a lesson over. Explanations, units and alternatives follow the content revision.
@@ -43,7 +46,7 @@ tag, then its parents, then English. Never map European Portuguese to Brazilian 
 When UI fallback occurs, mark its actual language and expose a notice in context.
 Check the accessibility tree and natural wording in both required launch languages before sign-off.
 
-The four canonical tables above are the supported UI set. Add a new table only with an explicit
+The four tables above are the current UI fixtures. Add a new table only with an explicit
 direction, the complete key set and tests for both lookup implementations. Catalog languages
 remain open independently. The [checks](../accessibility/test_locales.py) exercise default,
 regional, accented, mixed-language and optional-vocabulary cases. No catalog or activity

@@ -8,10 +8,11 @@ import unittest
 
 from playwright.sync_api import expect, sync_playwright
 
-from accessibility.browser import LocalFiles, ORIGIN, enlarge, guide_connections, launch, surface, visible_parts
+from accessibility.browser import LocalFiles, ORIGIN, enlarge, guide_connections, launch, surface
+from accessibility.check_reader import observe, report
 from accessibility.contracts import check_connections
 from accessibility.fixtures import cli, restored
-from accessibility.publication import check_matrix, check_rendered, required_parts
+from accessibility.publication import check_matrix
 from knowledge.formats import ROOT, Invalid, decode
 from knowledge.reader import Reader
 from locales import LAUNCH, controls, dictionaries
@@ -79,43 +80,25 @@ class PortableBrowserTests(unittest.TestCase):
 
     def test_real_rendered_language_coverage_for_every_example_depth(self):
         local = self.local(width=1024)
-        inventories, renderings, failures = {}, {}, {}
-        for record in self.catalog["records"]:
-            table = record.get("representation", {}).get("kind") == "table"
-            for level in record.get("levels", []):
-                target = record["id"] + "/" + level["id"]
-                parts = required_parts(navigation=["connections"], tables=["observations"] if table else [])
-                inventories[target] = parts
-                selectors = {"title": "h2", "heading": f'h3[id="{target}"]',
-                             "body": f'h3[id="{target}"] + div', "navigation/connections/name": ".nearby"}
-                if table:
-                    selectors.update({"table/observations/caption": "caption",
-                                      "table/observations/headers": "thead",
-                                      "table/observations/data": "tbody"})
-                for lang in LAUNCH:
-                    name = "index.html" if lang == "en" else "catalog-pt-BR.html"
-                    page = local.open(name, target)
-                    expect(page.locator("h3:focus")).to_have_id(target)
-                    article = page.locator("h3:focus").locator("..")
-                    choice = page.locator(".language-status strong bdi")
-                    expect(choice).to_be_visible()
-                    expect(choice).to_have_text(self.catalog["locales"][lang]["name"])
-                    item = renderings[lang, target] = {
-                        "parts": visible_parts(article, selectors), "selected": choice.get_attribute("lang"),
-                        "destination": page.evaluate("location.hash.slice(1)"),
-                    }
-                    self.assertEqual(set(item["parts"]), parts)
-                    try:
-                        check_rendered(parts, item["parts"], locale=lang, selected=item["selected"],
-                                       destination=target, actual_destination=item["destination"])
-                    except Invalid as error:
-                        failures[lang, target] = str(error)
+        observations = observe(local, self.catalog)
+        inventories, renderings, failures = observations
+        counts = report(self.catalog, observations)["languages"]
+        self.assertEqual({tag: item["flagged"] for tag, item in counts.items()}, {"en": 4, "pt-BR": 19})
+        for (lang, target), view in renderings.items():
+            self.assertEqual(set(view["parts"]), inventories[target])
+        with self.assertRaisesRegex(Invalid, "missing required reader edition pt-PT"):
+            observe(local, self.catalog, additional=["pt-PT"])
         self.assertEqual(len(renderings), 38)
+        self.assertEqual(sum(slot.endswith("/definition") for view in renderings.values()
+                             for slot in view["parts"]), 14)
         self.assertIn("body", failures["en", "learning-object:seedling-stages/compare"])
         self.assertTrue(any(lang == "pt-BR" and key.startswith("skill:bound-an-event/")
                             for lang, key in failures))
-        for lang in LAUNCH:
-            self.assertNotIn((lang, "learning-object:two-checks/predict"), failures)
+        self.assertNotIn(("en", "learning-object:two-checks/predict"), failures)
+        linked = failures["pt-BR", "learning-object:two-checks/predict"]
+        self.assertIn("navigation/objective/name", linked)
+        self.assertIn("navigation/claims/name", linked)
+        self.assertNotIn("table/observations/", linked)
         with self.assertRaisesRegex(Invalid, "wrong language or fallback"):
             check_matrix(self.catalog, inventories, renderings)
         print("Direct reading preview · 38 real views · flagged views by language",
@@ -384,11 +367,7 @@ class PortableBrowserTests(unittest.TestCase):
 
     def test_each_source_warns_before_activation_and_storage_is_optional(self):
         local = self.local(scripts=True, touch=True)
-        local.context.add_init_script("""
-            for (const key of ['localStorage', 'sessionStorage', 'indexedDB']) {
-              Object.defineProperty(window, key, {get() { throw new DOMException('Blocked', 'SecurityError'); }});
-            }
-        """)
+        local.block_storage()
         for lang, name in (("en", "index.html"), ("pt-BR", "catalog-pt-BR.html"), ("ar", "catalog-ar.html")):
             page = local.open(name, "concept:true-leaf/limits")
             expect(page.locator(":focus")).to_have_id("concept:true-leaf/limits")
