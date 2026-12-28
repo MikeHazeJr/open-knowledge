@@ -36,8 +36,9 @@ to the separate M1 file do not feed back to the studio.
 A stored target may refer to an uninstalled module. Keep it visible,
 searchable and exportable. Show the missing ID and a local check for
 installed editions. The owner chooses any switch explicitly. Never send
-a private list to a service for resolution or silently resume somewhere else. M2 owns native Back, exact term focus,
-network/list camera and scroll context. A language change preserves the
+a private list to a service for resolution or silently resume somewhere else.
+M2 owns native Back, exact term focus, network/list camera and scroll
+context. A language change preserves the
 selected target, query, filters and requested edition in this tab. A
 bookmark opens in the current edition. Learner v1 carries no per-visit
 language or persistent view state.
@@ -86,7 +87,10 @@ detail. It never enters a catalog or a shared contract.
 
 - [Learner JSON](learner.mjs) uses the original schema compiled by Ajv
   Draft 2020-12, followed by the reference's UTC, Unicode and visible-text
-  checks. Reject invalid UTF-8 and duplicate JSON keys. Preserve ordering
+  checks. The local build compiles the Python reader's visible characters
+  into a regular expression. Browsers with newer Unicode tables could
+  otherwise accept an evidence field that the reader considers empty.
+  Reject invalid UTF-8 and duplicate JSON keys. Preserve ordering
   and spelling and export compact sorted JSON with a final LF. Preserve
   the file's `recordHistory` preference on a lossless round trip. A new
   live opt-in is still required after import, opening a copy or detachment.

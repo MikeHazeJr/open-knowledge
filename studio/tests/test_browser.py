@@ -10,7 +10,7 @@ from playwright.sync_api import expect, sync_playwright
 
 from knowledge import learner
 from knowledge.bundle import load
-from knowledge.formats import ROOT
+from knowledge.formats import ROOT, has_text
 from knowledge.reader import Reader
 
 STUDIO = ROOT / "studio"
@@ -245,9 +245,13 @@ class StudioBrowserTests(unittest.TestCase):
         expect(form.get_by_label("What should the work show?")).to_have_value(expected)
         work = form.get_by_label("Your explanation, application or creation")
         expect(work).to_have_value("")
-        work.fill("\u200b")
-        press(form, "Save")
-        expect(form.get_by_role("alert")).to_contain_text("visible text")
+        for candidate in ["\u200b", "\U0001fae9"]:
+            if not has_text(candidate):
+                work.fill(candidate)
+                press(form, "Save")
+                expect(work).to_have_attribute("aria-invalid", "true")
+                expect(work).to_be_focused()
+                expect(form.get_by_role("alert")).to_contain_text("visible text")
         page.keyboard.press("Escape")
         press(page, "Evidence")
         expect(page.locator(".entry")).to_have_count(0)

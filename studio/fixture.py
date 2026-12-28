@@ -5,9 +5,23 @@ import tempfile
 from pathlib import Path
 
 from knowledge.bundle import load
-from knowledge.formats import encode
+from knowledge.formats import encode, has_text
 from knowledge.proof import editions, filename
 from knowledge.reader import Reader
+
+
+def visibility_rule():
+    """Compile the reference predicate once, independent of browser Unicode versions."""
+    ranges = []
+    start = None
+    for code in range(0x110000):
+        if has_text(chr(code)):
+            if start is None:
+                start = code
+        elif start is not None:
+            ranges.append(rf"\u{{{start:x}}}-\u{{{code - 1:x}}}")
+            start = None
+    return "export default /[" + "".join(ranges) + "]/u;\n"
 
 
 def fixture(package):
@@ -46,3 +60,4 @@ if __name__ == "__main__":
         for source in generated.iterdir():
             shutil.copyfile(source, destination / source.name)
     (output / "fixture.json").write_bytes(encode(data))
+    (output / "visible.mjs").write_bytes(visibility_rule().encode("ascii"))

@@ -6,7 +6,7 @@ import unittest
 from random import Random
 
 from knowledge import learner
-from knowledge.formats import ROOT, Invalid, encode
+from knowledge.formats import ROOT, Invalid, encode, has_text
 
 NOW = "2028-02-29T01:00:00Z"
 FIRST = "question:first-leaves/compare/seed-leaf"
@@ -16,7 +16,7 @@ OTHER = "concept:not-installed/deep"
 def javascript(code, data):
     result = subprocess.run(
         ["node", "--input-type=module", "-e", """
-        import { serialize, restore, change, resume } from './learner.mjs';
+        import { serialize, restore, change, resume, hasText } from './learner.mjs';
         import { readFile } from './session.mjs';
         import { readFileSync } from 'node:fs';
         const input = JSON.parse(readFileSync(0, 'utf8'));
@@ -28,6 +28,28 @@ def javascript(code, data):
 
 
 class SnapshotTests(unittest.TestCase):
+    def test_all_unicode_code_points_follow_the_reference_visible_text_rule(self):
+        # Unicode revisions disagree on whether newer symbols like U+1FAE9
+        # count as visible evidence by themselves. Compare all transitions.
+        expected = []
+        previous = False
+        for code in range(0x110000):
+            visible = has_text(chr(code))
+            if visible != previous:
+                expected.append(code)
+                previous = visible
+        actual = javascript("""
+            const changes = [];
+            let previous = false;
+            for (let code = 0; code < 0x110000; code++) {
+              const visible = hasText(String.fromCodePoint(code));
+              if (visible !== previous) changes.push(code);
+              previous = visible;
+            }
+            output(changes);
+        """, None)
+        self.assertEqual(actual, expected)
+
     def test_same_bytes_as_reference_in_both_directions(self):
         state = {**learner.empty(), "recordHistory": True}
         state = learner.visit(state, FIRST, NOW)

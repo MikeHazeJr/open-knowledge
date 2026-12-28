@@ -1,6 +1,7 @@
 // The shape comes directly from schemas/learner.schema.json at build time.
 // Additional invariants mirror knowledge.learner and knowledge.formats.
 import shape from './dist/learner.cjs';
+import visible from './dist/visible.mjs';
 
 export const isTarget = value => shape.target(value);
 
@@ -9,8 +10,7 @@ export function requireValid(condition) {
 }
 
 export function hasText(value) {
-  return typeof value === 'string' && !/[\uD800-\uDFFF]/u.test(value)
-    && /[\p{L}\p{N}\p{P}\p{S}]/u.test(value.replace(/[\u115f\u1160\u2800\u3164\uffa0]/gu, ''));
+  return typeof value === 'string' && !/[\uD800-\uDFFF]/u.test(value) && visible.test(value);
 }
 
 export function instant(value) {
