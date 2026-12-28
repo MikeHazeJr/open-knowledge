@@ -47,4 +47,28 @@ Define the public envelope, typed records and navigation. Keep the private contr
 
 ## Audit
 
+### Audit 1, 2026-12-28, commit f0388a8af3d2052ef96070d8a4830d40fa9577c0: APPROVE
+
+**AUDIT G1a @ f0388a8 — APPROVE**
+
+All seven criteria passed. G1a qualifies for **5 WP**. The full M1 integration verdict remains separate.
+
+Verified exact commit `f0388a8af3d2052ef96070d8a4830d40fa9577c0` on `origin/m1/foundation`. `make verify` passed all 76 tests, 256 documentation links and validation of 31 records and 14 links. The working tree remained clean.
+
+| Criterion | Verdict and evidence |
+|---|---|
+| 1. Durable public and private contracts | PASS. Inspected both schemas, the stateless reader, independent learner operations and revision comparison. |
+| 2. Eight localized record types and validation | PASS. All eight kinds present. Tests reject unsupported versions, invalid identities, access conditions and missing kind-specific fields. |
+| 3. Guest routes and exact returns | PASS. Independently compared 98 routes across nine language requests before and after clearing visits. All 882 responses matched. Offline Chromium verified inline definitions, homonyms, repeated terms, keyboard returns and nested Back behavior. |
+| 4. Optional private history | PASS. Verified two independent snapshots, opt-in, pause, recording order, resume, selective and subtree deletion, round-trip and separate evidence types. |
+| 5. Multilingual identity and fallback | PASS. Every edition contained all 98 route IDs. Tests exercised mixed-script direction, independent translation review, missing translations and a Portuguese-only catalog. |
+| 6. Native Brazilian Portuguese examples | PASS. `PT-br` and accentless `germinacao` resolved to the original `germinação`. Tests distinguish `pt-PT`, preserve spelling and format the fictional measurement as `2,5 cm` and `2.5 cm`. |
+| 7. English preview and stable original | PASS. The default English view explicitly identifies the Portuguese fallback. Adding a synthetic English body preserved the `compare/folha` anchor and deliberate pt-BR selection. |
+
+**Criteria history and test strength.** G0 is baseline. No criterion changed after introduction. In disposable copies, bypassing opt-in failed one check, shortening return anchors failed seven, and skipping English fallback failed one.
+
+**Package and remaining checks.** Four HTML editions and `catalog.json` were generated. The catalog matched the CLI export byte for byte. No learner-state fields or private process material appeared. The draft accurately records limitations. The sample botanical sequence agrees with [Embrapa, PDF page 117](https://www.infoteca.cnptia.embrapa.br/infoteca/bitstream/doc/1050963/1/Producao-de-Mudas-de-Hortalicas.pdf#page=117), and the proposed symmetric association mapping agrees with the [W3C SKOS reference](https://www.w3.org/TR/skos-reference/).
+
+Human screen-reader, real-device and competent Brazilian Portuguese review remain open. Browser checks used offline, in-memory document delivery. Script-free native Back may leave focus on the document body, while explicit Return links restore the exact occurrence. Private exports are plaintext and persistent storage belongs to the future host. No G1a blocker found.
+
 ## Summary

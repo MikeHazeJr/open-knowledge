@@ -12,10 +12,10 @@ Make example claims traceable, distinguish evidence from illustration and requir
 
 - [x] M1.3 Establish source/claim provenance, review tiers, correction policy, original-content licensing rules, rights ledger, high-stakes review requirements and contribution safeguards. Keep public release and license selections explicit. (5) **Evidence** — See docs/editorial.md, the example ledger, claim records, evidence links and tests/test_editorial.py.
 - [x] Show scoped claims, citations with locators and checked dates, authorship, review state, revisions and rights on an original, explicitly unreviewed example. Identify invented observations. **Evidence** — The example's 7 claims cite 8 sources with locators. EditorialTests checks fictional labels, missing evidence, impossible dates and draft-only status.
-- [x] Document review, correction, withdrawal, contribution, privacy and high-stakes safeguards. Reject incomplete or stale review, unsuitable rights and insufficient specialist review for a published package. No license decision or publication in M1. **Evidence** — EditorialTests rejects unapproved and stale records, self-approval, missing qualifications, medical and safety tier failures and incomplete rights. Human decisions remain mandatory.
-- [x] Track translator, method, source language and revision, rights and review per translation. Reject stale or insufficiently reviewed translations in a published bundle, including machine output. Keep a source readable when a translation is absent. **Evidence** — TranslationChecks exercises all three methods, missing or stale revisions, independent approval, rights, withdrawals and fallback to the approved original.
-- [x] Identify the Brazilian Portuguese drafts as unreviewed and require a language qualification for an approved translation. Reserve native usage review for competent speakers before launch. **Evidence** — The example translations remain machine drafts. Tests reject publication without an independent language qualification. The editorial guide specifies competent Brazilian Portuguese review.
-- [x] Keep proposed coverage separate from actual material. Check the language, exact record revision, evidence, review and rights behind advanced coverage states. No grades, prerequisite gates or implied readiness. **Evidence** — InventoryTests rejects fabricated credit, stale material, fallback credit and risk downgrades. Source, claim, translation, review and rights changes alter the derived status.
+- [ ] Document review, correction, withdrawal, contribution, privacy and high-stakes safeguards. Reject incomplete or stale review, unsuitable rights and insufficient specialist review for a published package. No license decision or publication in M1. **Evidence** — EditorialTests rejects unapproved and stale records, self-approval, missing qualifications, medical and safety tier failures and incomplete rights. Human decisions remain mandatory.
+- [ ] Track translator, method, source language and revision, rights and review per translation. Reject stale or insufficiently reviewed translations in a published bundle, including machine output. Keep a source readable when a translation is absent. **Evidence** — TranslationChecks exercises all three methods, missing or stale revisions, independent approval, rights, withdrawals and fallback to the approved original.
+- [ ] Identify the Brazilian Portuguese drafts as unreviewed and require a language qualification for an approved translation. Reserve native usage review for competent speakers before launch. **Evidence** — The example translations remain machine drafts. Tests reject publication without an independent language qualification. The editorial guide specifies competent Brazilian Portuguese review.
+- [ ] Keep proposed coverage separate from actual material. Check the language, exact record revision, evidence, review and rights behind advanced coverage states. No grades, prerequisite gates or implied readiness. **Evidence** — InventoryTests rejects fabricated credit, stale material, fallback credit and risk downgrades. Source, claim, translation, review and rights changes alter the derived status.
 
 ## Verification
 
@@ -49,5 +49,29 @@ Read primary guidance, author a small source-backed example and validate editori
 2026-12-28. At 024c461, `make verify` passed all 76 tests with clean status before and after. Targeted checks in isolated copies caught reassigned aliases, removed taxonomy keys, an unversioned translation, an unchanged final package approval and a missing effect-side causal claim check. No synthetic permission or review decision applies to the fixture.
 
 ## Audit
+
+### Audit 1, 2026-12-28, commit f0388a8af3d2052ef96070d8a4830d40fa9577c0: REJECT
+
+**AUDIT G1c @ f0388a8 — REJECT. Hold the 5 WP pending re-audit.**
+
+`make verify` passed all 76 tests in 1,613.674 seconds, including nine offline browser tests. The checkout remained clean at the requested revision on `origin/m1/foundation`. Additional synthetic cases exposed four gaps.
+
+| Criterion | Verdict | Evidence |
+|---|---|---|
+| 1. Editorial policy and safeguards | PASS | `docs/editorial.md` defines review tiers, correction, withdrawal, privacy, contributions, licensing and separate distribution decisions. |
+| 2. Traceable example | PASS | Seven scoped claims cite eight sources with locators and checked dates. The examples identify fictional observations and pending rights. Spot checks confirmed the cited passages in [NIST](https://www.nist.gov/how-do-you-measure-it/how-do-you-measure-second), [Wisconsin](https://fastplants.org/2026/01/15/when-to-plant-fast-plants/), [Utah](https://www.math.utah.edu/~bertram/courses/4030/Roots.pdf) and [Embrapa](https://www.infoteca.cnptia.embrapa.br/infoteca/bitstream/doc/1050963/1/Producao-de-Mudas-de-Hortalicas.pdf#page=117). |
+| 3. Reject incomplete and stale review | FAIL | Canonically identical reviewer names, impossible approval chronology and unchanged source approvals after citation-rights edits were accepted. |
+| 4. Independent translation approval | FAIL | `bundle.export()` accepted self-approval on the `concept:cotyledon` Brazilian translation when the same name used different Unicode encodings. The existing stale-revision, method and absent-translation tests passed. |
+| 5. Brazilian Portuguese review | FAIL | All eight Brazilian translations are correctly labeled machine drafts. A synthetic approval containing only U+200B in `languageQualification` still passed publication validation. |
+| 6. Evidence-based coverage | FAIL | The real example correctly yielded 765 planned, 15 draft and zero reviewed or published slots. A synthetic approval for `claim:interval` dated 2020-01-01, before its sole source was issued in 2025, still counted eight dependent slots as published. |
+
+**Required fixes**
+
+- In `knowledge/editorial.py:34–42,89–93`, compare normalized Unicode author and reviewer names. Reject invisible-only reviewer, basis and qualification fields. Preserve meaningful multilingual text.
+- In `knowledge/editorial.py:69–76`, check claim decisions against their cited evidence dates and final package decisions against included approvals. The CLI accepted a package decision dated 2019 with all member approvals dated 2026.
+- In `knowledge/revisions.py:127–137`, include `locatorRights` dependencies. Changing the citation ledger’s `basis` and renewing package and catalog-translation revisions and approvals produced `reviewImpact: []` despite all eight sources referencing that entry.
+- Add regression tests for these cases, including coverage and guest publication, then rerun verification and independent audit.
+
+**History and package** — G0 is baseline. The only subsequent goal-file change added evidence. No criteria were weakened. In a disposable copy, removing the clinical and language checks failed both corresponding tests. The local inspection build contained four HTML editions and `catalog.json` in example mode, with no private material found. The review draft identifies outstanding subject, language, safety, rights and assistive-technology checks. Its review-rejection claims need qualification until these gaps are fixed. No repository changes or publication occurred.
 
 ## Summary

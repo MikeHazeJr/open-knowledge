@@ -46,4 +46,21 @@ Name the initial domains and lenses, define the direction and meaning of each li
 
 ## Audit
 
+### Audit 1, 2026-12-28, commit f0388a8af3d2052ef96070d8a4830d40fa9577c0: APPROVE
+
+**AUDIT G1b @ f0388a8 — APPROVE (4 WP)**
+
+Clean checkout before and after verification. Fetched `origin` and confirmed `origin/m1/foundation` contains `f0388a8af3d2052ef96070d8a4830d40fa9577c0`. G0 is baseline. `make verify` passed all 76 tests, six goal records and 256 local links.
+
+1. **PASS — Taxonomy and typed links.** The example contains ten domain families, ten lenses and all six relationship types. The first seven lenses align with the [National Academies framework](https://www.nationalacademies.org/read/13165/chapter/8).
+2. **PASS — Extensibility.** `CatalogTests` adds a domain and lens to a record with multiple memberships. `RevisionTests` rejects losing stable taxonomy keys.
+3. **PASS — Integrity and ungated access.** Eleven malformed examples were rejected independently. Disabling cycle detection caused the expected `Invalid not raised` test failure. Removing both advisory link types preserved guest content across 98 routes and nine language requests, totaling 882 comparisons. The causal example matches its [Missouri Extension source](https://extension.missouri.edu/news/germination-101).
+4. **PASS — Localization and identity.** Independently checked 252 endpoint views for direction, target, localized label and reason. Fallback, homonyms, aliases and rename-safe links passed.
+5. **PASS — Brazilian Portuguese.** CLI and offline browser searches returned distinct plant and polynomial roots. The meanings match the cited [Oregon State](https://extension.oregonstate.edu/catalog/em-9904-vegetative-plant-parts) and [Utah](https://www.math.utah.edu/~bertram/courses/4030/Roots.pdf) references.
+6. **PASS — Inventory and network.** Verified 47 subdomains, 63 clusters, 126 proposal links and paged neighborhoods. Inventory reports 765 planned slots, nine English drafts, six Brazilian Portuguese drafts and zero reviewed or published slots.
+
+Criteria history is clean. The draft and verification guide preserve human review requirements. No release or private data appeared in the generated package. One minor clarification for the manual cycle exercise is to **add a reverse hard edge while keeping the original**. Swapping the only hard edge alone does not form a cycle.
+
+Human language quality, screen-reader usability and editorial judgment remain unverified. No G1b blocker remains.
+
 ## Summary

@@ -50,4 +50,21 @@ Check local documentation and goal records. Test packaging, navigation and inval
 
 ## Audit
 
+### Audit 1, 2026-12-28, commit f0388a8af3d2052ef96070d8a4830d40fa9577c0: APPROVE
+
+**AUDIT G1d @ f0388a8 — APPROVE**
+
+All six criteria passed at `f0388a8af3d2052ef96070d8a4830d40fa9577c0`. Credit **4 WP for M1.4**. This verdict covers G1d only.
+
+1. **Fixtures, validation and ownership — PASS.** `make verify` exited 0 with 76 tests, 256 local links, 6 goal records, 31 example records and 14 links. The [matching CI run](https://github.com/MikeHazeJr/open-knowledge/actions/runs/52213307468) passed and uploaded no artifacts.
+2. **Reproducible interchange — PASS.** All six restored JSON values matched. Independent exports were byte-identical across changed hash seeds, time zones and corrupt adjacent history. The 50,924-byte export had SHA-256 `1fb5942bc8bb581a35cc319afa7d57d91acc27d7c8547406bac420006485a748`. Removing the Embrapa source made `check`, `export`, `editions` and `unpack` reject the broken catalog without writing output.
+3. **Integration handoff — PASS.** The documented M2, M3, M4, M6 and M7 boundaries identify owner paths, checks and unresolved decisions. Both M4 examples resolve to `skill:bound-an-event`. Their prompts are in `levels[].body`, with optional hints on `project:leaf-story`.
+4. **Offline multilingual access — PASS.** Four HTML editions and the complete JSON catalog were generated locally. Offline Chromium exercised keyboard switching, fallback announcements, bidirectional markup and corrupt or absent history. The fixture has 98 routes including aliases, with 684 language-switch links across the four editions.
+5. **Brazilian Portuguese — PASS.** Brazilian controls, headings, dates, measurement formatting and same-passage switching passed. `PT-br` lookup of `germinacao` found `germinação`.
+6. **Coverage and return navigation — PASS.** The separate inventory has 47 subdomains and 63 clusters. Of 780 slots, 765 are planned and 15 draft, with 9 English and 6 Brazilian Portuguese examples. None are reviewed or published. Synthetic tests exercised both higher states. Nested Back focus passed with the optional enhancement and two explicit returns passed without scripts.
+
+**History and checkout.** G0 is an ancestor. No criteria were weakened or removed. The exact fetched revision remained clean before and after verification. A disposable copy correctly rejected a broken documentation link and premature M1.4 credit.
+
+**Remaining limits.** The review draft accurately describes the outstanding human checks. Screen-reader usability, native Brazilian Portuguese review and physical-device file handling remain unverified. Without scripts, native Back may leave focus on the document body. Explicit Return links restore focus. No private material appeared in the generated package. No release or deployment was performed.
+
 ## Summary
