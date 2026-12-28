@@ -12,7 +12,7 @@ from playwright.sync_api import expect, sync_playwright
 from knowledge import bundle
 
 from authoring.common import read_json
-from authoring.editing import owners
+from authoring.editing import omit, owners
 from authoring.journal import Journal
 from authoring.tests.support import bilingual, card_binding, cli, start, submit, task_catalog
 from authoring.tests.test_components import attach, sample
@@ -138,7 +138,34 @@ class OfflineDeskTests(unittest.TestCase):
         for tab in ("Fila de revisão", "Referências"):
             page.get_by_role("button", name=tab, exact=True).press("Enter")
             expect(page.locator("h1")).to_be_focused()
+            if tab == "Fila de revisão":
+                expect(page.get_by_text("Um exemplo não pode ser aprovado.", exact=True)).to_be_visible()
+                expect(page.get_by_text("original · permissão pendente", exact=True)).to_be_visible()
             self.assert_fits(page)
+
+    def test_preferred_language_survives_an_explicitly_labeled_gap_in_the_private_desk(self):
+        start(self.store, omit(bilingual(), ["source:card@pt-BR"]))
+        page = self.open_desk(self.store, "--locale", "pt-BR", width=320, block_storage=True)
+        title = page.locator("h1")
+        notice = page.locator("#draft-language-warning")
+        chosen = page.get_by_label("Texto exibido")
+        expect(notice).to_have_text("Sem rascunho em pt-BR. Exibindo o original em en.")
+        expect(title).to_have_attribute("aria-describedby", "draft-language-warning")
+        expect(title).to_have_attribute("lang", "en")
+        page.locator("#results button").filter(has_text="Marca fictícia").press("Enter")
+        expect(title).to_have_text("Marca fictícia")
+        expect(notice).to_have_count(0)
+        inspect_claim = page.get_by_role("button", name="Ver afirmação").first
+        inspect_claim.press("Enter")
+        expect(chosen).to_have_value("pt-BR")
+        expect(title).to_have_text("Uma marca")
+        page.get_by_role("button", name="Ver fonte").first.press("Enter")
+        expect(chosen).to_have_value("en")
+        expect(notice).to_be_visible()
+        inspect_claim.press("Enter")
+        expect(chosen).to_have_value("pt-BR")
+        expect(notice).to_have_count(0)
+        self.assert_fits(page)
 
     def test_edit_import_and_literal_text(self):
         draft = task_catalog()
@@ -238,6 +265,16 @@ class OfflineDeskTests(unittest.TestCase):
         dialog.get_by_label("Passage 1").fill("Observe ")
         dialog.get_by_label("mark · pt-BR").fill("a marca")
         dialog.get_by_role("button", name="Add passage").press("Enter")
+        page.get_by_role("button", name="Inspect claim").first.press("Enter")
+        expect(page.locator("h1")).to_have_text("Uma marca")
+        page.get_by_role("button", name="Inspect source").first.press("Enter")
+        expect(page.locator("h1")).to_have_text("Ficha")
+        expect(page.get_by_label("Displayed text")).to_have_value("pt-BR")
+        back = page.get_by_role("button", name="← Return")
+        back.press("Enter")
+        back.press("Enter")
+        expect(page.get_by_label("Displayed text")).to_have_value("pt-BR")
+        expect(page.get_by_label("Passage 1", exact=True)).to_have_value("Observe ")
         page.get_by_role("button", name="Catalog text").press("Enter")
         page.get_by_label("Catalog language").select_option("pt-BR")
         page.get_by_text("Domains", exact=True).press("Space")

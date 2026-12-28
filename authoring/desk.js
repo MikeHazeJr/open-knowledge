@@ -11,7 +11,10 @@ const translations = row => catalog.translations.filter(t => t.target === row.id
 const version = row => row.editorial.revision;
 const tagName = tag => catalog.locales[tag]?.name || tag;
 const summarized = row => original(row) + ' · ' + row.id;
-let selected = rows[0], language = selected.sourceLocale, filter = '', term = '', changed = false;
+let preferred = document.documentElement.lang;
+const availableLanguage = row => row.sourceLocale === preferred ||
+  translations(row).some(t => t.locale === preferred) ? preferred : row.sourceLocale;
+let selected = rows[0], language = availableLanguage(selected), filter = '', term = '', changed = false;
 const trail = [];
 
 function node(tag, cls, ...children) {
@@ -38,6 +41,24 @@ const names = {
 };
 const tag = text => node('span', 'tag', tr(text, names[text] || text));
 const warning = text => node('span', 'warning', text);
+const holdNames = {
+  'An example cannot be approved.': 'Um exemplo não pode ser aprovado.',
+  'permission pending': 'permissão pendente',
+  'refresh or omit stale text': 'atualize ou retire o texto desatualizado',
+  'incomplete or stale component': 'componente incompleto ou desatualizado',
+  'incompatible or unverified item rights': 'direitos da obra incompatíveis ou sem verificação',
+  'keep private, v1 cannot distribute this use': 'mantenha em sigilo, a versão 1 não permite essa distribuição',
+  'adaptation does not preserve the exact supported terms': 'a adaptação não preserva os termos aceitos',
+  'missing item-specific adaptation review': 'falta revisar a adaptação desta obra'
+};
+function showHold(text) {
+  const parts = text.split(' · ');
+  const reason = parts.pop();
+  if (document.documentElement.lang === 'pt-BR' && Object.hasOwn(holdNames, reason)) {
+    return warning([...parts, holdNames[reason]].join(' · '));
+  }
+  return lang(warning(text), 'en');
+}
 const split = (...children) => node('div', 'split', ...children);
 function lang(element, locale) {
   element.lang = locale;
@@ -249,17 +270,19 @@ let activeView;
 const controls = () => Array.from(main.querySelectorAll('button, select, input, textarea, summary'));
 function openRecord(id, locale, remember = true) {
   if (remember && (id !== selected.id || activeView !== browse)) {
-    trail.push({id: selected.id, language, view: activeView, term, filter,
+    trail.push({id: selected.id, preferred, language, view: activeView, term, filter,
       control: controls().indexOf(document.activeElement), top: window.scrollY,
       list: document.getElementById('results')?.scrollTop});
   }
   selected = record(id);
-  language = locale || selected.sourceLocale;
+  if (locale) preferred = locale;
+  language = availableLanguage(selected);
   show(browse);
 }
 function back() {
   const place = trail.pop();
   selected = record(place.id);
+  preferred = place.preferred;
   language = place.language;
   term = place.term;
   filter = place.filter;
@@ -293,7 +316,8 @@ function browse() {
       const words = [r.id, ...Object.values(r.label), ...(r.aliases || []),
         ...Object.values(r.vocabulary || {}).flat(), ...Object.values(r.summary)];
       if (q && !words.some(w => normalize(w).includes(q))) continue;
-      const item = button(lang(node('bdi', '', original(r)), r.sourceLocale), () => openRecord(r.id));
+      const titleLocale = r.label[preferred] ? preferred : r.sourceLocale;
+      const item = button(lang(node('bdi', '', r.label[titleLocale]), titleLocale), () => openRecord(r.id));
       item.append(code(r.id));
       if (selected === r) item.setAttribute('aria-current', 'true');
       results.append(node('li', '', item));
@@ -320,6 +344,13 @@ function browse() {
     split(label(tr('Displayed text', 'Texto exibido'), locales),
       group(muted(tr('Original', 'Original') + ' · ' + tagName(r.sourceLocale) + ' · r' + version(r)),
       rowOf(muted(owner.editorial.author), tag(owner.method || 'original')))));
+  if (language !== preferred) {
+    const notice = warning(tr('No draft in ' + preferred + '. Showing the original in ' + language + '.',
+      'Sem rascunho em ' + preferred + '. Exibindo o original em ' + language + '.'));
+    notice.id = 'draft-language-warning';
+    article.querySelector('h1').setAttribute('aria-describedby', notice.id);
+    article.append(notice);
+  }
   if (owner !== r) {
     article.append(fold(tr('Compare with original', 'Comparar com o original'),
       lang(node('p', '', original(r)), r.sourceLocale), lang(node('p', '', r.summary[r.sourceLocale]), r.sourceLocale),
@@ -388,13 +419,20 @@ function evidence(r) {
     catalog.links.filter(e => e.type === 'evidence' && e.to === r.id).map(e => e.from));
   for (const id of claimIds) {
     const claim = record(id);
-    const panel = group(rowOf(tag(claim.kind), code(id)),
-      lang(node('p', '', claim.summary[claim.sourceLocale]), claim.sourceLocale),
-      lang(muted(claim.scope[claim.sourceLocale]), claim.sourceLocale));
+    const panel = group(rowOf(tag(claim.kind), code(id)));
+    for (const field of ['summary', 'scope']) {
+      const locale = claim[field][preferred] ? preferred : claim.sourceLocale;
+      if (locale !== preferred) panel.append(muted(tr('Original in ', 'Original em ') + locale));
+      panel.append(lang(node('p', field === 'scope' ? 'muted' : '', claim[field][locale]), locale));
+    }
+    const translation = translations(claim).find(t => t.locale === preferred);
+    if (translation && translation.sourceRevision !== version(claim)) {
+      panel.append(warning(tr('Stale translation', 'Tradução desatualizada')));
+    }
     if (claim !== r) panel.append(rowOf(button(tr('Inspect claim', 'Ver afirmação'), () => openRecord(id))));
     for (const edge of catalog.links.filter(e => e.type === 'evidence' && e.from === id)) {
       const src = record(edge.to);
-      const langKey = edge.why[language] ? language : catalog.sourceLocale;
+      const langKey = edge.why[preferred] ? preferred : catalog.sourceLocale;
       const cite = node('section', 'rule', rowOf(tag(edge.stance), code('r' + version(src) + ' · ' + src.checked)),
         lang(node('h3', '', original(src)), src.sourceLocale), muted(src.publisher), code(src.url),
         editText(tr('Exact locator', 'Localização exata'), edge, 'locator', catalog.sourceLocale),
@@ -407,7 +445,7 @@ function evidence(r) {
   const neighbors = catalog.links.filter(e => e.type !== 'evidence' && [e.from, e.to].includes(r.id));
   for (const edge of neighbors) {
     const next = edge.from === r.id ? edge.to : edge.from;
-    const locale = edge.why[language] ? language : catalog.sourceLocale;
+    const locale = edge.why[preferred] ? preferred : catalog.sourceLocale;
     section.append(rowOf(tag(edge.type), button(next, () => openRecord(next), 'flat')),
       editText(tr('Reason', 'Justificativa') + ' · ' + locale, edge.why, locale, locale, true));
   }
@@ -510,7 +548,7 @@ function createRecord(item = null) {
     rows.push(row);
     term = filter = '';
     mark();
-    openRecord(id);
+    openRecord(id, row.sourceLocale);
   });
 }
 
@@ -600,7 +638,7 @@ function queue() {
       'As verificações se referem à versão salva. Aplique as alterações no terminal para atualizar a lista.')),
     rowOf(code(draft.snapshot), tag(model.state)));
   if (model.holds.length) result.append(node('section', 'paper', heading(tr('Holds', 'Pendências')),
-    model.holds.map(text => lang(warning(text), 'en'))));
+    model.holds.map(showHold)));
   if (model.sourcesAwaitingEvidence.length) {
     result.append(node('section', 'paper', heading(tr('Missing citation evidence', 'Evidências de citação pendentes')),
       muted(tr('Before final review, record each exact edition and its terms under References, even for links.',
@@ -640,7 +678,7 @@ function queue() {
       coverage.append(fold(tr('Missing fields and stale text', 'Campos ausentes e texto desatualizado') + ' · ' + locale,
         ...issues.map(i => group(i.target === 'catalog' ? rowOf(button(i.target,
           () => openCatalog(i.method ? locale : catalog.sourceLocale))) :
-          rowOf(button(i.target, () => openRecord(i.target, i.method ? locale : undefined))),
+          rowOf(button(i.target, () => openRecord(i.target, locale))),
           i.stale ? warning(tr('Compare with r', 'Comparar com r') + i.originalRevision) : null,
           ...i.missing.map(path => code(path))))));
     }

@@ -32,8 +32,12 @@ The CLI refuses outputs in this repository and existing destination files.
 The example and default author can never approve an edition. For real work
 read [Roles and review](GOVERNANCE.md) before creating a journal.
 
-1. Find `question:first-leaves`. Switch **Displayed text** to Portuguese or
-   Arabic. An absent field is marked. Compare the wording with the original.
+1. Find `question:first-leaves`. **Displayed text** starts in the desk language
+   when available. Switch to Portuguese or Arabic. The desk remembers your
+   choice across records. If a record has no draft in that language, a
+   notice identifies the original now on screen. Editing that original
+   changes the source. A partial translation marks absent fields separately.
+   Compare the wording with the original.
    Use **Inspect claim** and **Inspect source**. **Return** twice restores
    the previous controls, query, language and scroll position.
 2. Choose **New record**. Supply a durable slug, public author alias and

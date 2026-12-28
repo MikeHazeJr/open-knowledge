@@ -13,7 +13,7 @@ from knowledge.reader import Reader
 
 from authoring.__main__ import main
 from authoring.common import Refusal, today
-from authoring.editing import omit, owners
+from authoring.editing import draft_only, omit, owners
 from authoring.native import report
 from authoring.tests.support import approve, authorize, bilingual, card_binding, cli, complete, sign, start, submit, task_catalog
 from authoring.tests.test_library import example_binding, fictional_work
@@ -40,6 +40,24 @@ class NativeTests(unittest.TestCase):
         page = Reader(bundle.load(), preview=True).read("question:seed-outline/sketch", "en")
         self.assertEqual(page["levels"][0]["lang"], "pt-BR")
         self.assertTrue(page["levels"][0]["fallback"])
+
+    def test_legacy_gap_stays_open_with_a_label_but_never_counts_as_coverage(self):
+        journal = start(self.store, bilingual(), refs=[card_binding()])
+        approve(journal)
+        legacy = decode(journal.current.proof("owner", today()))
+        # Simulate a historical M1 shape in memory only. No owner receipt or guest file.
+        legacy["mode"] = "published"
+        del owners(legacy)["concept:marker"]["levels"][0]["body"]["pt-BR"]
+        guest = Reader(legacy).read("marker/spot", "pt-BR")
+        self.assertEqual(guest["target"], "concept:marker/spot")
+        passage = guest["levels"][0]
+        self.assertEqual((passage["requested"], passage["lang"], passage["fallback"]),
+                         ("pt-BR", "en", True))
+        status = report(legacy)
+        self.assertFalse(status["fieldsComplete"])
+        self.assertFalse(status["nativeReviewsComplete"])
+        with self.assertRaises(Refusal):
+            draft_only(legacy)
 
     def test_approval_of_remaining_items_does_not_fill_a_missing_translation(self):
         draft = omit(bilingual(), ["concept:marker@pt-BR"])
