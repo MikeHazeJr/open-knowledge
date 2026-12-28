@@ -149,8 +149,34 @@ Tab reached the length control. Neither journey accessed learner storage.
 
 M6 independently verified 28 of 28 workshop checkpoints in both engines,
 up from 12 in WebKit. All six workshop findings cleared. The pt-BR reader
-still overflowed by 9 CSS pixels in WebKit. M2 owns that fix. The combined
-offline diagnostic awaits separate review. M4 remains open at zero earned WP.
+still overflowed by 9 CSS pixels in WebKit. M2 owns that fix.
+M4 remains open at zero earned WP.
+
+### Combined offline inspection
+
+[6cebda7](https://github.com/MikeHazeJr/open-knowledge/commit/6cebda7ae2bcb859562113cf8656e7ae9ea5ef68)
+landed in [e46bc89](https://github.com/MikeHazeJr/open-knowledge/commit/e46bc89f1eda340d586728549a3e881dbbf14ed5).
+[Hosted verification](https://github.com/MikeHazeJr/open-knowledge/actions/runs/52350778512)
+passed 83 shared tests. Chromium 151 and 156 each passed the six
+[focused checks](../../accessibility/test_offline_media.py) and the
+[combined inspection](../../offline/edition-checks.md).
+On both Atlas openings Chromium 151 initially reported online and 156 reported offline.
+Both blocked real loopback requests and confirmed offline status before interaction.
+An extra check rejected an online activity. That check and the WebKit run
+each timed out once during concurrent navigation and finished separately
+with unchanged limits.
+
+Before the M2 update, WebKit 26.5 exited **1** with two findings at 320 CSS pixels.
+In pt-BR, `learning-object:two-checks/predict` and
+`learning-object:seedling-stages/compare/folha` each overflowed by 9 pixels.
+Both models retained their settings. In all three completed reports,
+the four workshop returns restored the fragment, target and visible focus.
+
+All three reports matched on 38 reading views, 158 source comparisons,
+658 data rows, 16 caption and transcript pairs and a reproducible text ZIP
+with 2,328 links. The guest builder refused the draft. Media with pending
+rights stayed outside the archive. Direct files, physical devices, assistive
+technology and qualified reviews remain unverified. M2 and M6 remain open at zero WP.
 
 ### Remaining integration checks
 
