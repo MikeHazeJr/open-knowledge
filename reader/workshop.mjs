@@ -53,7 +53,7 @@ function stringWorkshop() {
       return host;
     }
     if (lang === 'pt-BR') note.append(' · ', el('span', u.controls, t('machine')));
-    host.append(card);
+    host.append(el('p', {id: 'trial-lifetime'}, t('trialLifetime')), card);
     u.defer(() => {
       try {
         if (trial) trial.translate(card);
@@ -96,7 +96,16 @@ function stringWorkshop() {
     return host;
   }
 
-  return {index, render, matches: path => paths.has(path)};
-}
+  function studioActions(focus) {
+    return {
+      // Use the lesson's own pause control. Never start or resume playback
+      // behind a modal or expose the player or trial to the notebook.
+      pausePlayback() {
+        document.querySelector('.workshop [data-player][data-state=playing] [data-play]')?.click();
+      },
+      returnToModel: () => focus('trial-result'),
+    };
+  }
 
-launchAtlas(undefined, stringWorkshop());
+  return {index, render, studioActions, matches: path => paths.has(path)};
+}

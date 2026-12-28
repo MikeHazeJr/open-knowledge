@@ -65,8 +65,12 @@ The same `--studio` flag works with `--catalog` under all the usual
 publication and language checks. Keep the generated third-party notices
 with the local files. Rebuild Studio before compiling a changed checkout.
 Omit the flag for a smaller reader with no Node build step. Both variants
-retain the same text files and catalog. The draft string inspection stays
-separate.
+retain the same text files and catalog.
+
+For a [private inspection with the string workshop](WORKSHOP.md#include-studio),
+use `python3 -m reader.workshop --studio NEW_PRIVATE_DIRECTORY` after the
+same Studio build. Only that command pairs Studio with the fixed draft.
+It accepts no external catalog. Keep the output private and use fictional data.
 
 ## Try a route
 

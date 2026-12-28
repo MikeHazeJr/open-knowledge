@@ -22,11 +22,12 @@ The [reader](../reader/app.mjs) calls the optional `onReader` after rendering
 and mounting the activity, before positioning the last focused control.
 [Opening a definition](../reader/entry.mjs) updates its canonical occurrence.
 The callback receives `{menu, catalog, target, locale, reason, open, language}`.
-An exception leaves the guest page available. The private draft workshop
-has no notebook observer.
+An exception leaves the guest page available. The
+[fixed private pilot](../reader/WORKSHOP.md#include-studio) can opt into
+the same observer at build time. Its catalog retains the draft marker.
 
 - `menu` is the current navigation element. `catalog` resolves the validated
-  public snapshot. `target` is an entry, depth, occurrence or null. Never
+  snapshot. `target` is an entry, depth, occurrence or null. Never
   send a query, answer, filter, private note or browser frame to Studio.
 - `visit` marks deliberate entry navigation and opening a definition. Only an
   active opt-in records the target and UTC instant. Cold loads, Back, Forward,
@@ -36,6 +37,11 @@ has no notebook observer.
   destination before using Atlas navigation. `language(tag)` switches the
   current passage. Escape closes the dialog and restores its invoker.
   Return to passage restores the exact destination.
+- In the private workshop, `target` is null. Two optional callbacks pause
+  playback on entry to Studio and focus the result on explicit return.
+  Studio cannot bookmark the trial or record it as a visit. Bookmark the
+  source term or concept instead. Trial settings and answers remain in
+  the current document. Reloading starts the model from its defaults.
 - [Integration tests](tests/test_atlas.py) exercise the ordinary CLI with
   the example, a temporary fictional publication and rejected drafts.
   They also check storage refusal, clearing, partial imports, private

@@ -3,6 +3,37 @@
 **Status** · Optional Atlas interface for technical review. No M5 acceptance
 or work points claimed.
 
+## Private workshop inspection
+
+The [combined check](../reader/WORKSHOP.md#include-studio) starts from
+`ebdc7b8487d4541367eb389bd2141be98a8957be` and changes only `reader/` and
+`studio/`. Its goal is one private document for the pinned M3 pilot,
+M4 string model and normal optional Studio. The ordinary reader and
+offline package still reject the draft. Original permissions and
+independent editorial decisions remain pending. References stay citation-only.
+
+Two builds using Node 24.22.3 and Python 3.12.14 matched across all seven
+files. The entry measured 791,850 bytes (205,317 with gzip), compared with
+685,054 bytes (170,014 with gzip) without Studio. All five files under
+`text/` matched the workshop alone, including the 393,212-byte pilot export.
+The seventh file contains the Studio dependency notices.
+
+In [the combined journeys](tests/test_workshop.py), Chromium 156.0.8078.79
+opened the same term in either language with storage refused. A length
+change from 0.5 m to 1 m produced 100 to 50 Hz in the diagram, text and
+table. Both language controls, nested returns and Forward kept the trial.
+The export held the term and concept visits and the term bookmark, with
+no reflection, demonstration or trial data. Resume reopened the concept.
+Clearing history kept the bookmark. Clearing the tab left the model at
+50 Hz. Reloading restored 100 Hz and the exact source return.
+
+Opening Studio paused playback. The denied browser save warned and paused
+recording. Both a failed dialog and a script-free return kept the source
+reachable. The four combined [enlargement checks](../reader/tests/check_enlargement.py)
+passed at 390 × 844 CSS pixels. These offline checks used in-memory files,
+touch emulation and fictional work. WebKit, physical Safari, assistive
+technology, human review and any distribution decision remain separate.
+
 ## Normal reader build
 
 The [Atlas integration](design.md#atlas-integration) starts from
