@@ -139,6 +139,20 @@ test('review suggestions ignore exposure and use the latest deliberate work with
   assert.deepEqual(reviewTargets(data, 1, later), [passage, target]);
 });
 
+test('repeated text stays scoped to the field language and the current search', () => {
+  const item = (text, lang) => ({ data: {}, targets: [], terms: [{ text, lang }] });
+  const fallback = item('ação', 'en');
+  const localized = item('ação', 'pt-BR');
+  const plain = item('acao', 'pt-BR');
+  const query = 'acao';
+  for (const list of [[fallback, localized], [localized, fallback]]) {
+    assert.deepEqual(find(list, { locale, query }), [localized]);
+    assert.deepEqual(find([...list, plain], { locale, query }), [plain]);
+    assert.deepEqual(find(list, { locale, query: 'ação' }), list);
+    assert.deepEqual(find(list, { locale, query: 'different' }), []);
+  }
+});
+
 test('M4 onProject accepts both exact sources and discards unrelated inputs without touching state', () => {
   const prompts = [];
   const unexpected = [];

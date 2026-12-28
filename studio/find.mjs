@@ -48,23 +48,41 @@ export function find(list, { locale, query = '', subject = '', kind = '' }) {
   const exact = [];
   const broad = [];
   const accentless = !/\p{M}/u.test(query.normalize('NFD'));
+  // History can contain many visits to the same passages. Compare a given
+  // label, subject or date only once per search. Retain nothing after it.
+  const comparisons = new Map();
+  const formatted = new Map();
+  function match(text, lang) {
+    if (!comparisons.has(lang)) comparisons.set(lang, { word: key(query, lang), seen: new Map() });
+    const { word, seen } = comparisons.get(lang);
+    if (!seen.has(text)) {
+      const candidate = key(text, lang);
+      if (candidate.includes(word)) seen.set(text, 'exact');
+      else if (accentless && lang.toLowerCase() === 'pt-br'
+        && candidate.normalize('NFD').replace(/\p{M}/gu, '').includes(word)) seen.set(text, 'broad');
+      else seen.set(text, null);
+    }
+    return seen.get(text);
+  }
   for (const item of filtered) {
     const privateText = Object.values(item.data).filter(v => typeof v === 'string');
-    if (item.data.at) privateText.push(dates.format(new Date(item.data.at)));
+    const { at } = item.data;
+    if (at) {
+      if (!formatted.has(at)) formatted.set(at, dates.format(new Date(at)));
+      privateText.push(formatted.get(at));
+    }
     const fields = [
       ...item.terms,
       ...[...privateText, ...item.targets].map(text => ({ text, lang: locale })),
     ];
     let secondary = false;
     for (const { text, lang } of fields) {
-      const candidate = key(text, lang);
-      const word = key(query, lang);
-      if (candidate.includes(word)) {
+      const result = match(text, lang);
+      if (result === 'exact') {
         exact.push(item);
         break;
       }
-      if (accentless && lang.toLowerCase() === 'pt-br'
-        && candidate.normalize('NFD').replace(/\p{M}/gu, '').includes(word)) secondary = true;
+      if (result === 'broad') secondary = true;
     }
     if (secondary) broad.push(item);
   }
