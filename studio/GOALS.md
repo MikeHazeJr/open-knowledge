@@ -42,9 +42,11 @@ access is needed.
 
 ## Combined verification
 
-2026-12-28 · Implementation `76bb412ee28dc2ae3139da391dd8766f3e7808d5`.
-Run in a clean checkout with the locked studio packages, Node 24.22.3,
-Python 3.12.14, Playwright 1.62.0 and headless Chromium 156.0.8078.79.
+2026-12-28 · History fix `76bb412ee28dc2ae3139da391dd8766f3e7808d5`
+and bilingual test host `b19403f01f7f240c912e79b1e98371b4d8552069`.
+Run from the review branch in a clean checkout with the locked studio
+packages, Node 24.22.3, Python 3.12.14, Playwright 1.62.0 and headless
+Chromium 156.0.8078.79.
 
 ```sh
 npm --prefix studio ci --offline --ignore-scripts --no-audit --no-fund
@@ -70,13 +72,23 @@ git status --porcelain
 - **Studio** · 19 Node tests and 23 Python tests passed, including 16
   browser tests. The [combined test](tests/test_combined.py) exercises
   the table and text activities in English and pt-BR. After clearing a
-  filtered history, each new visit survives a paused detour and Resume.
+  filtered history, each new visit survives a language switch with
+  recording on, a paused detour, Resume in the other language and a
+  switch back. The guest link, activity and offline link agree throughout.
   M2 resolves the object and passes it to M4. Cancelling a project returns
   focus to the link. Saving explicitly places the title and both source
   references in the notebook. The learner export contains one visit and
   no reflection or demonstration. Both Atlas and the restored edition
   open at the exact heading without the notebook title in the document,
   URL or browser history state.
+- **Additional touch check** · In a 320 CSS pixel viewport with forced
+  colors and reduced motion, import 26 fictional visits to the algebra
+  passage. Filter by `algebra`, move to the second page and clear history.
+  Keep storage disabled, read once while paused, then enable recording
+  and open the table. Pause for a detour, resume, switch languages and
+  switch back. In both directions the export contained only the table
+  visit. No reads of local or session storage, IndexedDB or Cache Storage
+  were observed. This separate browser check uses touch emulation.
 - **Shared verification** · 83 tests, six goal records, 279 local links, 31
   example records and 14 relationships passed. `git status --porcelain` remained
   empty after each command.

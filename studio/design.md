@@ -79,6 +79,10 @@ M2's `atlasCatalog`. A deliberate open uses `view.read`, then M2's
 `attachActivity` for a learning object, with M4's `mountActivity` and
 the studio's `onProject`. Only after that does the host notify the studio
 of the canonical visit. It never passes a session to either component.
+When the studio changes the language, this host resolves the same
+canonical passage again, updates the offline link and remounts the
+activity in the selected edition. It sends no extra visit and does
+not transfer an activity answer between editions.
 
 The [browser test](tests/test_combined.py) builds the unchanged Atlas and
 separately saves, verifies and restores the [M6 edition](../offline/package.py).
