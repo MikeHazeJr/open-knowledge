@@ -35,7 +35,8 @@ function stringWorkshop() {
         icon('back', 'flip'), el('span', {}, t('returnTerm'), ' ',
           term && [u.raw(term.text, level.lang), ' ', t('at'), ' '], field(label, true)));
     }
-    const lang = u.catalog.supported.includes(u.lang) ? u.lang : 'en';
+    // Use the same parent locale as the passage and its text edition.
+    const lang = u.catalog.supported.includes(u.locale.fallback) ? u.locale.fallback : 'en';
     const fallback = u.fallback({requested: u.lang, lang, fallback: lang !== u.lang});
     const host = el('div', {class: 'shell workshop'},
       el('div', {class: 'workshop-bar'}, heading('heading', t('workshop')), back('return-workshop')), fallback);
@@ -46,11 +47,12 @@ function stringWorkshop() {
       card?.remove();
       host.append(el('p', {role: 'status'}, t('workshopUnavailable')), text());
     }
-    if (!card) {
+    const note = card?.querySelector('header .ok-kicker');
+    if (!note) {
       unavailable();
       return host;
     }
-    if (lang === 'pt-BR') card.querySelector('.ok-kicker').append(' · ', t('machine'));
+    if (lang === 'pt-BR') note.append(' · ', el('span', u.controls, t('machine')));
     host.append(card);
     u.defer(() => {
       try {
