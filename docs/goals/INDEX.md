@@ -149,7 +149,7 @@ Tab reached the length control. Neither journey accessed learner storage.
 
 M6 independently verified 28 of 28 workshop checkpoints in both engines,
 up from 12 in WebKit. All six workshop findings cleared. The pt-BR reader
-still overflowed by 9 CSS pixels in WebKit. M2 owns that fix.
+still overflowed by 9 CSS pixels in WebKit at that revision.
 M4 remains open at zero earned WP.
 
 ### Combined offline inspection
@@ -178,15 +178,38 @@ with 2,328 links. The guest builder refused the draft. Media with pending
 rights stayed outside the archive. Direct files, physical devices, assistive
 technology and qualified reviews remain unverified. M2 and M6 remain open at zero WP.
 
+### Reader, string workshop and standalone captions
+
+M2 [161b756](https://github.com/MikeHazeJr/open-knowledge/commit/161b756a7a5e7ffb711b0aad7a27dd309cd0762c)
+landed in [822dcaf](https://github.com/MikeHazeJr/open-knowledge/commit/822dcaf230f8cd1f8c4e47a3169240537d744965).
+[CI](https://github.com/MikeHazeJr/open-knowledge/actions/runs/52352562064)
+passed 83 shared tests. All 17 focused checks passed. The corrected M6
+`check_atlas` measured **zero overflow** on both earlier routes in English
+and pt-BR in WebKit 26.5 and Chromium 151 and 156. Keyboard map focus and
+the language selector stayed visible with enlarged text.
+
+The [fixed draft inspection](../../reader/WORKSHOP.md) linked the story to
+the model. Doubling the vibrating length from 0.5 m to 1 m at fixed tension,
+linear density and mode changed 100 Hz to 50 Hz. Switching to Portuguese,
+returning to the exact word and going Forward preserved the result.
+The live and script-free tables matched all 320 settings per language.
+The ordinary guest builder continued to reject the pilot.
+
+M4 [95d223b](https://github.com/MikeHazeJr/open-knowledge/commit/95d223bda9ed366e1f2724f9afc52b9aa70f1e70)
+landed in [62c3cb1](https://github.com/MikeHazeJr/open-knowledge/commit/62c3cb176b8e63cca90d65c0805802476b270ae8).
+[CI](https://github.com/MikeHazeJr/open-knowledge/actions/runs/52353483182)
+passed 83 shared tests. Four standalone Chromium checks and two WebKit
+history checks passed. Both models hide the diagram legend in text mode,
+keeping descriptions, tables, chapter captions and transcripts available.
+These draft corrections earn no additional WP.
+
 ### Remaining integration checks
 
-- Recheck the [optional Studio hooks](../../studio/design.md) against the next
-  reader revision before wiring the normal build. Keep history off by default.
+- Wire the [optional Studio hooks](../../studio/design.md) into the reader
+  build. Keep history off by default.
   Recheck cold links, Resume, deletion and blocked storage in both languages.
-- Link the string workshop to its pilot passage and back, preserving the trial,
-  language and focus. In text mode, pair the explanation with its table
-  and remove the stray caption for the hidden diagram. Compare the offline
-  copy with the same lesson and media revisions.
+- Compare a future offline pilot edition with the same lesson and media
+  revisions. The existing text ZIP contains the separate example only.
 - Keep technical checks separate from qualified language, subject and safety
   review, item permissions, real-device and assistive-technology checks and
   a consented learner study. M8 drafts remain outside this integration.
