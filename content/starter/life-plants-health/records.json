@@ -893,7 +893,7 @@
               "target": "concept:lph-habitat",
               "level": "idea"
             },
-            " em horários distintos. Como fornece energia para a ",
+            " em horários distintos. Como a luz fornece energia para a ",
             {
               "anchor": "process",
               "text": "fotossíntese",
@@ -3861,7 +3861,7 @@
             "Numa mistura de gases, cada gás contribui com uma parte da pressão total. Essa parcela é a pressão parcial. A pressão parcial do oxigênio no alvéolo costuma ser maior que a do oxigênio no sangue que chega ali. Isso favorece a ",
             {
               "anchor": "flow",
-              "text": "difusão",
+              "text": "difusão líquida",
               "target": "concept:lph-diffusion",
               "level": "idea"
             },
@@ -3871,7 +3871,7 @@
       }
     ],
     "editorial": {
-      "revision": 1,
+      "revision": 2,
       "author": "Open Knowledge AI-assisted starter draft",
       "rights": "lph-authored",
       "risk": "medical",

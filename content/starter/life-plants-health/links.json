@@ -781,8 +781,8 @@
     "type": "application",
     "to": "learning-object:lph-poll-table",
     "why": {
-      "en": "Use both rows to check which share doubled.",
-      "pt-BR": "Use as duas linhas para conferir qual proporção corresponde ao dobro da outra."
+      "en": "Which group’s share of yes responses was twice the other’s?",
+      "pt-BR": "Em qual grupo a proporção de respostas “sim” foi o dobro da observada no outro?"
     }
   },
   {

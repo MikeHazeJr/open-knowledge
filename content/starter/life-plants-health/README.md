@@ -21,7 +21,7 @@ inglês e português do Brasil antes da publicação.
 | Does every sun leaf have more pores per area? · Toda folha de sol tem mais poros por área? | `pathway:lph-garden/detour` | `question:lph-sun/studies` |
 | Does a food web show where shade falls? · A teia alimentar mostra onde bate a sombra? | `pathway:lph-garden/map` | `question:lph-garden/scene` |
 | How does oxygen reach blood in a human and a carp? · Como o oxigênio chega ao sangue de uma pessoa e de uma carpa? | `pathway:lph-exchange/map` | `question:lph-breathe/carp` |
-| What doubled in the poll? · O que dobrou na enquete? | `pathway:lph-news/map` | `question:lph-twice/answers` |
+| Which group’s share of yes responses was twice the other’s? · Em qual grupo a proporção de respostas “sim” foi o dobro da observada no outro? | `pathway:lph-news/map` | `question:lph-twice/answers` |
 
 Start at any depth. Follow a term for a definition, read the linked
 explanation and return to the same word. No account, score, prior activity,
