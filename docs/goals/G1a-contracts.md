@@ -43,6 +43,8 @@ Define the public envelope, typed records and navigation. Keep the private contr
 
 2026-12-28. The multilingual keyboard scenarios in `python3 -m unittest tests.test_browser` passed in Chromium 156. Tested direct entry with no local data and with invalid local data. A named Return link restores the second repeated term in the Brazilian example.
 
+2026-12-28. At 024c461, `make verify` passed all 76 tests with clean status before and after. Repeated a guest read of every canonical and alias fragment for each declared language plus PT-br, es-MX, pt-PT, zh-Hant-TW and ar-EG. After removing advice, only advisory links differed. This comparison now runs in GuestTests.
+
 ## Audit
 
 ## Summary

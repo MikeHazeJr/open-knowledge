@@ -57,11 +57,14 @@ class GuestTests(unittest.TestCase):
         without = deepcopy(self.package)
         without["links"] = [e for e in without["links"] if not e.get("advisory")]
         other = Reader(without)
-        for name, _ in targets(without):
-            with self.subTest(name=name):
-                a, b = self.guest.read(name), other.read(name)
-                del a["links"], b["links"]
-                self.assertEqual(a, b)
+        locales = [*self.package["locales"], "PT-br", "es-MX", "pt-PT", "zh-Hant-TW", "ar-EG"]
+        for name, canonical in targets(without):
+            for locale in locales:
+                with self.subTest(name=name, locale=locale):
+                    page = self.guest.read(name, locale)
+                    self.assertEqual(page["target"], canonical)
+                    page["links"] = [link for link in page["links"] if not link.get("advisory")]
+                    self.assertEqual(page, other.read(name, locale))
 
     def test_vocabulary_has_definition_exact_destination_and_return_context(self):
         checked = 0

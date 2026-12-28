@@ -8,10 +8,10 @@ the next lanes. This index is the status record.
 |---|---|---|---|---|---|
 | G0 | [Roadmap](G0-roadmap.md) | baseline | none | ae05393 | Planning only, no implementation credit |
 | G1 | [M1 integration](G1-foundation.md) | active: waiting on G1a to G1d | G0 | | 0 of 18 WP earned |
-| G1a | [M1.1 Knowledge and private state](G1a-contracts.md) | active: candidate under integrated verification | G0 | | 5 WP proposed |
-| G1b | [M1.2 Taxonomy and links](G1b-graph.md) | active: candidate under integrated verification | G0 | | 4 WP proposed |
-| G1c | [M1.3 Editorial integrity](G1c-editorial.md) | active: candidate under integrated verification | G0 | | 5 WP proposed |
-| G1d | [M1.4 Reproducibility](G1d-integration.md) | active: candidate under integrated verification | G0 | | 4 WP proposed |
+| G1a | [M1.1 Knowledge and private state](G1a-contracts.md) | active: local checks passed, awaiting independent review | G0 | | 5 WP proposed |
+| G1b | [M1.2 Taxonomy and links](G1b-graph.md) | active: local checks passed, awaiting independent review | G0 | | 4 WP proposed |
+| G1c | [M1.3 Editorial integrity](G1c-editorial.md) | active: local checks passed, awaiting independent review | G0 | | 5 WP proposed |
+| G1d | [M1.4 Reproducibility](G1d-integration.md) | active: local checks passed, awaiting independent review | G0 | | 4 WP proposed |
 
 The evolving curriculum inventory is a planning artifact. It earns no credit for unwritten material.
 

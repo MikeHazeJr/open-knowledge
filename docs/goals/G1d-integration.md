@@ -44,6 +44,8 @@ Check local documentation and goal records. Test packaging, navigation and inval
 
 2026-12-28. Ran `python3 -m unittest tests.test_browser` on Chromium 156 and the history, return and edition regressions on Chrome 151. Tested the documented commands, exports, Python API examples and locale adapter in a clean source archive. The two exports matched byte for byte. Ajv in strict Draft 2020-12 mode independently compiled and checked all three schemas. In disposable copies the project checker rejected a missing file, a broken anchor, inconsistent status, a bad goal ID and unearned roadmap progress.
 
+2026-12-28. At 024c461, `make verify` passed all 76 tests with clean status before and after. Ran the full suite in a clean Python 3.12 environment with the hash-pinned wheels and Playwright Chromium headless shell. Replayed the documented commands from an archive and compared both exports. Scratch checks caught both a dropped record and omitted language links.
+
 ## Audit
 
 ## Summary

@@ -46,6 +46,8 @@ Read primary guidance, author a small source-backed example and validate editori
 
 2026-12-28. Ran `python3 -m unittest tests.test_revisions` including a translation-only edit with a new translation approval and an unchanged package approval. The unchanged package decision was refused. The tests also check the effect of a source change on a claim, a project and a path.
 
+2026-12-28. At 024c461, `make verify` passed all 76 tests with clean status before and after. Targeted checks in isolated copies caught reassigned aliases, removed taxonomy keys, an unversioned translation, an unchanged final package approval and a missing effect-side causal claim check. No synthetic permission or review decision applies to the fixture.
+
 ## Audit
 
 ## Summary

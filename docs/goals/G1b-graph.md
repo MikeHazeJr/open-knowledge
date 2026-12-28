@@ -42,6 +42,8 @@ Name the initial domains and lenses, define the direction and meaning of each li
 
 2026-12-28. Checked the inventory and bilingual topic links with InventoryTests. The example report currently has only planned and draft material. The map and its structured plan share proposal keys. RevisionTests rejects dropping a domain or lens key even after retargeting every membership.
 
+2026-12-28. At 024c461, `make verify` passed all 76 tests with clean status before and after. The real example has 31 records and 14 typed links. The derived report for 63 clusters under 47 overlapping subdomains counts 765 planned combinations and 15 draft combinations. These are 9 English and 6 Brazilian Portuguese drafts. No reviewed or published material.
+
 ## Audit
 
 ## Summary
