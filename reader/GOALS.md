@@ -110,6 +110,30 @@ eight citations. The synthetic bilingual test variant exercises structure
 with fictional tokens and approval metadata in temporary test inputs.
 It cannot establish real language coverage.
 
+### Live enlargement of a focused term
+
+On the Studio candidate `80b2553abe715663f09047be2f32f48bdbe32b10`,
+WebKit 26.5 kept focus on `question:higher-note/change/model` while doubling
+the text moved the term below the viewport. The [reader](app.mjs) now tracks
+the size and visibility of the focused inline term. It reuses the existing
+scroll behavior when the text size changes and the term was fully visible.
+It stops tracking on blur. Reflow does not open a passage or record a visit.
+
+The [regression checks](tests/check_enlargement.py) use 390 × 844 CSS pixels,
+touch emulation, reduced motion, offline interaction and denied storage.
+Run `python3 -m reader.tests.check_enlargement webkit` and repeat with
+`chromium`. Add `--studio` after [building Studio](../studio/README.md)
+to check a bookmark, visit count and return in the ordinary example.
+The private pilot and the example remain separate.
+
+At 200% root text in Brazilian Portuguese, the pilot term moved from
+24 px to 2,740 px below the viewport origin before the fix. With the fix,
+its top was at 684 px and bottom at 796 px after 1.2 seconds. Cold entry
+at 200% placed its top at 48 px. Chromium 151 retained its original result
+of 647 px after live enlargement. Scrolling away first kept the page at
+the top. Physical Safari, system text settings and VoiceOver need separate
+checks.
+
 ### Observed engineering checks
 
 The implementation at `654ecb401201109b270562456b0f83450da9c86d`

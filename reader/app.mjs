@@ -135,10 +135,37 @@ export function startAtlas({mountActivity, onReader} = {}, workshop) {
     if (!target) return;
     target.setAttribute('data-navigated', '');
     target.focus({preventScroll: true});
+    reveal(target, center);
+  }
+  function reveal(target, center = false) {
     const box = target.getBoundingClientRect();
     if (center || box.top < 8 || box.bottom > innerHeight - 8) {
       target.scrollIntoView({block: center ? 'center' : 'nearest', inline: 'nearest'});
     }
+  }
+  function watchTerm(term) {
+    if (typeof ResizeObserver !== 'function' || typeof IntersectionObserver !== 'function') return;
+    // Text can reflow without a window resize. Remember when the reader
+    // scrolls away, since the browser may adjust scrollY during reflow.
+    let visible = false;
+    let size;
+    function update() {
+      if (!term.isConnected || term !== document.activeElement) return stop();
+      const next = getComputedStyle(term).fontSize;
+      if (visible && size !== next) reveal(term);
+      size = next;
+      const {top, bottom} = term.getBoundingClientRect();
+      visible = top >= 0 && bottom <= innerHeight;
+    }
+    const resize = new ResizeObserver(update);
+    const intersection = new IntersectionObserver(update, {threshold: 1});
+    function stop() {
+      resize.disconnect();
+      intersection.disconnect();
+    }
+    resize.observe(term);
+    intersection.observe(term);
+    term.addEventListener('blur', stop, {once: true});
   }
   function announce(...items) {
     status.lang = locale.ui;
@@ -290,6 +317,7 @@ export function startAtlas({mountActivity, onReader} = {}, workshop) {
   app.addEventListener('focusin', event => {
     const target = event.target;
     if (!target.closest('main') || target.closest('.language-select, .trail, .return-link')) return;
+    if (target.matches('.passage .term')) watchTerm(target);
     const frame = frames[position];
     if (target.closest('#activity')) {
       const anchor = target.closest('[data-passage]')?.dataset.passage;

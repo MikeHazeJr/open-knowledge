@@ -147,10 +147,10 @@ def build_files(package=None):
 class LocalMirror(Browser):
     """Serve only the supplied in-memory files in an isolated context."""
 
-    def open(self, path='', *, mobile=False, width=None, storage='absent', setup='', files=None,
+    def open(self, path='', *, mobile=False, width=None, height=None, storage='absent', setup='', files=None,
              scripts=True, locale='', no_graph=False, offline=True, reduced=False, expected_error=None):
         context = self.browser.new_context(
-            viewport={'width': width or (390 if mobile else 1366), 'height': 805 if mobile else 900},
+            viewport={'width': width or (390 if mobile else 1366), 'height': height or (805 if mobile else 900)},
             offline=offline, is_mobile=mobile, has_touch=mobile, java_script_enabled=scripts,
             timezone_id='America/Sao_Paulo', locale='pt-BR', service_workers='block',
             reduced_motion='reduce' if reduced else 'no-preference')
