@@ -72,13 +72,23 @@ class Guide:
             href = "#missing-" + tag if inspect else guide_name(tag, self.reader.default)
             language = "" if inspect else f' hreflang="{tag}"'
             rows.append(f'<tr><th scope="row"><a href="{href}"{language}>{self.autonym(tag)}</a></th>'
-                        f'<td>{item["fallbacks"]}</td><td>{item["fields"]}</td></tr>')
+                        f'<td>{self.ui.count(item["fallbacks"])}</td><td>{self.ui.count(item["fields"])}</td></tr>')
         return (f'<section class="coverage"><table><caption>{labels["offline.availability"]}</caption>'
                 f'<thead><tr><th scope="col">{labels["reader.language"]}</th>'
                 f'<th scope="col">{labels["offline.missing"]}</th>'
                 f'<th scope="col">{labels["offline.total"]}</th></tr></thead>'
                 f'<tbody>{"".join(rows)}</tbody></table>'
                 f'<p>{labels["offline.coverageNote"]}</p></section>')
+
+    def right_label(self, item):
+        legal = item["license"]
+        if legal == "pending":
+            status = self.label["offline.licensePending"]
+        elif legal == "citation-only":
+            status = self.label["offline.citationOnly"]
+        else:
+            status = f'<bdi lang="en" dir="ltr">{escape(legal)}</bdi>'
+        return f'{self.label["offline." + item["use"]]} · {status}'
 
     def inspect(self, plan):
         """Standalone coverage report, before saving an archive. No external requests."""
@@ -91,7 +101,7 @@ class Guide:
             if not info["missing"]:
                 sections.append(f'<p>{labels["offline.complete"]}</p>')
             else:
-                sections.append(f'<table><caption>{labels["offline.missing"]} · {info["fallbacks"]}</caption>'
+                sections.append(f'<table><caption>{labels["offline.missing"]} · {self.ui.count(info["fallbacks"])}</caption>'
                                 f'<thead><tr><th scope="col">{labels["offline.passage"]}</th>'
                                 f'<th scope="col">{labels["offline.field"]}</th>'
                                 f'<th scope="col">{labels["offline.shown"]}</th></tr></thead><tbody>')
@@ -101,9 +111,9 @@ class Guide:
                                     f'<td>{self.autonym(actual)}</td></tr>')
                 sections.append('</tbody></table>')
             sections.append(f'<a href="#guide">{labels["offline.top"]}</a></section>')
-        rights = "".join(f'<li><bdi dir="ltr">{escape(key)} · {escape(value)}</bdi></li>'
-                         for key, value in plan["rights"].items())
-        notice = labels["offline.preview"] if self.reader.mode != "published" else labels["offline.controls"]
+        rights = "".join(f'<li>{self.right_label(item)}</li>' for item in self.package["rights"])
+        notice = (labels["offline.preview"] if self.reader.mode != "published"
+                  else labels["offline.controls"] + " " + labels["offline.hold"])
         return f'''<!doctype html>
 <html {self.attrs}>
 <meta charset="utf-8">
@@ -112,9 +122,9 @@ class Guide:
 <style>{CSS.read_text(encoding="utf-8")}</style>
 <main id="guide" tabindex="-1"><div class="lead">
 <section><h1>{labels["offline.inspect"]}</h1>
-<p class="notice">{notice} {labels["offline.hold"]}</p>
-<p>{labels["offline.compressed"]} · {plan["archiveBytes"]}<br>
-{labels["offline.expanded"]} · {expanded}<br>
+<p class="notice">{notice}</p>
+<p>{labels["offline.compressed"]} · <bdi dir="ltr">{self.ui.count(plan["archiveBytes"])}</bdi><br>
+{labels["offline.expanded"]} · <bdi dir="ltr">{self.ui.count(expanded)}</bdi><br>
 {labels["offline.revision"]} · {plan["catalogRevision"]}</p>
 <strong>{labels["offline.credits"]}</strong><ul>{rights}</ul><p>{labels["offline.citations"]}</p>
 </section>{self.availability(inspect=True)}</div>
@@ -198,8 +208,10 @@ class Guide:
         attr = f'lang="{source}" dir="{self.locales[source]["dir"]}"'
         parts = [f'<p>{self.label["offline.revision"]} {self.coverage["catalogRevision"]}</p><ul>']
         for item in self.package["rights"]:
-            parts.append(f'<li><bdi {attr}>{escape(item["credit"])}</bdi> · '
-                         f'<bdi lang="en" dir="ltr">{escape(item["license"])}</bdi><br>'
+            code = (f' (<bdi lang="en" dir="ltr">{item["license"]}</bdi>)'
+                    if item["license"] in {"pending", "citation-only"} else "")
+            parts.append(f'<li>{self.right_label(item)}{code}<br>'
+                         f'<bdi {attr}>{escape(item["credit"])}</bdi><br>'
                          f'<bdi {attr}>{escape(item["basis"])}</bdi>')
             for key in ("original", "changes", "terms"):
                 if key in item:

@@ -1,4 +1,9 @@
 {
+  "offline.original": "عمل أصلي",
+  "offline.adaptation": "عمل مقتبس",
+  "offline.reference": "مرجع",
+  "offline.licensePending": "الترخيص قيد الانتظار",
+  "offline.citationOnly": "للاستشهاد فقط",
   "offline.requiresConnection": "يتطلب اتصالًا بالإنترنت",
   "offline.glossary": "مصطلحات هذه النسخة",
   "offline.inspect": "قبل الحفظ",

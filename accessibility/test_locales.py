@@ -36,6 +36,9 @@ class LocaleTests(unittest.TestCase):
                 self.assertTrue(ui[lang][key].strip())
         with self.assertRaises(TypeError):
             ui["pt-BR"]["reader.search"] = "mutated"
+        for invalid in (-1, 1.2, True, "1234"):
+            with self.assertRaises(Invalid):
+                controls("pt-BR", ui).count(invalid)
 
     def test_hidden_missing_and_duplicate_keys_fail_the_build(self):
         for raw in (b'{"reader.skip":"a","reader.skip":"b"}', encode({"reader.skip": " "}),

@@ -1,4 +1,9 @@
 {
+  "offline.original": "Original work",
+  "offline.adaptation": "Adaptation",
+  "offline.reference": "Reference",
+  "offline.licensePending": "License pending",
+  "offline.citationOnly": "Citation only",
   "offline.requiresConnection": "Connection required",
   "offline.glossary": "Terms in this edition",
   "offline.inspect": "Before you save",

@@ -74,7 +74,13 @@ class PortableBrowserTests(unittest.TestCase):
             local = self.local({"review.html": path.read_bytes()})
             page = local.open("review.html")
             expect(page.get_by_role("heading", name="Antes de salvar")).to_be_visible()
-            expect(page.get_by_text("A distribuição ainda não foi autorizada.", exact=False)).to_be_visible()
+            expect(page.get_by_text("Não distribua.", exact=False)).to_be_visible()
+            expect(page.get_by_text("Conteúdo original · Licença pendente")).to_be_visible()
+            expect(page.get_by_text("Referência · Somente citação")).to_be_visible()
+            sizes = page.locator(".lead section:first-child p > bdi").all_text_contents()
+            self.assertEqual(len(sizes), 2)
+            self.assertTrue(all(re.fullmatch(r"\d{1,3}(?:\.\d{3})+", s) for s in sizes))
+            self.assertEqual(int(sizes[1].replace(".", "")), sum(map(len, self.files.values())))
             expect(page.locator("script, [src], [download]")).to_have_count(0)
             page.get_by_role("link", name="Português do Brasil").press("Enter")
             expect(page.locator(":focus")).to_have_id("missing-pt-BR")
@@ -359,11 +365,15 @@ class PortableBrowserTests(unittest.TestCase):
           });
           let rejectsMissing = false;
           try { controls('pt-BR', tables).text('absent'); } catch { rejectsMissing = true; }
-          return { labels, rejectsMissing, dates: [br.date('2026-12-28'), br.number(1234.5),
+          const counts = Object.keys(tables).map(tag =>
+            [0,1234,90123,321654987].map(count => new Intl.NumberFormat(tag).format(count)));
+          return { labels, counts, rejectsMissing, dates: [br.date('2026-12-28'), br.number(1234.5),
             br.measurement(2.5, 'centimeter').replaceAll('\u00a0',' ')],
             ids: queries.map(q => br.meanings(pages,q).map(page => page.id)) };
         }""", {"pages": pages, "tables": tables, "tags": tags})
         self.assertTrue(result["rejectsMissing"])
+        self.assertEqual(result["counts"], [[controls(tag).count(n) for n in (0, 1234, 90123, 321654987)]
+                                            for tag in tables])
         self.assertEqual(result["dates"], ["28/12/2026", "1.234,5", "2,5 cm"])
         self.assertEqual(result["ids"], [["learning-object:seedling-stages"], ["concept:cotyledon"],
                                          ["concept:cotyledon"], [], ["concept:plant-root", "concept:polynomial-root"]])

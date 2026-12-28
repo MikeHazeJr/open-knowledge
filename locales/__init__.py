@@ -19,6 +19,15 @@ class Controls:
     fallback: bool
     labels: Mapping[str, str]
 
+    def count(self, value):
+        """Whole counts for the four static UI drafts. Never format identifiers or cells."""
+        if type(value) is not int or value < 0:
+            raise Invalid("expected a nonnegative integer count")
+        if self.lang == "es" and value < 10000:
+            return str(value)
+        grouped = format(value, ",d")
+        return grouped.replace(",", ".") if self.lang in {"pt-BR", "es"} else grouped
+
 
 def dictionaries():
     """Fail the build on hidden omissions, duplicate JSON keys or invisible labels."""
