@@ -83,6 +83,8 @@ function passage(u, level) {
     el('p', {class: 'prose', lang: level.lang, dir: level.dir},
       level.body.map(run => typeof run === 'string' ? run : run.returnTo ?
         termControl(u, level, run, notices) : el('bdi', {lang: run.lang, dir: run.dir}, run.text))),
+    u.workshop?.matches(level.target) && link('~workshop/' + u.frame.path,
+      {id: 'open-workshop', class: 'primary'}, t('tryString'), icon('next', 'flip')),
     termReturn(u),
     el('div', {class: 'passage-tools'},
       link(level.target, {class: 'quiet', id: 'permalink-' + level.target}, icon('link'), t('passage')),

@@ -1,10 +1,11 @@
 // Document-local navigation, independent of any learner history. The only
 // value sent to the browser history API is an index into this tab's frames.
-export function startAtlas({mountActivity} = {}) {
+export function startAtlas({mountActivity, workshop} = {}) {
   const app = document.getElementById('app');
   app.setAttribute('aria-busy', 'true');
   const status = document.getElementById('announce');
-  const catalog = atlasCatalog(JSON.parse(document.getElementById('catalog').textContent));
+  const data = JSON.parse(document.getElementById('catalog').textContent);
+  const catalog = workshop ? workshop.index(data) : atlasCatalog(data);
   catalog.supported = JSON.parse(document.getElementById('languages').textContent);
   catalog.editions = catalog.data.mode === 'example' ? Object.keys(catalog.data.locales) : catalog.supported;
   const messages = JSON.parse(document.getElementById('messages').textContent);
@@ -43,6 +44,12 @@ export function startAtlas({mountActivity} = {}) {
         frame.section = 'map';
         frame.center = view.read(suffix).target;
         frame.path = '~map/' + frame.center;
+      } else if (kind === '~workshop' && workshop) {
+        const source = view.read(suffix).target;
+        if (!workshop.matches(source)) throw new RangeError('Unknown workshop');
+        frame.source = source;
+        frame.section = 'workshop';
+        frame.path = '~workshop/' + source;
       } else {
         const page = view.read(raw);
         frame.path = page.target;
@@ -76,6 +83,11 @@ export function startAtlas({mountActivity} = {}) {
     write('replaceState');
     const plain = document.getElementById('plain-edition');
     if (plain && frames[position].page) plain.hash = path;
+    const trial = document.getElementById('open-workshop');
+    if (trial) {
+      trial.dataset.route = '~workshop/' + path;
+      trial.href = href(trial.dataset.route);
+    }
   }
   function focus(id, center = false) {
     let target = document.getElementById(id);
@@ -109,11 +121,12 @@ export function startAtlas({mountActivity} = {}) {
     status.replaceChildren(...items.flat(Infinity).filter(Boolean));
   }
   function readingPosition(frame) {
-    // Shift+Tab crosses the entry's topic and depth links on the way to
-    // the header. Crossing a link doesn't select a different passage.
+    // Tab can cross the workshop link on the way to an outer return and
+    // Shift+Tab crosses topic and depth links on the way to the header.
+    // Crossing these links doesn't select a different passage.
     // Following it still records the actual origin in remember().
     const previous = document.getElementById(frame.lastContent);
-    if (frame.page && previous?.closest('.article > .meta, .article > .depths')) return frame.path;
+    if (frame.page && previous?.closest('.article > .meta, .article > .depths, #open-workshop')) return frame.path;
     return frame.lastContent;
   }
   function remember(origin, returnTo) {
@@ -133,6 +146,7 @@ export function startAtlas({mountActivity} = {}) {
     remember(options.origin, options.returnTo);
     const current = frames[position];
     const next = route(path, options);
+    if (next.source && next.source === current.path) current.focus = current.path;
     const samePage = next.page && current?.page === next.page;
     if (samePage) next.pathId ||= current.pathId;
     if (options.returnTo) {
@@ -215,7 +229,7 @@ export function startAtlas({mountActivity} = {}) {
       catalog, view, locale, frame, position, href, go, move, focus, announce, replace, setLanguage, preferences,
       previous: frames.slice(0, position), canAdvance: position + 1 < frames.length,
       lookup: () => search ||= atlasSearch(catalog),
-      defer: callback => deferred.push(callback), mountActivity,
+      defer: callback => deferred.push(callback), mountActivity, workshop,
     });
     status.replaceChildren();
     try {

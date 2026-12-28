@@ -49,11 +49,18 @@ def require_language_coverage(package):
             raise Invalid(f"{target} needs original-language review")
 
 
-def document(catalog):
-    def source(name):
-        return (HERE / name).read_text(encoding="utf-8")
+def source(name):
+    return (HERE / name).read_text(encoding="utf-8")
 
-    script = "\n".join(source(f"{module}.mjs") for module in MODULES) + "\nlaunchAtlas();\n"
+
+def atlas_script():
+    return "\n".join(source(f"{module}.mjs") for module in MODULES) + "\n"
+
+
+def shell(catalog, script, style, *, templates="", text_links=""):
+    """Render a fixed build. Only the separate inspection tool adds lab templates."""
+    if re.search(r"</script", script, re.I) or re.search(r"</style", style, re.I):
+        raise Invalid("unexpected inline source")
     digest = base64.b64encode(hashlib.sha256(script.encode()).digest()).decode()
     messages = {tag: decode((HERE / "i18n" / f"{tag}.json").read_bytes())
                 for tag in ("en", "pt-BR", "es", "ar")}
@@ -62,12 +69,18 @@ def document(catalog):
         "SUPPORTED": encode(list(SUPPORTED)).decode(),
         "SCRIPT_HASH": digest,
         "SCRIPT": script,
-        "STYLE": source("style.css"),
+        "STYLE": style,
+        "TEMPLATES": templates,
+        "TEXT_LINKS": text_links,
         # Inert JSON, never executable markup or JavaScript. A literal < can
         # terminate a script data block even inside a JSON string.
         "CATALOG": catalog.decode().replace("<", r"\u003c"),
     }
     return re.sub(r"@@([A-Z_]+)@@", lambda match: values[match[1]], source("index.html"))
+
+
+def document(catalog):
+    return shell(catalog, atlas_script() + "launchAtlas();\n", source("style.css"))
 
 
 def build(output, catalog=None):

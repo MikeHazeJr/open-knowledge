@@ -43,7 +43,7 @@ export function createUI(context) {
           event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
       event.preventDefault();
       if (anchor.hasAttribute('data-index')) move(Number(anchor.dataset.index));
-      else go(path, {origin: anchor, pathId: anchor.dataset.pathway, returnTo: anchor.dataset.return});
+      else go(anchor.dataset.route, {origin: anchor, pathId: anchor.dataset.pathway, returnTo: anchor.dataset.return});
     });
     return anchor;
   }
@@ -53,6 +53,8 @@ export function createUI(context) {
   }
   function textLink() {
     const tag = catalog.editions.includes(actual) ? actual : 'en';
+    if (frame.source) return el('a', {href: 'text/string-' + tag + '.html#' + frame.source,
+      id: 'plain-edition', hreflang: tag}, t('textEdition'), tag !== lang && [' · ', autonym(tag)]);
     const filename = tag === 'en' ? 'index' : 'catalog-' + tag;
     return el('a', {href: 'text/' + filename + '.html' + (frame.page ? '#' + frame.path : ''),
       id: 'plain-edition', hreflang: tag}, t('textEdition'), tag !== lang && [' · ', autonym(tag)]);

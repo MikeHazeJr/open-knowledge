@@ -7,7 +7,7 @@ export function atlasViews(u) {
     ['paths', '~paths'], ['references', '~references'],
   ];
   const active = section === 'map' ? 'network' : section;
-  const previewLanguage = !catalog.supported.includes(lang) && catalog.data.mode === 'published';
+  const previewLanguage = !catalog.supported.includes(lang) && catalog.data.mode !== 'example';
   const nav = el('nav', {class: 'main-menu', 'aria-label': t('menu')},
     items.map(([key, path]) => link(path, {
       id: 'nav-' + key, 'aria-current': active === key ? 'page' : null,
@@ -24,7 +24,8 @@ export function atlasViews(u) {
           link('~search', {id: 'open-search', class: 'tool', title: t('searchAtlas'),
             'aria-label': t('searchAtlas')}, u.graphics ? icon('search') : t('search')),
         language())),
-    (catalog.data.mode === 'example' || ui !== lang || previewLanguage) && el('div', {class: 'notice', ...controls},
+    (catalog.data.mode !== 'published' || ui !== lang || previewLanguage) && el('div', {class: 'notice', ...controls},
+      u.workshop && el('span', {}, t('pilotDraft')),
       catalog.data.mode === 'example' && el('span', {}, t(catalog.data.translations.some(entry => entry.method.startsWith('machine') &&
         entry.editorial.state !== 'approved') ? 'previewMachine' : 'preview')),
       previewLanguage && el('span', {}, t('previewLanguage')),
@@ -66,6 +67,7 @@ export function atlasViews(u) {
     case 'subjects': main.append(atlasSubjects(u)); break;
     case 'map': main.append(atlasMap(u)); break;
     case 'entry': main.append(atlasEntry(u)); break;
+    case 'workshop': main.append(u.workshop.render(u)); break;
     case 'missing': main.append(el('div', {class: 'shell startup'},
       heading('heading', t('notFound')), el('p', {}, t('notFoundHint')),
       link('~search', {class: 'primary'}, icon('search'), t('searchAtlas')))); break;
