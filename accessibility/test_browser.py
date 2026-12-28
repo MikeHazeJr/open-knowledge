@@ -9,7 +9,7 @@ import unittest
 from playwright.sync_api import expect, sync_playwright
 
 from accessibility.browser import LocalFiles, ORIGIN, enlarge, guide_connections, launch, surface
-from accessibility.check_reader import observe, report
+from accessibility.check_reader import check_passage_copy, observe, report
 from accessibility.contracts import check_connections
 from accessibility.fixtures import cli, restored
 from accessibility.publication import check_matrix
@@ -80,14 +80,15 @@ class PortableBrowserTests(unittest.TestCase):
 
     def test_real_rendered_language_coverage_for_every_example_depth(self):
         local = self.local(width=1024)
-        observations = observe(local, self.catalog)
+        observations = observe(local, self.catalog, preview=True)
         inventories, renderings, failures = observations
         counts = report(self.catalog, observations)["languages"]
         self.assertEqual({tag: item["flagged"] for tag, item in counts.items()}, {"en": 4, "pt-BR": 19})
+        self.assertEqual({tag: item["sourceComparisons"] for tag, item in counts.items()}, {"en": 79, "pt-BR": 79})
         for (lang, target), view in renderings.items():
             self.assertEqual(set(view["parts"]), inventories[target])
         with self.assertRaisesRegex(Invalid, "missing required reader edition pt-PT"):
-            observe(local, self.catalog, additional=["pt-PT"])
+            observe(local, self.catalog, additional=["pt-PT"], preview=True)
         self.assertEqual(len(renderings), 38)
         self.assertEqual(sum(slot.endswith("/definition") for view in renderings.values()
                              for slot in view["parts"]), 14)
@@ -103,6 +104,24 @@ class PortableBrowserTests(unittest.TestCase):
             check_matrix(self.catalog, inventories, renderings)
         print("Direct reading preview · 38 real views · flagged views by language",
               {tag: sum(lang == tag for lang, _ in failures) for tag in LAUNCH})
+
+    def test_correct_language_tags_cannot_hide_different_teaching_text_or_values(self):
+        target = "learning-object:two-checks/predict"
+        reference = self.reader.read(target, "pt-BR")
+        page = self.local().open("catalog-pt-BR.html", target)
+        article = page.locator("h3:focus").locator("..")
+        self.assertEqual(check_passage_copy(article, reference, 2), 7)
+        heading = article.locator("h3 > bdi")
+        wrong = self.reader.read(target, "en")["levels"][0]["label"]["text"]
+        change = "(el, text) => el.textContent = text"
+        heading.evaluate(change, wrong)
+        expect(heading).to_have_attribute("lang", "pt-BR")
+        with self.assertRaisesRegex(Invalid, "catalog mismatch in heading"):
+            check_passage_copy(article, reference, 2)
+        heading.evaluate(change, reference["levels"][0]["label"]["text"])
+        article.locator("tbody td").first.evaluate(change, "999")
+        with self.assertRaisesRegex(Invalid, "catalog mismatch in rows"):
+            check_passage_copy(article, reference, 2)
 
     def test_preflight_available_before_saving_and_without_active_content(self):
         with TemporaryDirectory() as temp:

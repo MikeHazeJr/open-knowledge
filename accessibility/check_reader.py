@@ -12,6 +12,7 @@ from accessibility.publication import check_matrix, check_rendered, required_par
 from knowledge import bundle
 from knowledge.formats import Invalid, encode
 from knowledge.proof import filename
+from knowledge.reader import Reader
 from locales import LAUNCH, controls, dictionaries
 from offline.package import build
 
@@ -48,9 +49,62 @@ def article_paragraphs(catalog, record, returns):
             yield f"navigation/edge/{index}/name"
 
 
-def observe(local, catalog, *, additional=()):
+def check_passage_copy(article, reading, summary_position):
+    """Compare resolved teaching text to the actual offline copy, including fallback."""
+    level, = reading["levels"]
+    table = reading["details"].get("representation", {})
+    has_table = table.get("kind") == "table"
+    expected = {
+        "title": reading["label"]["text"], "heading": level["label"]["text"],
+        "summary": reading["summary"]["text"],
+        "body": "".join(run if isinstance(run, str) else run["text"] for run in level["body"]),
+    }
+    if has_table:
+        expected.update({"caption": table["caption"]["text"],
+                         "columns": [c["text"] for c in table["columns"]], "rows": table["rows"]})
+    actual = article.evaluate("""(root, {target, summary, hasTable}) => {
+      const visible = el => el && !el.closest('[aria-hidden="true"]') &&
+        el.checkVisibility({visibilityProperty: true, opacityProperty: true});
+      const text = el => visible(el) ? el.innerText : null;
+      // Omit reader notices and accessible context from authored prose only.
+      function prose(node) {
+        if (!node) return '';
+        if (node.nodeType === Node.TEXT_NODE) return node.textContent;
+        if (node.nodeType !== Node.ELEMENT_NODE) return '';
+        if (!visible(node) || node.matches('.hint,.alias,.draft,.fallback')) return '';
+        if (node.matches('details')) return prose(node.querySelector('summary'));
+        return [...node.childNodes].map(prose).join('');
+      }
+      const heading = root.querySelector('h3[id="' + target + '"]');
+      const fields = {
+        title: text(root.querySelector('h2 > bdi')),
+        heading: text(heading.querySelector('bdi')),
+        summary: text(root.querySelector(':scope > p:nth-of-type(' + summary + ') > bdi')),
+        body: prose(heading.nextElementSibling)
+      };
+      if (hasTable) {
+        fields.caption = text(root.querySelector('caption > bdi'));
+        fields.columns = [...root.querySelectorAll('thead th > bdi')].map(text);
+        fields.rows = [...root.querySelectorAll('tbody tr')].map(row => [...row.cells].map(text));
+      }
+      return fields;
+    }""", {"target": level["target"], "summary": summary_position, "hasTable": has_table})
+
+    def normalized(value):
+        if isinstance(value, list):
+            return [normalized(item) for item in value]
+        return " ".join(value.split()) if isinstance(value, str) else value
+
+    for field, reference in expected.items():
+        if normalized(actual.get(field)) != normalized(reference):
+            raise Invalid(f'{level["target"]} · catalog mismatch in {field}')
+    return len(expected)
+
+
+def observe(local, catalog, *, additional=(), preview=False):
     """Read the actual document for each anchor, including disclosed terms."""
     languages = tuple(dict.fromkeys((*LAUNCH, *additional)))
+    reader = Reader(catalog, preview=preview)
     tables = dictionaries()
     for lang in languages:
         if lang not in catalog["locales"] or lang not in tables:
@@ -83,6 +137,7 @@ def observe(local, catalog, *, additional=()):
                 expect(page.locator("h3:focus")).to_have_id(target)
                 article = page.locator(selectors["heading"]).locator("..")
                 expect(article.locator(":scope > p")).to_have_count(len(paragraphs))
+                compared = check_passage_copy(article, reader.read(target, lang), paragraphs.index("summary") + 1)
                 labels = controls(lang, tables).labels
                 switch = article.locator(f'.versions:has(a[href$="#{target}"])')
                 expect(switch).to_have_accessible_name(labels["reader.language"])
@@ -92,6 +147,7 @@ def observe(local, catalog, *, additional=()):
                 expect(choice).to_be_visible()
                 expect(choice).to_have_text(catalog["locales"][lang]["name"])
                 item = renderings[lang, target] = {
+                    "sourceComparisons": compared,
                     "parts": visible_parts(article, selectors), "selected": choice.get_attribute("lang"),
                     "destination": page.evaluate("location.hash.slice(1)"),
                 }
@@ -128,6 +184,8 @@ def report(catalog, observations, *, additional=()):
         gaps = {target: reason for (language, target), reason in failures.items() if language == lang}
         languages[lang] = {
             "opened": sum(language == lang for language, _ in renderings),
+            "sourceComparisons": sum(view["sourceComparisons"] for (tag, _), view in renderings.items()
+                                     if tag == lang),
             "flagged": len(gaps), "gaps": gaps,
         }
     return {"mode": catalog["mode"], "catalogRevision": catalog["editorial"]["revision"],
@@ -153,7 +211,7 @@ def main():
             try:
                 local = LocalFiles(browser, edition.files, width=1024)
                 try:
-                    result = observe(local, catalog, additional=args.support)
+                    result = observe(local, catalog, additional=args.support, preview=args.preview)
                 finally:
                     local.close()
             finally:

@@ -91,7 +91,12 @@ build, then opens that build offline with page scripts disabled. It checks
 every reading depth, including the selected language, summary, headings,
 body, table, inline definitions, hints, skill, claim labels, connections and
 return links where present. It reports route IDs and slots without copying
-the lesson text. The [browser test](test_browser.py) uses the same check
+the lesson text. Independently, the displayed title, heading, summary, body,
+caption, column headings and table rows must agree with the same v1 revision.
+The comparison folds whitespace and omits interface notices from authored
+prose. A correct language tag on a different heading or a changed table
+value fails this check. Agreement alone cannot detect a poor translation
+in the source material. The [browser test](test_browser.py) uses the same check
 after a restore to a new directory. This covers the reading view only.
 The combined reader, search, activities, media and projects need their own
 expected inventories.
