@@ -136,6 +136,22 @@ refused the bilingual draft.
   devices with assistive technology and qualified language and privacy review.
   Keep history and browser persistence separate and opt-in.
 
+### Workshop history correction
+
+[ac4a355](https://github.com/MikeHazeJr/open-knowledge/commit/ac4a355369572a78cf21fcaed85b3161dadd5c14)
+landed in [d76f2b5](https://github.com/MikeHazeJr/open-knowledge/commit/d76f2b59e5687ee24195ac1b1a7431bc08bf629d).
+[Hosted verification](https://github.com/MikeHazeJr/open-knowledge/actions/runs/52341653031)
+passed all 83 shared tests. The integrated workshop passed 20 Node tests.
+Chromium 151 and WebKit 26.5 each passed both [offline journeys](../../activities/tests/check_switch.py)
+in English and Brazilian Portuguese. At 320 CSS pixels with normal and doubled
+text, Back and Forward kept the language, both trials, passage and visible focus.
+Tab reached the length control. Neither journey accessed learner storage.
+
+M6 independently verified 28 of 28 workshop checkpoints in both engines,
+up from 12 in WebKit. All six workshop findings cleared. The pt-BR reader
+still overflowed by 9 CSS pixels in WebKit. M2 owns that fix. The combined
+offline diagnostic awaits separate review. M4 remains open at zero earned WP.
+
 ### Remaining integration checks
 
 - Recheck the [optional Studio hooks](../../studio/design.md) against the next
