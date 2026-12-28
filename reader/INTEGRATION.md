@@ -152,6 +152,13 @@ later offer an explicit project action with the canonical target and source
 passage. It must work independently of guest routing and without granting
 the reader access to private journal data.
 
+Keep M4's separate inspection labs out of the guest reader. The string
+simulation has no approved v1 lesson binding. A future binding needs a
+reviewed objective, sources, model limits and the exact approved lesson
+revision. Preserve the selected passage when entering or leaving it.
+Require a text or table equivalent of the same changing result in each
+language, including after reset.
+
 ## M6 controls and rendered checks
 
 Four local UTF-8 dictionaries under `i18n/` use `reader.*` keys.
@@ -161,9 +168,15 @@ languages separately from the UI. Placeholders are plain text. Notices
 use language-marked autonyms and the heading and term expose their
 associated fallback through `aria-describedby`.
 
-- Share `reader.skip`, `reader.search`, `reader.language`,
-  `reader.connections`, `reader.sources`, `reader.zoomIn` and
-  `reader.zoomOut` after comparing wording, lengths and accessible names.
+- At M6 `c7dab0fdf16ff560b46f4c9fed45ab0faee4750e`, eight shared
+  labels match across all four dictionaries. The optional test compares
+  `reader.skip`, `reader.search`, `reader.language`, `reader.connections`,
+  `reader.explore`, `reader.sources`, `reader.zoomIn` and `reader.zoomOut`.
+  Retain local labels pending shared review.
+- Five overlapping keys have distinct contexts. `reader.advice` explicitly
+  makes background material optional. `reader.definition` continues the
+  spoken name of a term. `reader.resetView` closes map branches as well
+  as resetting the camera.
 - Keep a short noun for `reader.graph` on small screens. `reader.list`
   changes mode and `reader.showMap` restores it. `reader.returnTerm`
   precedes the exact occurrence and level. `reader.missing` takes
@@ -174,16 +187,18 @@ associated fallback through `aria-describedby`.
   builder, language controls, text routes, checks for direction, public
   language review and the complete lesson inventory together.
 
-On a combined checkout with the trusted M6 packages on the Python path, run
+With the trusted M6 revision above on the Python path, run
 
 ```sh
 python3 -m reader.tests.check_editions
 ```
 
 [This check](tests/check_editions.py) compares the visible title, summary,
-heading, passage, hints, controls and native table for every fixture depth
-against resolved v1 text and M6's matrix. It verifies that omitting the
-Brazilian table caption fails and the actual partial example cannot qualify.
+heading, passage, synonyms, hints, controls and native table for every
+fixture depth against resolved v1 text and M6's matrix. It opens each
+term to check the exact definition and deeper destination. Omitting a
+Brazilian table caption or a term definition fails independently. The
+actual partial example cannot qualify.
 This fixture has no approved simulations, authored feedback, audio, video
 or media alternatives. Before considering a real edition, supply a full
 independent inventory, trigger every outcome and remove a Brazilian feedback

@@ -4,20 +4,28 @@ import unittest
 
 from playwright.sync_api import expect
 
-from accessibility.browser import visible_parts
+from accessibility.browser import enlarge, surface, visible_parts
 from accessibility.publication import catalog_checks, check_matrix, check_rendered, required_parts
-from knowledge.formats import Invalid
+from knowledge.formats import Invalid, decode
 from knowledge.reader import Reader
+from locales import LAUNCH, dictionaries
 from reader.__main__ import SUPPORTED
-from reader.tests.browser import DOCUMENT, Guest, build_files
+from reader.tests.browser import DOCUMENT, LANE, Guest, build_files
 from tests.support import fixture
 
 
-def expected_view(row):
+def expected_view(row, level):
     """Predeclare this fixture's native reader controls and representations."""
-    nav = ('subjects', 'network', 'paths', 'references')
+    nav = ['subjects', 'network', 'paths', 'references']
     table = row.get('representation', {}).get('kind') == 'table'
-    required = required_parts(navigation=nav, tables=['observations'] if table else [])
+    terms = [run['anchor'] for run in level['body'][row['sourceLocale']]
+             if isinstance(run, dict) and 'anchor' in run]
+    hints = [str(i) for i in range(len(row.get('hints', [])))]
+    required = required_parts(
+        navigation=nav + ['dive-' + anchor for anchor in terms],
+        tables=['observations'] if table else [], terms=terms, hints=hints,
+        vocabulary=['synonyms'] if row.get('vocabulary') else [],
+    )
     selectors = {
         'title': '.article h1',
         'heading': '.passage > h2',
@@ -33,17 +41,80 @@ def expected_view(row):
             'table/observations/headers': '.representation thead',
             'table/observations/data': '.representation tbody',
         })
-    for i, _ in enumerate(row.get('hints', [])):
-        key = f'hint/{i}'
-        selectors[key] = f'#hint-{i} + p'
-        required.add(key)
+    for i in hints:
+        selectors[f'hint/{i}/text'] = f'#hint-{i} + p'
+    if row.get('vocabulary'):
+        selectors['vocabulary/synonyms/text'] = '.synonyms'
+    for anchor in terms:
+        target = row['id'] + '/' + level['id'] + '/' + anchor
+        selectors[f'term/{anchor}/name'] = f'[id="word-{target}"]'
     if row.get('criterion'):
         required.add('criterion')
         selectors['criterion'] = '.article > .scope'
     return required, selectors
 
 
+class SharedControls(unittest.TestCase):
+    def test_launch_languages_and_shared_visible_actions(self):
+        self.assertEqual(tuple(LAUNCH), SUPPORTED)
+        labels = dictionaries()
+        for tag in ('en', 'pt-BR', 'ar', 'es'):
+            local = decode((LANE / 'i18n' / (tag + '.json')).read_bytes())
+            for action in ('skip', 'search', 'language', 'connections', 'explore', 'sources', 'zoomIn', 'zoomOut'):
+                with self.subTest(tag=tag, action=action):
+                    key = 'reader.' + action
+                    self.assertEqual(local[key], labels[tag][key])
+
+
 class Editions(Guest):
+    def test_skip_targets_with_enlarged_type_and_text_spacing(self):
+        for lang in SUPPORTED:
+            with self.subTest(lang=lang):
+                p = self.open(locale=lang, width=320, mobile=True, reduced=True, storage='refused')
+                for skip, target in [('skip', 'main'), ('skip-map', 'list-title')]:
+                    if skip == 'skip-map':
+                        p.goto(DOCUMENT + '?lang=' + lang + '#~map')
+                    enlarge(p)
+                    control = p.locator('#' + skip)
+                    dimensions = 'el => [el.offsetWidth, el.offsetHeight]'
+                    before = control.evaluate(dimensions)
+                    expect(control).to_have_css('pointer-events', 'none')
+                    self.tab_to(p, skip)
+                    self.assertEqual(control.evaluate(dimensions), before)
+                    expect(control).to_have_css('clip-path', 'none')
+                    self.assertTrue(control.evaluate("""el => {
+                      const r = el.getBoundingClientRect();
+                      return document.elementFromPoint(r.x + r.width/2, r.y + r.height/2) === el;
+                    }"""))
+                    surface(p, focus=True, inline='.term')
+                    p.keyboard.press('Enter')
+                    expect(p.locator(':focus')).to_have_id(target)
+                    self.layout(p)
+                self.assertEqual(p.evaluate('storageAccess'), [])
+
+    def inspect_terms(self, p, runs, parts):
+        # Opening a definition closes the previous one, so observe each
+        # visible panel in turn. The inventory comes from the source body.
+        for term in runs:
+            if not isinstance(term, dict) or 'returnTo' not in term:
+                continue
+            target = term['returnTo']
+            anchor = target.rsplit('/', 1)[1]
+            self.assertEqual(parts[f'term/{anchor}/name']['text'], term['text'])
+            toggle = p.locator(f'[id="{target}"]')
+            toggle.press('Space')
+            panel = p.locator(f'[id="meaning-{target}"]')
+            expect(panel).to_be_visible()
+            self.assertEqual(p.evaluate('location.hash.slice(1)'), target)
+            name = f'term/{anchor}/definition'
+            parts.update(visible_parts(panel, {
+                name: '.meaning-text', f'navigation/dive-{anchor}/name': '.definition-actions a',
+            }))
+            self.assertEqual(parts[name]['text'], term['definition']['text'])
+            expect(panel.locator('a')).to_have_attribute('data-route', term['target'])
+            toggle.press('Escape')
+            expect(panel).not_to_be_visible()
+
     def test_all_depths_both_languages_and_real_missing_preview(self):
         summary = catalog_checks(self.package)
         self.assertTrue(summary['catalogReadyForRenderedChecks'])
@@ -58,7 +129,7 @@ class Editions(Guest):
                 for level in row.get('levels', []):
                     path = row['id'] + '/' + level['id']
                     with self.subTest(lang=lang, path=path):
-                        required, selectors = expected_view(row)
+                        required, selectors = expected_view(row, level)
                         inventory[path] = required
                         p.goto(DOCUMENT + '?lang=' + lang + '#' + path)
                         self.focused(p, path)
@@ -78,6 +149,17 @@ class Editions(Guest):
                         self.assertEqual(parts['title']['text'], expected['label']['text'])
                         self.assertEqual(parts['heading']['text'], expected['levels'][0]['label']['text'])
                         self.assertEqual(parts['summary']['text'], expected['summary']['text'])
+                        synonyms = p.locator('.synonyms > .field > bdi')
+                        self.assertEqual(synonyms.all_inner_texts(), [item['text'] for item in expected['vocabulary']])
+                        for i, hint in enumerate(expected['details'].get('hints', [])):
+                            self.assertEqual(parts[f'hint/{i}/text']['text'], hint['text'])
+                        table = expected['details'].get('representation', {})
+                        if table.get('kind') == 'table':
+                            self.assertEqual(parts['table/observations/caption']['text'], table['caption']['text'])
+                            self.assertEqual(p.locator('.representation th').all_inner_texts(),
+                                             [col['text'] for col in table['columns']])
+                            self.assertEqual(p.locator('.representation td').all_inner_texts(),
+                                             [cell for cells in table['rows'] for cell in cells])
                         # Read the actual words, including each inline term once.
                         text = p.locator('.prose').evaluate("""p => {
                           const copy = p.cloneNode(true);
@@ -86,9 +168,10 @@ class Editions(Guest):
                         }""")
                         runs = expected['levels'][0]['body']
                         self.assertEqual(text, ''.join(r if isinstance(r, str) else r['text'] for r in runs))
+                        destination = p.evaluate('location.hash.slice(1)')
+                        self.inspect_terms(p, runs, parts)
                         observations[lang, path] = {
-                            'selected': choice.input_value(), 'destination': p.evaluate('location.hash.slice(1)'),
-                            'parts': parts,
+                            'selected': choice.input_value(), 'destination': destination, 'parts': parts,
                         }
                         self.layout(p)
             self.assertEqual(p.evaluate('storageAccess'), [])
@@ -96,15 +179,20 @@ class Editions(Guest):
         # A missing *rendered* caption must fail even with complete input.
         table = 'learning-object:two-checks/predict'
         cells = observations['pt-BR', table]['parts']
-        del cells['table/observations/caption']
+        caption = cells.pop('table/observations/caption')
         with self.assertRaisesRegex(Invalid, 'caption'):
+            check_matrix(self.package, inventory, observations)
+        cells['table/observations/caption'] = caption
+        del observations['pt-BR', 'question:which-root/context']['parts']['term/algebra/definition']
+        with self.assertRaisesRegex(Invalid, 'term/algebra/definition'):
             check_matrix(self.package, inventory, observations)
         # M1 intentionally includes a Portuguese-only question.
         data = fixture()
         self.assertFalse(catalog_checks(data)['catalogReadyForRenderedChecks'])
         path = 'question:seed-outline/sketch'
         p = self.open(path, files=build_files())
-        required, selectors = expected_view(next(r for r in data['records'] if r['id'] == 'question:seed-outline'))
+        row = next(r for r in data['records'] if r['id'] == 'question:seed-outline')
+        required, selectors = expected_view(row, row['levels'][0])
         actual = visible_parts(p.locator('#app'), selectors)
         expect(p.locator('.passage > .fallback').first).to_be_visible()
         with self.assertRaises(Invalid):

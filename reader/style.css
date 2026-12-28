@@ -56,14 +56,18 @@ header:focus, main:focus { outline: none }
 }
 [dir="rtl"] :is(h1,h2,h3)[tabindex="-1"]:focus { box-shadow: .33rem 0 0 var(--teal) }
 main:focus h1 { text-decoration: underline; text-underline-offset: .18em }
-.sr, .skip:not(:focus) {
+.sr {
   position: absolute; inline-size: 1px; block-size: 1px; padding: 0;
   margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0;
 }
-.skip:focus {
+/* Keep the skip target in its final position before keyboard focus arrives.
+   Revealing it must not resize the target or shift its scroll anchor. */
+.skip {
   position: absolute; z-index: 5; inset-inline-start: 1rem; margin-block-start: .8rem;
+  min-block-size: 2.75rem; max-inline-size: calc(100% - 2rem);
   padding: .6rem 1rem; border-radius: .35rem; background: var(--white); color: var(--teal);
 }
+.skip:not(:focus) { clip-path: inset(50%); pointer-events: none }
 .icon { inline-size: 1.25rem; block-size: 1.25rem; flex: none; vertical-align: -.23em }
 [dir="rtl"] .flip, [dir="rtl"] .flip-icon .icon { transform: scaleX(-1) }
 .tool, .primary, .secondary, .quiet, .tag, .more-connections, .external {
@@ -86,7 +90,7 @@ main:focus h1 { text-decoration: underline; text-underline-offset: .18em }
 .tool:hover, .secondary:hover, .tag:hover, .more-connections:hover { background: var(--soft) }
 .tag {
   padding: .45rem .75rem; min-block-size: 2.3rem; border-radius: 2rem; font-size: .87rem;
-  border: 1px solid var(--control); background: #ffffffa8; gap: .35rem; font-weight: 550;
+  border: 1px solid var(--control); background: var(--white); gap: .35rem; font-weight: 550;
 }
 .quiet, .external { font-size: .92rem }
 .quiet:hover, .external { text-decoration: underline; text-underline-offset: .22em }
