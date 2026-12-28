@@ -158,6 +158,14 @@ in memory. It returns only a digest. There is no publish, upload or deploy
 operation here. A future integrator would separately match that exact digest,
 content, licenses, commit, channel and authorization after M9 qualification.
 
+Look at `atlasHolds` in `status` before asking for a receipt. The current
+Atlas builder requires English as the initial language and flags explicitly
+embedded foreign language runs, even after private editorial review. The
+owner form waits for resolution. Keep legitimate names and expressions
+intact. Discuss those cases with the integration owner. Do not relabel
+prose as `zxx`, change a learner's language or remove an edition to pass a
+build. Private review and draft inspection remain available.
+
 ## Corrections, withdrawals and appeals
 
 1. Record only a stable target, affected revision, category, concise issue

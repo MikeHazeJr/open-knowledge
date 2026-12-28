@@ -22,6 +22,7 @@ def render(journal, locale="en", reviewer=None, include_examples=False):
     model = {
         "draft": journal.checkout(), "state": current.state, "holds": current.holds,
         "sourcesAwaitingEvidence": current.unbound,
+        "atlasHolds": current.atlas_holds,
         "version": len(journal.versions), "decided": len(current.decisions),
         "required": len(current.tasks), "duplicates": current.similar,
         "impact": journal.summary()["impact"],

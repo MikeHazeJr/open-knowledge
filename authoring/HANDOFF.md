@@ -116,6 +116,47 @@ rendering, navigation and offline parity independently. M7's private
 `alternative` and `data` entries must be matched to the actual descriptions,
 controls and accessible tables. Never infer rendered coverage from the form.
 
+## Check the M3 draft
+
+Use the six files from the [M3 pilot](https://github.com/MikeHazeJr/open-knowledge/tree/73bc7e194fd36d3ffbe41cb03a33c37ca81fe006/content/pilot)
+in an isolated checkout. Keep the pilot's draft state and pending permission.
+
+~~~sh
+python3 -m authoring inspect content/pilot --previous content/example --target question:more-mass
+python3 -m authoring library --catalog content/pilot
+python3 -m authoring coverage --catalog content/pilot --require-complete
+~~~
+
+The last command must exit 1 on the unreviewed selection. Follow
+`question:more-mass` to `claim:barley-mass`, then `source:esoil`. Inspect
+the stance, locator, localized reason and reference credit together.
+Retain qualifying and conflicting sources. The suggested further reading
+in the pilot's prose adds no machine-readable evidence or permission.
+The source-specific permission review still requires exact editions,
+work languages, credit, notices and intended use in private working files.
+
+## Verify the Atlas handoff
+
+Run `python3 -m authoring.tests.check_atlas` in a trusted integrated checkout
+with [the M2 reader](https://github.com/MikeHazeJr/open-knowledge/blob/5dd37ce696349f201b0129352bea37bbec645df7/reader/INTEGRATION.md)
+on the same base. This optional test is separate from the M7 suite because
+the reader belongs to another lane. It invokes the actual `python3 -m reader`
+entry point with disposable material. Draft and reviewed-draft inputs must
+produce no build. The complete fictional selection must preserve catalog
+bytes and both language levels. In offline Chromium the test enters the
+lesson directly at 320 CSS pixels in each launch language, checks the
+actual passage and evidence locator, follows the source link by keyboard
+and verifies the source language, focus and absence of storage use. The
+page bytes are intercepted at a test origin. No service is started and
+no publication file is retained.
+
+M2 and M7 both include supplied vocabulary in their checks. The current
+reader also requires an English default and holds embedded language
+changes in either official edition. M7 preserves legitimate names in
+the draft, requires contextual review and holds the owner form pending
+resolution with the integration owner. These are build checks only.
+They must never restrict guest access to an already published lesson.
+
 ## Narrow proposal for future integration review
 
 The following two fragments intentionally fail v1. See
@@ -123,13 +164,20 @@ The following two fragments intentionally fail v1. See
 single contract owner, without any producer or consumer switch.
 
 ~~~json
-{"edition":"Second edition","workLocale":"pt-BR"}
+{"edition":"Second edition","resourceLocale":"pt-BR"}
 ~~~
 
-These would be optional properties of an existing source in a future
-version. `workLocale` would identify the linked edition, independently of
+These follow the proposed M2 names for optional properties of an existing
+source in a future version. `resourceLocale` would identify the linked edition, independently of
 the original language of the citation. Do not infer it from a hostname,
-an author or a search result.
+an author or a search result. The private form's `resource.locale` and
+`resource.edition` are candidates for human verification. Never transfer
+the private record wholesale. Verify `resourceKind`, `resourceFormat`
+and the exact `resourceRights` reference separately if adopted.
+M3's proposed `resourceLicense` also fails v1 on a pointer grant. Keep
+that grant at `citation-only`. Any new representation of a work's terms
+must bind its own scope, dated evidence and exceptions. The two proposals
+need one coordinated decision before implementation.
 
 ~~~json
 {
@@ -137,7 +185,7 @@ an author or a search result.
   "type":"further-reading",
   "to":"source:card",
   "locator":"Test row 1",
-  "why":{"en":"Compare another fictional mark."}
+  "why":{"en":"Compare another fictional mark.","pt-BR":"Compare outra marca fictícia."}
 }
 ~~~
 

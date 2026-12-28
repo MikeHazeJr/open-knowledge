@@ -123,6 +123,23 @@ class NativeTests(unittest.TestCase):
         self.assertFalse(report(draft)["fieldsComplete"])
         self.assertIn("/locales/pt-BR/dir", str(report(draft)))
 
+    def test_private_review_can_finish_while_the_reader_cannot_build(self):
+        for case in ("embedded-language", "initial-language"):
+            draft = bilingual()
+            if case == "embedded-language":
+                owners(draft)["concept:marker"]["levels"][0]["body"]["pt-BR"] = [
+                    "Uma ficha chamada ", {"text": "Marker", "lang": "en", "dir": "ltr"}]
+            else:
+                draft["defaultLocale"] = "pt-BR"
+            journal = start(self.store.parent / case, draft, refs=[card_binding()])
+            approve(journal)
+            self.assertTrue(journal.current.coverage()["nativeReviewsComplete"])
+            self.assertEqual(journal.current.state, "approved")
+            self.assertEqual(journal.summary()["atlasHolds"][0]["issue"], case)
+            self.assertTrue(journal.current.proof("owner", today()))
+            with self.assertRaisesRegex(Refusal, "Atlas"):
+                journal.current.receipt_form("owner", today())
+
     def test_tables_activities_and_vocabulary_need_real_counterparts(self):
         draft = bundle.load()
         table = owners(draft)["learning-object:two-checks"]["representation"]

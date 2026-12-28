@@ -200,10 +200,17 @@ class LibraryTests(unittest.TestCase):
         with self.assertRaises(Invalid):
             bundle.export(draft)
         del source["edition"]
-        source["workLocale"] = "pt-BR"
+        for name, value in (("resourceLocale", "pt-BR"), ("resourceKind", "textbook"),
+                            ("resourceFormat", "pdf"), ("resourceRights", "test-rights")):
+            source[name] = value
+            with self.subTest(field=name), self.assertRaises(Invalid):
+                bundle.export(draft)
+            del source[name]
+        pointer = next(row for row in draft["rights"] if row["use"] == "reference")
+        pointer["resourceLicense"] = "CC-BY-4.0"
         with self.assertRaises(Invalid):
             bundle.export(draft)
-        del source["workLocale"]
+        del pointer["resourceLicense"]
         draft["links"].append({"type": "further-reading", "from": "concept:marker", "to": "source:card",
                                "why": {"en": "Try a different example."}})
         with self.assertRaises(Invalid):

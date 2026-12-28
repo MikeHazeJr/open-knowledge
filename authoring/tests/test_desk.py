@@ -287,7 +287,11 @@ class OfflineDeskTests(unittest.TestCase):
         self.assertEqual(request["state"], "changes-requested")
 
     def test_brazilian_review_shows_the_specific_component_and_outcome(self):
-        journal = start(self.store, bilingual(), refs=[card_binding()])
+        draft = bilingual()
+        draft["defaultLocale"] = "pt-BR"
+        owners(draft)["concept:marker"]["levels"][0]["body"]["pt-BR"] = [
+            "Uma ficha chamada ", {"text": "Marker", "lang": "en", "dir": "ltr"}]
+        journal = start(self.store, draft, refs=[card_binding()])
         attach(journal, sample())
         submit(journal)
         page = self.open_desk(self.store, "--reviewer", "language", "--locale", "pt-BR",
@@ -301,4 +305,8 @@ class OfflineDeskTests(unittest.TestCase):
         self.assertFalse(control.is_checked())
         control.press("Space")
         self.assertTrue(control.is_checked())
+        expect(panel.get_by_role("checkbox", name=re.compile("Conferi cada nome"))).not_to_be_checked()
+        page.get_by_role("button", name="Fila de revisão", exact=True).press("Enter")
+        expect(page.get_by_text("O Atlas exige inglês como idioma inicial")).to_be_visible()
+        expect(page.get_by_text("Confira o trecho em outro idioma com a equipe do leitor")).to_be_visible()
         self.assert_fits(page)

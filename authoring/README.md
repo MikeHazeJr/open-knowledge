@@ -157,6 +157,7 @@ make verify
 
 The first command runs this lane's offline tests, including Chromium and
 ordinary CLI round trips. The second remains the integration owner's M1
-suite. [Goals and results](GOALS.md) distinguish the tested behaviors from
+suite. With a trusted M2 checkout, also run the [Atlas exchange test](HANDOFF.md#verify-the-atlas-handoff).
+[Goals and results](GOALS.md) distinguish the tested behaviors from
 human decisions. [The handoff](HANDOFF.md) describes the existing source
 interface and the proposed extension for optional further reading.

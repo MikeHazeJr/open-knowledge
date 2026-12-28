@@ -229,6 +229,7 @@ class Journal:
             "state": current.state, "holds": current.holds,
             "sourcesAwaitingEvidence": current.unbound,
             "requiresComponentContract": bool(current.components),
+            "atlasHolds": current.atlas_holds,
             "decided": len(current.decisions), "required": len(current.tasks),
             "impact": self.versions[len(self.versions)]["impact"],
             "withdrawals": len(self.withdrawals),

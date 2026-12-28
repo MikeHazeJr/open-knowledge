@@ -613,6 +613,17 @@ function queue() {
         'Apenas para revisão privada. A distribuição exige um contrato próprio.')),
       raw(tr('Component inventory', 'Inventário de componentes'), draft.components)));
   }
+  if (model.atlasHolds.length) {
+    const panel = node('section', 'paper', heading(tr('Atlas build checks', 'Verificações do Atlas')),
+      muted(tr('Private review can continue. Resolve these issues before distribution.',
+        'A revisão privada pode continuar. Resolva estas questões antes da distribuição.')));
+    for (const issue of model.atlasHolds) {
+      panel.append(rowOf(code(issue.target), tag(issue.locale), warning(issue.issue === 'initial-language' ?
+        tr('Atlas expects an English default', 'O Atlas exige inglês como idioma inicial') :
+        tr('Review embedded language with the reader team', 'Confira o trecho em outro idioma com a equipe do leitor'))));
+    }
+    result.append(panel);
+  }
   const coverage = node('section', 'paper', heading(tr('Native editions', 'Edições completas')),
     muted(tr('Fallbacks help in preview. Publication needs every field and two independent reviews per language.',
       'A prévia pode mostrar o original. Para publicar, cada idioma precisa de todos os campos e duas revisões independentes.')));

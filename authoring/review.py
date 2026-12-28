@@ -139,7 +139,15 @@ class Review:
             if item["stale"]:
                 self.holds.append(f'{item["target"]} · refresh or omit stale text')
         self.tasks = review_tasks(catalog, bindings, self.components)
-        self.fields_complete = report(catalog, bindings, self.components)["fieldsComplete"]
+        assessment = report(catalog, bindings, self.components)
+        self.fields_complete = assessment["fieldsComplete"]
+        # Keep ordinary editorial review available even when the target reader
+        # cannot build this selection. Never issue an unusable owner receipt.
+        self.atlas_holds = [{"issue": "embedded-language", "target": row["target"], "locale": row["locale"]}
+                            for row in assessment["items"] if row["embeddedText"]]
+        if catalog["defaultLocale"] != "en":
+            self.atlas_holds.append({"issue": "initial-language", "target": "catalog",
+                                     "locale": catalog["defaultLocale"]})
         self.decisions = {}
         self.authorization = None
         self.state = "draft"
@@ -230,6 +238,7 @@ class Review:
     def receipt_form(self, actor, when):
         self.reviewer(actor, when, {"owner"})
         require(not self.components, "External components need a separate distribution contract.")
+        require(not self.atlas_holds, "Resolve the Atlas build issues shown by status before distribution.")
         require(self.state == "approved", "Distribution requires a fully reviewed selection.")
         candidate = self._approved(self.decisions, when)
         return {"snapshot": self.snapshot, "catalogDigest": fingerprint({**candidate, "mode": "published"}),
@@ -256,7 +265,8 @@ class Review:
 
     def verify_authorization(self, when):
         """Local preflight only. Return a checksum, never a public file or an upload."""
-        require(self.state == "authorized" and not self.components, "No current distribution decision.")
+        require(self.state == "authorized" and not self.components and not self.atlas_holds,
+                "No current distribution decision.")
         receipt = self.authorization
         self.reviewer(receipt["actor"], when, {"owner"})
         approved = self._approved(self.decisions, when)
