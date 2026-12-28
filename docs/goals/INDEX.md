@@ -7,7 +7,7 @@ the next lanes. This index is the status record.
 | ID | Goal | Status | Depends on | Evidence commit | Summary |
 |---|---|---|---|---|---|
 | G0 | [Roadmap](G0-roadmap.md) | baseline | none | ae05393 | Planning only, no implementation credit |
-| G1 | [M1 integration](G1-foundation.md) | active: awaiting integration review | G0 | | 18 of 18 WP in approved sub-goals. Integration gate pending |
+| G1 | [M1 integration](G1-foundation.md) | done | G0 | d9068ff (audit APPROVE 2026-12-28) | 18 of 18 provisional WP from G1a–G1d. M1 integration passed. No release |
 | G1a | [M1.1 Knowledge and private state](G1a-contracts.md) | done | G0 | 26f80e8 (audit APPROVE 2026-12-28, second audit) | 5 WP. Direct guest access, stable meanings and independent opt-in history |
 | G1b | [M1.2 Taxonomy and links](G1b-graph.md) | done | G0 | 26f80e8 (audit APPROVE 2026-12-28, second audit) | 4 WP. Ten overlapping families, advisory links and an evolving inventory |
 | G1c | [M1.3 Editorial integrity](G1c-editorial.md) | done | G0 | 26f80e8 (audit APPROVE 2026-12-28, second audit) | 5 WP. Traceable claims, rights and independent review decisions |
