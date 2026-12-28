@@ -15,6 +15,35 @@ the next lanes. This index is the status record.
 
 The evolving curriculum inventory is a planning artifact. It earns no credit for unwritten material.
 
+## Foundation checkpoints on 2026-12-28
+
+**18 of 220 provisional WP earned.** M2–M7 remain open at zero earned WP.
+Each merge adds only the named component. The linked CI runs cover the 83
+shared tests. The component records and merge messages describe separate
+local checks, their limits and the remaining acceptance criteria.
+
+| Component | Candidate | Main checkpoint | Evidence and next check |
+| --- | --- | --- | --- |
+| [M2 Atlas](../../reader/GOALS.md) | [5dd37ce](https://github.com/MikeHazeJr/open-knowledge/commit/5dd37ce696349f201b0129352bea37bbec645df7) | [1b2d10b](https://github.com/MikeHazeJr/open-knowledge/commit/1b2d10b9cf26195fe6595930ed63a34f5f3b5785) · [CI](https://github.com/MikeHazeJr/open-knowledge/actions/runs/52269966156) | 34 distinct tests passed across Chromium 151 and 156, including 196 guest routes. Neither full run passed alone. Recheck the initial offline notice, timeouts and the pt-BR search hint after resizing. |
+| [M3 Pilot](../../content/pilot/EVIDENCE.md) | [73bc7e1](https://github.com/MikeHazeJr/open-knowledge/commit/73bc7e194fd36d3ffbe41cb03a33c37ca81fe006) | [560e955](https://github.com/MikeHazeJr/open-knowledge/commit/560e9554063b5b566e0dc3df772882dfb67469f2) · [CI](https://github.com/MikeHazeJr/open-knowledge/actions/runs/52273965985) | 19 tests passed. Each edition preserved 620 addresses including aliases. Keep 58 proposed coverage entries separate. Recheck `source:esoil` and resolve seven alphabetic row codes. |
+| [M4 Activities](../../activities/GOALS.md) | [642b58a](https://github.com/MikeHazeJr/open-knowledge/commit/642b58ac927d113fadaed6f13833e1a1c2625986) | [b4e98e1](https://github.com/MikeHazeJr/open-knowledge/commit/b4e98e1fb44b037f84d3dcd889fec3982ab87258) · [CI](https://github.com/MikeHazeJr/open-knowledge/actions/runs/52252713558) | 19 Node and 24 Python tests passed with longer browser waits. Both languages matched 329 settings. Preserve inputs on language change and reconcile the pilot’s proposed 2 m case with the model’s 1 m limit. |
+| [M5 Studio](https://github.com/MikeHazeJr/open-knowledge/blob/d7d2f3155cc121113faddbc35fbeb34debce25fe/studio/GOALS.md) | [d7d2f31](https://github.com/MikeHazeJr/open-knowledge/commit/d7d2f3155cc121113faddbc35fbeb34debce25fe) | Held | 38 tests passed. Clearing history can retain a hidden search that conceals a new visit and Resume. Export excluded the deleted visit. Reset the filter, then retest with the reader and activities. |
+| [M6 Access and offline use](../../accessibility/GOALS.md) | [c7dab0f](https://github.com/MikeHazeJr/open-knowledge/commit/c7dab0fdf16ff560b46f4c9fed45ab0faee4750e) | [60e2419](https://github.com/MikeHazeJr/open-knowledge/commit/60e2419a0fb56bdd96e19e7cbfbed55bc5923639) · [CI](https://github.com/MikeHazeJr/open-knowledge/actions/runs/52273744586) | 43 checks and three reader tests passed. The example archive reproduced exactly with 2,328 local links. Supply 13 missing English and 99 missing pt-BR fields. Keep the pilot and four-language example separate. |
+| [M7 Authoring](../../authoring/GOALS.md) | [8bb7a23](https://github.com/MikeHazeJr/open-knowledge/commit/8bb7a231cbd589d624b6af42e22bab81c60aede3) | [c58525c](https://github.com/MikeHazeJr/open-knowledge/commit/c58525c69b7701362725eb3ad8d530b177973d76) · [CI](https://github.com/MikeHazeJr/open-knowledge/actions/runs/52274191152) | 61 tests and two atlas checks passed. The desk exported the draft unchanged. Only fictional approvals were exercised. Verify reviewer authority and rights for each source and original. |
+
+The bilingual pilot is an inspection copy. Its 6,872 local links resolved.
+The reader builder refused the draft. A temporary copy used numeric row
+codes with keys in both languages for `stage-data`, `signal-map` and
+`tone-data`. M6 and M7 then cleared all seven flags and still detected an
+untranslated word. The pilot remains unchanged, with 163 targets awaiting
+review in each language.
+
+English and Brazilian Portuguese need independent subject and language
+review, rights checks and complete accessible media.
+Real devices, assistive technology and a consented learner study remain open.
+No release is authorized. Published reading remains independent of accounts,
+progress and local history.
+
 ## Open for the user
 
 - Credentials for qualified subject and language reviewers, and consent for a future learner pilot. No reviewer appointments or trials in M1.
