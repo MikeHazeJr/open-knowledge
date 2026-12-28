@@ -56,7 +56,7 @@ function run(item, level, strings, anchors) {
 
 function passage(level, strings, anchors) {
   return html`<section>
-    <h3 ${destination(level.target, anchors)} tabindex="-1">${field(level.label, strings)}</h3>
+    <h3 ${destination(level.target, anchors)} tabindex="-1" lang="${level.label.lang}" dir="${level.label.dir}">${field(level.label, strings)}</h3>
     <div class="ok-prompt" lang="${level.lang}" dir="${level.dir}">${level.body.map(
       item => run(item, level, strings, anchors)
     )}${notice(level, strings)}</div>
@@ -86,7 +86,7 @@ export function projectCard(project, from, strings, anchors = false) {
   const { ui } = strings
   return html`<section class="ok-project">
     <h3 ${anchors && destination(project.id, true)} tabindex="-1">${ui.project} · ${field(project.label, strings)}</h3>
-    <p>${field(project.summary, strings)}</p>
+    <p lang="${project.summary.lang}" dir="${project.summary.dir}">${field(project.summary, strings)}</p>
     ${project.levels.map(level => passage(level, strings, anchors))}
     ${hints((project.details.hints || []).map(hint => field(hint, strings)), strings)}
     <p>${link(strings, project.target, from, ui.openProject, true)}</p>
@@ -111,8 +111,8 @@ export function objectCard(options, { anchors = false, catalogFile } = {}) {
       ${disclosed.size > 0 && html`<small class="ok-note">${ui.machine} · ${[
         ...new Set([...disclosed].map(item => item.lang)),
       ].join(', ')}</small>`}
-      <h2 ${destination(page.id, anchors)} tabindex="-1">${field(page.label, strings)}</h2>
-      <p>${field(page.summary, strings)}</p>
+      <h2 ${destination(page.id, anchors)} tabindex="-1" lang="${page.label.lang}" dir="${page.label.dir}">${field(page.label, strings)}</h2>
+      <p lang="${page.summary.lang}" dir="${page.summary.dir}">${field(page.summary, strings)}</p>
     </header>
     ${representation.kind === 'table' && dataTable(representation, strings)}
     ${page.levels.map(level => passage(level, strings, anchors))}

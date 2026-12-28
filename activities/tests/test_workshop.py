@@ -429,6 +429,12 @@ class Workshop(unittest.TestCase):
         expect(page.locator("[data-lab] [data-fallback=true]")).to_have_count(2)
         expect(page.locator(".ok-data")).to_have_attribute("dir", "rtl")
         expect(page.locator(".ok-data")).to_have_attribute("lang", "ar")
+        record = page.locator(".ok-object:has(.ok-data)")
+        for selector in ["header h2", "header p", "section h3", ".ok-prompt"]:
+            expect(record.locator(selector)).to_have_attribute("lang", "ar")
+            expect(record.locator(selector)).to_have_css("direction", "rtl")
+        expect(record.locator(".ok-objective")).to_have_css("direction", "ltr")
+        expect(record.locator(".ok-data summary")).to_have_css("direction", "ltr")
         expect(page.locator(".ok-data th[scope=col]").first).to_have_text("اليوم")
         expect(page.locator(".ok-data th[scope=col]").first.locator("bdi")).to_have_attribute("lang", "ar")
         expect(page.locator(".ok-shell > header")).to_contain_text("Controls in en for this ar view")
