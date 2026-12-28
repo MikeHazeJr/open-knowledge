@@ -63,7 +63,7 @@ def upload(page, label, name, data):
     })
 
 
-class StudioBrowserTests(unittest.TestCase):
+class StudioBrowser(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.assets = {
@@ -136,6 +136,8 @@ class StudioBrowserTests(unittest.TestCase):
         }""")
         self.assertEqual(findings, [])
 
+
+class StudioBrowserTests(StudioBrowser):
     def test_keyboard_passage_switch_bookmark_pause_resume_and_history_clear(self):
         page = self.open(width=375, fixed=True)
         press(page, "Record visits")
@@ -172,6 +174,11 @@ class StudioBrowserTests(unittest.TestCase):
         press(page, "Limpar histórico")
         confirm(page, "Limpar histórico")
         expect(page.locator(".entry")).to_have_count(0)
+        # Clearing a paused history must never start recording again.
+        choose(page, "project:leaf-story/make")
+        expect(page.locator("#history")).to_have_text("Histórico desativado")
+        expect(page.locator(".entry")).to_have_count(0)
+        expect(page.get_by_role("button", name=re.compile("^Retomar"))).to_have_count(0)
         press(page, "Favoritos")
         expect(page.locator(".entry")).to_contain_text(TERM)
         press(page, "Reflexões")
@@ -180,6 +187,131 @@ class StudioBrowserTests(unittest.TestCase):
         expect(page.locator(".entry")).to_have_count(0)
         self.assert_fits(page)
         self.assertEqual(page.evaluate("localStorage.length"), 0)
+
+    def test_clear_filtered_history_then_read_resume_and_export_without_storage(self):
+        blocked = """
+            window.storageReads = 0;
+            Object.defineProperty(window, 'localStorage', {get() {
+              window.storageReads++;
+              throw new Error('Storage unavailable');
+            }});
+        """
+        for lang, width, record, clear, resume, files, export in [
+            ("en", 1280, "Record visits", "Clear history", "Resume", "Privacy & files", "Download learner JSON"),
+            ("pt-BR", 375, "Registrar visitas", "Limpar histórico", "Retomar",
+             "Privacidade e arquivos", "Baixar registros em JSON"),
+        ]:
+            with self.subTest(language=lang):
+                page = self.open(width=width, init=blocked, fixed=True)
+                page.locator("#language").select_option(lang)
+                press(page, record)
+                confirm(page, record)
+                choose(page, "concept:true-leaf/distinguish")
+                choose(page, TERM)
+                page.locator("#section-visits").press("Enter")
+                filters = page.locator(".filters")
+                query = filters.get_by_role("searchbox")
+                subject, order = filters.get_by_role("combobox").all()
+                query.fill("algebra")
+                subject.select_option("math-reasoning")
+                order.select_option("old")
+                expect(page.locator(".entry")).to_have_count(1)
+                press(page, clear)
+                page.keyboard.press("Escape")
+                expect(query).to_have_value("algebra")
+                expect(subject).to_have_value("math-reasoning")
+                expect(order).to_have_value("old")
+                expect(page.locator(".entry")).to_contain_text(TERM)
+                press(page, clear)
+                confirm(page, clear)
+                expect(page.locator("#section-visits")).to_be_focused()
+                expect(filters).to_have_count(0)
+                expect(page.locator(".entry")).to_have_count(0)
+                jump = page.get_by_role("button", name=re.compile("^" + resume))
+                expect(jump).to_have_count(0)
+
+                # Stay in History. Switching sections would mask a stale filter.
+                choose(page, SEED)
+                expect(page.locator(".entry")).to_have_count(1)
+                expect(page.locator(".entry")).to_contain_text(SEED)
+                expect(query).to_have_value("")
+                expect(subject).to_have_value("")
+                expect(order).to_have_value("new")
+                expect(jump).to_contain_text(SEED)
+                page.locator("#history-button").press("Enter")  # Pause before navigating away.
+                choose(page, "project:leaf-story/make")
+                jump.press("Enter")
+                expect(page.locator("#current")).to_be_focused()
+                expect(page.locator("#guest")).to_have_attribute("href", re.compile("#" + SEED + "$"))
+                expect(page.locator("#language")).to_have_value(lang)
+                press(page, files)
+                self.assertEqual(learner.restore(download(page, export)), {
+                    **learner.empty(), "visits": [{"target": SEED, "at": AT}],
+                })
+                self.assertEqual(page.evaluate("window.storageReads"), 0)
+                self.assertEqual(page.url, APP)
+
+    def test_removing_visits_preserves_visible_filters_only(self):
+        page = self.open()
+        press(page, "Record visits")
+        confirm(page, "Record visits")
+        choose(page, SEED)
+        choose(page, TERM)
+        press(page, "History")
+        search = page.get_by_role("searchbox")
+        search.fill("algebra")
+        press(page, "Delete · " + TERM)
+        confirm(page, "Delete this entry?")
+        # Another visit survives, so its search controls must stay available.
+        expect(search).to_have_value("algebra")
+        press(page, "Clear filters")
+        expect(page.locator(".entry")).to_contain_text(SEED)
+        for action, confirmation, current, next_target in [
+            ("Forget passage", "Forget passage", SEED, TERM),
+            ("Delete", "Delete this entry?", TERM, SEED),
+        ]:
+            search.fill(current)
+            press(page, action + " · " + current)
+            confirm(page, confirmation)
+            expect(search).to_have_count(0)
+            choose(page, next_target)
+            expect(search).to_have_value("")
+            expect(page.locator(".entry")).to_contain_text(next_target)
+            expect(page.get_by_role("button", name=re.compile("^Resume"))).to_contain_text(next_target)
+        self.assertEqual(page.evaluate("localStorage.length"), 0)
+
+    def test_clear_with_no_matches_updates_the_saved_copy_and_keeps_bookmarks(self):
+        page = self.open(fixed=True)
+        press(page, "Bookmark")
+        press(page, "Record visits")
+        confirm(page, "Record visits")
+        choose(page, TERM)
+        press(page, "Privacy & files")
+        press(page, "Save in this browser")
+        confirm(page, "Save in this browser")
+        press(page, "History")
+        page.get_by_role("searchbox").fill("fictional-no-match")
+        expect(page.locator(".entry")).to_have_count(0)
+        press(page, "Clear history")
+        confirm(page, "Clear history")
+        press(page, "Privacy & files")
+        cleared = {**learner.empty(), "recordHistory": True, "bookmarks": ["question:first-leaves/compare"]}
+        self.assertEqual(learner.restore(download(page, "Download learner JSON")), cleared)
+        press(page, "Close")
+        choose(page, SEED)
+        expect(page.locator(".entry")).to_contain_text(SEED)
+        page.reload()
+        press(page, "Privacy & files")
+        press(page, "Open browser copy")
+        confirm(page, "Open browser copy")
+        expect(page.locator("#history")).to_have_text("History off")
+        press(page, "History")
+        expect(page.locator(".entry")).to_have_count(1)
+        expect(page.locator(".entry")).to_contain_text(SEED)
+        press(page, "Privacy & files")
+        self.assertEqual(learner.restore(download(page, "Download learner JSON")), {
+            **cleared, "visits": [{"target": SEED, "at": AT}],
+        })
 
     def test_projects_collections_filtered_edit_and_delete_are_local_and_distinct(self):
         page = self.open(init="""

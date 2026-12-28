@@ -97,11 +97,15 @@ export function mountStudio({ editions, session, readerHref, open, initial }) {
   // M4's explicit action takes only the public project and the exact source passage.
   const onProject = (id, origin) => port.onProject(id, origin, locale);
 
-  function showGroup(next, message = '') {
-    group = next;
+  function resetFilters() {
     query = subject = kind = '';
     oldest = false;
     offset = 0;
+  }
+
+  function showGroup(next, message = '') {
+    group = next;
+    resetFilters();
     refresh(message, 'section-' + group);
   }
 
@@ -196,6 +200,9 @@ export function mountStudio({ editions, session, readerHref, open, initial }) {
     const state = session.snapshot();
     const { learner } = state;
     all = entries(state, group, passages);
+    // Empty history hides the controls. Never let their previous values
+    // hide the next visit or Resume. Keep filters on partial deletions.
+    if (group === 'visits' && !all.length) resetFilters();
     w = copy(locale);
     scope = {
       w, locale, session, target, passages, editions, refresh, dates: dateFormat(locale),
