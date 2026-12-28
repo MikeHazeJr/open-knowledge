@@ -1,0 +1,62 @@
+[
+  {
+    "source": "source:ufmg-corda-2024",
+    "translatedTitle": "Standing waves on a string",
+    "summary": {
+      "pt-BR": "Leitura opcional em português do Brasil. No roteiro da UFMG, consulte a página 1, equações (1) a (3) e figura 1. É preciso estar online para abrir o PDF externo.",
+      "en": "Optional reading in Brazilian Portuguese. See page 1 of the UFMG lab note, equations (1)–(3) and figure 1. Opening the external PDF requires a connection."
+    },
+    "resource": {
+      "kind": "article",
+      "title": "Ondas Estacionárias em uma Corda",
+      "edition": "Roteiro de laboratório, Ciclo Básico, atualização de 2024",
+      "identifier": "UFMG Ciclo Básico · Ondas_Estacionarias_em_uma_corda-atualizado_2024.pdf",
+      "publisher": "Universidade Federal de Minas Gerais (UFMG)",
+      "locale": "pt-BR",
+      "url": "https://www.fisica.ufmg.br/ciclo-basico/wp-content/uploads/sites/4/2024/11/Ondas_Estacionarias_em_uma_corda-atualizado_2024.pdf#page=1",
+      "credit": "Universidade Federal de Minas Gerais, Ciclo Básico, roteiro de 2024. Conferir os créditos no original.",
+      "metadata": {
+        "source": "https://www.fisica.ufmg.br/ciclo-basico/wp-content/uploads/sites/4/2024/11/Ondas_Estacionarias_em_uma_corda-atualizado_2024.pdf#page=1",
+        "license": "citation-only",
+        "evidence": "https://www.fisica.ufmg.br/ciclo-basico/wp-content/uploads/sites/4/2024/11/Ondas_Estacionarias_em_uma_corda-atualizado_2024.pdf#page=1"
+      },
+      "rights": {
+        "license": "unknown",
+        "evidence": "https://www.fisica.ufmg.br/ciclo-basico/wp-content/uploads/sites/4/2024/11/Ondas_Estacionarias_em_uma_corda-atualizado_2024.pdf#page=1",
+        "locator": "Página 1, equações (1) a (3) e figura 1",
+        "exceptions": "Sem autorização de reutilização verificada para este roteiro ou para a figura. Apenas um link para o original.",
+        "checked": "2026-12-28"
+      }
+    }
+  },
+  {
+    "source": "source:openstax-physics-13-3",
+    "translatedTitle": "Física, 13.3 Interação de ondas, superposição e interferência",
+    "summary": {
+      "pt-BR": "Leitura opcional em inglês. Na seção 13.3 de Physics, procure o trecho sobre ondas estacionárias e as figuras 13.15 e 13.16. É preciso estar online para abrir a página externa.",
+      "en": "Optional reading in English. In section 13.3 of Physics, find Standing Waves and figures 13.15 and 13.16. Opening the external page requires a connection."
+    },
+    "resource": {
+      "kind": "page",
+      "title": "Physics, 13.3 Wave Interaction: Superposition and Interference",
+      "edition": "Physics, web edition, publication date 2020-03-26, §13.3",
+      "identifier": "OpenStax physics · 13-3-wave-interaction-superposition-and-interference",
+      "publisher": "OpenStax",
+      "locale": "en",
+      "url": "https://openstax.org/books/physics/pages/13-3-wave-interaction-superposition-and-interference",
+      "credit": "OpenStax, Physics, section 13.3. Check the edition and individual figure credits at the source.",
+      "metadata": {
+        "source": "https://openstax.org/books/physics/pages/13-3-wave-interaction-superposition-and-interference",
+        "license": "citation-only",
+        "evidence": "https://openstax.org/books/physics/pages/13-3-wave-interaction-superposition-and-interference"
+      },
+      "rights": {
+        "license": "unknown",
+        "evidence": "https://openstax.org/books/physics/pages/preface",
+        "locator": "Physics §13.3, Standing Waves, figures 13.15–13.16. Check the preface, Art Attribution in Physics and Citation/Attribution.",
+        "exceptions": "The preface mentions CC BY 4.0. The attribution notice gives NC and SA conditions for OpenStax material, including art. Check each figure separately. No reuse decision. Link only.",
+        "checked": "2026-12-28"
+      }
+    }
+  }
+]
