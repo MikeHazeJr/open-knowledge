@@ -75,6 +75,58 @@ required notices privately before reuse. A credit pointer alone is insufficient.
 | [Apollo 11 Command Module, Smithsonian 3D](https://3d.si.edu/object/3d/command-module-apollo-11:d8c6457e-4ebc-11ea-b77f-2e728ce88125) | The selected model identifies CC0 and an asset-specific public-domain notice. Check the precise file and [other rights](https://www.si.edu/openaccess/faq). | Record credit and identity. Keep the media out of v1. |
 | [Navy bean germination photograph](https://commons.wikimedia.org/wiki/File:Navy_Bean_Seed_to_Seedling_Germination.jpg) | Match the 2021-02-01 file revision and photographer to the BY-SA 4.0 notice. [Commons reuse guidance](https://commons.wikimedia.org/wiki/Commons:Reuse) requires checking each file. | Link only. The file's rights differ from the structured metadata. |
 
+## Optional string references
+
+Run this [offline inspection](string_links.py) from the repository root.
+It pins the six pilot files at `36cd2de94164fd4c94987ee2c7024875d866a1e0`
+by their combined catalog digest. The script creates a temporary M7 journal,
+edits a copy and prints the two proposed cards and remaining holds. It removes
+the journal on exit. The [reader check](tests/check_string_links.py) also
+needs the project's Chromium test setup.
+
+~~~sh
+python3 -m authoring.string_links
+python3 -m unittest -v authoring.tests.check_string_links
+~~~
+
+The [two intake examples](examples/string-links.json) use provisional IDs
+only in that copy. Neither URL matches an existing pilot source. Preserve
+`source:strings` and its four UNSW evidence links. The existing
+`source:phase` points to *University Physics Volume 1*, a different book.
+
+- **Brazilian Portuguese** · `source:ufmg-corda-2024` points to the
+  [UFMG lab note](https://www.fisica.ufmg.br/ciclo-basico/wp-content/uploads/sites/4/2024/11/Ondas_Estacionarias_em_uma_corda-atualizado_2024.pdf#page=1),
+  2024 update, page 1, equations (1)–(3) and figure 1. No reuse grant
+  was verified for the note or its figure.
+- **English** · `source:openstax-physics-13-3` points to
+  [OpenStax Physics, section 13.3](https://openstax.org/books/physics/pages/13-3-wave-interaction-superposition-and-interference),
+  *Standing Waves*, figures 13.15 and 13.16. The [preface](https://openstax.org/books/physics/pages/preface)
+  mentions BY 4.0. The attribution notice specifies noncommercial and
+  ShareAlike conditions for OpenStax material including art. Individual
+  captions and rights need separate checks. No blanket license was assigned.
+
+On 2026-12-28 the indexed pages identified these locators. HTTP HEAD
+returned 200 for the two items and the preface. That check does not
+establish ongoing access, accessibility, permission or scientific review.
+Both cards describe the language and connection requirement in English
+and Brazilian Portuguese. They carry citation-only locator rights, unknown
+item rights and pending rights for the draft notes. No external file,
+figure or textbook passage is included.
+
+For local inspection start at `concept:standing-wave/deeper/rates`.
+Follow the term to the harmonic series, open References and search for a
+card by title. Back returns to the matching result and then the harmonic
+series. The term return restores the original anchor. The test uses the
+reader's in-memory example envelope with the draft decisions intact. It
+opens only local cards, leaving the external links untouched.
+
+The temporary catalog has 47 sources and the same 206 links. Both new
+cards have empty evidence lists. v1 has no optional reading relation,
+so no association, claim or lesson was added. The 45 existing sources
+still need their own item forms in this journal. Link checks, rights,
+independent subject and language review, and a separate owner decision
+remain open. There is no coverage credit, guest edition or offline release.
+
 ## Private evidence form
 
 Only the selected v1 `source` ID identifies an item in the project.
