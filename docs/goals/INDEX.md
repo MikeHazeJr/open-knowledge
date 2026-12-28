@@ -222,6 +222,22 @@ on guest entry, Resume and reopening after erasure. The bookmark survived.
 Draft and incomplete catalogs remained ineligible for publication.
 M5 remains open at zero WP pending privacy, language, device and accessibility review.
 
+### Optional string references
+
+M7 [ae5778b](https://github.com/MikeHazeJr/open-knowledge/commit/ae5778b14863bd4e9bbed4ea325d913b8d1a3d33)
+landed in [4f9ad4a](https://github.com/MikeHazeJr/open-knowledge/commit/4f9ad4ad8d828a16cca2d1b050fa817034d81e4d)
+after independent technical review. The [inspection](../../authoring/REFERENCES.md)
+adds UFMG and OpenStax cards only to a temporary journal. The pilot files
+and inventory stayed byte-identical. All 206 links, including the four
+UNSW evidence links, remained unchanged.
+
+[Hosted verification](https://github.com/MikeHazeJr/open-knowledge/actions/runs/52360684839)
+passed 83 shared tests. Five reference, two Atlas and two guide checks
+passed separately on the combined tree.
+Chromium returned to the exact term in both languages. Guest and offline
+builds rejected the draft. Both cards are citation-only and support no claims.
+Item rights and qualified review remain open. M7 earns no additional WP.
+
 ### Remaining integration checks
 
 - M2 remains open for [live text enlargement in WebKit](https://github.com/MikeHazeJr/open-knowledge/blob/7c1064e45a24ec35a83b8fe619699646b7610e8a/qualification/README.md#private-route-rehearsal-and-open-focus-finding-for-m2).
