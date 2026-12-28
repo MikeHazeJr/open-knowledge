@@ -9,8 +9,14 @@ from unittest import TestCase
 
 from playwright.sync_api import expect, sync_playwright
 
+from accessibility.browser import LocalFiles, enlarge, guide_connections, surface
+from accessibility.contracts import check_connections
 from knowledge import bundle, proof
 from knowledge.formats import decode
+from knowledge.reader import Reader
+from locales import controls
+from offline.guide import guide_name
+from offline.package import build
 
 from reconcile import LANGS, LANE, PILOT, index, mapping, trial
 from test_catalog import routes
@@ -145,6 +151,37 @@ class Inspection(TestCase):
                     expect(focus).to_have_attribute("href", "#" + previous)
                     key("Enter")
                     expect(focus).to_have_id(previous, timeout=TIMEOUT)
+
+    def test_offline_guide_connections_and_enlarged_reading(self):
+        reader = Reader(self.local, preview=True)
+        edition = build(self.local, preview=True)
+        local = LocalFiles(self.browser, edition.files, width=320, scripts=False)
+        self.addCleanup(local.close)
+        targets = (".offline a, .versions a, .nearby, summary, .jump a, .action, "
+                   ".neighbor, .claim, th a, .directory a")
+        for lang in LANGS:
+            guide = guide_name(lang, self.local["defaultLocale"])
+            for name in (guide, FILES[lang]):
+                with self.subTest(filename=name):
+                    page = local.open(name)
+                    expect(page.locator("html")).to_have_attribute("lang", lang)
+                    if name == guide:
+                        visible = guide_connections(page)
+                        self.assertEqual(set(visible), set(self.rows))
+                        seen = sum(check_connections(reader, key, lang, rows)
+                                   for key, rows in visible.items())
+                        self.assertEqual(seen, len(self.local["links"]) * 2)
+                        labels = controls(lang).labels
+                        directions = page.locator("li[data-direction]").evaluate_all(
+                            "items => items.map(el => [el.dataset.direction,"
+                            " el.querySelector('.relation span').innerText])")
+                        for direction, label in directions:
+                            self.assertEqual(label, labels["offline." + direction])
+                    before = surface(page, targets=targets)
+                    self.assertGreaterEqual(before["targets"], len(self.rows))
+                    enlarge(page)
+                    after = surface(page, targets=targets)
+                    self.assertEqual(before["targets"], after["targets"])
 
     def test_switch_and_follow_a_citation_with_storage_refused(self):
         anchor = "question:pcs-archive/voices/origin"
