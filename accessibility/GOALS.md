@@ -15,6 +15,32 @@ Only the integration owner updates shared contracts, milestones and goals.
 | M6.3 | [Offline checks](test_offline.py) cover pre-save gaps, pending rights, refusal of guest access to unpublished data, complete catalog equality, local link tests, revision checks, tamper detection and separate directories. | Approved catalog and asset rights, integrated pre-download UI, distribution and correction policies. Direct local-file and print tests on target devices. |
 | M6.4 | [Scenarios](reader-checks.md) and [walkthrough](../offline/edition-checks.md) specify replay paths and limitations. Local Chromium measures delayed loads without a server. | Consenting people using assistive technology, slow connections, phones and desktops. Fix and retest blockers. |
 
+## Moved pilot inspection on 2026-12-28
+
+Starting at [e74f3af](https://github.com/MikeHazeJr/open-knowledge/commit/e74f3af0f78ab02c42b02f9924526d4e405afe95),
+the [local check](check_pilot_offline.py) uses the existing private reader
+and string workshop. [Reproduction steps](../offline/edition-checks.md#reopen-the-pilot-with-its-string-workshop)
+and [regression tests](test_pilot_offline.py) cover this fixed draft only.
+
+- **M6.3** · Catalog revision 5 pairs question revision 2 and concept
+  revision 1 with the reader's three pinned workshop sources. The 384,086-byte
+  text ZIP checks 6,872 local links and reproduces SHA-256
+  `c412c716fd4bdd34d3c70e9e718d378f9bc46bdfa1ab4c07e152c019c11ccbdd`
+  after import. The temporary linked copy has 11 files and 13 return addresses
+  per language. The original archive excludes pending media.
+- **M6.1 and M6.2** · A 390-pixel viewport exercises both languages,
+  storage refusal, exact returns, visible focus, chapter and trial retention,
+  a fresh 100 Hz start, 640 script-free rows and eight caption/transcript
+  pairs. Browser emulation leaves fluent speaker review and assistive
+  technology testing open.
+- **M6.4** · Chromium 151.0.7922.34 and 156.0.8078.79 each opened the
+  moved bytes in a fresh offline context and followed native text links
+  without a server. Version 151 needed the offline transition below.
+  WebKit 26.5 failed cold before its first response with
+  `WebKit encountered an internal error`. It returned status 1.
+  The loaded documents worked offline in both languages. Cold WebKit,
+  direct opening, real devices, rights and production delivery remain open.
+
 ## Offline state check on 2026-12-28
 
 At [dce5e80](https://github.com/MikeHazeJr/open-knowledge/commit/dce5e802635b570e7752b700238b9845272e872b),
@@ -25,9 +51,9 @@ Both Atlas openings initially reported online on Chromium 151.0.7922.34
 and offline on 156.0.8078.79. Both passed the transport test and combined
 inspection. Neither run probed direct files.
 
-On this M6 branch WebKit 26.5 still exits 1 for both findings below.
+At that checkpoint WebKit 26.5 exited 1 for both findings below.
 The [separate M4 correction](https://github.com/MikeHazeJr/open-knowledge/commit/ac4a355369572a78cf21fcaed85b3161dadd5c14)
-passed an independent history check. M2 reflow remains open.
+passed an independent history check. M2 reflow was still open at that point.
 
 ## Combined offline inspection on 2026-12-28
 

@@ -164,6 +164,58 @@ The listener must receive exactly one request when the test enables the
 online control. This verifies browser emulation. Direct file access,
 physical disconnection and assistive technology require separate checks.
 
+## Reopen the pilot with its string workshop
+
+This is a **private draft inspection**. It accepts only the fixed
+[pilot and workshop pairing](../reader/WORKSHOP.md). Use the verification
+environment with Node and Playwright. From the repository root run
+
+```sh
+python3 -m accessibility.check_pilot_offline --preview --manifest-only
+CHROMIUM_PATH="" python3 -m accessibility.check_pilot_offline --preview
+python3 -m accessibility.check_pilot_offline --preview --browser webkit
+python3 -m unittest -v accessibility.test_pilot_offline
+```
+
+The [builder](pilot.py) verifies and restores the text ZIP, imports its
+catalog and reproduces the archive byte for byte. The ZIP stays text-only.
+Both ordinary builders must refuse the draft. Only a temporary copy gains
+the workshop entrance, local links and two text alternatives. The builder
+moves that copy to a different directory with spaces and an accented name,
+then reopens every file against the trusted in-memory manifest. The JSON
+lists file sizes and SHA-256 digests, lesson and translation revisions,
+paired source digests, expected trial settings and 13 return addresses.
+No workshop asset has distribution permission. The command keeps no output
+directory or learner state.
+
+The [browser check](../accessibility/check_pilot_offline.py) runs a fresh
+390-pixel-wide context per interactive journey. It refuses storage, accepts
+only the moved bytes in memory and checks offline state before interaction.
+It follows `question:higher-note/change/model` to the deeper concept, changes
+0.5 m to 1 m, compares 100 and 50 Hz, changes languages twice and follows
+both returns and Forward. A fresh context must start at 100 Hz. The
+script-free route checks all 320 data rows and four caption/transcript pairs
+per language. A keyboard path opens the 1 m, 40 N, 4 g/m row.
+
+Read `cold` separately from `afterLoad`. A failed cold navigation returns
+status 1 even if loaded documents work offline. In that case the text pages
+are tested individually and `linkedOfflineReturn` remains false. See the
+[transport check](#verify-the-offline-transition) for Chromium's initial
+online reading. This emulation does not establish device or file support.
+
+Add `--probe-files` to a browser run for **one** direct `file:` opening of
+the moved pt-BR term, last. A policy block returns `blocked-by-policy` and
+status 1. Keep the policy in place. To read the source term locally without
+a browser, use either command below. These return the draft text in JSON.
+
+```sh
+python3 -m knowledge read --preview --catalog content/pilot --locale en question:higher-note/change/model
+python3 -m knowledge read --preview --catalog content/pilot --locale pt-BR question:higher-note/change/model
+```
+
+**Para ler sem navegador**, use o segundo comando. O trecho inclui a
+definição de *frequência fundamental*. O conteúdo ainda aguarda revisão.
+
 ## Acceptance before distribution
 
 - [ ] Supply a cleared public catalog and reviewed UI. Confirm every source, component,
