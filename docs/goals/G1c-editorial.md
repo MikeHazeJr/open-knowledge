@@ -1,6 +1,7 @@
 # G1c — Editorial integrity
 
-Status: active
+Status: done
+Completed: 2026-12-28
 Depends on: G0
 Started: 2026-12-28
 
@@ -81,4 +82,30 @@ Read primary guidance, author a small source-backed example and validate editori
 
 **History and package** — G0 is baseline. The only subsequent goal-file change added evidence. No criteria were weakened. In a disposable copy, removing the clinical and language checks failed both corresponding tests. The local inspection build contained four HTML editions and `catalog.json` in example mode, with no private material found. The review draft identifies outstanding subject, language, safety, rights and assistive-technology checks. Its review-rejection claims need qualification until these gaps are fixed. No repository changes or publication occurred.
 
+### Audit 2, 2026-12-28, commit 26f80e8b81b9d461c7981a658e2ba4039cffa6c8: APPROVE
+
+**AUDIT G1c @ 26f80e8 — APPROVE (5 WP)**
+
+The clean checkout matched `26f80e8b81b9d461c7981a658e2ba4039cffa6c8` on `origin/m1/foundation`. G0 is a confirmed ancestor. No acceptance criteria were weakened.
+
+| Criterion | Verdict | Evidence |
+|---|---|---|
+| 1. Editorial safeguards | PASS | `docs/editorial.md` covers evidence, correction, withdrawal, risk, moderation, privacy, licensing and separate release authorization. |
+| 2. Traceable examples | PASS | Checked all eight cited passages supporting seven scoped claims, including [NIST](https://www.nist.gov/how-do-you-measure-it/how-do-you-measure-second), [Wisconsin](https://fastplants.org/2026/01/15/when-to-plant-fast-plants/), [Utah](https://www.math.utah.edu/~bertram/courses/4030/Roots.pdf) and [Embrapa](https://www.infoteca.cnptia.embrapa.br/infoteca/bitstream/doc/1050963/1/Producao-de-Mudas-de-Hortalicas.pdf#page=117). Invented observations are labeled. |
+| 3. Review and rights | PASS | Rejected early approvals, missing specialist review and unsuitable rights. A citation-permission correction affected 76 entries, including all eight sources and 45 translations. Unchanged dependent approvals failed. |
+| 4. Translation independence | PASS | Machine, machine-assisted and human methods have independent revision and approval checks. Stale, withdrawn and self-approved translations failed. Missing translations preserved original access. |
+| 5. Brazilian Portuguese | PASS | All eight translations remain unreviewed machine drafts. Invisible qualifications and canonically equivalent reviewer names failed. Competent human review remains mandatory before launch. |
+| 6. Evidence-based coverage | PASS | Reproduced 765 planned, 15 draft and zero reviewed or published slots. Invalid approvals could not confer coverage or guest access. |
+
+**Verification.** Local `make verify` ran 83 tests in 3,192.899 seconds. One Chromium navigation timed out at `tests/test_browser.py:73` during concurrent browser runs. The exact test passed independently with absent and malformed history in 311.570 seconds. [GitHub Actions](https://github.com/MikeHazeJr/open-knowledge/actions/runs/52221560034) passed all 83 tests at the pinned revision. All 30 supplemental rejection checks passed. Removing five safeguards in a disposable copy triggered seven expected assertion failures.
+
+**Package and remaining checks.** Four HTML editions and the exact example export contained no private material identified in inspection. The review draft appropriately defers human subject, language, safety, legal and assistive-technology checks. No release or license was approved. The checkout remained clean and unchanged.
+
 ## Summary
+
+Review rules in `docs/editorial.md` are backed by `knowledge.editorial`,
+`knowledge.revisions` and `knowledge.inventory`. Check the selected package,
+its sources, rights and dependent reviews after each change. A valid file
+cannot verify expertise, authorship, consent, rights or truth. M3, M6 and M7
+must obtain real subject, language and rights review before distribution.
+The example remains unapproved and no license was chosen.

@@ -36,10 +36,10 @@ Work points (WP) express relative scope and complexity. Estimates include resear
 No fixed dates or release scheme are assumed. Proposed: publish verifiable numbered development checkpoints and reserve v1.0.0 for the qualified public foundation; decide release/channel mechanics before publishing. A project milestone is accepted only after its criteria and evidence are documented.
 
 ## M1 — Knowledge architecture and editorial foundation (18 WP)
-- [ ] M1.1 Define durable, version-controlled, human-readable concept, skill, question, learning object, source, claim, project and optional pathway records. Provide stable IDs and aliases, localized labels, typed relationships, inline definitions, deep links and return context. Every published depth is open independently of separate, optional private learner state. (5)
-- [ ] M1.2 Define ten initial domain families and interdisciplinary lenses, with causal, hard prerequisite, soft foundation, application, association and evidence links. Validate dangling links, duplicate IDs and hard prerequisite cycles. Both kinds of prerequisite are advisory only. (4)
-- [ ] M1.3 Establish source/claim provenance, review tiers, correction policy, original-content licensing rules, rights ledger, high-stakes review requirements and contribution safeguards. Keep public release and license selections explicit. (5)
-- [ ] M1.4 Establish test fixtures, repository layout, schema validation, reproducible exports, documentation, and ownership boundaries enabling parallel tracks. (4)
+- [x] M1.1 Define durable, version-controlled, human-readable concept, skill, question, learning object, source, claim, project and optional pathway records. Provide stable IDs and aliases, localized labels, typed relationships, inline definitions, deep links and return context. Every published depth is open independently of separate, optional private learner state. (5)
+- [x] M1.2 Define ten initial domain families and interdisciplinary lenses, with causal, hard prerequisite, soft foundation, application, association and evidence links. Validate dangling links, duplicate IDs and hard prerequisite cycles. Both kinds of prerequisite are advisory only. (4)
+- [x] M1.3 Establish source/claim provenance, review tiers, correction policy, original-content licensing rules, rights ledger, high-stakes review requirements and contribution safeguards. Keep public release and license selections explicit. (5)
+- [x] M1.4 Establish test fixtures, repository layout, schema validation, reproducible exports, documentation, and ownership boundaries enabling parallel tracks. (4)
 
 **Across M1.1–M1.4**
 

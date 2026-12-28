@@ -1,6 +1,7 @@
 # G1b — Taxonomy and links
 
-Status: active
+Status: done
+Completed: 2026-12-28
 Depends on: G0
 Started: 2026-12-28
 
@@ -69,4 +70,28 @@ Criteria history is clean. The draft and verification guide preserve human revie
 
 Human language quality, screen-reader usability and editorial judgment remain unverified. No G1b blocker remains.
 
+### Audit 2, 2026-12-28, commit 26f80e8b81b9d461c7981a658e2ba4039cffa6c8: APPROVE
+
+**AUDIT G1b @ 26f80e8 — APPROVE (4 WP)**
+
+Verified clean `HEAD` and remote `origin/m1/foundation` at `26f80e8b81b9d461c7981a658e2ba4039cffa6c8`. G0 is baseline. The checkout remained clean.
+
+The [GitHub Actions job](https://github.com/MikeHazeJr/open-knowledge/actions/runs/52221560034/job/161488446360) passed all 83 tests, six goal records and 256 local links on this revision. Local `make verify` passed 82 tests with one 60-second Chromium navigation timeout at `tests/test_browser.py:73` during concurrent runs. The unchanged test passed separately with both absent and malformed history.
+
+1. **PASS — Taxonomy and links.** Ten domain families, ten lenses and all six link types are present. The first seven lenses reflect the [National Academies framework](https://www.nationalacademies.org/read/13165/chapter/8).
+2. **PASS — Extensibility.** Multiple memberships and new domains and lenses validate without schema changes. Revision comparison rejects removal of stable taxonomy keys.
+3. **PASS — Integrity and open navigation.** Eleven malformed examples were rejected. A reverse hard link produced the expected cycle error. A soft reverse link passed. Disabling cycle detection in a disposable copy failed `tests/test_graph.py:140` with `Invalid not raised`. Removing advice preserved 882 guest reads and 504 definition detours and returns. The causal example matches [Missouri Extension](https://extension.missouri.edu/news/germination-101).
+4. **PASS — Localized identity.** Independently verified 252 endpoint views for target, direction, localized label, reason and fallback. Alias and term-destination checks passed.
+5. **PASS — Brazilian Portuguese.** The CLI and offline browser returned distinct plant and polynomial roots for `raiz`. The definitions match [Oregon State](https://extension.oregonstate.edu/catalog/em-9904-vegetative-plant-parts) and [University of Utah](https://www.math.utah.edu/~bertram/courses/4030/Roots.pdf).
+6. **PASS — Inventory and network.** Verified 47 subdomains, 63 clusters, 126 proposal links, stable IDs after label and ordering edits, and paged neighborhoods. The inventory reports 765 planned combinations, nine English drafts, six Brazilian Portuguese drafts and zero reviewed or published combinations.
+
+Criteria history is clean. The review draft records remaining human checks. The restored package contained only the six catalog files. Human language quality, screen-reader usability and editorial assessment of relationship quality remain unverified. No G1b blocker remains.
+
 ## Summary
+
+The validator checks typed links and causal evidence. It rejects hard prerequisite
+cycles. All prerequisites are advisory. The taxonomy is extensible. M2 can consume the
+bounded neighborhood from `knowledge.reader` for a visual network and a linear
+view. The plan in `content/inventory.json` connects to `docs/curriculum.md`.
+The manual cycle check is in `docs/verification.md`. M3 and M7 own content fit
+and future subject review. The inventory records editorial coverage only.

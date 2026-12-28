@@ -1,6 +1,7 @@
 # G1a — Knowledge and private state
 
-Status: active
+Status: done
+Completed: 2026-12-28
 Depends on: G0
 Started: 2026-12-28
 
@@ -77,4 +78,34 @@ Verified exact commit `f0388a8af3d2052ef96070d8a4830d40fa9577c0` on `origin/m1/f
 
 Human screen-reader, real-device and competent Brazilian Portuguese review remain open. Browser checks used offline, in-memory document delivery. Script-free native Back may leave focus on the document body, while explicit Return links restore the exact occurrence. Private exports are plaintext and persistent storage belongs to the future host. No G1a blocker found.
 
+### Audit 2, 2026-12-28, commit 26f80e8b81b9d461c7981a658e2ba4039cffa6c8: APPROVE
+
+**AUDIT G1a @ 26f80e8 — APPROVE**
+
+All seven criteria passed. **G1a qualifies for 5 WP.** M1 integration requires its own verdict.
+
+Verified clean `HEAD` at `26f80e8b81b9d461c7981a658e2ba4039cffa6c8` on `origin/m1/foundation` after fetching. The roadmap baseline is an ancestor. `make verify` passed all 83 tests, 256 local links, 31 records and 14 relationships. The working tree remained clean.
+
+| Criterion | Verdict and evidence |
+|---|---|
+| 1. Durable records and independent state | PASS. Inspected both v1 schemas, the guest resolver, private operations and revision comparison. |
+| 2. Eight localized record kinds | PASS. Tests exercised every kind and rejected gates, missing fields, invalid identities and unsupported formats. |
+| 3. Guest access and return context | PASS. Independently compared 98 routes across nine language requests after clearing history. All 882 responses matched. Offline Chromium checked both meanings of “root,” inline definitions, repeated terms, nested returns and Back focus. |
+| 4. Private state | PASS. Verified independent snapshots, opt-in, pause, find, resume, subtree deletion, clear, lossless round-trip, multiline Unicode evidence and rejection of invisible-only entries. Visits, reflections and demonstrations remain distinct. |
+| 5. Multilingual resolution | PASS. All four editions contained 98 unique targets and 315 resolving internal links each. Tests covered Arabic direction, mixed scripts, field-level fallbacks, Portuguese-only originals and translation review. |
+| 6. Brazilian Portuguese | PASS. `PT-br` selected `pt-BR`. Canonical and accentless searches found `germinação`. Tests distinguished `pt-PT` and verified `2,5 cm` and `2.5 cm`. |
+| 7. English preview and stable switching | PASS. The English view disclosed the Brazilian original. A synthetic English counterpart preserved `compare/folha` and deliberate Portuguese selection. |
+
+**Criteria history and test strength.** G0 is baseline. The seven criteria remained unchanged. In disposable copies, bypassing opt-in caused one failure, accepting invisible evidence caused 15, shortening return links caused seven, and skipping the configured fallback caused one.
+
+**Draft and package.** The draft describes the tested behavior and limitations accurately. The four generated HTML editions and `catalog.json` contained no private-state fields or private process material. The catalog matched the CLI export byte for byte. The documented language lookup and symmetric association mapping agree with [RFC 4647](https://www.rfc-editor.org/rfc/rfc4647.html#section-3.4) and the [W3C SKOS reference](https://www.w3.org/TR/skos-reference/#mapping). The plant-root example agrees with [Oregon State University Extension](https://extension.oregonstate.edu/catalog/em-9904-vegetative-plant-parts). I could not independently retrieve the Embrapa PDF during this audit.
+
+**Remaining checks.** Human screen-reader, real-device and competent Brazilian Portuguese review remain open. Chromium used offline, in-memory document delivery. Native Back without scripts can leave focus on the document body. Explicit Return links restored the exact term. Private exports are plaintext, with durable storage and erasure left to the host. No G1a blocker found.
+
 ## Summary
+
+Catalog v1 and learner v1 have separate schemas and APIs. Use `knowledge.reader`
+for canonical routes, vocabulary and locale-aware definitions and `knowledge.learner`
+for the opt-in, plaintext snapshot. M2 and M6 must qualify focus, actual assistive
+technology and language quality. M5 owns local persistence, shared-device
+controls and recovery. See the human checks in `docs/verification.md`.

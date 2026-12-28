@@ -1,6 +1,7 @@
 # G1d — Reproducibility and ownership
 
-Status: active
+Status: done
+Completed: 2026-12-28
 Depends on: G0
 Started: 2026-12-28
 
@@ -75,4 +76,28 @@ All six criteria passed at `f0388a8af3d2052ef96070d8a4830d40fa9577c0`. Credit **
 
 **Remaining limits.** The review draft accurately describes the outstanding human checks. Screen-reader usability, native Brazilian Portuguese review and physical-device file handling remain unverified. Without scripts, native Back may leave focus on the document body. Explicit Return links restore focus. No private material appeared in the generated package. No release or deployment was performed.
 
+### Audit 2, 2026-12-28, commit 26f80e8b81b9d461c7981a658e2ba4039cffa6c8: APPROVE
+
+**AUDIT G1d @ 26f80e8 — APPROVE**
+
+All six criteria passed at `26f80e8b81b9d461c7981a658e2ba4039cffa6c8`. **4 WP earned for M1.4.** This verdict covers G1d only.
+
+1. **Fixtures, validation and ownership — PASS.** `make verify` passed all 83 tests, 256 local links, 6 goal records, 31 example records and 14 links. [GitHub Actions run 52221560034](https://github.com/MikeHazeJr/open-knowledge/actions/runs/52221560034) independently passed all 83 tests and uploaded no artifacts.
+2. **Reproducible interchange — PASS.** All six restored JSON values matched. Exports remained byte-identical across hash seeds, time zones and corrupt adjacent history. The 50,924-byte export had SHA-256 `1fb5942bc8bb581a35cc319afa7d57d91acc27d7c8547406bac420006485a748`. Missing sources and stale package approvals failed cleanly without output.
+3. **Integration handoff — PASS.** `docs/integration.md` identifies proposed files, interfaces, checks and open decisions for M2, M3, M4, M6 and M7. Both M4 activities resolved to `skill:bound-an-event` under four language requests, including fallback. Prompts, table fields and project hints matched the documented API.
+4. **Offline multilingual access — PASS.** Four HTML editions and the complete catalog retained 98 routes, 57 canonical destinations and 684 language switches. Offline Chromium verified keyboard switching, Arabic direction, mixed-script isolation, visible fallback and guest access with absent or corrupt history.
+5. **Brazilian Portuguese — PASS.** Brazilian controls, headings, dates and same-passage switching passed. `PT-br` lookup of `germinacao` returned `germinação`. The fictional measurement formatted as `2,5 cm` and `2.5 cm`. The Portuguese original remained readable before adding an English counterpart. Its source locator matches [Embrapa’s description of seedling stages](https://www.infoteca.cnptia.embrapa.br/infoteca/bitstream/doc/1050963/1/Producao-de-Mudas-de-Hortalicas.pdf#page=117).
+6. **Coverage and return navigation — PASS.** The inventory contains 47 subdomains and 63 clusters. Of 780 slots, 765 are planned and 15 draft, including 9 English and 6 Brazilian Portuguese examples. None are reviewed or published. Synthetic tests verified both higher states. Two nested Back actions restored visible focus with the optional enhancement. Explicit Return links restored both terms with scripts disabled.
+
+**History and checkout.** G0 is an ancestor. No acceptance criterion changed or disappeared. The fetched revision remained clean before and after verification. Disposable copies caught a dropped record, missing language switches, a broken handoff link and premature M1.4 credit.
+
+**Release draft and remaining limits.** The local review draft accurately describes the outstanding checks. No private material appeared in the generated package. Real-device file handling, screen-reader usability and competent Brazilian Portuguese review remain unverified. With scripts disabled, native Back may focus the document body. The explicit Return links work. No release or deployment occurred.
+
 ## Summary
+
+Use the CLI in `README.md`, the schema and export notes in `docs/contract.md`
+and the proposed ownership boundaries in `docs/integration.md`. `make verify`
+runs locally and in bounded public CI. Linked editions include optional Back
+focus restoration. Use explicit Return links for keyboard focus without scripts.
+M2 and M6 own real-device, assistive technology and offline qualification
+listed in `docs/verification.md`. No release or deployment.
