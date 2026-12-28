@@ -115,7 +115,9 @@ export function startAtlas({mountActivity} = {}) {
     frame.focus = returnTo || (!inTrail && origin?.id) || frame.lastContent || frame.focus;
     if (returnTo) {
       frame.openTerm = null;
-      replace(returnTo);
+      // A project term may be displayed inside a learning object. Keep
+      // the host passage in history and its embedded occurrence in focus.
+      if (returnTo.startsWith(frame.page + '/')) replace(returnTo);
     }
   }
   function go(path, options = {}) {
@@ -243,7 +245,8 @@ export function startAtlas({mountActivity} = {}) {
     const frame = frames[position];
     if (target.closest('#activity')) {
       const anchor = target.closest('[data-passage]')?.dataset.passage;
-      if (anchor && (anchor === frame.page || anchor.startsWith(frame.page + '/'))) {
+      const owner = anchor?.split('/')[0];
+      if (owner === frame.page || (owner?.startsWith('project:') && catalog.usedBy.get(frame.page)?.includes(owner))) {
         frame.activityFocus = frame.lastContent = anchor;
       }
     } else if (target.id) {

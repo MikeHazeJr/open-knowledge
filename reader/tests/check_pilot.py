@@ -51,12 +51,21 @@ class Pilot(DepthChecks, LocalMirror):
         expect(p.get_by_role('alert')).to_contain_text('The atlas could not open')
         report = catalog_checks(self.package)
         self.assertFalse(report['catalogReadyForRenderedChecks'])
-        self.assertTrue(report['rightsPending'])
+        # Match the authored holds, without requiring any one right or
+        # alphabetic cell to remain unresolved on the next pilot revision.
+        self.assertEqual(report['rightsPending'], sorted(
+            r['id'] for r in self.package['rights'] if r['license'] == 'pending'))
+        cells = [[r['id'], f'rows/{i}/{j}', None, 'unlocalized']
+                 for r in self.package['records']
+                 for i, values in enumerate(r.get('representation', {}).get('rows', []))
+                 for j, value in enumerate(values) if any(c.isalpha() for c in value)]
         self.assertEqual(report['depths'], 174)
         for lang in SUPPORTED:
             checks = report['languages'][lang]
-            self.assertEqual(len(checks['needsLanguageReview']), 163)
-            self.assertEqual(len(checks['checkEmbeddedText']), 7)
+            for edition in checks['editions']:
+                if edition['state'] != 'approved':
+                    self.assertIn(edition['target'].split('/')[0], checks['needsLanguageReview'])
+            self.assertEqual(checks['checkEmbeddedText'], cells)
             self.assertEqual(checks['missing'] + checks['unavailable'] + checks['vocabularyFallback'], [])
 
     def test_both_languages_all_depths_and_definitions(self):
@@ -359,6 +368,54 @@ class Pilot(DepthChecks, LocalMirror):
                 expect(p.locator('#activity .ok-activity')).to_have_attribute('lang', 'pt-BR')
         self.assertEqual(len(self.requests), len(files))
         self.assertEqual(p.evaluate('storageAccess'), [])
+
+    def test_activity_and_embedded_project_detours_return_to_the_exact_term(self):
+        files = activity_files(self.files['index.html'].decode(), ROOT / 'activities')
+        p = self.open(locale='en', storage='refused', mobile=True, width=320, files=files, reduced=True)
+        visited = set()
+        count = 0
+        for row in self.package['records']:
+            if not row['id'].startswith('learning-object:'):
+                continue
+            project, = [r['id'] for r in self.package['records'] if row['id'] in r.get('uses', [])]
+            path = row['id'] + '/' + row['levels'][0]['id']
+            p.goto(DOCUMENT + '?lang=en#' + path)
+            p.locator('#activity-panel').tap()
+            # Check each shared project once, before the host's own terms.
+            sources = [path] if project in visited else [project, path]
+            visited.add(project)
+            for source in sources:
+                for level in self.reference.read(source, 'en')['levels']:
+                    for term in level['body']:
+                        if isinstance(term, dict) and 'returnTo' in term:
+                            self.check_detour(p, term, path if source == project else term['returnTo'], count % 2)
+                            count += 1
+        self.assertEqual((len(visited), count), (3, 23))
+        self.assertEqual(len(self.requests), len(files))
+        self.assertEqual(p.evaluate('storageAccess'), [])
+
+    def check_detour(self, p, term, expected_path, use_back):
+        anchor = term['returnTo']
+        summary = f'#activity summary[data-passage="{anchor}"]'
+        p.locator(summary).tap()
+        expect(p.locator(summary + ' + div > bdi')).to_have_text(term['definition']['text'])
+        p.locator(summary + ' + div a').tap()
+        self.focused(p, term['target'])
+        p.locator('#language').select_option('pt-BR')
+        expect(p.locator('#return-term')).to_have_attribute('data-route', anchor)
+        if use_back:
+            p.go_back()
+        else:
+            p.locator('#return-term').tap()
+        for lang in ['pt-BR', 'en']:
+            if lang == 'en':
+                p.locator('#language').select_option('en')
+            active = p.locator('#activity :focus')
+            expect(active).to_have_attribute('data-passage', anchor)
+            expect(active).to_be_in_viewport(ratio=0.8)
+            expect(active).not_to_have_css('outline-style', 'none')
+            expect(p.locator('#activity .ok-activity')).to_have_attribute('lang', lang)
+            self.assertTrue(p.url.endswith('?lang=' + lang + '#' + expected_path))
 
 
 if __name__ == '__main__':
