@@ -1,0 +1,220 @@
+{
+  "format": "open-knowledge.cultural-plan/1",
+  "base": "bf81a67a046fba77447b00f21bbee65ffa8e65c8",
+  "pilotDigest": "b1f2351a2be0e8ad55236528f392180aea099648291967dde10f7d40855aa7b0",
+  "observed": "2026-12-28",
+  "status": "planned",
+  "use": "link-only",
+  "distribution": "blocked",
+  "territories": {"US": "pending", "BR": "pending", "other": "unassessed"},
+  "metadata": {"revision": 1, "method": "machine", "review": "pending", "rights": "pending"},
+  "files": [],
+  "translations": [],
+  "items": [
+    {
+      "work": "work:shakespeare-first-folio",
+      "kind": "drama",
+      "creator": "William Shakespeare",
+      "died": 1616,
+      "label": {
+        "en": "Shakespeare’s First Folio",
+        "pt-BR": "Primeiro Fólio de Shakespeare"
+      },
+      "edition": {
+        "id": "edition:folger-68",
+        "identifier": "STC 22273 Fo.1 no.68",
+        "title": "The First Folio of Shakespeare",
+        "issue": "London, 1623. Folger Shakespeare Library, copy 68. Printed collection, digitized facsimile.",
+        "country": "GB",
+        "year": 1623,
+        "language": "en",
+        "institution": "Folger Shakespeare Library",
+        "url": "https://www.folger.edu/explore/shakespeare-in-print/first-folio/bookreader-68/",
+        "credit": "William Shakespeare, First Folio, London, 1623, Folger Shakespeare Library, STC 22273 Fo.1 no.68."
+      },
+      "evidence": {
+        "basis": "no-known-restrictions",
+        "record": "https://www.loc.gov/item/2021666879/",
+        "locator": "World Digital Library, summary identifies copy 68. Rights & Access and Credit Line.",
+        "access": "indexed-record",
+        "policy": "https://www.folger.edu/copyright-policy/",
+        "limits": "The Library of Congress reports no known WDL restrictions. For that surrogate append World Digital Library to the original citation. Verify the Folger image rights separately. Cropped viewer pages, the portrait and modern edited texts need separate checks."
+      },
+      "alternativeNeeded": {
+        "en": "A checked transcription with headings for each play and speaker, page references and descriptions of illustrations.",
+        "pt-BR": "Transcrição conferida com títulos de peças, identificação de falas, indicação das páginas e descrição das ilustrações."
+      },
+      "connection": {
+        "target": "concept:keyframe/idea",
+        "why": {
+          "en": "Choose a scene to stage. Which two moments would you sketch as keyframes?",
+          "pt-BR": "Escolha uma cena para encenar. Que dois momentos você desenharia como quadros-chave?"
+        }
+      }
+    },
+    {
+      "work": "work:beethoven-op10-3",
+      "kind": "score",
+      "creator": "Ludwig van Beethoven",
+      "died": 1827,
+      "label": {
+        "en": "Piano Sonata, Op. 10 No. 3",
+        "pt-BR": "Sonata para piano, op. 10 nº 3"
+      },
+      "edition": {
+        "id": "edition:loc-2023826698",
+        "identifier": "LCCN 2023826698",
+        "title": "Beethoven's Sonatas, op. 10, no. 3",
+        "issue": "Oliver Ditson, Boston, 1876. Printed piano score.",
+        "country": "US",
+        "year": 1876,
+        "language": "zxx",
+        "institution": "Library of Congress, Music Division",
+        "url": "https://www.loc.gov/item/2023826698/",
+        "credit": "Ludwig van Beethoven, Op. 10 No. 3, Oliver Ditson, Boston, 1876. Library of Congress, Music Division."
+      },
+      "evidence": {
+        "basis": "collection-public-domain",
+        "record": "https://www.loc.gov/item/2023826698/",
+        "locator": "Created / Published, Part of, Rights & Access and Credit Line. Music for the Nation, American Sheet Music, ca. 1870 to 1885.",
+        "access": "indexed-record",
+        "policy": "https://www.copyright.gov/engage/musicians/",
+        "limits": "The item places this 1876 score in the public-domain collection. Confirm the imprint, contributors, completeness and scan before any use beyond a link. No recordings or modern editions."
+      },
+      "alternativeNeeded": {
+        "en": "Page navigation, a verbal guide to pitch notation and independently checked accessible notation.",
+        "pt-BR": "Navegação por página, explicação em palavras da altura das notas e notação musical acessível com revisão independente."
+      },
+      "connection": {
+        "target": "concept:pitch/idea",
+        "why": {
+          "en": "Compare the idea of an octave on a staff with the frequency ratio in the tuning model.",
+          "pt-BR": "Compare a representação de uma oitava na pauta com a razão entre as frequências no modelo de afinação."
+        }
+      }
+    },
+    {
+      "work": "work:beethoven-op31-2",
+      "kind": "score",
+      "creator": "Ludwig van Beethoven",
+      "died": 1827,
+      "label": {
+        "en": "Piano Sonata, Op. 31 No. 2",
+        "pt-BR": "Sonata para piano, op. 31 nº 2"
+      },
+      "edition": {
+        "id": "edition:loc-2023826834",
+        "identifier": "LCCN 2023826834",
+        "title": "Beethoven's Sonatas, op. 31, no. 2",
+        "issue": "Oliver Ditson, Boston, 1876. Printed piano score.",
+        "country": "US",
+        "year": 1876,
+        "language": "zxx",
+        "institution": "Library of Congress, Music Division",
+        "url": "https://www.loc.gov/item/2023826834/",
+        "credit": "Ludwig van Beethoven, Op. 31 No. 2, Oliver Ditson, Boston, 1876. Library of Congress, Music Division."
+      },
+      "evidence": {
+        "basis": "collection-public-domain",
+        "record": "https://www.loc.gov/item/2023826834/",
+        "locator": "Created / Published, Part of, Rights & Access and Credit Line. Music for the Nation, American Sheet Music, ca. 1870 to 1885.",
+        "access": "indexed-record",
+        "policy": "https://www.copyright.gov/engage/musicians/",
+        "limits": "The public-domain statement covers the collection identified on this score record. Compare the exact 1876 printing and scans. A later arrangement, performance or recording requires its own evidence."
+      },
+      "alternativeNeeded": {
+        "en": "A navigable score with checked accessible notation and a text explanation of how sound changes over time.",
+        "pt-BR": "Partitura com navegação por seções e notação acessível revisada, além de uma explicação em texto de como o som muda ao longo do tempo."
+      },
+      "connection": {
+        "target": "concept:timbre/idea/shape",
+        "why": {
+          "en": "Imagine a piano and a flute holding the same pitch. How might the start and decay differ?",
+          "pt-BR": "Imagine um piano e uma flauta tocando uma nota de mesma altura. Como o início e o decaimento do som poderiam variar?"
+        }
+      }
+    },
+    {
+      "work": "work:hokusai-kanagawa",
+      "kind": "print",
+      "creator": "Katsushika Hokusai",
+      "died": 1849,
+      "label": {
+        "en": "The Great Wave off Kanagawa",
+        "pt-BR": "A grande onda de Kanagawa"
+      },
+      "edition": {
+        "id": "edition:met-jp1847",
+        "identifier": "JP1847",
+        "title": "Under the Wave off Kanagawa (Kanagawa oki nami ura)",
+        "issue": "Woodblock print on paper, Japan, ca. 1830–32. Thirty-six Views of Mount Fuji. The Met object 45434.",
+        "country": "JP",
+        "year": null,
+        "language": "ja",
+        "institution": "The Metropolitan Museum of Art",
+        "url": "https://www.metmuseum.org/art/collection/search/45434",
+        "credit": "Katsushika Hokusai, The Metropolitan Museum of Art, JP1847. H. O. Havemeyer Collection, Bequest of Mrs. H. O. Havemeyer, 1929."
+      },
+      "evidence": {
+        "basis": "museum-public-domain",
+        "record": "https://www.metmuseum.org/art/collection/search/45434",
+        "locator": "Public Domain badge by the image. Object Details, Credit Line and Object Number JP1847.",
+        "access": "record",
+        "policy": "https://www.metmuseum.org/about-the-met/policies-and-documents/open-access",
+        "limits": "The Met offers open-access images of public-domain art under CC0. Check the exact eligible image, credit and notice before file selection. Exclude unrelated photographs, essays, audio and other impressions."
+      },
+      "alternativeNeeded": {
+        "en": "Short alt text and an extended spatial description locating the boats, the wave and Mount Fuji. Identify and translate inscriptions separately.",
+        "pt-BR": "Texto alternativo breve e descrição detalhada da posição dos barcos, da onda e do monte Fuji. Identificar e traduzir as inscrições separadamente."
+      },
+      "connection": {
+        "target": "concept:reference-frame/idea/place",
+        "why": {
+          "en": "Imagine viewing the scene from a boat. Which point would you choose as the origin to describe motion?",
+          "pt-BR": "Imagine a cena vista de um barco. Que ponto você escolheria como origem para descrever o movimento?"
+        }
+      }
+    },
+    {
+      "work": "work:assis-historias-sem-data",
+      "kind": "stories",
+      "creator": "Machado de Assis",
+      "died": 1908,
+      "label": {
+        "en": "Histórias sem data — short stories in Portuguese",
+        "pt-BR": "Histórias sem data — contos"
+      },
+      "edition": {
+        "id": "edition:gutenberg-33056",
+        "identifier": "Project Gutenberg 33056",
+        "title": "Historias Sem Data",
+        "issue": "Brazilian collection of 1884. Portuguese eBook 33056 released 2010-07-03, updated 2021-01-06. Source printing to verify.",
+        "country": "US",
+        "year": 2010,
+        "language": "pt",
+        "institution": "Project Gutenberg",
+        "url": "https://www.gutenberg.org/ebooks/33056",
+        "credit": "Machado de Assis, Histórias sem data, Project Gutenberg eBook 33056. Retain the production credit listed under About this eBook."
+      },
+      "evidence": {
+        "basis": "us-public-domain",
+        "record": "https://www.gutenberg.org/ebooks/33056",
+        "locator": "About this eBook, Contents, Credits, Release Date, Last Update and Copyright.",
+        "access": "record",
+        "policy": "https://www.gutenberg.org/policy/permission.html",
+        "limits": "US status for this title only. Check the source printing, transcription, notices, marks and rights in each territory. Use the landing page. No implied translation, cover or audio rights."
+      },
+      "alternativeNeeded": {
+        "en": "A keyboard-accessible story index, headings, correct text language and checked explanations of historical spellings.",
+        "pt-BR": "Índice de contos acessível pelo teclado, títulos, idioma do texto identificado e explicações revisadas da grafia de época."
+      },
+      "connection": {
+        "target": "concept:frame-sequence/idea/gap",
+        "why": {
+          "en": "Choose two events in a story. Compare the time between them in the story with the time you spend reading.",
+          "pt-BR": "Escolha dois acontecimentos de um conto. Compare o tempo que passa entre eles na história com o tempo que você leva para ler."
+        }
+      }
+    }
+  ]
+}
