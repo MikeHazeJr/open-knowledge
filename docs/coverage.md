@@ -13,7 +13,7 @@ and [example](../content/example/), or name a separate plan and catalog.
 The JSON report includes every language, target, gap and recorded source ID.
 The text view selects one language. Both are editorial tools. Browse the
 [linked curriculum map](curriculum.md) to compare questions, activity choices,
-source leads and proposed cross-domain links. Its 28 topic groups organize the
+source leads and proposed cross-domain links. Its 34 topic groups organize the
 page. The more detailed subdomains in the structured plan can overlap.
 
 ```sh
@@ -22,6 +22,20 @@ python3 -m knowledge coverage --locale pt-BR
 mkdir -p dist
 python3 -m knowledge coverage content/inventory.json --catalog content/example --json > dist/coverage.json
 ```
+
+Revision 3 keeps all 780 slots and all 15 draft evidence entries from revision 2.
+It adds 498 slots across 28 new clusters plus 12 table slots in the existing
+astronomy and quantum theory clusters. Each language gains 255 planned slots.
+Across 69 subdomains and 91 clusters, the example now gives **1,275 planned,
+15 draft, 0 reviewed and 0 published**. The 510 additions include 170 slots
+at each depth. Each slot counts once, even when several subjects share it.
+
+The [quantum paths](curriculum.md#quantum-paths) and other links are optional
+ways to explore the plan. The map retains all 63 original pairs of linked
+proposals and adds 81 more. Return links support navigation in either direction.
+They add no lesson evidence or access requirements.
+The [pilot inspection](../content/pilot/README.md) substitutes a separate
+draft catalog and plan for comparison. Its totals stay separate.
 
 The format is [inventory v1](../schemas/inventory.schema.json). Use
 [`inventory.report(plan, catalog)`](../knowledge/inventory.py) after loading

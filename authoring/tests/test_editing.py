@@ -22,7 +22,7 @@ class EditingTests(unittest.TestCase):
     def test_trace_all_qualifiers_and_coverage_without_changing_inputs(self):
         before = bundle.export(self.example)
         result = cli("inspect", bundle.EXAMPLE, "--plan", inventory.PLAN, "--target", "concept:cotyledon@pt-BR")
-        self.assertEqual(result["coverage"], {"planned": 765, "draft": 15, "reviewed": 0, "published": 0})
+        self.assertEqual(result["coverage"], {"planned": 1275, "draft": 15, "reviewed": 0, "published": 0})
         self.assertEqual(len(result["linksToVerify"]), 8)
         self.assertEqual(result["trace"]["original"]["id"], "concept:cotyledon")
         self.assertTrue(result["trace"]["evidence"])

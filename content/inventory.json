@@ -1,7 +1,7 @@
 {
   "format": "open-knowledge.inventory/1",
   "use": "planning-only",
-  "revision": 2,
+  "revision": 3,
   "labels": {
     "author": "Open Knowledge AI-assisted planning draft",
     "sourceLocale": "en",
@@ -221,6 +221,116 @@
       "id": "economics",
       "label": {"en": "Economics and everyday numeracy", "pt-BR": "Economia e matemática do dia a dia"},
       "domains": ["people"]
+    },
+    {
+      "id": "materials-science",
+      "label": {"en": "Materials science", "pt-BR": "Ciência dos materiais"},
+      "domains": ["physical-science", "technology-engineering"]
+    },
+    {
+      "id": "polymer-science",
+      "label": {"en": "Polymer science", "pt-BR": "Ciência dos polímeros"},
+      "domains": ["physical-science", "technology-engineering"]
+    },
+    {
+      "id": "metal-alloys",
+      "label": {"en": "Metal alloys", "pt-BR": "Ligas metálicas"},
+      "domains": ["physical-science", "technology-engineering"]
+    },
+    {
+      "id": "meteorology",
+      "label": {"en": "Meteorology", "pt-BR": "Meteorologia"},
+      "domains": ["physical-science"]
+    },
+    {
+      "id": "quantum-physics",
+      "label": {"en": "Quantum physics", "pt-BR": "Física quântica"},
+      "domains": ["physical-science", "theoretical-science"]
+    },
+    {
+      "id": "particle-physics",
+      "label": {"en": "Particle physics", "pt-BR": "Física de partículas"},
+      "domains": ["physical-science", "theoretical-science"]
+    },
+    {
+      "id": "plant-breeding",
+      "label": {"en": "Plant breeding", "pt-BR": "Melhoramento de plantas"},
+      "domains": ["plants", "life-science"]
+    },
+    {
+      "id": "product-engineering",
+      "label": {"en": "Product engineering", "pt-BR": "Engenharia de produto"},
+      "domains": ["technology-engineering"]
+    },
+    {
+      "id": "mechanical-engineering",
+      "label": {"en": "Mechanical engineering", "pt-BR": "Engenharia mecânica"},
+      "domains": ["technology-engineering", "physical-science"]
+    },
+    {
+      "id": "additive-manufacturing",
+      "label": {"en": "Additive manufacturing", "pt-BR": "Manufatura aditiva"},
+      "domains": ["technology-engineering"]
+    },
+    {
+      "id": "subtractive-manufacturing",
+      "label": {"en": "Subtractive manufacturing", "pt-BR": "Manufatura subtrativa"},
+      "domains": ["technology-engineering"]
+    },
+    {
+      "id": "mechanical-automata",
+      "label": {"en": "Mechanical automata", "pt-BR": "Autômatos mecânicos"},
+      "domains": ["technology-engineering", "arts-media"]
+    },
+    {
+      "id": "animatronics",
+      "label": {"en": "Animatronics", "pt-BR": "Animatrônica"},
+      "domains": ["technology-engineering", "arts-media"]
+    },
+    {
+      "id": "robotics",
+      "label": {"en": "Robotics", "pt-BR": "Robótica"},
+      "domains": ["technology-engineering"]
+    },
+    {
+      "id": "energy-generation",
+      "label": {"en": "Energy generation and conversion", "pt-BR": "Geração e conversão de energia"},
+      "domains": ["physical-science", "technology-engineering"]
+    },
+    {
+      "id": "fusion-energy",
+      "label": {"en": "Fusion energy", "pt-BR": "Energia de fusão nuclear"},
+      "domains": ["physical-science", "theoretical-science", "technology-engineering"]
+    },
+    {
+      "id": "animation-2d",
+      "label": {"en": "2D animation", "pt-BR": "Animação 2D"},
+      "domains": ["arts-media"]
+    },
+    {
+      "id": "animation-3d",
+      "label": {"en": "3D animation", "pt-BR": "Animação 3D"},
+      "domains": ["arts-media", "technology-engineering"]
+    },
+    {
+      "id": "animatics",
+      "label": {"en": "Animatics and previsualization", "pt-BR": "Animatics e pré-visualização"},
+      "domains": ["arts-media"]
+    },
+    {
+      "id": "cinematography",
+      "label": {"en": "Cinematography", "pt-BR": "Direção de fotografia"},
+      "domains": ["arts-media"]
+    },
+    {
+      "id": "music-production",
+      "label": {"en": "Music production", "pt-BR": "Produção musical"},
+      "domains": ["music", "technology-engineering"]
+    },
+    {
+      "id": "conflict-resolution",
+      "label": {"en": "Conflict resolution", "pt-BR": "Resolução de conflitos"},
+      "domains": ["people"]
     }
   ],
   "clusters": [
@@ -354,6 +464,33 @@
       "proposal": "ph02-a"
     },
     {
+      "id": "structure-properties",
+      "label": {"en": "Materials science and internal structure", "pt-BR": "Ciência dos materiais e estrutura interna"},
+      "subdomains": ["materials-science", "physics", "chemistry", "engineering"],
+      "depths": ["orientation", "explanation", "advanced"],
+      "representations": ["text", "table", "diagram"],
+      "risk": "standard",
+      "proposal": "ph02-b"
+    },
+    {
+      "id": "polymer-chains",
+      "label": {"en": "Polymer chains and flexibility", "pt-BR": "Cadeias poliméricas e flexibilidade"},
+      "subdomains": ["polymer-science", "materials-science", "chemistry", "physics"],
+      "depths": ["orientation", "explanation", "advanced"],
+      "representations": ["text", "diagram", "table"],
+      "risk": "standard",
+      "proposal": "ph02-c"
+    },
+    {
+      "id": "alloy-phases",
+      "label": {"en": "Metal alloys and phases", "pt-BR": "Ligas metálicas e fases"},
+      "subdomains": ["metal-alloys", "materials-science", "chemistry", "metalworking"],
+      "depths": ["orientation", "explanation", "advanced"],
+      "representations": ["text", "diagram", "table"],
+      "risk": "standard",
+      "proposal": "ph02-d"
+    },
+    {
       "id": "earth",
       "label": {"en": "Geology and climate", "pt-BR": "Geologia e clima"},
       "subdomains": ["earth-science", "ecology"],
@@ -379,9 +516,36 @@
       "label": {"en": "Astronomy", "pt-BR": "Astronomia"},
       "subdomains": ["astronomy", "physics"],
       "depths": ["orientation", "explanation", "advanced"],
-      "representations": ["text", "simulation"],
+      "representations": ["text", "simulation", "table"],
       "risk": "standard",
       "proposal": "ph03-c"
+    },
+    {
+      "id": "weather-forecasts",
+      "label": {"en": "Meteorology and forecasts", "pt-BR": "Meteorologia e previsão do tempo"},
+      "subdomains": ["meteorology", "earth-science", "statistics", "data-visualization"],
+      "depths": ["orientation", "explanation", "advanced"],
+      "representations": ["text", "table", "simulation"],
+      "risk": "standard",
+      "proposal": "ph03-d"
+    },
+    {
+      "id": "stellar-spectra",
+      "label": {"en": "Reading starlight", "pt-BR": "O que a luz das estrelas revela"},
+      "subdomains": ["astronomy", "physics", "data-visualization", "scientific-imaging"],
+      "depths": ["orientation", "explanation", "advanced"],
+      "representations": ["text", "table", "diagram"],
+      "risk": "standard",
+      "proposal": "ph03-e"
+    },
+    {
+      "id": "fusion-physics",
+      "label": {"en": "Nuclear fusion and energy in stars", "pt-BR": "Fusão nuclear e energia nas estrelas"},
+      "subdomains": ["fusion-energy", "physics", "theory", "astronomy"],
+      "depths": ["orientation", "explanation", "advanced"],
+      "representations": ["text", "diagram", "table"],
+      "risk": "safety",
+      "proposal": "ph04-a"
     },
     {
       "id": "models",
@@ -404,11 +568,56 @@
     {
       "id": "quantum",
       "label": {"en": "Quantum theory", "pt-BR": "Teoria quântica"},
-      "subdomains": ["theory", "physics", "statistics"],
+      "subdomains": ["theory", "physics", "statistics", "quantum-physics"],
       "depths": ["orientation", "explanation", "advanced"],
-      "representations": ["text", "simulation"],
+      "representations": ["text", "simulation", "table"],
       "risk": "standard",
       "proposal": "ts01-c"
+    },
+    {
+      "id": "quantum-interference",
+      "label": {"en": "Individual detections and interference", "pt-BR": "Detecções individuais e interferência"},
+      "subdomains": ["quantum-physics", "physics", "statistics", "data-visualization"],
+      "depths": ["orientation", "explanation", "advanced"],
+      "representations": ["text", "simulation", "table"],
+      "risk": "standard",
+      "proposal": "ts02-a"
+    },
+    {
+      "id": "atomic-transitions",
+      "label": {"en": "Photons and atomic energy levels", "pt-BR": "Fótons e níveis de energia dos átomos"},
+      "subdomains": ["quantum-physics", "physics", "chemistry", "astronomy"],
+      "depths": ["orientation", "explanation", "advanced"],
+      "representations": ["text", "diagram", "table"],
+      "risk": "standard",
+      "proposal": "ts02-b"
+    },
+    {
+      "id": "elementary-particles",
+      "label": {"en": "Atoms, quarks and leptons", "pt-BR": "Átomos, quarks e léptons"},
+      "subdomains": ["particle-physics", "quantum-physics", "theory", "physics"],
+      "depths": ["orientation", "explanation", "advanced"],
+      "representations": ["text", "diagram", "table"],
+      "risk": "standard",
+      "proposal": "ts02-c"
+    },
+    {
+      "id": "quantum-classical",
+      "label": {"en": "Quantum and classical descriptions", "pt-BR": "Descrições quântica e clássica"},
+      "subdomains": ["quantum-physics", "theory", "physics", "mathematics"],
+      "depths": ["orientation", "explanation", "advanced"],
+      "representations": ["text", "simulation", "diagram"],
+      "risk": "standard",
+      "proposal": "ts02-d"
+    },
+    {
+      "id": "quantum-correlations",
+      "label": {"en": "Entanglement and tests of correlations", "pt-BR": "Emaranhamento e testes de correlações"},
+      "subdomains": ["quantum-physics", "statistics", "theory"],
+      "depths": ["orientation", "explanation", "advanced"],
+      "representations": ["text", "table", "simulation"],
+      "risk": "standard",
+      "proposal": "ts02-e"
     },
     {
       "id": "living-systems",
@@ -483,6 +692,24 @@
       "proposal": "pl02-a"
     },
     {
+      "id": "breeding-methods",
+      "label": {"en": "Plant breeding methods", "pt-BR": "Métodos de melhoramento de plantas"},
+      "subdomains": ["plant-breeding", "botany", "genetics", "gardening"],
+      "depths": ["orientation", "explanation", "advanced"],
+      "representations": ["text", "table", "project"],
+      "risk": "standard",
+      "proposal": "pl03-a"
+    },
+    {
+      "id": "variety-environment",
+      "label": {"en": "Varieties across environments", "pt-BR": "Variedades em diferentes ambientes"},
+      "subdomains": ["plant-breeding", "ecology", "statistics", "gardening"],
+      "depths": ["orientation", "explanation", "advanced"],
+      "representations": ["text", "table", "diagram"],
+      "risk": "standard",
+      "proposal": "pl03-b"
+    },
+    {
       "id": "body",
       "label": {"en": "Body systems and health evidence", "pt-BR": "Sistemas do corpo e evidências em saúde"},
       "subdomains": ["human-physiology", "health"],
@@ -555,6 +782,24 @@
       "proposal": "te03-a"
     },
     {
+      "id": "product-development",
+      "label": {"en": "Product engineering and user needs", "pt-BR": "Engenharia de produto e necessidades de uso"},
+      "subdomains": ["product-engineering", "engineering", "visual-arts", "materials-science"],
+      "depths": ["orientation", "explanation", "advanced"],
+      "representations": ["text", "project", "table"],
+      "risk": "standard",
+      "proposal": "te03-b"
+    },
+    {
+      "id": "mechanical-systems",
+      "label": {"en": "Mechanical engineering and motion", "pt-BR": "Engenharia mecânica e movimento"},
+      "subdomains": ["mechanical-engineering", "physics", "mathematics", "engineering"],
+      "depths": ["orientation", "explanation", "advanced"],
+      "representations": ["text", "diagram", "simulation"],
+      "risk": "safety",
+      "proposal": "te03-c"
+    },
+    {
       "id": "materials",
       "label": {"en": "Design choices in wood and metal", "pt-BR": "Escolhas de projeto em madeira e metal"},
       "subdomains": ["woodworking", "metalworking", "engineering"],
@@ -573,6 +818,24 @@
       "proposal": "te04-b"
     },
     {
+      "id": "layered-parts",
+      "label": {"en": "Additive manufacturing in layers", "pt-BR": "Manufatura aditiva em camadas"},
+      "subdomains": ["additive-manufacturing", "product-engineering", "materials-science", "mechanical-engineering"],
+      "depths": ["orientation", "explanation", "advanced"],
+      "representations": ["text", "diagram", "simulation"],
+      "risk": "safety",
+      "proposal": "te04-c"
+    },
+    {
+      "id": "material-removal",
+      "label": {"en": "Subtractive manufacturing and geometry", "pt-BR": "Manufatura subtrativa e geometria"},
+      "subdomains": ["subtractive-manufacturing", "product-engineering", "mechanical-engineering", "metalworking"],
+      "depths": ["orientation", "explanation", "advanced"],
+      "representations": ["text", "diagram", "table"],
+      "risk": "safety",
+      "proposal": "te04-d"
+    },
+    {
       "id": "measurements",
       "label": {"en": "What does an instrument measure?", "pt-BR": "O que um instrumento mede?"},
       "subdomains": ["lab-equipment", "statistics"],
@@ -589,6 +852,51 @@
       "representations": ["text", "diagram"],
       "risk": "standard",
       "proposal": "te05-b"
+    },
+    {
+      "id": "automaton-cycles",
+      "label": {"en": "Cycles in mechanical automata", "pt-BR": "Ciclos em autômatos mecânicos"},
+      "subdomains": ["mechanical-automata", "mechanical-engineering", "mathematics", "visual-arts"],
+      "depths": ["orientation", "explanation", "advanced"],
+      "representations": ["text", "diagram", "simulation"],
+      "risk": "safety",
+      "proposal": "te06-a"
+    },
+    {
+      "id": "animatronic-performance",
+      "label": {"en": "Animatronics for a performance", "pt-BR": "Animatrônica em cena"},
+      "subdomains": ["animatronics", "mechanical-automata", "robotics", "animation-3d", "entertainment"],
+      "depths": ["orientation", "explanation", "advanced"],
+      "representations": ["text", "simulation", "project"],
+      "risk": "safety",
+      "proposal": "te06-b"
+    },
+    {
+      "id": "robot-feedback",
+      "label": {"en": "Robotics and feedback", "pt-BR": "Robótica e controle por realimentação"},
+      "subdomains": ["robotics", "mechanical-engineering", "electronics", "software"],
+      "depths": ["orientation", "explanation", "advanced"],
+      "representations": ["text", "simulation", "table"],
+      "risk": "safety",
+      "proposal": "te06-c"
+    },
+    {
+      "id": "electricity-generation",
+      "label": {"en": "Electricity generation and delivery", "pt-BR": "Geração e fornecimento de energia elétrica"},
+      "subdomains": ["energy-generation", "physics", "engineering", "earth-science"],
+      "depths": ["orientation", "explanation", "advanced"],
+      "representations": ["text", "table", "simulation"],
+      "risk": "safety",
+      "proposal": "te07-a"
+    },
+    {
+      "id": "fusion-electricity",
+      "label": {"en": "Fusion power plant concepts", "pt-BR": "Projetos conceituais de usinas de fusão"},
+      "subdomains": ["fusion-energy", "energy-generation", "mechanical-engineering", "materials-science"],
+      "depths": ["orientation", "explanation", "advanced"],
+      "representations": ["text", "table", "diagram"],
+      "risk": "safety",
+      "proposal": "te07-b"
     },
     {
       "id": "observation-stories",
@@ -627,6 +935,42 @@
       "proposal": "ar02-b"
     },
     {
+      "id": "drawn-motion",
+      "label": {"en": "2D animation and spacing", "pt-BR": "Animação 2D e espaçamento"},
+      "subdomains": ["animation-2d", "visual-arts", "mathematics"],
+      "depths": ["orientation", "explanation", "advanced"],
+      "representations": ["text", "project", "video"],
+      "risk": "standard",
+      "proposal": "ar03-a"
+    },
+    {
+      "id": "spatial-animation",
+      "label": {"en": "3D animation and articulated motion", "pt-BR": "Animação 3D e movimento articulado"},
+      "subdomains": ["animation-3d", "software", "mathematics", "visual-arts"],
+      "depths": ["orientation", "explanation", "advanced"],
+      "representations": ["text", "simulation", "project"],
+      "risk": "standard",
+      "proposal": "ar03-b"
+    },
+    {
+      "id": "timed-storyboards",
+      "label": {"en": "Animatics and scene timing", "pt-BR": "Animatics e ritmo da cena"},
+      "subdomains": ["animatics", "animation-2d", "entertainment", "writing"],
+      "depths": ["orientation", "explanation", "advanced"],
+      "representations": ["text", "video", "project"],
+      "risk": "standard",
+      "proposal": "ar03-c"
+    },
+    {
+      "id": "camera-choices",
+      "label": {"en": "Cinematography and framing", "pt-BR": "Direção de fotografia e enquadramento"},
+      "subdomains": ["cinematography", "visual-arts", "entertainment", "physics"],
+      "depths": ["orientation", "explanation", "advanced"],
+      "representations": ["text", "diagram", "project"],
+      "risk": "standard",
+      "proposal": "ar03-d"
+    },
+    {
       "id": "musical-forms",
       "label": {"en": "Music theory", "pt-BR": "Teoria musical"},
       "subdomains": ["music-theory"],
@@ -661,6 +1005,15 @@
       "representations": ["text", "audio"],
       "risk": "standard",
       "proposal": "mu02-b"
+    },
+    {
+      "id": "production-decisions",
+      "label": {"en": "Music production from idea to final version", "pt-BR": "Produção musical da ideia à versão final"},
+      "subdomains": ["music-production", "mixing", "orchestration", "software"],
+      "depths": ["orientation", "explanation", "advanced"],
+      "representations": ["text", "audio", "project"],
+      "risk": "standard",
+      "proposal": "mu02-c"
     },
     {
       "id": "attention",
@@ -775,6 +1128,15 @@
       "representations": ["text", "video"],
       "risk": "standard",
       "proposal": "pe04-b"
+    },
+    {
+      "id": "voluntary-agreements",
+      "label": {"en": "Conflict resolution and voluntary agreements", "pt-BR": "Resolução de conflitos e acordos voluntários"},
+      "subdomains": ["conflict-resolution", "psychology", "debate", "personal-safety"],
+      "depths": ["orientation", "explanation", "advanced"],
+      "representations": ["text", "project"],
+      "risk": "safety",
+      "proposal": "pe04-c"
     },
     {
       "id": "safety",

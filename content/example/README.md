@@ -86,7 +86,7 @@ Compare each draft to the original fixture, never to the other draft.
 - The [shared inventory](../inventory.json) references the original
   revisions. The [comparison plan](checks/inspection_plan.py) adjusts
   only the Portuguese first-leaves reference and both plant-root references
-  in a temporary copy. It preserves 15 draft entries and 765 planned entries.
+  in a temporary copy. It preserves 15 draft entries and 1,275 planned entries.
   It adds no curriculum coverage.
 
 ```sh
