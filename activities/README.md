@@ -5,6 +5,11 @@ observations in a notebook or a table, compare a third check, or jump
 straight to the physics of an ideal string. No link, explanation, example,
 transcript or project requires an answer.
 
+For two more private draft activities, see the [motion workshop](MOTION.md).
+Use `python3 -m activities.motion NEW_PRIVATE_DIRECTORY` to compare
+animation timing or turn the wheel of a mechanical bird. The motion studies
+use the draft pilot. The original workshop below uses the M1 example.
+
 ## Try it locally
 
 From the repository root use the [project setup](../README.md) and Node.js

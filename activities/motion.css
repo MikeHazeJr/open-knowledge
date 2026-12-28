@@ -1,0 +1,125 @@
+/* Standalone inspection uses the workshop shell. Embedded controls are
+   scoped to .motion alongside the shared activities.css. */
+.motion-shell { max-inline-size: 70rem; padding-inline: clamp(.95rem, 4.5vw, 3rem) }
+.motion-shell .ok-top { margin-block-end: 1.3rem; padding-block: .65rem }
+.motion-shell .ok-languages { gap: 1rem }
+.motion-shell .ok-languages a[aria-current] { border-block-end: .18rem solid var(--pine) }
+.motion-heading, .motion-heading nav, .motion-foot {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: .5rem 1.4rem;
+}
+.motion-heading, .motion-foot { justify-content: space-between }
+.motion-heading h1 { margin: 0; font-size: clamp(1.95rem, 4.1cqi, 2.85rem) }
+.motion-shell :is(.motion-heading, .motion-foot, .motion-links) a {
+  display: inline-flex;
+  gap: .4em;
+  align-items: center;
+  min-block-size: 2.75rem;
+}
+.motion-heading nav span {
+  font-size: .85em;
+  font-weight: 750;
+  color: var(--rust);
+  font-variant-numeric: tabular-nums;
+}
+.motion-shell .motion, .motion-pilot {
+  border-block-start: 1px solid var(--line);
+  padding-block-start: clamp(1rem, 3cqi, 2rem);
+  margin-block-start: 1.5rem;
+}
+.motion-shell .motion + .motion, .motion-pilot { border-block-start: 2px solid var(--pine) }
+.motion .ok-kicker { margin-block-end: .35rem }
+.motion h2[id] { scroll-margin-block-start: 4.25rem }
+.motion h2 { font-size: clamp(1.5rem, 3.1cqi, 2.2rem); max-inline-size: 50ch }
+.motion .motion-lead { margin-block-start: .6rem; max-inline-size: 78ch; font-size: 1.085rem }
+.motion-layout, .motion-notes, .motion-links {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.2rem;
+  margin-block-start: 1.3rem;
+}
+.motion-layout { align-items: start }
+.motion .ok-graphic { inline-size: 100%; border-radius: .9rem; forced-color-adjust: none }
+.motion figcaption { color: var(--muted); margin-block-start: .6rem; font-size: .95rem }
+.motion .motion-console { min-inline-size: 0 }
+.motion-scale {
+  display: grid;
+  grid-template-columns: auto auto;
+  align-items: center;
+  gap: 0 .5rem;
+  color: var(--ink);
+  font-weight: 650;
+}
+.motion-scale strong {
+  justify-self: end;
+  color: var(--pine);
+  font-variant-numeric: tabular-nums;
+  font-size: 1.45rem;
+}
+.motion-scale input {
+  grid-column: 1 / -1;
+  inline-size: 100%;
+  block-size: 3rem;
+  margin: 0;
+  accent-color: var(--pine);
+}
+.motion-actions { display: flex; gap: .5rem; flex-wrap: wrap; align-items: stretch }
+.motion-actions button { padding-inline: .72em; min-inline-size: 2.85rem; text-align: center }
+.motion-actions [data-step] { padding: 0; font-size: 1.4rem }
+.motion-actions button[aria-disabled="true"] { color: var(--muted); border-style: dashed; cursor: default }
+.motion [data-live-controls] small { display: block; margin-block-start: .45rem; color: var(--muted) }
+.motion-result {
+  margin-block: .8rem .4rem;
+  padding: .9rem 1rem;
+  border-inline-start: .23rem solid var(--rust);
+  background: var(--soft);
+  border-radius: 0 .7rem .7rem 0;
+  font-variant-numeric: tabular-nums;
+}
+.motion-result strong { display: block; font-size: 1.14rem; margin-block-end: .35rem }
+.motion .motion-notes details { margin-block-start: .5rem }
+.motion .motion-notes > div > details:first-child { margin-block-start: 0 }
+.motion .motion-notes summary { min-block-size: 2.9rem }
+.motion .motion-notes table { background: var(--paper); margin-block: .6rem .2rem }
+/* Let the automatic mobile columns make room for Ângulo and Tempo
+   before reserving extra space for the longer third header. */
+.motion .ok-matrix thead th { overflow-wrap: normal }
+.motion .motion-notes tbody tr[aria-current] {
+  background: #ffe5b8;
+  color: var(--ink);
+  outline: 2px solid var(--rust);
+  outline-offset: -2px;
+}
+.motion [data-transcript] strong { display: block }
+.motion .motion-prompt p { margin-block: .4rem .8rem }
+.motion .motion-links { padding-block: 1rem; border-block-end: 1px solid var(--line); gap: .5rem 1.5rem }
+.motion-links p { color: var(--muted) }
+.motion .motion-foot, .motion-pilot .motion-foot { margin-block-start: .6rem }
+.motion-pilot article { margin-block-start: 1.6rem }
+.motion-shell footer .ok-note { font-size: .96rem }
+.motion:has([data-text]:checked) figure { display: none }
+@container (min-width: 50rem) {
+  .motion-layout, .motion-notes, .motion-links {
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    gap: 2rem;
+  }
+  .motion .motion-console { margin-block-start: .6rem }
+  .motion-layout:has([data-text]:checked) { grid-template-columns: minmax(0, 1fr) }
+  .motion .motion-scale { max-inline-size: 34rem }
+  .motion-result { padding: 1.25rem }
+}
+@container (max-width: 30rem) {
+  .motion .motion-notes details { padding-inline: .65rem }
+  .motion-layout { gap: .6rem }
+  .motion .motion-scale strong { font-size: 1.25rem }
+  .motion-actions { gap: .4rem }
+  .motion-actions button { padding-inline: .5em }
+}
+@media print {
+  .motion-heading nav, .motion-links, .motion-foot { display: none }
+  .motion .ok-graphic { max-inline-size: 25rem; print-color-adjust: exact }
+  .motion .motion-notes details { break-inside: auto }
+  .motion .motion-notes tr { break-inside: avoid }
+}

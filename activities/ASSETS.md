@@ -1,6 +1,6 @@
 # Visuals and teaching material for inspection
 
-All five assets are original AI-assisted work for **Open Knowledge**. Each
+The first workshop has five original AI-assisted assets for **Open Knowledge**. Each
 has revision 1, a draft review state and **pending** rights. There is no
 distribution decision. The local markup records `data-asset`, `data-origin`,
 `data-revision` and `data-rights` for inspection. The [asset check](tests/test_contract.py)
@@ -79,3 +79,25 @@ item for M7. Give each material change fresh review.
 - A citation-only entry cannot authorize copying, translating or bundling
   the referenced work. Follow [the editorial policy](../docs/editorial.md)
   and the [integration process](../docs/integration.md) before adding fields.
+
+## Motion studies
+
+The [separate inspection](MOTION.md) uses two more original vectors and
+silent animation scripts. Both are AI-assisted drafts for Open Knowledge.
+The English originals and the Brazilian Portuguese machine translations
+are revision 1 against source revision 1. The artwork, educational text,
+localized controls, descriptions, captions, transcripts and feedback all
+await independent review and rights decisions. Distribution is on hold.
+
+| Local ID | Authored parts in [motion-art.mjs](motion-art.mjs) | Alternative in each language |
+| --- | --- | --- |
+| `motion-timing` | Two fictional spacecraft, windows, scale, parallel tracks and equal-time markers | Five timed caption and description pairs, tabular positions, calculation, hints and prediction comparison |
+| `motion-automaton` | Bird, sliding carriage, slot, rotating wheel, pin, pointer and labelled scale | Thirteen angle, time and position rows with captions, direction of each step, descriptions, formula and comparison |
+
+[The controller](motion-runtime.mjs) uses the same geometry for stills
+and playback. [The paired editions](motion-copy.mjs) give independent
+access to all reasoning in words. The [source notes](MOTION.md#try-the-timing-study)
+distinguish the pilot passages, the polynomial and the circular projection
+from the invented states. The two technical references were checked for the
+stated equations on 2026-12-28. They are citation-only. No third-party
+diagram, recording, animation, source code or reference document is bundled.
