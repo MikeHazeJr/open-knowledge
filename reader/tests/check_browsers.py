@@ -40,6 +40,14 @@ class Engines(Browser):
                                 Math.abs(box.width - hit.width) <= 1 && Math.abs(box.height - hit.height) <= 1 &&
                                 parseFloat(getComputedStyle(label).outlineWidth) >= 2;
                         }"""))
+                    if path.startswith('~map/'):
+                        self.tab_to(p, 'viewport')
+                        p.keyboard.press('Tab')
+                        self.focused(p, 'map-link-0')
+                        p.keyboard.press('Shift+Tab')
+                        self.focused(p, 'viewport')
+                        p.locator('#jump-top').press('Enter')
+                        self.tab_to(p, 'language')
                     p.keyboard.press('Home')
                     expect(p.locator('html')).to_have_attribute('lang', 'en')
                     self.assertEqual(p.evaluate('location.hash'), '#' + path)
