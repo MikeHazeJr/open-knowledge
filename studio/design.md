@@ -132,10 +132,10 @@ separately saves, verifies and restores the [M6 edition](../offline/package.py).
 Both open the exact passage in separate tabs without an opener. The test
 compares their catalog bytes with the studio example and checks that a
 fictional project title stays in the notebook. All three builds stay local.
-This isolated host remains available for interface tests. The proposed
-Atlas preview additionally exercises actual M2 navigation. The ordinary
-Atlas still requires its owner's hook integration, and the standalone
-studio continues to link directly to the M1 inspection copy.
+This isolated host remains available for interface tests. The
+[ordinary Atlas build](../reader/README.md#include-studio) includes Studio
+when built with `--studio`. The [reader tests](tests/test_atlas.py) exercise
+that build directly. The standalone studio still links to the M1 inspection copy.
 
 ## Private files and recovery
 

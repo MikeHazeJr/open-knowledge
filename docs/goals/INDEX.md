@@ -24,10 +24,10 @@ local checks, their limits and the remaining acceptance criteria.
 
 | Component | Candidate | Main checkpoint | Evidence and next check |
 | --- | --- | --- | --- |
-| [M2 Atlas](../../reader/VERIFICATION.md) | [1364bad](https://github.com/MikeHazeJr/open-knowledge/commit/1364bad55d5b75896c32977bc3ff3ec37bdb0f67) | [20bd8de](https://github.com/MikeHazeJr/open-knowledge/commit/20bd8deee72071648b45938df8de3d54e3d62197) · [CI](https://github.com/MikeHazeJr/open-knowledge/actions/runs/52319627968) | 40 reader and 15 integration tests passed on the combined tree, including 196 cold routes with storage blocked. Firefox and WebKit passed offline. Chromium 156 confirmed the keyboard return, Portuguese prompt and 8.41:1 table header contrast. The Studio test host passed. The shared learner interface remains open. |
+| [M2 Atlas](../../reader/VERIFICATION.md) | [1364bad](https://github.com/MikeHazeJr/open-knowledge/commit/1364bad55d5b75896c32977bc3ff3ec37bdb0f67) | [20bd8de](https://github.com/MikeHazeJr/open-knowledge/commit/20bd8deee72071648b45938df8de3d54e3d62197) · [CI](https://github.com/MikeHazeJr/open-knowledge/actions/runs/52319627968) | 40 reader and 15 integration tests passed on the combined tree, including 196 cold routes with storage blocked. Firefox and WebKit passed offline. Chromium 156 confirmed the keyboard return, Portuguese prompt and 8.41:1 table header contrast. The Studio test host passed. See the [later Studio integration](#studio-in-the-standard-reader). |
 | [M3 Pilot](../../content/pilot/CORRECTIONS.md) | [e08344c](https://github.com/MikeHazeJr/open-knowledge/commit/e08344c9b4d15bd7c38486286914ac2126058b9a) | [e7b21ac](https://github.com/MikeHazeJr/open-knowledge/commit/e7b21ac5adec1538c974065f585e9b661c554bfa) · [CI](https://github.com/MikeHazeJr/open-knowledge/actions/runs/52299764389) | 23 pilot tests, 17 editorial checks and 11 model tests passed. Both editions kept all 620 addresses and 150 term returns. The ideal string example uses the workshop’s 0.25–1 m range. The 58 proposed inventory entries remain separate. Recheck the PubMed locator and item rights before release. |
 | [M4 Activities](../../activities/INTEGRATION.md) | [eada923](https://github.com/MikeHazeJr/open-knowledge/commit/eada923753db75a09d9b9ca841c25c7a1fd3f7b3) | [ffd5d01](https://github.com/MikeHazeJr/open-knowledge/commit/ffd5d01de11bc6599a79feebe54a228bd80b06c4) · [CI](https://github.com/MikeHazeJr/open-knowledge/actions/runs/52298419793) | 20 Node and 35 Python tests passed. Both languages matched 329 settings. Two trials survived 20 switches from each language with storage refused. Without gzip support the workshop warns before starting fresh. Firefox and the inclusion check needed longer waits. Narration, accessibility and independent reviews remain open. |
-| [M5 Studio](../../studio/GOALS.md) | [04b811a](https://github.com/MikeHazeJr/open-knowledge/commit/04b811af79d5120ba2ac5adb705b44ceaf76aaed) | [7ada028](https://github.com/MikeHazeJr/open-knowledge/commit/7ada0284f940e4f79d4e9891cff7a28ee1a25b63) · [CI](https://github.com/MikeHazeJr/open-knowledge/actions/runs/52288666507) | 42 Studio tests and seven offline checks passed. One of six guest tests needed a longer navigation wait for the 196 routes. The first visit and Resume reappear after clearing filtered history in both languages. A test host connects the reader, activities and offline edition. The [new preview](#studio-in-the-atlas-example) exercises proposed reader hooks. The regular build and device review remain open. |
+| [M5 Studio](../../studio/GOALS.md) | [04b811a](https://github.com/MikeHazeJr/open-knowledge/commit/04b811af79d5120ba2ac5adb705b44ceaf76aaed) | [7ada028](https://github.com/MikeHazeJr/open-knowledge/commit/7ada0284f940e4f79d4e9891cff7a28ee1a25b63) · [CI](https://github.com/MikeHazeJr/open-knowledge/actions/runs/52288666507) | 42 Studio tests and seven offline checks passed. One of six guest tests needed a longer navigation wait for the 196 routes. The first visit and Resume reappear after clearing filtered history in both languages. A test host connects the reader, activities and offline edition. The [preview](#studio-in-the-atlas-example) preceded the [standard reader integration](#studio-in-the-standard-reader). Device review remains open. |
 | [M6 Access and offline use](../../accessibility/GOALS.md) | [c7dab0f](https://github.com/MikeHazeJr/open-knowledge/commit/c7dab0fdf16ff560b46f4c9fed45ab0faee4750e) | [60e2419](https://github.com/MikeHazeJr/open-knowledge/commit/60e2419a0fb56bdd96e19e7cbfbed55bc5923639) · [CI](https://github.com/MikeHazeJr/open-knowledge/actions/runs/52273744586) | 43 checks and three reader tests passed. The example archive reproduced exactly with 2,328 local links. The [bilingual draft](#bilingual-seedling-draft) fills the gaps separately. The four-language example still exercises fallback. |
 | [M7 Authoring](../../authoring/GOALS.md) | [8bb7a23](https://github.com/MikeHazeJr/open-knowledge/commit/8bb7a231cbd589d624b6af42e22bab81c60aede3) | [c58525c](https://github.com/MikeHazeJr/open-knowledge/commit/c58525c69b7701362725eb3ad8d530b177973d76) · [CI](https://github.com/MikeHazeJr/open-knowledge/actions/runs/52274191152) | 61 tests and two atlas checks passed. The desk exported the draft unchanged. Only fictional approvals were exercised. Verify reviewer authority and rights for each source and original. |
 
@@ -112,12 +112,11 @@ fallback, Arabic and Spanish. The pilot and shared inventory are unchanged.
 ### Studio in the Atlas example
 
 [b8ac1d4](https://github.com/MikeHazeJr/open-knowledge/commit/b8ac1d4d782ee88b230a4056358844aaa54a3f10)
-adds a [local Studio preview](../../studio/README.md) under `studio/` only.
-The build starts from the Atlas example. Only the preview applies the two
-proposed reader changes in memory. The [proposal](../../studio/design.md)
-passed `git apply --check` without changing `reader/app.mjs` or
-`reader/entry.mjs`. **The normal reader
-still runs without Studio.** Its catalog and all four text pages matched
+added a [local Studio preview](https://github.com/MikeHazeJr/open-knowledge/blob/b8ac1d4d782ee88b230a4056358844aaa54a3f10/studio/README.md) under `studio/` only.
+At that checkpoint the preview applied two proposed reader changes in memory.
+The proposal passed `git apply --check` without changing `reader/app.mjs` or
+`reader/entry.mjs`. The ordinary reader ran without Studio.
+Its catalog and all four text pages matched
 the preview byte for byte. Both script hashes verified. The guest builder
 refused the bilingual draft.
 
@@ -126,7 +125,6 @@ refused the bilingual draft.
   seven fixture and snapshot checks, seven [Atlas journeys](../../studio/tests/test_atlas.py)
   and three standalone browser checks. The [lane record](../../studio/GOALS.md)
   reports 196 cold routes and 392 later reads after partial import or clearing.
-  Repeat both route sweeps on the normal build after adopting the hooks.
 - With storage refused, both languages kept the exact word on return.
   Clearing filtered history left bookmarks intact. A later visit could be
   resumed. Cancelling a project returned focus. A failed dialog left
@@ -203,6 +201,27 @@ history checks passed. Both models hide the diagram legend in text mode,
 keeping descriptions, tables, chapter captions and transcripts available.
 These draft corrections earn no additional WP.
 
+### Studio in the standard reader
+
+M6 independently approved [80b2553](https://github.com/MikeHazeJr/open-knowledge/commit/80b2553abe715663f09047be2f32f48bdbe32b10)
+for technical integration. [fb3d29b](https://github.com/MikeHazeJr/open-knowledge/commit/fb3d29bcf51097acb0c5aa8a574c73842b00f067)
+keeps the lightweight build and adds [`--studio`](../../reader/README.md).
+[Hosted verification](https://github.com/MikeHazeJr/open-knowledge/actions/runs/52359603432)
+passed all 83 shared tests.
+Recording visits and saving a browser copy are separate choices, both off
+by default. Visited and Saved help find a passage again. Neither counts as
+mastery or changes access.
+
+The [component checks](../../studio/GOALS.md) passed
+19 Node, 12 Studio–reader and two reader tests, including 196 cold routes
+with storage refused and 392 reads after partial import or clearing.
+Independent review repeated 11 Studio–reader tests, all 196 cold routes
+and a sample of 16 later reads. Chromium 151 and WebKit 26.5 kept the
+same passage, language and visible focus in English and Brazilian Portuguese
+on guest entry, Resume and reopening after erasure. The bookmark survived.
+Draft and incomplete catalogs remained ineligible for publication.
+M5 remains open at zero WP pending privacy, language, device and accessibility review.
+
 ### Remaining integration checks
 
 - M2 remains open for [live text enlargement in WebKit](https://github.com/MikeHazeJr/open-knowledge/blob/7c1064e45a24ec35a83b8fe619699646b7610e8a/qualification/README.md#private-route-rehearsal-and-open-focus-finding-for-m2).
@@ -210,11 +229,6 @@ These draft corrections earn no additional WP.
   to 200% mid-passage moved the focused term’s top from 24 to 2,740 CSS
   pixels. Starting at 200% passed. Recheck focus after resizing and verify
   separately on actual Safari with assistive technology.
-- Independently review the [optional Studio integration](https://github.com/MikeHazeJr/open-knowledge/blob/80b2553abe715663f09047be2f32f48bdbe32b10/studio/GOALS.md)
-  before merging. Its bilingual reader checks covered 196 cold routes with
-  storage refused and 392 reads after partial import or erasure. History
-  defaults to off. Visited and Saved help find a passage again and confer
-  no mastery, credit or access privileges.
 - Compare a future offline pilot edition with the same lesson and media
   revisions. The existing text ZIP contains the separate example only.
 - Keep technical checks separate from qualified language, subject and safety
