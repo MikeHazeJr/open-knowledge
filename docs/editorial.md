@@ -101,7 +101,9 @@ automated translation or spell check substitutes for that decision. Compare
 technical terminology, scope, units, dates, worked examples, sentence context,
 term destinations, cautions and accessible alternatives. Ask Brazilian
 Portuguese speakers to check original writing, translated content and UI in
-context before launch. M1 has no such sign-off.
+context before launch. Apply the [complete lesson checks](integration.md#published-lesson-checks)
+to every revision before publication, including all activities and accessible
+alternatives. M1 has no such sign-off.
 
 ## Review and corrections
 

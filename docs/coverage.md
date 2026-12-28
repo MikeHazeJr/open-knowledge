@@ -102,3 +102,6 @@ right to redistribute the linked work. Reviewers must still assess fit to
 the proposed depth, disciplinary accuracy, language quality, all linked
 resources and the adequacy of a path. The representative slot does not
 certify an entire pathway, the domain map, a whole translation or an outcome.
+Before publication, [check every lesson revision](integration.md#published-lesson-checks)
+in every official language. A missing or stale edition cannot earn completion
+credit even if a different edition has reviewed evidence.

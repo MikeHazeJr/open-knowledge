@@ -125,6 +125,56 @@ Verify the specific license, permission or public-domain basis before adapting,
 translating or bundling any text or image. Propose extensions separately if v1
 cannot describe an item. Do not create a second source registry or imply approval.
 
+### Published lesson checks
+
+For each candidate revision, compare the full set of lesson IDs and depths
+against **every officially supported language**. Start with English (`en`)
+and Brazilian Portuguese (`pt-BR`). Arabic (`ar`) exercises RTL and mixed
+scripts only. A locale in a fixture or manifest confers no official status.
+
+1. **M3 and M4** identify each lesson's complete body, vocabulary, definitions,
+   examples, activities, instructions, hints, feedback, simulation controls,
+   labels, captions, transcripts and accessible media alternatives. Include
+   optional depths and less common outcomes such as a retry after an error.
+2. **M7** checks the exact original and localized revisions, provenance,
+   permissions and independent human language review for each edition.
+   Check subject accuracy separately. A missing field, stale translation,
+   unresolved right or absent approval keeps the proposed revision in draft.
+   A successful v1 validation or inventory entry alone cannot prove completeness.
+3. **M2 and M6** open each published route as a guest in each official
+   language. Confirm that the selected edition supplies every applicable
+   field without fallback. Switch at a term and inside an activity, go back,
+   then reopen a deep link. Preserve the meaning, depth, anchor and focus.
+   Repeat with storage unavailable and check downloaded editions offline.
+4. **Negative check.** In a test copy remove just the Brazilian feedback or
+   a caption, then separately change the source without updating its translation.
+   Repeat with missing rights or language approval. Detect each gap before
+   publication. Verify the prior valid edition remains
+   open without an account, a progress record or a language change. Exercise
+   labeled fallback separately in a preview and an exceptional legacy case.
+   Neither earns coverage. Never use a completeness check to filter guest routes.
+
+### Simulation checks
+
+Choose a question where changing an input helps explain a relationship.
+Keep the controls simple. Let a learner predict, change one variable, inspect
+the effect and reset without a graded step. State which quantities stay fixed,
+the units, assumptions, valid range and limits of the model. Distinguish
+simulated results from measurements.
+
+M3 supplies a source and a reference case. M4 compares outputs with independently
+calculated expectations, including a boundary, a change of input and reset.
+Justify any numerical tolerance. M6 checks that keyboard and screen-reader
+users can make the same comparison through labeled controls, text or tables.
+Check every supported language. Presentation and rounding can vary by locale,
+but the underlying result must agree across views.
+
+For example, use the [UNSW model of an ideal string fixed at both ends](https://www.phys.unsw.edu.au/jw/strings.html).
+Hold tension and mass per unit length constant. Doubling the vibrating length
+halves the fundamental frequency. Check the trend and the ratio numerically
+and in the accessible output. This is an illustrative test, with no claim of
+an implemented or reviewed simulation.
+
 ## Network acceptance example for M2
 
 Start with the [neighborhood API](contract.md#neighborhoods-and-curriculum-plans)
@@ -157,6 +207,9 @@ Create and review a scoped claim for each causal edge before including it.
    example, migration and rollback, old-reader behavior and failing test. Agree
    a new version before any producer or consumer switches. Keep local data and
    content migrations independent.
+   For lesson coverage or simulation proposals, reconcile M3 content, M4 activity
+   data, M2 rendering, M6 language and offline checks and M7 approvals together.
+   Keep v1 unchanged until a compatible shared proposal has been reviewed.
 3. Integrate one change at a time, starting with approved contracts, then
    compatible producers and consumers. Re-run `make verify`, affected lane checks and the guest,
    accessibility and editorial scenarios on the combined revision. Re-audit

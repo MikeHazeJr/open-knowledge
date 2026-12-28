@@ -30,3 +30,6 @@ they work together. G1 passed. Use the [integration record](../integration.md#fi
 for the common base and the M2–M7 ownership boundaries. The
 [shared checks](../integration.md#shared-acceptance-checks) apply when those
 lanes come together.
+
+For future goal reviews, attach [lesson and simulation evidence](PROJECT.md#acceptance-evidence-after-m1)
+to each affected candidate revision. The M1 approvals and earned points remain unchanged.

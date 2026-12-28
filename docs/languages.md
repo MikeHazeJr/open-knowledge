@@ -6,6 +6,13 @@ Portuguese are both required for launch. The M1 examples exercise the contract.
 The partial language editions and their controls have **no human linguistic
 approval**. They cannot count toward launch coverage.
 
+The [publication checks](integration.md#published-lesson-checks) apply to
+every lesson and depth in every official language. At launch these are
+`en` and `pt-BR`. Arabic tests right-to-left layout. Adding a language tag
+to a development manifest does not designate an official language.
+Show the complete edition in the selected language. Never count a fallback,
+an untranslated field or an outdated version as completed support.
+
 ## Author a record
 
 1. Declare the language in [the manifest](../content/example/manifest.json).
@@ -52,10 +59,11 @@ and keep machine values separate from formatted output in future simulations.
 
 For every non-original language present on any field, add exactly one entry
 per `(target, locale)` to [translations.json](../content/example/translations.json).
-Use the permanent record ID or `catalog` for the taxonomy and links. A partial
-translation is valid. The entry covers every field of that target in the
-specified language, including vocabulary. Metadata without matching text,
-text without metadata and a translation of an original into itself fail.
+Use the permanent record ID or `catalog` for the taxonomy and links. The v1
+format can represent partial translations for development. The entry covers
+every field of that target in the specified language, including vocabulary.
+Metadata without matching text, text without metadata and a translation of
+an original into itself fail.
 
 - Name the exact `sourceLocale` and `sourceRevision` and the method
   (`human`, `machine-assisted` or `machine`). Keep the translator or public
@@ -70,15 +78,20 @@ text without metadata and a translation of an original into itself fail.
   qualifications for the tier. Verify people and their competence outside
   the catalog. The format verifies declared metadata only. See the
   [review procedure](editorial.md#review-and-corrections).
-- Keep unapproved text in private drafts. To distribute only the approved
-  original, omit the affected translated fields and matching ledger entry
-  from the proposed package, then review that package. Never copy an entire
-  draft into public search, a mirror or a cache. A published package containing
-  unapproved, withdrawn or stale translations fails ingestion. Readers keep
-  the last valid edition subject to withdrawals. An absent translation never
-  hides a level or creates a reader eligibility check.
+- Keep unapproved contributions in private drafts. Authors may continue
+  working on an original in any language. Hold a proposed lesson revision
+  until every required edition is complete, current, independently reviewed
+  and cleared for use. Omitting a required translation and its ledger entry
+  cannot satisfy publication review. Keep drafts out of public search, mirrors
+  and caches. Published packages containing unapproved, withdrawn or stale
+  translations fail ingestion. The last valid publication remains open to
+  everyone unless withdrawn.
 
 ## Read and switch
+
+In development previews and exceptional legacy gaps, label and announce any
+fallback and keep the requested language selected for further navigation.
+Leave every published level open without a learner eligibility check.
 
 `Reader.read(target, locale)` resolves each field separately. It tries a
 case-insensitive exact tag, then removes the rightmost subtag successively,

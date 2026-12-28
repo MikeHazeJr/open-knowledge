@@ -33,13 +33,37 @@ describes repeatable entry points and the remaining human work.
   should claim human review, coverage of an entire subject, publication
   authorization, language certification or an educational outcome.
 
+## Acceptance evidence after M1
+
+Apply these checks to the affected goals and the combined build. M1 verified
+the v1 contracts with unreviewed fixtures. Complete lesson coverage and
+working simulations need their own evidence.
+
+- **[Lesson editions](../integration.md#published-lesson-checks).** Record the
+  lesson ID, depth, revision and each official language. Verify the selected
+  edition on the actual guest route, including body, terminology, examples,
+  instructions, feedback, captions and accessible alternatives. Check the
+  source revision, provenance, rights and independent qualified human review
+  of each original and translation. Keep private credentials out of evidence.
+  A missing or stale edition stays in draft. Demonstrate that the previous
+  valid publication remains freely accessible. A preview, a fallback or a
+  spot check of a few lessons cannot establish complete support.
+- **[Interactive simulations](../integration.md#simulation-checks).** Record
+  the question, why interaction helps, the model source and limits, expected
+  and observed results with units, and what happens at the boundary and on
+  reset. Check that learners can identify what changed and compare results
+  using accessible text or tables without relying on graphics or sound. Verify the same result in each
+  official language. Identify human checks still outstanding.
+
 ## Standing project decisions
 
 - All published knowledge and depth levels are freely reachable at all times.
   No test, advisory link, completion, account, payment or history is an access
   condition. Exploration and representation choices belong to the learner.
 - Preserve explicit language choices. Start the development view in English.
-  Treat Brazilian Portuguese as a launch language in its own right.
+  Every published lesson needs a complete, idiomatic edition in each official
+  language. English and Brazilian Portuguese are the launch languages.
+  Arabic currently serves as a right-to-left test fixture.
 - Maintain a growing curriculum plan and a portable guest catalog. Keep
   deployment, hosting and licensing decisions separate from development.
 - Build on the accepted M1 contracts within the assigned
