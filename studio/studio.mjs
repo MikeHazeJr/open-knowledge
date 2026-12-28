@@ -198,14 +198,21 @@ export function mountStudio({ editions, session, readerHref, open, initial }) {
     all = entries(state, group, passages);
     w = copy(locale);
     scope = {
-      w, locale, session, target, passages, refresh, dates: dateFormat(locale),
+      w, locale, session, target, passages, editions, refresh, dates: dateFormat(locale),
       saved: next => showGroup(next, w.saved),
-      open: t => { if (!port.requestOpen(t, locale)) byId('issue').textContent = w.missingTarget; },
+      open: (destination, requested = locale) => {
+        if (!port.requestOpen(destination, requested)) byId('issue').textContent = w.missingTarget;
+      },
     };
     document.documentElement.lang = locale === 'pt-BR' ? locale : 'en';
     document.title = w.studio + ' · Open Knowledge';
     const language = select([...languages].filter(([tag]) => editions.has(tag)), locale, {
-      id: 'language', onchange: event => port.passage({ target, locale: event.target.value }),
+      id: 'language', onchange: event => {
+        if (!port.passage({ target, locale: event.target.value })) {
+          event.target.value = locale;
+          byId('issue').textContent = w.missingTarget;
+        }
+      },
     });
     for (const option of language.options) option.lang = option.value;
     byId('tools').replaceChildren(field(w.language, language, true),

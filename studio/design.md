@@ -34,9 +34,9 @@ available as an ordinary link even if studio script execution fails. Visits
 to the separate M1 file do not feed back to the studio.
 
 A stored target may refer to an uninstalled module. Keep it visible,
-searchable and exportable, show the missing ID and invite the owner to
-locate its edition. Never send a private list to a service for resolution
-or silently resume somewhere else. M2 owns native Back, exact term focus,
+searchable and exportable. Show the missing ID and a local check for
+installed editions. The owner chooses any switch explicitly. Never send
+a private list to a service for resolution or silently resume somewhere else. M2 owns native Back, exact term focus,
 network/list camera and scroll context. A language change preserves the
 selected target, query, filters and requested edition in this tab. A
 bookmark opens in the current edition. Learner v1 carries no per-visit

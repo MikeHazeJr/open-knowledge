@@ -1,3 +1,4 @@
+import { languages } from './words.mjs';
 import { destinations, find, reviewTargets } from './find.mjs';
 import { button, details, el, field, hint, localizedOption, localText, popup, row, select, textBox } from './dom.mjs';
 import { addToCollection, demonstrate, reflect } from './editors.mjs';
@@ -27,10 +28,16 @@ function domains(w, page) {
   return row(...page.domains.map(domain => el('span', { class: 'tag' }, localText(domain, w))));
 }
 
-export function passageLink({ w, passages, open }, target, label) {
+export function passageLink({ w, passages, editions, open }, target, label) {
   const item = passages.get(target);
   const id = el('bdi', { class: 'target', dir: 'ltr' }, target);
-  if (!item) return el('div', { class: 'reference' }, id, hint(w.missingTarget));
+  if (!item) {
+    const alternatives = [...editions].filter(([, index]) => index.has(target));
+    const actions = alternatives.map(([lang]) => button(languages.get(lang) ?? lang,
+      () => open(target, lang), { lang }));
+    return el('div', { class: 'reference' }, id, hint(w.missingTarget),
+      details(w.checkEditions, actions.length ? row(...actions) : hint(w.noEdition)));
+  }
   const meaning = item.term ?? item.page;
   const subjectText = meaning.domains.flatMap(d => [' · ', ...localText(d, w)]);
   return el('div', { class: 'reference' },

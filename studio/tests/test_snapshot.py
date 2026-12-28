@@ -3,6 +3,7 @@
 import json
 import subprocess
 import unittest
+from random import Random
 
 from knowledge import learner
 from knowledge.formats import ROOT, Invalid, encode
@@ -102,3 +103,32 @@ class SnapshotTests(unittest.TestCase):
               try { serialize(s); return true; } catch { return false; }
             }));
         """, probes), [False] * len(probes))
+
+    def test_generated_fictional_snapshots_retain_spelling_utc_bounds_and_order(self):
+        rng = Random(5)
+        words = [
+            "cafe\u0301", "Raiz", "جذر", "संकेत", "東京", "🍃", "A\nB", 'alfa:\\"',
+            "\u2028XX\u2029", "a\u2066X\u2069b", "\x00\n:valid+\b", '""::{}',
+        ]
+        targets = [
+            "question:which-root/context/plant", "concept:polynomial-root/substitute",
+            "project:uninstalled/stage", "source:fictional-ref", "pathway:looking-for-leaves/detour", "claim:sample",
+        ]
+        times = ["0001-01-01T00:00:00Z", "1900-01-31T23:59:59Z", "2000-02-29T01:23:45Z",
+                 "2026-12-28T03:59:59Z", "9999-12-31T23:59:59Z"]
+        cases = []
+        for _ in range(160):
+            state = learner.empty()
+            state["recordHistory"] = rng.choice([True, False])
+            state["bookmarks"] = rng.sample(targets, rng.randrange(len(targets) + 1))
+            for _ in range(rng.randrange(8)):
+                event = {"target": rng.choice(targets), "at": rng.choice(times)}
+                state["visits"].append(event)
+                state["selfReports"].append({**event, "reflection": "|".join(rng.sample(words, 4))})
+                state["demonstrations"].append({
+                    **event, "activity": rng.choice(["explain", "apply", "create"]),
+                    "criterion": rng.choice(words), "evidence": rng.choice(words),
+                })
+            cases.append(learner.export(state).decode())
+        result = javascript("output(input.map(raw => serialize(restore(raw))));", cases)
+        self.assertEqual(cases, result)
