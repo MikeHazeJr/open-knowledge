@@ -128,22 +128,31 @@ and checks right-to-left layout in the example.
 
 ### Delivery and accessibility probes
 
-One run of `python3 -m reader.tests.measure` used the 216,634-byte
-example document (58,137 bytes with gzip). The local Chromium connection
+The run of `python3 -m reader.tests.measure` at `6a688ef` used the 216,892-byte
+example document (58,265 bytes with gzip). The local Chromium connection
 was set to 64 KiB/s with 200 ms latency. The first response was followed
 by an offline question-to-source journey and seven returns in each case.
 
 | Input and viewport | Load event | Clicks | Median to next frame callback | Maximum |
 | --- | ---: | ---: | ---: | ---: |
-| English keyboard, 1366 × 900 | 1,424 ms | 16 | 61.2 ms | 161.9 ms |
-| Brazilian Portuguese touch, 390 × 844 | 1,546 ms | 17 | 26.5 ms | 166.8 ms |
+| English keyboard, 1366 × 900 | 1,346 ms | 16 | 46.8 ms | 153.6 ms |
+| Brazilian Portuguese touch, 390 × 844 | 1,325 ms | 17 | 68.1 ms | 131.4 ms |
 
 Callbacks precede the completed paint. These local samples describe two
 runs on virtual viewports. Repeat with a representative catalog and
 physical devices before setting a performance target.
 
-Additional local checks on the same runtime used separate diagnostic tools.
+Additional local checks used separate diagnostic tools.
 
+- M6's spacing probe first flagged translucent tags and skip controls
+  that changed size on focus. At `6a688efaa8a5a076d3bce6f039cacfe7915a044a`
+  tags have an opaque background and the skip controls retain their
+  dimensions on focus. A rerun on 11 views in desktop English and
+  narrow English and Brazilian Portuguese, at default size and 200%
+  with additional line, paragraph, letter and word spacing, returned
+  no flags across 66 combinations. The lowest measurable text contrast
+  was 5.9 to 1. The optional test checks both skip destinations by
+  keyboard at 320 pixels in both languages.
 - A reflow sweep of 11 views in three languages, at five widths from 320
   to 1440 CSS pixels and three root text sizes up to 200%, showed no
   document-wide horizontal overflow across 495 combinations. The map and
@@ -174,9 +183,12 @@ Additional local checks on the same runtime used separate diagnostic tools.
   and values, opened the project, and restored a term and its selected
   language. It used only the M1 fixture.
 - [Edition matrix](tests/check_editions.py) passed against M6
-  `85c27dc4d4c234f7242056d9f81d872518c5750c`. It examined 19 depths
-  in both language variants, detected a missing rendered Portuguese
-  caption and rejected the real partial example. Both runs require the
+  `c7dab0fdf16ff560b46f4c9fed45ab0faee4750e`. It examined 19 depths
+  per language, opened all 14 inline term occurrences across the two
+  variants and checked 13 displayed synonyms and four hints. A missing
+  Portuguese caption and a missing Portuguese definition each failed
+  independently. The real partial example also failed. Eight shared UI
+  actions matched in all four dictionaries. Both runs require the
   trusted companion modules as described in the [handoff](INTEGRATION.md).
 
 ### Additional checks requiring people or equipment
