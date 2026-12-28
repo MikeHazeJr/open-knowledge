@@ -10,7 +10,7 @@ import { controls, simulationView } from './simulations.mjs'
 import { languageFor } from './strings.mjs'
 
 const asset = path => readFileSync(new URL(path, import.meta.url), 'utf8')
-const style = asset('activities.css') + asset('preview.css')
+const style = (asset('activities.css') + asset('preview.css')).replace(/^ +/gm, '')
 // Only fixed import-free code goes inside the module. No catalog fields are
 // serialized into scripts. The same functions back the browser mount.
 const script = (asset('simulations.mjs') + asset('player.mjs') + asset('preview-controls.mjs'))

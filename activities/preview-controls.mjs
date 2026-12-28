@@ -50,6 +50,7 @@ function showEdition(lang, hash) {
   if (lang !== workshop.lang && editions.has(lang)) {
     const next = editions.get(lang).cloneNode(true)
     const terms = workshop.querySelectorAll('.ok-term[open] > summary[id]')
+    retainDetails(workshop, next, '.ok-record .ok-data details, .ok-record .ok-project > details')
     workshop.replaceWith(next)
     workshop = next
     document.documentElement.lang = lang
@@ -89,6 +90,8 @@ if (companion) {
   function usedPassage(event) {
     const heading = event.target.closest('[data-passage][id]')
       || event.target.closest('[data-lab] section')?.querySelector(':scope > h3[id]')
+      || event.target.closest('[data-lab] header')?.closest('.ok-book')
+      || event.target.closest('.ok-record details')?.closest('.ok-record').querySelector('h3[id]')
     if (heading) linkPassage(heading)
   }
   document.addEventListener('change', usedPassage)

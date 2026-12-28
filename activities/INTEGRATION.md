@@ -196,7 +196,9 @@ table row. The original workshop returned day 5.5 to day 5 and 1 m to 0.5 m.
 - The [workshop controller](preview-controls.mjs) uses public edition and
   passage information for browser navigation. Adjusting a model or opening
   guidance sets the active passage. Tabbing past other controls on the way
-  to a language link leaves it in place. No inputs, answers or results
+  to a language link leaves it in place. Scrolling to a different activity
+  and opening the notebook, linear table or project hint updates the switch
+  destination and keeps that panel open. No inputs, answers or results
   go into addresses, history state, storage, logs or requests. Local file
   restrictions may leave the original filename in the address bar. If
   history writes fail, the on-page language controls remain usable.

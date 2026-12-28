@@ -342,6 +342,12 @@ function attachSimulation(root, trial) {
   }
 }
 
+// Both views use the same ordered disclosures from a fixed lesson.
+function retainDetails(root, next, selector = 'details') {
+  const source = root.querySelectorAll(selector)
+  next.querySelectorAll(selector).forEach((panel, i) => { panel.open = source[i]?.open })
+}
+
 // Keep a single trial private to this mount. Only renderers for the same
 // lesson and revision can share it. No serialized answers or host callbacks.
 export function connectLesson(root, connectPlayer) {
@@ -362,8 +368,7 @@ export function connectLesson(root, connectPlayer) {
       // The paired editions have the same ordered chapters and disclosures.
       // Stop sound and movement. The translated chapter waits for Play.
       const chapter = [...root.querySelectorAll('[data-chapter]')].findIndex(el => el.hasAttribute('aria-current'))
-      const open = [...root.querySelectorAll('details')].map(el => el.open)
-      next.querySelectorAll('details').forEach((el, i) => { el.open = open[i] })
+      retainDetails(root, next)
       next.querySelector('[data-text]').checked = root.querySelector('[data-text]').checked
       detach()
       root = next
