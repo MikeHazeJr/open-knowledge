@@ -8,13 +8,13 @@ from pathlib import Path
 
 from content.pilot.checks.coverage_proposal import propose as propose_pilot
 from knowledge import bundle, inventory, revisions
-from knowledge.catalog import validate
 from knowledge.formats import ROOT, Invalid, decode, encode
 
 HERE = Path(__file__).resolve().parent
 STARTER = HERE.parent
 PILOT = ROOT / "content/pilot"
 PILOT_DIGEST = "b1f2351a2be0e8ad55236528f392180aea099648291967dde10f7d40855aa7b0"
+STARTER_DIGEST = "c73a22bfdc64cf3bd856e817e62abe6120f888a8d5ac72c6c742ed6fc39fce45"
 
 # Select a few representative cells. Preserve M3's choices, including motion.
 # The plan has no table slots for models or chance. Count only actual formats.
@@ -43,10 +43,11 @@ def associations():
 
 def combine(pilot, starter):
     """Return a disposable inspection candidate. v1 stays in draft mode throughout."""
-    validate(starter)
+    # An individual table can change without changing the assembly revision.
+    # Pin both validated exports so neither side silently inherits the proposals.
     if sha256(bundle.export(pilot)).hexdigest() != PILOT_DIGEST:
         raise Invalid("Recheck the pilot anchors, readings and coverage against the new revision")
-    if (starter["mode"], starter["editorial"]["revision"]) != ("draft", 1):
+    if sha256(bundle.export(starter)).hexdigest() != STARTER_DIGEST:
         raise Invalid("Recheck the starter selection before trying a different draft")
     for name in ("access", "sourceLocale", "defaultLocale", "taxonomy", "locales"):
         if pilot[name] != starter[name]:

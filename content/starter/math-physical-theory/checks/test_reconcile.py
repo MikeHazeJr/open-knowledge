@@ -97,3 +97,18 @@ class Reconciliation(TestCase):
         stage["representation"]["rows"][0][1] = "47"
         with self.assertRaisesRegex(Invalid, "Recheck the pilot"):
             reconcile.combine(stale, self.slice)
+
+    def test_changed_starter_item_requires_a_fresh_link_check(self):
+        stale = deepcopy(self.slice)
+        key = "learning-object:mpt-compare-table"
+        row = next(r for r in stale["records"] if r["id"] == key)
+        translated = next(t for t in stale["translations"] if t["target"] == key)
+        row["representation"]["rows"][1][1] = "150"
+        row["editorial"]["revision"] += 1
+        translated["sourceRevision"] = row["editorial"]["revision"]
+        translated["editorial"]["revision"] += 1
+        difference = revisions.compare(self.slice, stale)
+        self.assertEqual(set(difference["changed"]), {key, key + "@pt-BR"})
+        self.assertEqual(stale["editorial"], self.slice["editorial"])
+        with self.assertRaisesRegex(Invalid, "Recheck the starter"):
+            reconcile.combine(self.base, stale)
