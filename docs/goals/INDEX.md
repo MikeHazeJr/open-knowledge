@@ -368,16 +368,36 @@ and a later independent check found no consistent delay. These small
 samples establish neither startup parity nor performance on a physical
 device. The drafts remain unpublished. M2 stays open at zero WP.
 
+### Studio import after offline recovery
+
+M5 [4465f03](https://github.com/MikeHazeJr/open-knowledge/commit/4465f03ae0a25c1238b1d4f8c1fc3116de5a94bb)
+landed in [18fe2c2](https://github.com/MikeHazeJr/open-knowledge/commit/18fe2c27c0ea075fadeb6341f1c4e0fafb105ffb).
+[CI](https://github.com/MikeHazeJr/open-knowledge/actions/runs/52382281247)
+passed 83 shared tests. The merge adds a regression test and its evidence
+note only. The separate [Studio recovery test](../../studio/tests/test_recovery.py)
+passed all four cases on the merged tree in offline Chromium 151. Independent
+technical review also passed on Chromium 156 at the candidate revision.
+
+After an interrupted update, the prior copy stayed intact. The test paired
+a separately restored revision 5 with the matching workshop in memory.
+Synthetic revision 6 stayed text only. The test imported two fictional
+JSON and Markdown pairs in both English and Brazilian Portuguese with
+storage refused. Import left recording paused and retained the exported
+history preference. Bookmarks and Resume restored focus at the exact
+addresses in the selected language. Both files re-exported byte for byte.
+The note kept the 50 Hz observation while a fresh trial started at 100 Hz.
+The restored text link opened at the same term. The guest reader and
+offline builder refused both drafts. M5 remains open at zero WP.
+
 ### Remaining integration checks
 
 - Check cold WebKit startup and linked offline returns. Verify direct files
   where authorized. Repeat live enlargement on physical Safari with system
   text settings and VoiceOver.
-- Verify a hosted URL download on a device with limited storage. Compare
-  size, edition coverage, update and recovery with an authorized package.
-  Test both exports through Studio import after an update. Recovery so far
-  used the learner contract for a fictional snapshot and checked notebook
-  bytes separately.
+- Verify a hosted URL download and local extraction on a device with
+  limited storage. Check size, language coverage, interruptions and recovery
+  with an authorized package. Repeat Studio import through the device’s
+  file picker. The automated check used a local Blob and in-memory pages.
 - Keep technical checks separate from qualified language, subject and safety
   review, item permissions, real-device and assistive-technology checks and
   a consented learner study. M8 drafts remain outside this integration.
