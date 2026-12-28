@@ -1,0 +1,104 @@
+"""Cross-check the actual v1 wire with M1. All cases are fictional and in memory."""
+
+import json
+import subprocess
+import unittest
+
+from knowledge import learner
+from knowledge.formats import ROOT, Invalid, encode
+
+NOW = "2028-02-29T01:00:00Z"
+FIRST = "question:first-leaves/compare/seed-leaf"
+OTHER = "concept:not-installed/deep"
+
+
+def javascript(code, data):
+    result = subprocess.run(
+        ["node", "--input-type=module", "-e", """
+        import { serialize, restore, change, resume } from './learner.mjs';
+        import { readFile } from './session.mjs';
+        import { readFileSync } from 'node:fs';
+        const input = JSON.parse(readFileSync(0, 'utf8'));
+        const output = value => process.stdout.write(JSON.stringify(value));
+        """ + code],
+        input=json.dumps(data).encode(), cwd=ROOT / "studio", capture_output=True, check=True,
+    )
+    return json.loads(result.stdout)
+
+
+class SnapshotTests(unittest.TestCase):
+    def test_same_bytes_as_reference_in_both_directions(self):
+        state = {**learner.empty(), "recordHistory": True}
+        state = learner.visit(state, FIRST, NOW)
+        state = learner.visit(state, OTHER, "0001-01-01T00:00:00Z")
+        state["bookmarks"] = [OTHER, FIRST]
+        state["selfReports"] = [{"at": NOW, "target": FIRST, "reflection": 'جذر\nA "colon": \\n : 🍃'}]
+        state["demonstrations"] = [
+            {"at": NOW, "target": "skill:bound-an-event", "activity": kind,
+             "criterion": "Identifique os limites", "evidence": "De A a B\ncafe\u0301\t🍃"}
+            for kind in ["explain", "apply", "create"]
+        ]
+        expected = learner.export(state)
+        wire, newest, forgotten = javascript("""
+            const state = restore(input);
+            output([serialize(state), resume(state),
+                    serialize(change(state, {type: 'forget', target: 'question:first-leaves'}))]);
+        """, expected.decode())
+        self.assertEqual(wire.encode(), expected)
+        self.assertEqual(learner.restore(wire.encode()), state)
+        self.assertEqual(newest, learner.resume(state))
+        self.assertEqual(learner.restore(forgotten.encode()), learner.forget(state, "question:first-leaves"))
+
+    def test_matches_reference_rejections_without_echo(self):
+        event = {"target": FIRST, "at": NOW}
+        valid = encode({**learner.empty(), "visits": [event]}).decode()
+        cases = [
+            b"{}", b"invalid", b"\xef\xbb\xbf" + valid.encode(), b"\xff",
+            valid.replace('"at":', '"a\\u0074":"secret","at":').encode(),
+            valid.replace('"visits":', '"visits":[],"visits":').encode(),
+            valid.replace('"visits":', '"unexpected":"secret","visits":').encode(),
+            valid.replace(NOW, "date").encode(),
+            encode({**learner.empty(), "bookmarks": [FIRST, FIRST]}),
+            encode({**learner.empty(), "format": "open-knowledge.learner/2"}),
+            encode({**learner.empty(), "recordHistory": "false"}),
+        ]
+        for date in ("0000-01-01T00:00:00Z", "2028-02-29T24:00:00Z", "2026-02-29T00:00:00Z",
+                     "2026-13-01T00:00:00Z", "2026-02-28T00:00:60Z", NOW + "\n"):
+            cases.append(encode({**learner.empty(), "visits": [{**event, "at": date}]}))
+        for target in ("#"+FIRST, "which-leaves", "concept:bad\n", "concept:bad/../secret",
+                       "concept:bad/one/two/three", "flag:secret", "https://example.invalid"):
+            cases.append(encode({**learner.empty(), "bookmarks": [target]}))
+        for text in ("", "  ", "\u0301", "\u200b", "\u2066\u2069", "\u2800", "\u3164",
+                     "\u115f", "\u1160", "\uffa0", "\ud800", "a\udfff"):
+            for key, item in [("selfReports", {**event, "reflection": text}),
+                              ("demonstrations", {**event, "activity": "apply", "criterion": text,
+                                                  "evidence": "secret"}),
+                              ("demonstrations", {**event, "activity": "create", "criterion": "secret",
+                                                  "evidence": text})]:
+                cases.append(json.dumps({**learner.empty(), key: [item]}).encode())
+        for raw in cases:
+            with self.assertRaisesRegex(Invalid, "^invalid private state$"):
+                learner.restore(raw)
+        results = javascript("""
+            output(input.map(bytes => {
+              try { readFile('learner', Uint8Array.from(bytes)); return 'accepted'; }
+              catch (err) { return err.message; }
+            }));
+        """, [list(case) for case in cases])
+        self.assertEqual(results, ["Invalid private file"] * len(cases))
+
+    def test_v1_extension_proposal_is_refused_by_both_readers(self):
+        # These are negative compatibility probes. Never emit one as a learner file.
+        state = {**learner.empty(), "recordHistory": True}
+        state = learner.visit(state, FIRST, NOW)
+        probes = [{**state, extra: []} for extra in
+                  ("notes", "collections", "projects", "credentials", "streaks", "access")]
+        probes.append({**state, "visits": [{**state["visits"][0], "locale": "pt-BR"}]})
+        for proposal in probes:
+            with self.assertRaises(Invalid):
+                learner.export(proposal)
+        self.assertEqual(javascript("""
+            output(input.map(s => {
+              try { serialize(s); return true; } catch { return false; }
+            }));
+        """, probes), [False] * len(probes))
