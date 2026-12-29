@@ -26,6 +26,10 @@ const shapes = {
   life: 'M6 2c0 10 12 10 12 20M18 2C18 12 6 12 6 22M7 5h10M8 9h8m-8 6h8m-9 4h10',
   arts: 'M8 15C4 15 5 19 2 21c5 1 8 0 9-4zm2-2L20 2q2-1 1 2L13 16M8 15l3-4',
   music: 'M8 17V5l13-2v12M8 17c0 4-6 5-6 2s6-5 6-2zm13-2c0 4-6 5-6 2s6-5 6-2z',
+  orbit: 'M15 12a3 3 0 1 1-6 0 3 3 0 0 1 6 0zM3 19C-2 14 16-1 21 5S8 25 3 19Zm0-14C-2 10 16 25 21 19S8-1 3 5Z',
+  chip: 'M5 5h14v14H5ZM9 2v3m6-3v3M9 19v3m6-3v3M2 9h3m-3 6h3m14-6h3m-3 6h3M10 10h4v4h-4Z',
+  people: 'M12 7a4 4 0 1 1-8 0 4 4 0 0 1 8 0ZM2 21v-1a6 6 0 0 1 12 0v1M16 4a4 4 0 0 1 0 8m1 2q5 0 5 7',
+  health: 'M12 21 3 12a5.7 5.7 0 0 1 9-7 5.7 5.7 0 0 1 9 7ZM12 8v6m-3-3h6',
   sun: 'M12 17a5 5 0 1 1 0-10 5 5 0 0 1 0 10zM12 2v2m0 16v2M2 12h2m16 0h2M5 5l1 1m12 12 1 1m0-14-1 1M6 18l-1 1',
 };
 
@@ -45,7 +49,8 @@ export function drawIcon(key, cls = '') {
 export function drawDomainGlyph(id) {
   const symbol = {
     'math-reasoning': 'math', 'physical-science': 'science', 'life-science': 'life',
-    'arts-media': 'arts', music: 'music', plants: 'leaf',
+    'arts-media': 'arts', music: 'music', plants: 'leaf', people: 'people',
+    'medicine-health': 'health', 'technology-engineering': 'chip', 'theoretical-science': 'orbit',
   }[id] || 'compass';
   return drawIcon(symbol, 'glyph ' + symbol);
 }
@@ -125,4 +130,87 @@ export function drawAtlasPlate() {
     <g stroke="#1a594e" stroke-width="1.5"><path d="M70 258v16m-8-8h16m357-123v10m-5-5h10M186 42v9m-4-4h8"/></g>
   </svg>`;
   return plate;
+}
+
+// Original ornaments for the three pilot stories. A new pathway needs no
+// commissioned picture or extra requests. Its own subject glyph works too.
+const pathwayDrawings = {
+  'pathway:looking-for-leaves': `
+    <circle cx="142" cy="68" r="48" fill="#f9c456"/>
+    <g stroke="#7eaa8c">
+      <circle cx="107" cy="72" r="63" stroke-dasharray="1 5"/>
+      <path d="M27 26v84m-4-70h9m-9 14h6m-6 14h9m-9 14h6m-6 14h9M48 110h161"/>
+      <path d="M68 26h122M50 68h160" stroke-dasharray="2 5"/>
+    </g>
+    <g stroke="#155e49" stroke-width="2">
+      <path fill="#f6f8d5" d="M52 100q-1-17 18-18 4 15-18 18Z"/>
+      <path d="M52 100q0 9-6 10m12-20 7-5"/>
+      <path d="M118 110q12-22-4-55m7 36 13-13" stroke-width="4"/>
+      <path fill="#0e6854" d="M118 77C70 78 78 42 61 29c41 1 57 15 57 48Z"/>
+      <path fill="#388862" d="M120 79q-17-41 23-71c1 18 16 47-23 71Z"/>
+      <path fill="#79af65" d="M126 91q14-40 60-30c-9 22-33 37-60 30Z"/>
+    </g>
+    <g stroke="#eaf2b8" stroke-width="1.4">
+      <path d="M68 32q26 13 47 42m-15-18-3-11m8 17-13 1M121 73q0-28 20-58m-13 26 12-6m-17 19-4-9M130 89l49-25m-24 13 11 1m-20 4 2-8"/>
+    </g>
+    <path stroke="#785030" stroke-width="1.7" d="M73 110h102m-57 0q4 8-5 18l-1 7m7-21 10 6 4 11m-15-15-10 4-12 1m31-2 13 1m-25 6-10 4"/>
+    <path stroke="#185f4d" d="M203 34v16m-8-8h16M52 61v8m-4-4h8"/>`,
+  'pathway:hearing-a-string': `
+    <circle fill="#f7bb62" cx="123" cy="69" r="55"/>
+    <g stroke="#bc683f">
+      <path d="M7 70h212m-209-16h196M14 86h193" stroke-width=".65" opacity=".6"/>
+      <path d="M4 70Q17 9 30 70T56 70T82 70T108 70T134 70T160 70T186 70T212 70" stroke-width="2"/>
+      <circle cx="109" cy="70" r="65" stroke-dasharray="1 5"/>
+    </g>
+    <g transform="translate(45 98) rotate(-29)" stroke="#673722" stroke-width="1.7">
+      <path fill="#b85428" d="M4 4C2-28 31-32 48-20S83-24 86-1L87 6C83 29 66 24 54 23S36 39 16 30Q4 23 4 4Z"/>
+      <path fill="#ffdda0" d="M0 0C-1-29 27-37 47-24S81-28 84-4Q87 26 61 20T34 29Q2 32 0 0Z"/>
+      <circle cx="51" cy="0" r="13"/>
+      <circle cx="51" cy="0" r="10" fill="#243f3e"/>
+      <path fill="#8f3922" d="M22-12h6v24h-6Z"/>
+      <path fill="#22564c" d="M68-6h79V6H68z"/>
+      <path fill="#b9542e" d="M147-6l5-2h18V8h-18l-5-2Z"/>
+      <path d="M153-9v-3m6 3v-3m6 3v-3m-12 21v3m6-3v3m6-3v3" stroke-width="3"/>
+      <path d="M78-5V5m10-10V5m13-10V5m13-10V5m15-10V5m-105-8h141M24 0h141M24 3h141" stroke="#fcf5d0" stroke-width=".85"/>
+    </g>
+    <g stroke="#764722" stroke-width="1.4">
+      <path d="M40 15v16m-8-8h16M177 98v12m-6-6h12"/>
+      <circle cx="32" cy="102" r="3" fill="#af582c"/>
+      <circle cx="199" cy="37" r="4" fill="#af582c"/>
+    </g>`,
+  'pathway:drawing-a-flight': `
+    <circle cx="107" cy="71" r="53" fill="#77b5ce"/>
+    <path fill="#4889af" d="M59 93q38-7 56-44t44 34q-5 39-52 41-35-1-48-31Z"/>
+    <g stroke="#eaf4f5" stroke-width="1" opacity=".8">
+      <path d="M56 76q70 3 97-28M66 102q65 0 93-39M85 117q39-4 64-16"/>
+      <ellipse cx="107" cy="71" rx="29" ry="53" transform="rotate(-20 107 71)"/>
+    </g>
+    <g stroke="#294e74">
+      <path d="M37 93C-35 173 198 99 210 35Q214 16 183 24" stroke-width="1.5"/>
+      <path d="M14 44q113-87 198 65" stroke-dasharray="3 5"/>
+      <circle cx="37" cy="93" r="4" fill="#fff9e7"/>
+      <circle cx="64" cy="115" r="4" fill="#fff9e7"/>
+      <circle cx="131" cy="97" r="4" fill="#fff9e7"/>
+    </g>
+    <g transform="translate(172 48) rotate(-38)" stroke="#153e60" stroke-width="1.8">
+      <path fill="#eca244" d="M-20-5q-18-5-32 5 15 10 32 5Z"/>
+      <path fill="#1b5c7c" d="M9-7-25-24h-7l13 20v8l-13 20h7L9 7"/>
+      <path fill="#fffae3" d="M-21-8Q12-15 37 0 12 15-21 8Z"/>
+      <path fill="#da6342" d="M15-8Q23-8 37 0 23 8 15 8Z"/>
+      <circle cx="0" cy="0" r="5" fill="#4388a9"/>
+    </g>
+    <path stroke="#215b83" d="M37 35v15m-7-8h14m123 62v12m-6-6h12M76 7v8m-4-4h8"/>
+    <circle fill="#e9824a" cx="53" cy="19" r="5"/>`,
+};
+
+export function drawPathway(row) {
+  const scene = document.createElement('span');
+  scene.className = 'path-art';
+  scene.setAttribute('aria-hidden', 'true');
+  const markup = pathwayDrawings[row.id];
+  if (markup) {
+    scene.innerHTML = `<svg viewBox="0 0 220 140" fill="none" stroke-linejoin="round"
+      stroke-linecap="round" focusable="false">${markup}</svg>`;
+  } else scene.append(drawDomainGlyph(row.domains[0]));
+  return scene;
 }

@@ -85,6 +85,8 @@ export function connectionPanel(u, target) {
   const toggle = button('show-map', 'secondary', () => {
     preferences.listOnly = !preferences.listOnly;
     updateMode();
+    const shortcut = document.getElementById('entry-map');
+    if (shortcut) shortcut.hidden = preferences.listOnly;
     if (!preferences.listOnly) place();
     focus('show-map');
   });

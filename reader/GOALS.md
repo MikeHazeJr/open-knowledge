@@ -12,6 +12,10 @@ The [reader follow-up](WORKSHOP.md) on `95c427c` covers a bilingual
 passage and trial return for M2 and M4, the enlarged graph focus fix and
 the narrow WebKit reflow check. Its model pairing is for local inspection.
 
+The [discovery follow-up](DISCOVERY.md) on `9900644` covers subject pages,
+pathway navigation, direct graph and list access and accessible returns.
+It uses the existing edition and keeps the pilot in private inspection.
+
 ## M2.1 · Guest discovery · 7 WP
 
 Enable responsive subject, question and keyword browsing. Resolve stable

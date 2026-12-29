@@ -74,6 +74,10 @@ It accepts no external catalog. Keep the output private and use fictional data.
 
 ## Try a route
 
+- Start on a pathway cover or choose **Subjects**. A subject page offers a
+  concept, deeper reading, connected material and a search within that
+  subject. The [discovery guide](DISCOVERY.md) explains the counts,
+  review labels and the private pilot walkthrough.
 - Type `root`, `raiz` or `جذر`. The plant and mathematical meanings have
   distinct subject labels. Use the arrow keys to choose a suggestion,
   Escape to close suggestions, or Enter from the search field for full results.
@@ -93,9 +97,10 @@ It accepts no external catalog. Keep the output private and use fictional data.
   **Back to map** to return to that label. Reset closes the branches.
   The connection list also gives the direction and details of each link.
   “List only” keeps the diagram hidden as you continue in this tab.
-- Choose **Pathways** and start with the last step. Follow the project to
-  its observations or return to any other step. The steps reference the same
-  records as search and the map. A shared step keeps the pathway you chose.
+- Choose **Pathways** and open **Choose a step** under any path to start at
+  the last step. Or open the path, jump from its step count to the full
+  list and select **Show summaries**. The steps reference the same records
+  as search and the map. A shared step keeps the pathway you chose.
 - At a wide table, focus its region and use the arrow keys, or swipe across
   the columns. **Read each row as text** pairs each value with its column
   heading. It stays open when you switch languages.
@@ -120,7 +125,7 @@ locations offer a search route without substituting another lesson.
 | `#seed-leaf/inside` | Alias for `#concept:cotyledon/inside` |
 | `#question:first-leaves/compare/next-leaf` | Exact term occurrence |
 | `#~map/concept:plant-root/functions` | Network with a passage as its center |
-| `#~subject/plants` | Entries in this subject |
+| `#~subject/plants` | Subject guide and filtered entries |
 | `#~search`, `#~subjects`, `#~questions` | Discovery tools |
 | `#~paths`, `#~references` | Pathways and reference library |
 | `#learning-object:two-checks/predict` | Table activity, reachable directly |
@@ -166,6 +171,9 @@ modules, run the additional inspection from the repository root.
 
 ```sh
 python3 -m unittest -v reader.tests.check_activity reader.tests.check_editions reader.tests.check_pilot
+python3 -m unittest -v reader.tests.check_workshop
+python3 -m reader.tests.check_discovery chromium -v
+python3 -m reader.tests.check_discovery webkit -v
 ```
 
 The [inspection](tests/check_pilot.py) checks that a guest build refuses the
