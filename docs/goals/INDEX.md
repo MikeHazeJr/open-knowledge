@@ -518,6 +518,46 @@ M2 remains open. Qualified language, subject and rights review, physical
 devices, assistive technology and consented learner checks are pending.
 No credit change. The total remains 18 of 220 provisional WP.
 
+### Private cultural library inspection
+
+After independent technical review, [c4254ff](https://github.com/MikeHazeJr/open-knowledge/commit/c4254ff1d6e29bae583a5fda6ac9b0a04cae545c)
+and its follow-up [513482b](https://github.com/MikeHazeJr/open-knowledge/commit/513482be37a1220a85b1b04ac4ca56da90646ff6)
+landed in [3140f82](https://github.com/MikeHazeJr/open-knowledge/commit/3140f823ae2b83efa6f94fbc49e4bcfc660befdb).
+The [inspection command](../../authoring/culture/README.md) created one
+89,044-byte HTML file with owner-only permissions outside the checkout.
+It includes the five link proposals, original decorative graphics and
+ten localized pilot excerpts. The Atlas has no shelf entry. The build
+includes no archived works, recordings or translated editions. The CLI
+and both browser checks produced the same file digest (SHA-256)
+`73afa43c0230afa5ec148abb75dfce1a9a44b4e3d046f08c342a3fa920f57d69`.
+
+[Hosted verification](https://github.com/MikeHazeJr/open-knowledge/actions/runs/52424721060)
+passed 84 shared tests. Ten cultural checks and nine tests of the
+reference library passed locally. The five records kept the exact edition,
+evidence and policy URLs in each language. All 30 link placements matched the
+pinned plan. The guest reader and offline packer refused the plan, notes
+and generated HTML without producing an edition. The inspection command
+refused to overwrite a file or write inside the checkout.
+
+Chromium 151 and WebKit 26.5 passed the keyboard, touch and script-free
+checks. At 320 CSS pixels, the English search hint used 92 of 244 pixels.
+The Portuguese hint used 126 in Chromium and 121 in WebKit. Both retained
+the full accessible name. All 130 earlier labels were unchanged.
+
+After loading the private file from memory, both engines went offline
+with storage refused. Searching for `referencial`, opening the work and
+its draft concept, changing languages and returning restored focus to
+the selected work in the filtered list. Each walk requested one document.
+Cold offline loading, direct file opening and Atlas integration remain
+untested for this shelf.
+
+Three Library of Congress notices still rely on indexed records after
+HTTP 403 responses. No archive was contacted during integration. Live
+citations, item rights in the US and Brazil, qualified editorial and
+language review, accessible alternatives, assistive technology and device
+checks remain open. Other territories remain unassessed. Distribution
+stays blocked. M7 earns no points. The total remains 18 of 220 provisional WP.
+
 ### Remaining integration checks
 
 - Check cold WebKit startup and linked offline returns. Verify direct files
