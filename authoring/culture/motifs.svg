@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" aria-hidden="true" class="symbols">
+  <!-- Original geometric shelf markers. None depicts the archived object or its cover. -->
+  <symbol id="brand" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="2">
+    <path d="M16 27C12 22 7 21 2 21V7C7 7 12 8 16 13C20 8 25 7 30 7V21C25 21 20 22 16 27ZM16 13V27M7 3L16 8L25 3"/>
+  </symbol>
+  <symbol id="lock" viewBox="0 0 24 24">
+    <rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3M12 14v3"/>
+  </symbol>
+  <symbol id="search" viewBox="0 0 24 24">
+    <circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/>
+  </symbol>
+  <symbol id="out" viewBox="0 0 24 24"><path d="M9 5H5v14h14v-4M12 12l8-8M13 4h7v7"/></symbol>
+  <symbol id="go" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></symbol>
+  <symbol id="back" viewBox="0 0 24 24"><path d="M21 12H4m7 7-7-7 7-7"/></symbol>
+  <symbol id="close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+  <symbol id="stage" viewBox="0 0 200 220">
+    <rect width="200" height="220" fill="#802e2e"/>
+    <path d="M21 206V101a79 79 0 0 1 158 0v105Z" fill="#e58c67"/>
+    <path d="M35 206V101a65 65 0 0 1 130 0v105Z" fill="#4b1c2a"/>
+    <circle cx="100" cy="98" r="41" fill="#ffe3a0"/>
+    <path d="M11 202L90 139h20l79 63" fill="#d97e58"/>
+    <path d="M0 0h103Q90 79 34 132Q58 139 78 220H0ZM200 0H97q13 79 69 132Q142 139 122 220h78Z" fill="#ad3733"/>
+    <g fill="none" stroke="#f4ad76" stroke-width="1.35">
+      <path d="M20 0q8 67 14 132L17 220M46 0q5 98-12 132l5 88M70 0q-1 84-36 132q21 28 25 88M96 0Q88 81 34 132q34 23 43 88"/>
+      <path d="M180 0q-8 67-14 132l17 88M154 0q-5 98 12 132l-5 88M130 0q1 84 36 132q-21 28-25 88M104 0q8 81 62 132q-34 23-43 88"/>
+      <path d="M14 16h172v188H14zM68 162h64M59 175h82M51 190h98"/>
+    </g>
+    <path d="m100 39 7 12-7 12-7-12Z" fill="#ffdda0"/>
+    <path d="M14 128h22v8H14zm150 0h22v8h-22z" fill="#ffcf8d"/>
+  </symbol>
+  <symbol id="pitch" viewBox="0 0 200 220">
+    <rect width="200" height="220" fill="#e3ab4a"/>
+    <circle cx="63" cy="64" r="41" fill="#ffdf95"/>
+    <path d="M0 163 200 35V220H0Z" fill="#202e3d"/>
+    <path d="M0 164 200 36M0 156 200 28M0 148 200 20M0 140 200 12" stroke="#683e2a" fill="none"/>
+    <g transform="skewY(-32)" fill="#fff2c9">
+      <path d="M2 169h20v78H2zm24 0h20v78H26zm24 0h20v78H50zm24 0h20v78H74zm24 0h20v78H98zm24 0h20v78h-20zm24 0h20v78h-20zm24 0h20v78h-20zm24 0h20v78h-20z"/>
+      <path d="M17 167h14v47H17zm24 0h14v47H41zm48 0h14v47H89zm24 0h14v47h-14zm24 0h14v47h-14zm48 0h14v47h-14Z" fill="#202e3d"/>
+    </g>
+    <path d="M74 220 200 139v81Z" fill="#be542d"/>
+    <path d="M14 16h172v188H14z" stroke="#fff2c9" fill="none"/>
+  </symbol>
+  <symbol id="viewpoint" viewBox="0 0 200 220">
+    <rect width="200" height="220" fill="#b7d8cc"/>
+    <circle cx="128" cy="63" r="38" fill="#df653d"/>
+    <path d="M0 95Q33 60 72 80T170 73L200 62V220H0" fill="#497f85"/>
+    <path d="M0 105Q43 135 118 93T202 110V220H0Z" fill="#123e57"/>
+    <g stroke="#bee4d8" stroke-width="1.6" fill="none">
+      <path id="swell" d="M-5 121Q45 150 100 119T206 108"/>
+      <use href="#swell" y="8"/><use href="#swell" y="16"/><use href="#swell" y="24"/>
+      <use href="#swell" y="32"/><use href="#swell" y="40"/><use href="#swell" y="48"/>
+      <use href="#swell" y="56"/><use href="#swell" y="64"/><use href="#swell" y="72"/>
+      <use href="#swell" y="80"/><use href="#swell" y="88"/><use href="#swell" y="96"/>
+    </g>
+    <path d="M14 16h172v188H14zM27 40h51M47 50h43M25 60h34" stroke="#fff2cc" stroke-width="1.6" fill="none"/>
+  </symbol>
+  <symbol id="timbre" viewBox="0 0 200 220">
+    <rect width="200" height="220" fill="#462f59"/>
+    <circle cx="100" cy="110" r="76" fill="#271d40"/>
+    <g fill="none" stroke="#dbb1cc" stroke-width="1.3">
+      <ellipse cx="100" cy="110" rx="74" ry="89"/>
+      <ellipse cx="100" cy="110" rx="66" ry="80"/>
+      <ellipse cx="100" cy="110" rx="58" ry="71"/>
+      <ellipse cx="100" cy="110" rx="50" ry="62"/>
+      <ellipse cx="100" cy="110" rx="42" ry="53"/>
+      <ellipse cx="100" cy="110" rx="34" ry="44"/>
+      <ellipse cx="100" cy="110" rx="26" ry="35"/>
+      <ellipse cx="100" cy="110" rx="18" ry="26"/>
+    </g>
+    <path d="M104 0C8 80 117 106 54 220H0V0ZM96 220C192 140 83 114 146 0H200V220Z" fill="#9c6488"/>
+    <path d="M104 0C8 80 117 106 54 220M96 220C192 140 83 114 146 0M14 16h172v188H14z" stroke="#fee4b0" fill="none"/>
+    <path d="m100 78 4 27 15 5-15 5-4 27-4-27-15-5 15-5Z" fill="#ffdb90"/>
+  </symbol>
+  <symbol id="story-time" viewBox="0 0 200 220">
+    <rect width="200" height="220" fill="#125048"/>
+    <circle cx="100" cy="75" r="49" fill="#e89a58"/>
+    <path d="M100 130V78Q69 39 13 46V153Q68 147 100 186Q132 147 187 153V46Q131 39 100 78" fill="#f3dba1"/>
+    <path d="M100 186V78Q132 39 187 46V153Q132 147 100 186" fill="#f8ebc7"/>
+    <path d="M100 149Q68 90 13 100v53Q68 147 100 186Q132 147 187 153v-38Q137 102 100 149" fill="#77b6a0"/>
+    <g fill="none" stroke="#125048" stroke-width="2">
+      <path id="folio" d="M19 60q46-3 81 34 35-37 81-34"/>
+      <use href="#folio" y="11"/><use href="#folio" y="22"/><use href="#folio" y="33"/>
+      <use href="#folio" y="44"/><use href="#folio" y="55"/><use href="#folio" y="66"/>
+      <path d="M100 78v108"/>
+    </g>
+    <path d="M14 16h172v188H14zM30 163q38 0 70 32 32-32 70-32" stroke="#f3dba1" fill="none"/>
+  </symbol>
+</svg>
