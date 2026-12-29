@@ -6,7 +6,8 @@
 - Scope: `activities/` on `m4-activities`
 
 The [roadmap](../MILESTONES.md) assigns 28 provisional WP to M4.
-This working record claims no acceptance, release, review or earned points.
+Technical checks below apply to specific drafts. M4 remains open with zero
+earned points and no release.
 The M1 [index](../docs/goals/INDEX.md) records G1 approval at
 `d9068ff312063fd0b01be09f1cfd72c2164c68c0`.
 At branch creation the fetched main and checkout matched the base above.
@@ -245,8 +246,15 @@ are local examples outside the catalog and the first workshop.
   The reader's string inspection built unchanged. The ordinary guest
   reader and offline pack rejected the draft pilot without writing output.
 
-The [asset holds](ASSETS.md#motion-studies) remain in force. M2 still owns
-any reader detour and source return. M3 and M7 still need to assess
-the claims, subject scope, rights and both complete editions. Independent
-technical review, actual devices, assistive technology and consented learner
-checks are outstanding. No publication, deployment or earned points.
+### Subsequent technical review
+
+After the checks above, [5fa119a](https://github.com/MikeHazeJr/open-knowledge/commit/5fa119a911ca2b4a4004a6d6e71a1fd883579c5e)
+passed independent technical review for standalone inspection. The
+[integration record](../docs/goals/INDEX.md#motion-studies-for-private-inspection)
+documents the merge and tests. M2 still owns the Atlas links and returns
+to source passages. Both motion studies need that integration and testing.
+
+The [asset holds](ASSETS.md#motion-studies) remain in force. Subject,
+language and rights review of both editions, physical devices, assistive
+technology and consented learner checks remain open. No publication,
+deployment or earned points.

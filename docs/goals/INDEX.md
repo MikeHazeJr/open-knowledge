@@ -467,6 +467,57 @@ and draft translations. Language, subject and rights reviews remain open.
 Physical devices, assistive technology and consented learner checks remain
 open. M4 earns no points. The total remains 18 of 220 provisional WP.
 
+## Integration checkpoints on 2026-12-29
+
+### Subject and pathway discovery
+
+After independent technical review, [ce96d91](https://github.com/MikeHazeJr/open-knowledge/commit/ce96d9168770e5d18dabd1de07f35b6071f6415e)
+landed in [c3ae9ec](https://github.com/MikeHazeJr/open-knowledge/commit/c3ae9ecba17ce3e19db02d1e30ea1be342865a65).
+The [Atlas](../../reader/DISCOVERY.md) offers all three pathways on the
+home page. Subject pages link directly to a deeper explanation, the map
+and its linear list. With the pinned draft, 8 subjects contain entries
+and 2 are marked planned. The 162 records include 47 concepts and 45
+sources. The separate revision 3 inventory still counts 1,275 planned
+slots and 15 drafts, with none reviewed or published.
+
+[Hosted verification](https://github.com/MikeHazeJr/open-knowledge/actions/runs/52421307760)
+passed 84 shared tests. Locally, Chromium 151 and WebKit 26.5 each
+passed eight discovery checks. Chromium passed seven paired string
+workshop tests and one embedded activity check. The 640 model comparisons
+across both languages matched the live and script-free tables.
+
+With other browser checks running, the standalone workshop exceeded
+the 12-second page load limit once in Chromium and three times in WebKit.
+Those timeouts preceded interaction. In separate runs with the original
+limit, both engines passed the two standalone workshop tests.
+
+All 1,843 search result lists matched the reference, including 620 direct
+addresses per language. The private build preserved the pilot export and
+all 13 string workshop returns per language. All 4,472 local links in
+the five HTML documents resolved. The guest reader and offline packer
+refused the draft without writing an edition. These checks exclude the
+separate motion studies and proposed cultural library.
+
+From the Atlas home page, the music pathway led to the deeper harmonic
+series passage in three activations, down from six. In Chromium, five
+native Back actions restored the originating links in each language.
+Doubling the string length from 0.5 m to 1 m changed 100 Hz to 50 Hz.
+Switching languages preserved the trial. Returning restored focus to
+the same passage. Each walk used one document with storage refused.
+
+An independent comparison used four pairs per configuration and found
+visible focus at 320 checkpoints. Median WebKit time for the shorter route
+went from 1,596 to 1,233 ms on desktop and from 1,301 to 984 ms with
+touch emulation.
+First opening was modestly slower. Switching languages on WebKit desktop
+took 888 ms, up from 729 ms. The [original eight-pair measurements](../../reader/DISCOVERY.md)
+also show slower individual transitions. These small local samples cannot
+establish device performance or an overall speed improvement.
+
+M2 remains open. Qualified language, subject and rights review, physical
+devices, assistive technology and consented learner checks are pending.
+No credit change. The total remains 18 of 220 provisional WP.
+
 ### Remaining integration checks
 
 - Check cold WebKit startup and linked offline returns. Verify direct files
