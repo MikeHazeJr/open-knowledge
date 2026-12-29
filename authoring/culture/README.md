@@ -16,12 +16,18 @@ desk=$(mktemp -d)
 python3 -m authoring.culture.inspection "$desk/culture.html"
 ```
 
-Open the file locally in a JavaScript-enabled browser that permits local
-files. Select **PT-BR**, search for `referencial`, open **A grande onda de
+Open the file in a browser that permits local files. With JavaScript on,
+select **PT-BR**, search for `referencial`, open **A grande onda de
 Kanagawa**, then **Referencial**. The selected term is marked in its draft
 paragraph. Return to the work and then to the same filtered list. Open
 **Dados de referência** to inspect the source and policy. The archive links
 open external sites in new tabs only on request. No accounts or history needed.
+
+Without JavaScript, use **Português do Brasil** or **English** to move
+between the two lists. Tab to a work and press Enter or Space to expand
+the edition, rights, source links and draft concept. **Back to work**
+returns focus to its title. Use the browser's Find command for text search.
+Filters and live search require JavaScript.
 
 Em **PT-BR**, filtre por categoria e por idioma ou notação. Experimente
 `historias sem data` sem acentos. O ano da coletânea e o da edição digital
@@ -30,9 +36,16 @@ As obras permanecem nas línguas indicadas. As capas são ilustrações originai
 da biblioteca. A análise de direitos continua pendente nos EUA e no Brasil.
 Não há autorização para distribuir os materiais.
 
+Sem JavaScript, escolha **Português do Brasil**. Use Tab para chegar ao
+título e Enter ou Espaço para abrir ou fechar os detalhes. **Voltar à obra**
+leva o foco de volta ao título. Para buscar, use a opção Localizar do navegador.
+
 The [builder](inspection.py) accepts only the pinned slate, [display notes](notes.json)
 and pilot digest. It writes a new owner-only file containing the five records,
 the five bilingual concept excerpts and original [decorative motifs](motifs.svg).
+The [native lists](fallback.py) and interactive shelf use the same snapshot
+and [interface labels](labels.json). At narrow widths the search hint
+shortens while the full accessible name stays the same.
 It embeds no remote assets. Search and filters stay in memory. The local
 fragment contains language and fixed IDs only. A browser can retain visited
 addresses. The page never writes learner state or sends search terms.
@@ -175,10 +188,11 @@ python3 -m unittest authoring.tests.test_library -v
 python3 -m knowledge check content/pilot
 ```
 
-Nine offline checks cover the pinned slate, guest and offline rejection, M7
+Ten offline checks cover the pinned slate, guest and offline rejection, M7
 citation holds, ten language-specific lesson resolutions, search examples
-and thirteen rejected plan changes. The three inspection tests check projection,
-eight additional mutations and private output. The temporary M7 projection describes English
+and thirteen rejected plan changes. The four inspection tests check projection,
+eight additional mutations, script-free markup and private output.
+The temporary M7 projection describes English
 record pages with unknown file rights. It writes no source or review record.
 
 With the development requirements, Chromium and Playwright WebKit installed,
@@ -193,7 +207,9 @@ Omit `--screenshots` for checks alone. Use `--engine chromium` or
 response in memory, rejects other requests and verifies the addresses
 without contacting the archives. It exercises desktop and mobile Chromium
 and touch-enabled WebKit, including 320 CSS pixels, search, language,
-filters, focus, concept anchors and territorial holds. It cannot establish
+filters, focus, concept anchors and territorial holds. At 320 CSS pixels
+it measures both hints and checks keyboard navigation and the exact source
+links with JavaScript disabled in both engines. It cannot establish
 real-device behavior, assistive technology quality or direct file support.
 Live source checks, rights, native language review, actual alternatives and
 release remain open.

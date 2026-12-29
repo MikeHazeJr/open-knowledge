@@ -6,6 +6,7 @@ from hashlib import sha256
 from pathlib import Path
 
 from authoring.common import Refusal, fingerprint, read_json, require, write_new
+from authoring.culture.fallback import static_shelf
 from knowledge import bundle
 from knowledge.formats import Invalid, ROOT, encode
 from knowledge.reader import Reader
@@ -63,9 +64,12 @@ def _digest(content):
 def document():
     data = prepare(read_json(HERE / "slate.json"), read_json(HERE / "notes.json"),
                    bundle.load(ROOT / "content" / "pilot"))
-    literal = encode(data).decode("utf-8").replace("<", "\\u003c")
+    labels = read_json(HERE / "labels.json")
+    require(set(labels) == set(LOCALES) and labels["en"].keys() == labels["pt-BR"].keys(),
+            "Check both sets of interface labels.")
+    literal = encode([data, labels]).decode("utf-8").replace("<", "\\u003c")
     style = (HERE / "shelf.css").read_text(encoding="utf-8")
-    script = (HERE / "shelf.js").read_text(encoding="utf-8") + "\ninspectShelf(" + literal + ");"
+    script = (HERE / "shelf.js").read_text(encoding="utf-8") + "\ninspectShelf(..." + literal + ");"
     symbols = (HERE / "motifs.svg").read_text(encoding="utf-8")
     policy = (f"default-src 'none'; style-src 'sha256-{_digest(style)}'; "
               f"script-src 'sha256-{_digest(script)}'; base-uri 'none'; form-action 'none'")
@@ -80,9 +84,7 @@ def document():
 <title>Private draft · Cultural library · Open Knowledge</title>
 <style>{style}</style></head>
 <body>{symbols}
-<noscript>Private draft. Enable JavaScript for local inspection.
-<span lang="pt-BR">Rascunho privado. Ative o JavaScript para a consulta local.</span></noscript>
-<div id="desk"></div>
+<div id="desk">{static_shelf(data, labels)}</div>
 <script>{script}</script></body></html>"""
 
 

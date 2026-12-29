@@ -1,65 +1,8 @@
 'use strict';
 
 // Fixed inspection data is embedded by inspection.py. No storage or network client.
-function inspectShelf(slate) {
-  const labels = {
-    en: {
-      name: 'Cultural library', private: 'Private draft · Links only', skip: 'Skip to content',
-      language: 'Interface language', close: 'Clear search',
-      intro: 'Explore five proposed links to works in libraries and museums.',
-      notice: 'Links only. Rights and editorial review are pending. No files are included.',
-      search: 'Search titles, creators or concepts', filter: 'Filter by form', any: 'All works',
-      source: 'Original language or notation', all: 'All languages',
-      drama: 'Drama', stories: 'Stories', print: 'Art', score: 'Scores', singleScore: 'Score',
-      en: 'English', pt: 'Portuguese', ja: 'Japanese inscriptions', zxx: 'Instrumental notation',
-      found: 'works', one: 'work', empty: 'No matching works',
-      try: 'Try a shorter title, a creator or a different filter.', clear: 'Clear filters',
-      back: 'Back to library', backWork: 'Back to work', unavailable: 'Record unavailable',
-      missing: 'This address does not match the five editions in this inspection.',
-      work: 'Work', edition: 'Selected edition', object: 'Selected impression',
-      institution: 'Institution', code: 'Identifier',
-      original: 'Catalog title', view: 'Open source record', tab: 'External site · opens in a new tab',
-      rights: 'Rights and access', limits: 'Distribution blocked', locate: 'Where to check',
-      pending: 'Pending', other: 'Unassessed', us: 'United States', br: 'Brazil', elsewhere: 'Elsewhere',
-      stamp: 'Metadata observed', record: 'Rights record', policy: 'Policy or guidance',
-      indexed: 'Indexed notice only. The live Library of Congress record returned 403 during research. Use the identifier to verify it with the library.',
-      captured: 'The record was inspected. Live access still needs checking.',
-      credit: 'Proposed credit', alternative: 'Accessible alternative needed',
-      link: 'Atlas connection', concept: 'Draft concept', future: 'Proposed exhibit',
-      refs: 'Reference details', ids: 'Work and edition IDs', preview: 'Planning only',
-      excerpt: 'Draft lesson excerpt', revision: 'Source revision', version: 'Language revision',
-      draft: 'Machine-drafted metadata · No release approval', art: 'Illustrative covers created for this shelf.',
-      network: 'Source links need a connection. No works or recordings are stored here.',
-    },
-    'pt-BR': {
-      name: 'Biblioteca cultural', private: 'Rascunho privado · Somente links', skip: 'Ir para o conteúdo',
-      language: 'Idioma da interface', close: 'Limpar busca',
-      intro: 'Explore cinco propostas de links para obras de bibliotecas e museus.',
-      notice: 'Somente links. Revisão editorial e análise de direitos pendentes. Nenhum arquivo incluído.',
-      search: 'Buscar por título, autoria ou conceito', filter: 'Filtrar por categoria', any: 'Todas',
-      source: 'Idioma original ou notação', all: 'Todos os idiomas',
-      drama: 'Teatro', stories: 'Contos', print: 'Arte', score: 'Partituras', singleScore: 'Partitura',
-      en: 'Inglês', pt: 'Português', ja: 'Inscrições em japonês', zxx: 'Notação instrumental',
-      found: 'obras', one: 'obra', empty: 'Nenhuma obra encontrada',
-      try: 'Tente um título mais curto, o nome de quem criou a obra ou outro filtro.', clear: 'Limpar filtros',
-      back: 'Voltar à biblioteca', backWork: 'Voltar à obra', unavailable: 'Registro indisponível',
-      missing: 'Este endereço não corresponde às cinco edições desta consulta.',
-      work: 'Obra', edition: 'Edição selecionada', object: 'Exemplar selecionado',
-      institution: 'Instituição', code: 'Identificador',
-      original: 'Título no catálogo', view: 'Abrir registro na fonte', tab: 'Site externo · abre em outra aba',
-      rights: 'Direitos e acesso', limits: 'Distribuição bloqueada', locate: 'Onde conferir',
-      pending: 'Pendente', other: 'Sem análise', us: 'Estados Unidos', br: 'Brasil', elsewhere: 'Demais países',
-      stamp: 'Consulta aos metadados', record: 'Registro de direitos', policy: 'Política ou orientação',
-      indexed: 'Somente aviso indexado. O acesso ao registro da Biblioteca do Congresso dos EUA retornou o erro 403 na pesquisa. Confira o identificador com a biblioteca.',
-      captured: 'Registro consultado. Ainda é preciso conferir o acesso atual.',
-      credit: 'Crédito proposto', alternative: 'Alternativa acessível necessária',
-      link: 'Conexão com o Atlas', concept: 'Conceito em rascunho', future: 'Proposta de exposição',
-      refs: 'Dados de referência', ids: 'Códigos da obra e da edição', preview: 'Em planejamento',
-      excerpt: 'Trecho de aula em rascunho', revision: 'Revisão do original', version: 'Revisão neste idioma',
-      draft: 'Metadados gerados por IA · Publicação sem autorização', art: 'Capas ilustrativas criadas para a biblioteca.',
-      network: 'Os links externos exigem conexão. A biblioteca não armazena obras nem gravações.',
-    },
-  };
+function inspectShelf(slate, labels) {
+  const compact = matchMedia('(max-width: 23rem)');
   const root = document.getElementById('desk');
   const byId = id => document.getElementById(id);
   const languages = ['en', 'pt-BR'];
@@ -161,7 +104,7 @@ function inspectShelf(slate) {
   function browse() {
     const search = el('input', {
       type: 'search', id: 'find', autocomplete: 'off', autocapitalize: 'off', spellcheck: 'false',
-      placeholder: ui.search, 'aria-label': ui.search, maxlength: '180',
+      placeholder: compact.matches ? ui.hint : ui.search, 'aria-label': ui.search, title: ui.search, maxlength: '180',
       oninput: e => { filters.query = e.target.value; refresh(); },
     });
     search.value = filters.query;
@@ -318,6 +261,10 @@ function inspectShelf(slate) {
   }
 
   if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+  compact.addEventListener('change', () => {
+    const input = byId('find');
+    if (input) input.placeholder = compact.matches ? ui.hint : ui.search;
+  });
   window.addEventListener('hashchange', () => render());
   render();
 }

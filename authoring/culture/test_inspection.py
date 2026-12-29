@@ -1,16 +1,19 @@
 """Exercise the local inspector, including its separation from catalog publication."""
 
 from copy import deepcopy
+from json import JSONDecodeError
 from pathlib import Path
 from tempfile import TemporaryDirectory
 from unittest import TestCase
 
 from authoring.common import Refusal, private_path, read_json, write_new
+from authoring.culture.fallback import static_shelf
 from authoring.culture.inspection import HERE, LOCALES, prepare
 from knowledge import bundle
 from knowledge.formats import ROOT, Invalid
 from knowledge.reader import Reader
 from offline.package import build as offline_build
+from reader.__main__ import build as guest_build
 
 
 class Inspection(TestCase):
@@ -43,8 +46,34 @@ class Inspection(TestCase):
             Reader(view)
         with self.assertRaises(Invalid):
             bundle.export(view)
-        with self.assertRaises(Invalid):
-            offline_build(view, preview=True)
+        for preview in (True, False):
+            with self.assertRaises(Invalid):
+                offline_build(view, preview=preview)
+
+    def test_native_view_is_bilingual_escaped_and_separate(self):
+        labels = read_json(HERE / "labels.json")
+        view = prepare(self.plan, self.notes, self.pilot)
+        page = static_shelf(view, labels)
+        self.assertEqual(page.count("<details>"), 10)
+        self.assertEqual(page.count("<mark>"), 6)
+        self.assertEqual(page.count('target="_blank" rel="noreferrer noopener"'), 30)
+        self.assertNotRegex(page, r"<(?:script|iframe|video|audio|img|object|form)\b|\sdownload\b")
+        for lang in LOCALES:
+            self.assertIn(labels[lang]["private"], page)
+            self.assertEqual(page.count(labels[lang]["limits"]), 5)
+            for row in self.plan["items"]:
+                route = f'{lang}/{row["work"]}/{row["edition"]["id"]}'
+                self.assertEqual(page.count(f'<summary id="{route}">'), 1)
+                self.assertIn(f'href="#{route}"', page)
+                self.assertIn(f'id="{route}/{row["connection"]["target"]}"', page)
+        with TemporaryDirectory() as tmp:
+            source, target = Path(tmp) / "private.html", Path(tmp) / "guest"
+            write_new(source, page.encode())
+            with self.assertRaises(JSONDecodeError):
+                guest_build(target, source)
+            self.assertFalse(target.exists())
+        labels["en"]["name"] = "<example> & draft"
+        self.assertIn("&lt;example&gt; &amp; draft", static_shelf(view, labels))
 
     def test_changed_snapshot_or_gate_refused(self):
         for path, value in (
