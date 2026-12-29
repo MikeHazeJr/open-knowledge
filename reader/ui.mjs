@@ -22,6 +22,7 @@ export function createUI(context) {
   const raw = (text, tag) => el('bdi', languageOf(tag), text);
   const screen = (...content) => el('span', {class: 'sr', ...controls}, ...content);
   const type = id => t('kind.' + id.split(':')[0]);
+  const stepCount = steps => t(steps.length === 1 ? 'oneStep' : 'stepCount', {count: number(steps.length)});
   const actual = locale.fallback;
   const graphics = typeof SVGSVGElement !== 'undefined';
   let serial = 0;
@@ -43,7 +44,8 @@ export function createUI(context) {
           event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
       event.preventDefault();
       if (anchor.hasAttribute('data-index')) move(Number(anchor.dataset.index));
-      else go(anchor.dataset.route, {origin: anchor, pathId: anchor.dataset.pathway, returnTo: anchor.dataset.return});
+      else go(anchor.dataset.route, {origin: anchor, pathId: anchor.dataset.pathway,
+        returnTo: anchor.dataset.return, focusId: anchor.dataset.focus});
     });
     return anchor;
   }
@@ -139,6 +141,6 @@ export function createUI(context) {
   }
   return {...context, ...locale, el, icon, graphics, controls, languageOf, screen, autonym, raw, type, number,
     button, tool, link, external, textLink, fallback, field, status, domains, title, description, select,
-    language, heading, jump, sectionTitle, optionLabel, occurrence, evidence,
+    stepCount, language, heading, jump, sectionTitle, optionLabel, occurrence, evidence,
     domainGlyph: drawDomainGlyph, atlasPlate: drawAtlasPlate, atlasMark: drawAtlasMark};
 }

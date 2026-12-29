@@ -36,7 +36,7 @@ export function startAtlas({mountActivity, onReader} = {}, workshop) {
       if (['~subjects', '~paths', '~references', '~questions', '~search', '~map'].includes(raw)) {
         frame.section = raw.slice(1);
       } else if (kind === '~subject' && catalog.taxa.domains.has(suffix)) {
-        frame.section = 'search';
+        frame.section = 'subject';
         frame.filters.subject = suffix;
       } else if (kind === '~lens' && catalog.taxa.lenses.has(suffix)) {
         frame.section = 'search';
@@ -109,14 +109,34 @@ export function startAtlas({mountActivity, onReader} = {}, workshop) {
     const plain = document.getElementById('plain-edition');
     if (plain && frames[position].page) plain.hash = path;
     if (frames[position].page) notifyReader(reason);
+    for (const route of document.querySelectorAll('#entry-map, #entry-list, #open-map')) {
+      route.dataset.route = '~map/' + path;
+      route.href = href(route.dataset.route);
+    }
     const trial = document.getElementById('open-workshop');
     if (trial) {
       trial.dataset.route = '~workshop/' + path;
       trial.href = href(trial.dataset.route);
     }
   }
+  // Switching a facet changes the subject heading and breadcrumb with it.
+  // The query, other filters and disclosure choices stay in this frame.
+  function changeCollection(path, focusId) {
+    const frame = frames[position];
+    frame.section = route(path).section;
+    frame.shown = 12;
+    frame.y = scrollY;
+    replace(path);
+    paint({focusId, restore: true});
+    announce(document.getElementById('results-count').textContent);
+  }
   function focus(id, center = false) {
     let target = document.getElementById(id);
+    // The reader can hide graphics on the map before returning to its
+    // origin. The equivalent list link is then the same shortcut.
+    if (target?.hidden && (id === 'entry-map' || id === 'subject-map')) {
+      target = document.getElementById(id.replace('-map', '-list'));
+    }
     const activity = frames[position].activityFocus;
     if (activity && id === activity) {
       const host = document.getElementById('activity');
@@ -279,7 +299,7 @@ export function startAtlas({mountActivity, onReader} = {}, workshop) {
     app.dir = locale.dir;
     const deferred = [];
     const helpers = createUI({
-      catalog, view, locale, frame, position, href, go, move, focus, announce, replace, setLanguage, preferences,
+      catalog, view, locale, frame, position, href, go, move, focus, announce, replace, changeCollection, setLanguage, preferences,
       previous: frames.slice(0, position), canAdvance: position + 1 < frames.length,
       lookup: () => search ||= atlasSearch(catalog),
       defer: callback => deferred.push(callback), mountActivity, workshop,
@@ -310,7 +330,15 @@ export function startAtlas({mountActivity, onReader} = {}, workshop) {
       (frame.section === 'search' && !frame.filters.query && frame.path === '~search' ? 'search' : 'heading');
     notifyReader(reason);
     window.scrollTo(0, restore ? frame.y || 0 : 0);
-    if (!cold || frame.path) focus(target);
+    if (!cold || frame.path) {
+      focus(target);
+      // Put some text below the heading in view on arrival. Back and
+      // Forward keep their own scroll positions, even within one passage.
+      const active = document.activeElement;
+      if ((!restore || focusId) && active?.matches('#list-title, .passage > h2')) {
+        active.scrollIntoView({block: 'start', inline: 'nearest'});
+      }
+    }
     lastFrame = frame;
   }
 
@@ -318,6 +346,9 @@ export function startAtlas({mountActivity, onReader} = {}, workshop) {
   app.addEventListener('focusin', event => {
     const target = event.target;
     if (!target.closest('main') || target.closest('.language-select, .trail, .return-link')) return;
+    // Native focus can scroll only the text baseline into view when
+    // tabbing past a subject guide. Reveal the rest of the input too.
+    if (target.id === 'search') reveal(target);
     if (target.matches('.passage .term')) watchTerm(target);
     const frame = frames[position];
     if (target.closest('#activity')) {

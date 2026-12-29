@@ -130,17 +130,35 @@ function representation(u, page) {
 }
 
 function routeSteps(u, path) {
-  const {el, t, view, link, field, icon, number, type, sectionTitle} = u;
+  const {el, t, view, link, field, icon, number, type} = u;
+  // A summary can exceed a phone screen with large type. Keep the link's
+  // focus ring around its title, with the optional description just below.
+  const steps = path.details.steps.map((id, i) => {
+    const action = link(id, {id: 'step-' + id, 'data-pathway': path.id},
+      el('span', {class: 'step-number'}, number(i + 1)),
+      el('span', {}, el('span', {class: 'kicker'}, type(id)), el('strong', {}, field(view.title(id).label))),
+      icon('next', 'flip'));
+    const note = el('span', {class: 'summary', id: 'summary-' + id},
+      field(view.field(id, u.catalog.rows.get(id).summary)));
+    return {action, note};
+  });
+  const button = u.button('step-notes', 'quiet', () => summaries(!u.frame.notes));
+  button.setAttribute('aria-controls', steps.map(({note}) => note.id).join(' '));
+  function summaries(show) {
+    u.frame.notes = show;
+    button.textContent = t(show ? 'hideSummaries' : 'showSummaries');
+    button.setAttribute('aria-expanded', String(show));
+    for (const {action, note} of steps) {
+      note.hidden = !show;
+      if (show) action.setAttribute('aria-describedby', note.id);
+      else action.removeAttribute('aria-describedby');
+    }
+  }
+  summaries(u.frame.notes ?? false);
   return el('section', {class: 'steps'},
-    sectionTitle(t('steps')), el('p', {}, t('pathIntro')),
-    el('ol', {}, path.details.steps.map((id, i) => {
-      const item = view.read(id);
-      return el('li', {}, link(id, {id: 'step-' + id, 'data-pathway': path.id},
-        el('span', {class: 'step-number'}, number(i + 1)),
-        el('span', {}, el('span', {class: 'kicker'}, type(id)),
-          el('strong', {}, field(item.label)), el('span', {class: 'summary'}, field(item.summary))),
-        icon('next', 'flip')));
-    })));
+    el('div', {class: 'section-heading'}, el('h2', {id: 'steps-title', tabindex: -1}, t('steps')), button),
+    el('p', {}, t('pathIntro')),
+    el('ol', {}, steps.map(({action, note}) => el('li', {}, action, note))));
 }
 
 function pathContext(u, item) {
@@ -269,6 +287,13 @@ function entrySidebar(u, item) {
   const cited = catalog.citing.get(item.id);
   const sources = [...new Set(catalog.sources.get(item.id).map(edge => edge.to))];
   const examples = parent.filter(id => id.startsWith('learning-object:'));
+  const related = new Set();
+  if (item.id.startsWith('concept:')) {
+    for (const edge of item.links) {
+      const other = edge.from === item.id ? edge.to : edge.from;
+      if (other.startsWith('concept:')) related.add(other);
+    }
+  }
   if (item.id.startsWith('concept:') || item.id.startsWith('question:')) {
     for (const claim of info.claims) {
       for (const id of catalog.usedBy.get(claim) || []) {
@@ -280,13 +305,13 @@ function entrySidebar(u, item) {
     if (!ids?.length) return null;
     return el('section', {class: 'related'}, el('h2', {}, t(label)),
       el('ul', {}, ids.map(id => el('li', {},
-        link(id, {id: label + '-' + id}, el('span', {}, title(id, label === 'concepts')), icon('chevron', 'flip'))))));
+        link(id, {id: label + '-' + id}, el('span', {}, title(id, label === 'concepts' || label === 'relatedTerms')), icon('chevron', 'flip'))))));
   }
   return el('aside', {class: 'sidebar', 'aria-label': t('deeper')},
     el('nav', {class: 'shortcuts', 'aria-label': t('onPage')},
       item.links.length > 0 && jump('jump-map', 'connections', 'quiet', icon('map'), t('connections')),
       info.claims && jump('jump-claims', 'claims', 'quiet', icon('book'), t('claims'))),
-    group('concepts', info.about),
+    group('concepts', info.about), group('relatedTerms', [...related].slice(0, 3)),
     group('skill', info.objective ? [info.objective] : null),
     group('uses', info.uses),
     group('examples', examples),
@@ -305,6 +330,7 @@ export function atlasEntry(u) {
   const info = item.details;
   const level = page.levels[0];
   const path = info.steps;
+  const overview = el('h2', {}, t(item.id.startsWith('question:') ? 'quick' : 'overview'));
   const article = el('article', {class: 'article', 'aria-labelledby': item.id},
     el('div', {class: 'meta'},
       el('span', {class: 'kicker'}, type(item.id)), info.kind && t('claim.' + info.kind),
@@ -312,20 +338,24 @@ export function atlasEntry(u) {
         {id: 'domain-' + tag.id}, field(tag, true)))),
     heading(item.id, field(item.label)),
     status(item.label),
-    el('section', {class: 'answer'}, el('h2', {},
-      t(item.id.startsWith('question:') ? 'quick' : 'overview')),
+    el('section', {class: path ? 'answer path-answer' : 'answer',
+      'data-subject': path && u.catalog.rows.get(item.id).domains[0]},
+      path && u.graphics && drawPathway(u.catalog.rows.get(item.id)),
+      path ? el('div', {class: 'answer-heading'}, overview,
+        u.jump('jump-steps', 'steps-title', 'quiet', u.stepCount(path), icon('down'))) : overview,
       el('p', {}, field(item.summary)),
       item.vocabulary.length > 0 && el('div', {class: 'synonyms'}, t('also'), ' · ',
         item.vocabulary.map((word, i) => [i > 0 && ', ', field(word, true)]))),
     info.scope && el('p', {class: 'scope'}, el('strong', {}, t('scope')), ' · ', field(info.scope)),
     info.criterion && el('p', {class: 'scope'}, el('strong', {}, t('criterion')), ' · ', field(info.criterion)),
     sourceInfo(u, item),
-    path && routeSteps(u, item),
     level && el('nav', {class: 'depths', 'aria-label': t('deeper')},
-      el('h2', {class: 'small-label'}, t('deeper')),
+      el('div', {class: 'depth-heading'}, el('h2', {class: 'small-label'}, t('deeper')),
+        item.links.length > 0 && el('div', {class: 'link-cloud'}, connectionLinks(u, page.target, 'entry'))),
       el('div', {class: 'depth-links'}, item.levels.map(depth => link(depth.target,
         {id: 'depth-' + depth.target, 'aria-current': depth.target === level.target ? 'location' : null},
         field(depth.label, true))))),
+    path && routeSteps(u, item),
     level && passage(u, level), representation(u, page),
     info.hints && el('section', {class: 'hints'}, el('h2', {}, t('hints')),
       info.hints.map((hint, i) => disclosure(u, 'hint-' + i, t('hint', {number: number(i + 1)}),

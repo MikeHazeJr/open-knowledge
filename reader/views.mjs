@@ -6,7 +6,7 @@ export function atlasViews(u) {
     ['home', ''], ['subjects', '~subjects'], ['network', '~map'],
     ['paths', '~paths'], ['references', '~references'],
   ];
-  const active = section === 'map' ? 'network' : section;
+  const active = section === 'subject' ? 'subjects' : section === 'map' ? 'network' : section;
   const previewLanguage = !catalog.supported.includes(lang) && catalog.data.mode !== 'example';
   const nav = el('nav', {class: 'main-menu', 'aria-label': t('menu')},
     items.map(([key, path]) => link(path, {
@@ -37,6 +37,8 @@ export function atlasViews(u) {
 
   function crumb(entry) {
     if (entry.page) return u.title(entry.page, false);
+    if (entry.section === 'subject') return u.field(u.view.taxon('domains', entry.filters.subject), true);
+    if (entry.center) return [t('graph'), ' · ', u.title(u.view.read(entry.center).id, false)];
     return t(entry.section === 'map' ? 'network' : entry.section === 'missing' ? 'notFound' :
       entry.section === 'questions' ? 'allQuestions' : entry.section);
   }
@@ -45,10 +47,11 @@ export function atlasViews(u) {
     // Home and the latest distinct destinations. Native history retains every step.
     trail.append(el('li', {}, link('', {id: 'crumb-home'}, t('home'))));
     const recent = [];
-    const seen = new Set([frame.page || section, 'home', 'missing']);
+    const identity = item => item.page || (item.section === 'subject' || item.center ? item.path : item.section);
+    const seen = new Set([identity(frame), 'home', 'missing']);
     for (let i = position - 1; i >= 0 && recent.length < 2; i--) {
       const item = previous[i];
-      const key = item.page || item.section;
+      const key = identity(item);
       if (seen.has(key)) continue;
       seen.add(key);
       recent.unshift(el('li', {}, icon('chevron', 'flip'),
